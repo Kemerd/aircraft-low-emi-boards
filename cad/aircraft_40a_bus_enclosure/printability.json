@@ -16,23 +16,31 @@
   "table_nominals_mm": [10, 25, 50, 75, 100],
   "parts": {
     "lower_collar": {
-      "filament": "bambu-lab-bambu-filament-pc-fr",
+      "filament": "polymaker-fiberon-pa612-cf15",
       "orientation": "+z",
       "min_wall_mm": 1.8
     },
     "vented_lid": {
-      "filament": "bambu-lab-bambu-filament-pc-fr",
+      "filament": "polymaker-fiberon-pa612-cf15",
       "orientation": "-z",
       "min_wall_mm": 1.8
     },
+    "air_gap_foot_in": {
+      "filament": "polymaker-fiberon-pa612-cf15",
+      "orientation": "+y",
+      "min_wall_mm": 1.8
+    },
+    "air_gap_foot_out": {
+      "filament": "polymaker-fiberon-pa612-cf15",
+      "orientation": "+y",
+      "min_wall_mm": 1.8
+    },
     "heatsink_sk49": { "print": false, "why": "extruded black-anodized EN AW-6060 aluminum heatsink Fischer Elektronik SK 49 100 SA (250x100x28 mm)" },
-    "spreader_bar": { "print": false, "why": "CNC 6061-T6 aluminum thermal pedestal spreader bar (120x62x3.8 mm)" },
-    "thermal_gap_pad": { "print": false, "why": "Henkel/Bergquist GP5000S35-0.060-02-0816 fiberglass-reinforced silicone thermal gap pad (5.0 W/mK, >5000 VAC)" },
+    "spreader_bar": { "print": false, "why": "off-the-shelf 1/8 x 2.5 in 6061-T6 aluminum flat bar stock (saw-cut + 4 holes, zero CNC)" },
+    "thermal_gap_pad": { "print": false, "why": "Henkel/Bergquist GP5000S35-0.080-02-0816 fiberglass-reinforced silicone thermal gap pad (5.0 W/mK, >5000 VAC)" },
     "insulator_tht_in": { "print": false, "why": "die-cut 0.50 mm UL 94 V-0 Formex GK-17 dielectric insulator sheet under -X THT solder pins" },
     "insulator_tht_out": { "print": false, "why": "die-cut 0.50 mm UL 94 V-0 Formex GK-17 dielectric insulator sheet under +X THT solder pins" },
-    "mount_bracket_in": { "print": false, "why": "CNC-formed 6061-T6 aluminum composite-airframe air-gap mounting bracket (-X 28V IN end)" },
-    "mount_bracket_out": { "print": false, "why": "CNC-formed 6061-T6 aluminum composite-airframe air-gap mounting bracket (+X 14V OUT end)" },
-    "rf_ground_lug": { "print": false, "why": "tinned copper M4 single-point composite-airframe RF ground-strap ring lug" },
+    "rf_ground_lug": { "print": false, "why": "tinned copper #8 single-point composite-airframe RF ground-strap ring lug bolted metal-to-metal to SK 49" },
     "bus_40a_pcba": { "print": false, "why": "fabricated 6-layer all-2 oz ENIG FR-4 40A LTC7820 bus converter PCB (212x86x1.6 mm)" },
     "rf_shield_can": { "print": false, "why": "stamped nickel-silver Laird BMI-S-207-F/C RF shield can soldered to PCB" },
     "comp_l1": { "print": false, "why": "Vishay Dale ICMS2321ABEH700N10 20A/30A THT CM choke" },

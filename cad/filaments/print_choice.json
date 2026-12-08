@@ -10,43 +10,51 @@
   "assemblies": {
     "aircraft_28v_14v_enclosure": {
       "materials": {
-        "ABS-FR": "sunlu-abs-fr"
+        "PA612-CF15": "polymaker-fiberon-pa612-cf15"
       },
       "print": {
         "nozzle_mm": 0.4,
         "layer_mm": 0.2,
         "line_mm": 0.45,
-        "basis": "stated, not measured (0.4 mm nozzle, 0.20 mm structural layers, 5 perimeters)"
+        "basis": "stated, not measured (0.4 mm hardened nozzle, 0.20 mm layers, 5 perimeters in Polymaker Fiberon PA612-CF15: HDT 114/175 C, annealed 100 C / 16 h)"
       },
       "orientation": {
         "base_tray": {
           "up": "+z",
-          "basis": "flat bottom sits on build plate; top-open captive M4 mounting hex pockets, flush CHASSIS_RF standoff sockets, vertical brass insert bores, and end lacing-tie slots print 100% support-free"
+          "basis": "flat bottom sits on build plate; top-open captive #8-32 mounting hex pockets, flush CHASSIS_RF standoff sockets, vertical #6-32 self-tapping pilot bores, and end lacing-tie slots print 100% support-free"
         },
         "vented_lid": {
           "up": "-z",
-          "basis": "printed inverted on flat roof face; top exhaust slots, D12/D13 LED view ports, terminal wrench bays, and 42-deg diamond side louvers print 100% support-free"
+          "basis": "printed inverted on flat roof face; top exhaust slots, D12/D13 LED view ports, wide PA612-CF safe terminal wrench bays, and 42-deg diamond side louvers print 100% support-free"
         }
       }
     },
     "aircraft_40a_bus_enclosure": {
       "materials": {
-        "PC-FR": "bambu-lab-bambu-filament-pc-fr"
+        "PA612-CF15": "polymaker-fiberon-pa612-cf15"
       },
       "print": {
         "nozzle_mm": 0.4,
         "layer_mm": 0.2,
         "line_mm": 0.45,
-        "basis": "stated, not measured (0.4 mm nozzle, 0.20 mm structural layers, 5 perimeters in UL 94 V-0 PC-FR for +16.3 C HDT margin over worst-case 91.7 C SK 49 heatsink)"
+        "basis": "stated, not measured (0.4 mm hardened nozzle, 0.20 mm structural layers, 5 perimeters in Polymaker Fiberon PA612-CF15: HDT 114/175 C, zero CNC brackets, annealed 100 C / 16 h)"
       },
       "orientation": {
         "lower_collar": {
           "up": "+z",
-          "basis": "open-bottom perimeter collar printed flat on SK 49 mating rim; upward-open lower intake U-notches, vertical corner M3 through-bores, and 40-deg corner alignment steps print 100% support-free"
+          "basis": "open-bottom perimeter collar printed flat on SK 49 mating rim; upward-open lower intake U-notches and vertical #6-32 self-tapping corner pilot bores print 100% support-free"
         },
         "vented_lid": {
           "up": "-z",
-          "basis": "printed inverted on flat roof face; top exhaust slots, D16/D17 LED view ports, open-top M5 REDCUBE wrench bays, 4.4 mm central dielectric barrier, 42-deg diamond side louvers and cable lacing slots print 100% support-free"
+          "basis": "printed inverted on flat roof face; top exhaust slots, D16/D17 LED view ports, open-top terminal wrench bays, central divider, 42-deg diamond side louvers and cable lacing slots print 100% support-free"
+        },
+        "air_gap_foot_in": {
+          "up": "+y",
+          "basis": "printed flat on its Y side face so continuous XY carbon-fiber grain wraps around the Z-bracket bends and triangular gussets for maximum shear/bending strength with 0.00 mm2 overhang"
+        },
+        "air_gap_foot_out": {
+          "up": "+y",
+          "basis": "printed flat on its Y side face so continuous XY carbon-fiber grain wraps around the Z-bracket bends and triangular gussets for maximum shear/bending strength with 0.00 mm2 overhang"
         }
       }
     }

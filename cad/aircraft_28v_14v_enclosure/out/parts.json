@@ -1,8 +1,8 @@
 {
- "frame": "X left-to-right (-X = 28V IN, +X = 14V OUT), Y front-to-back, Z up (bottom of base tray and CHASSIS_RF standoffs flush at Z = 0; captive M4 studs project below Z = 0), mm",
+ "frame": "X left-to-right (-X = 28V IN, +X = 14V OUT), Y front-to-back, Z up (flat bottom of PA612-CF15 base tray at Z = 0; captive #8-32 airframe studs project below Z = 0), mm",
  "assembly": {
-  "title": "Aircraft 28V->14V 10A Converter Enclosure (Slim v2)",
-  "summary": "Ultra-compact, lightweight, support-free UL 94 V-0 vented FDM housing hugging the 118x56 mm 10A LTC7820 converter PCB, featuring 4x low-profile captive M4 stainless screw-on airframe mounting studs with Nylocs, 4x flush Z=0 Wurth steel CHASSIS_RF standoffs, shrouded M4 REDCUBE wrench bays with 8.8 mm dielectric walls, integrated lacing-tie strain relief, and dedicated D12/D13 status LED viewing ports.",
+  "title": "Aircraft 28V->14V 10A Converter Enclosure (Featherweight PA612-CF15 SAE)",
+  "summary": "Featherweight, support-free Polymaker PA612-CF15 (HDT 114/175 C) vented FDM housing hugging the 118x56 mm 10A LTC7820 converter PCB, standardized on common US aircraft hardware with zero heat-set inserts and zero loose metal standoffs: integral PA612-CF15 PCB bosses with 4x #4-40x3/8 self-tapping screws + dedicated CHASSIS_RF copper ground-strap lug (composite airframe RF bond), 4x #6-32x1 self-tapping lid screws, 4x captive #8-32x3/4 airframe studs + Nylocs, open-top terminal wrench bays, and D12/D13 LED viewing ports.",
   "system": "aircraft_28v_14v_converter",
   "contains": [],
   "build_base": "base_tray",
@@ -15,58 +15,76 @@
  },
  "parts": {
   "base_tray": {
-   "mass_g": 45.901,
-   "material": "ABS-FR",
+   "mass_g": 39.827,
+   "material": "PA612-CF15",
    "com_mm": [
-    -0.0,
-    0.0,
-    4.419
+    0.174,
+    -0.061,
+    4.374
    ],
-   "volume_mm3": 43715.5,
+   "volume_mm3": 38666.9,
    "color": [
-    0.17,
-    0.19,
-    0.22
+    0.13,
+    0.14,
+    0.16
    ],
    "part": {
     "kind": "printed",
-    "spec": "Sunlu ABS-FR (UL 94 V-0, HDT 98 C) Slim v2 base tray w/ captive M4 studs & CHASSIS_RF sockets"
+    "spec": "Polymaker PA612-CF15 (HDT 114/175 C) Slim base tray w/ captive #8-32 studs, #6-32 self-tap bosses & #4-40 CHASSIS_RF sockets"
    },
    "fastening": {
     "schema": "nihil-part-fastening/1",
     "holes": [
      {
-      "feature": "lid corner pilaster brass insert",
-      "kind": "heat_insert",
-      "fastener": "M3",
-      "material": "ABS-FR",
+      "feature": "integral PCB boss #4-40 self-tap pilot",
+      "kind": "self_tap",
+      "fastener": "#4-40",
+      "material": "PA612-CF15",
       "process": "fdm",
       "count": 4,
       "finish": "as_made",
-      "model_d_mm": 4.0,
-      "finished_d_mm": 4.0,
-      "depth_mm": 6.7,
+      "model_d_mm": 2.4181,
+      "finished_d_mm": 2.4181,
+      "depth_mm": 7.5,
       "face": "+z",
       "axis": "vertical",
-      "tool": "soldering iron with an insert tip",
+      "tool": "2.418 mm drill",
       "gaps": [
        "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
       ]
      },
      {
-      "feature": "captive M4 aircraft mounting stud",
+      "feature": "lid corner pilaster #6-32 self-tap pilot",
+      "kind": "self_tap",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "finish": "as_made",
+      "model_d_mm": 2.9794,
+      "finished_d_mm": 2.9794,
+      "depth_mm": 12.7,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "2.979 mm drill",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "captive #8-32 aircraft mounting stud",
       "kind": "clearance",
-      "fastener": "M4",
-      "material": "ABS-FR",
+      "fastener": "#8-32",
+      "material": "PA612-CF15",
       "process": "fdm",
       "count": 4,
       "fit": "normal",
       "finish": "as_made",
-      "model_d_mm": 4.5,
-      "finished_d_mm": 4.5,
+      "model_d_mm": 4.9784,
+      "finished_d_mm": 4.9784,
       "face": "+z",
       "axis": "vertical",
-      "tool": "4.5 mm drill",
+      "tool": "#9 drill (4.978 mm)",
       "gaps": [
        "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
       ]
@@ -74,26 +92,19 @@
     ],
     "print": {
      "orientation": {
-      "reason": [
-       "lid corner pilaster brass insert (M3): the insert goes in from +z, pressed down onto the bed"
-      ],
+      "reason": [],
       "up": "+z",
       "chosen": {
        "up": "+z",
-       "reason": "as printed (cad/filaments/print_choice.json): flat bottom sits on build plate; top-open captive M4 mounting hex pockets, flush CHASSIS_RF standoff sockets, vertical brass insert bores, and end lacing-tie slots print 100% support-free"
+       "reason": "as printed (cad/filaments/print_choice.json): flat bottom sits on build plate; top-open captive #8-32 mounting hex pockets, flush CHASSIS_RF standoff sockets, vertical #6-32 self-tapping pilot bores, and end lacing-tie slots print 100% support-free"
       }
      },
      "walls": {
       "perimeters_min": {
-       "min": 4,
+       "min": 2,
        "reason": [
-        "lid corner pilaster brass insert (M3): the insert maker's 1.6 mm wall in perimeters (0.45 mm lines)"
-       ]
-      },
-      "top_layers_min": {
-       "min": 3,
-       "reason": [
-        "lid corner pilaster brass insert (M3): 3 solid layers floor the insert's pocket"
+        "integral PCB boss #4-40 self-tap pilot (#4-40): 0.213 mm of thread and 0.4 mm more in perimeters (0.45 mm lines)",
+        "lid corner pilaster #6-32 self-tap pilot (#6-32): 0.263 mm of thread and 0.4 mm more in perimeters (0.45 mm lines)"
        ]
       }
      },
@@ -108,43 +119,40 @@
    }
   },
   "vented_lid": {
-   "mass_g": 28.011,
-   "material": "ABS-FR",
+   "mass_g": 23.183,
+   "material": "PA612-CF15",
    "com_mm": [
-    0.0,
-    0.406,
-    23.648
+    -0.0,
+    0.401,
+    23.457
    ],
-   "volume_mm3": 26677.1,
+   "volume_mm3": 22508.1,
    "color": [
-    0.24,
-    0.27,
-    0.31
+    0.2,
+    0.22,
+    0.25
    ],
    "part": {
     "kind": "printed",
-    "spec": "Sunlu ABS-FR (UL 94 V-0, HDT 98 C) Slim v2 inverted-print vented shroud w/ LED ports & M4 terminal bays"
+    "spec": "Polymaker PA612-CF15 (HDT 114/175 C) inverted-print vented shroud w/ D12/D13 LED ports & open-top terminal bays"
    },
    "fastening": {
     "schema": "nihil-part-fastening/1",
     "holes": [
      {
-      "feature": "lid closure M3 screw",
+      "feature": "lid closure #6-32 self-tap screw",
       "kind": "clearance",
-      "fastener": "M3",
-      "material": "ABS-FR",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
       "process": "fdm",
       "count": 4,
-      "fit": "normal",
-      "finish": "as_made",
-      "model_d_mm": 3.4,
-      "finished_d_mm": 3.4,
+      "fit": "close",
+      "finish": "drill_out",
+      "model_d_mm": 3.7116,
+      "finished_d_mm": 3.9116,
       "face": "-z",
       "axis": "vertical",
-      "tool": "3.4 mm drill",
-      "gaps": [
-       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
-      ]
+      "tool": "#23 drill (3.912 mm)"
      }
     ],
     "print": {
@@ -153,7 +161,7 @@
       "up": "-z",
       "chosen": {
        "up": "-z",
-       "reason": "as printed (cad/filaments/print_choice.json): printed inverted on flat roof face; top exhaust slots, D12/D13 LED view ports, terminal wrench bays, and 42-deg diamond side louvers print 100% support-free"
+       "reason": "as printed (cad/filaments/print_choice.json): printed inverted on flat roof face; top exhaust slots, D12/D13 LED view ports, wide PA612-CF safe terminal wrench bays, and 42-deg diamond side louvers print 100% support-free"
       }
      },
      "walls": {},
@@ -173,7 +181,7 @@
    "com_mm": [
     -0.0,
     0.0,
-    10.8
+    10.3
    ],
    "volume_mm3": 10258.3,
    "color": [
@@ -192,7 +200,7 @@
    "com_mm": [
     0.0,
     -0.0,
-    15.832
+    15.332
    ],
    "volume_mm3": 596.9,
    "color": [
@@ -211,7 +219,7 @@
    "com_mm": [
     -42.8,
     0.0,
-    16.32
+    15.82
    ],
    "volume_mm3": 828.4,
    "color": [
@@ -230,7 +238,7 @@
    "com_mm": [
     -34.6,
     0.0,
-    16.32
+    15.82
    ],
    "volume_mm3": 828.4,
    "color": [
@@ -249,7 +257,7 @@
    "com_mm": [
     35.0,
     0.0,
-    16.32
+    15.82
    ],
    "volume_mm3": 828.4,
    "color": [
@@ -268,7 +276,7 @@
    "com_mm": [
     43.0,
     0.0,
-    16.32
+    15.82
    ],
    "volume_mm3": 828.4,
    "color": [
@@ -287,7 +295,7 @@
    "com_mm": [
     -25.5,
     -0.0,
-    15.12
+    14.62
    ],
    "volume_mm3": 375.8,
    "color": [
@@ -306,7 +314,7 @@
    "com_mm": [
     25.3,
     -6.4,
-    16.62
+    16.12
    ],
    "volume_mm3": 1349.9,
    "color": [
@@ -325,7 +333,7 @@
    "com_mm": [
     -38.6,
     -19.8,
-    16.72
+    16.22
    ],
    "volume_mm3": 512.7,
    "color": [
@@ -344,7 +352,7 @@
    "com_mm": [
     -25.7,
     -19.8,
-    16.72
+    16.22
    ],
    "volume_mm3": 512.7,
    "color": [
@@ -363,7 +371,7 @@
    "com_mm": [
     25.8,
     -20.2,
-    16.72
+    16.22
    ],
    "volume_mm3": 801.1,
    "color": [
@@ -382,7 +390,7 @@
    "com_mm": [
     37.8,
     -20.2,
-    16.72
+    16.22
    ],
    "volume_mm3": 801.1,
    "color": [
@@ -401,7 +409,7 @@
    "com_mm": [
     -6.0,
     21.2,
-    12.32
+    11.82
    ],
    "volume_mm3": 9.9,
    "color": [
@@ -420,7 +428,7 @@
    "com_mm": [
     6.0,
     21.2,
-    12.32
+    11.82
    ],
    "volume_mm3": 9.9,
    "color": [
@@ -439,7 +447,7 @@
    "com_mm": [
     -52.5,
     12.0,
-    18.198
+    17.698
    ],
    "volume_mm3": 787.0,
    "color": [
@@ -458,7 +466,7 @@
    "com_mm": [
     -52.5,
     -12.0,
-    18.198
+    17.698
    ],
    "volume_mm3": 787.0,
    "color": [
@@ -477,7 +485,7 @@
    "com_mm": [
     52.5,
     12.0,
-    18.198
+    17.698
    ],
    "volume_mm3": 787.0,
    "color": [
@@ -496,7 +504,7 @@
    "com_mm": [
     52.5,
     -12.0,
-    18.198
+    17.698
    ],
    "volume_mm3": 787.0,
    "color": [
@@ -509,35 +517,15 @@
     "spec": "Wurth 74651174R REDCUBE THR M4 (50A) (14V_RTN)"
    }
   },
-  "standoff_chassis_fl": {
-   "mass_g": 1.481,
-   "material": "steel",
-   "com_mm": [
-    -54.0,
-    -23.0,
-    5.0
-   ],
-   "volume_mm3": 188.6,
-   "color": [
-    0.85,
-    0.72,
-    0.32
-   ],
-   "part": {
-    "kind": "standoff",
-    "spec": "Wurth WA-SSTII 970100321 M3x10 mm steel hex standoff (CHASSIS_RF airframe ground bond)",
-    "lib": "standoff-we-970100321"
-   }
-  },
   "washer_pcb_fl": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     -54.0,
     -23.0,
-    11.895
+    11.526
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.78,
     0.8,
@@ -545,19 +533,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_fl": {
-   "mass_g": 0.842,
+   "mass_g": 0.572,
    "material": "A2",
    "com_mm": [
     -54.0,
     -23.0,
-    11.912
+    10.483
    ],
-   "volume_mm3": 106.2,
+   "volume_mm3": 72.2,
    "color": [
     0.78,
     0.8,
@@ -565,41 +553,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x6 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x6-a2",
-    "torque_n_m": 0.85,
-    "torque_src": "ISO 3506-1 A2-70 M3 stainless screw into steel hex standoff (0.85 N*m, CHASSIS_RF bond)"
-   }
-  },
-  "standoff_chassis_fr": {
-   "mass_g": 1.481,
-   "material": "steel",
-   "com_mm": [
-    54.0,
-    -23.0,
-    5.0
-   ],
-   "volume_mm3": 188.6,
-   "color": [
-    0.85,
-    0.72,
-    0.32
-   ],
-   "part": {
-    "kind": "standoff",
-    "spec": "Wurth WA-SSTII 970100321 M3x10 mm steel hex standoff (CHASSIS_RF airframe ground bond)",
-    "lib": "standoff-we-970100321"
+    "spec": "ASME B18.3 #4-40 x 3/8 socket head cap screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-3-4-40x3-8-a2",
+    "torque_n_m": 0.45,
+    "torque_src": "Conservative #4-40 self-tapping torque into integral PA612-CF15 PCB boss (0.45 N*m; clamps CHASSIS_RF lug)"
    }
   },
   "washer_pcb_fr": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     54.0,
     -23.0,
-    11.895
+    11.526
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.78,
     0.8,
@@ -607,19 +575,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_fr": {
-   "mass_g": 0.842,
+   "mass_g": 0.572,
    "material": "A2",
    "com_mm": [
     54.0,
     -23.0,
-    11.912
+    10.483
    ],
-   "volume_mm3": 106.2,
+   "volume_mm3": 72.2,
    "color": [
     0.78,
     0.8,
@@ -627,41 +595,40 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x6 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x6-a2",
-    "torque_n_m": 0.85,
-    "torque_src": "ISO 3506-1 A2-70 M3 stainless screw into steel hex standoff (0.85 N*m, CHASSIS_RF bond)"
+    "spec": "ASME B18.3 #4-40 x 3/8 socket head cap screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-3-4-40x3-8-a2",
+    "torque_n_m": 0.45,
+    "torque_src": "Conservative #4-40 self-tapping torque into integral PA612-CF15 PCB boss (0.45 N*m; clamps CHASSIS_RF lug)"
    }
   },
-  "standoff_chassis_rl": {
-   "mass_g": 1.481,
-   "material": "steel",
+  "rf_ground_lug": {
+   "mass_g": 0.822,
+   "material": "copper_solid",
    "com_mm": [
-    -54.0,
+    -62.425,
     23.0,
-    5.0
+    11.78
    ],
-   "volume_mm3": 188.6,
+   "volume_mm3": 91.7,
    "color": [
-    0.85,
-    0.72,
-    0.32
+    0.86,
+    0.56,
+    0.26
    ],
    "part": {
-    "kind": "standoff",
-    "spec": "Wurth WA-SSTII 970100321 M3x10 mm steel hex standoff (CHASSIS_RF airframe ground bond)",
-    "lib": "standoff-we-970100321"
+    "kind": "terminal",
+    "spec": "Tinned copper #4 CHASSIS_RF composite-airframe RF ground-strap ring lug (exits -X)"
    }
   },
   "washer_pcb_rl": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     -54.0,
     23.0,
-    11.895
+    12.346
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.78,
     0.8,
@@ -669,19 +636,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_rl": {
-   "mass_g": 0.842,
+   "mass_g": 0.572,
    "material": "A2",
    "com_mm": [
     -54.0,
     23.0,
-    11.912
+    11.303
    ],
-   "volume_mm3": 106.2,
+   "volume_mm3": 72.2,
    "color": [
     0.78,
     0.8,
@@ -689,41 +656,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x6 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x6-a2",
-    "torque_n_m": 0.85,
-    "torque_src": "ISO 3506-1 A2-70 M3 stainless screw into steel hex standoff (0.85 N*m, CHASSIS_RF bond)"
-   }
-  },
-  "standoff_chassis_rr": {
-   "mass_g": 1.481,
-   "material": "steel",
-   "com_mm": [
-    54.0,
-    23.0,
-    5.0
-   ],
-   "volume_mm3": 188.6,
-   "color": [
-    0.85,
-    0.72,
-    0.32
-   ],
-   "part": {
-    "kind": "standoff",
-    "spec": "Wurth WA-SSTII 970100321 M3x10 mm steel hex standoff (CHASSIS_RF airframe ground bond)",
-    "lib": "standoff-we-970100321"
+    "spec": "ASME B18.3 #4-40 x 3/8 socket head cap screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-3-4-40x3-8-a2",
+    "torque_n_m": 0.45,
+    "torque_src": "Conservative #4-40 self-tapping torque into integral PA612-CF15 PCB boss (0.45 N*m; clamps CHASSIS_RF lug)"
    }
   },
   "washer_pcb_rr": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     54.0,
     23.0,
-    11.895
+    11.526
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.78,
     0.8,
@@ -731,19 +678,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_rr": {
-   "mass_g": 0.842,
+   "mass_g": 0.572,
    "material": "A2",
    "com_mm": [
     54.0,
     23.0,
-    11.912
+    10.483
    ],
-   "volume_mm3": 106.2,
+   "volume_mm3": 72.2,
    "color": [
     0.78,
     0.8,
@@ -751,61 +698,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x6 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x6-a2",
-    "torque_n_m": 0.85,
-    "torque_src": "ISO 3506-1 A2-70 M3 stainless screw into steel hex standoff (0.85 N*m, CHASSIS_RF bond)"
-   }
-  },
-  "insert_lid_fl": {
-   "mass_g": 0.239,
-   "material": "brass",
-   "com_mm": [
-    -62.6,
-    -31.6,
-    11.93
-   ],
-   "volume_mm3": 28.1,
-   "color": [
-    0.82,
-    0.66,
-    0.24
-   ],
-   "part": {
-    "kind": "insert",
-    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
-    "lib": "ins-cnck-m3"
-   }
-  },
-  "washer_lid_fl": {
-   "mass_g": 0.133,
-   "material": "A2",
-   "com_mm": [
-    -62.6,
-    -31.6,
-    28.895
-   ],
-   "volume_mm3": 16.7,
-   "color": [
-    0.78,
-    0.8,
-    0.83
-   ],
-   "part": {
-    "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ASME B18.3 #4-40 x 3/8 socket head cap screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-3-4-40x3-8-a2",
+    "torque_n_m": 0.45,
+    "torque_src": "Conservative #4-40 self-tapping torque into integral PA612-CF15 PCB boss (0.45 N*m; clamps CHASSIS_RF lug)"
    }
   },
   "screw_lid_fl": {
-   "mass_g": 1.596,
+   "mass_g": 2.317,
    "material": "A2",
    "com_mm": [
-    -62.6,
-    -31.6,
-    22.903
+    -62.8,
+    -31.8,
+    20.84
    ],
-   "volume_mm3": 201.2,
+   "volume_mm3": 292.2,
    "color": [
     0.78,
     0.8,
@@ -813,61 +720,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x20 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x20-a2",
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head screw, 18-8 stainless Type F / Plastite self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
     "torque_n_m": 0.6,
-    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
-   }
-  },
-  "insert_lid_fr": {
-   "mass_g": 0.239,
-   "material": "brass",
-   "com_mm": [
-    62.6,
-    -31.6,
-    11.93
-   ],
-   "volume_mm3": 28.1,
-   "color": [
-    0.82,
-    0.66,
-    0.24
-   ],
-   "part": {
-    "kind": "insert",
-    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
-    "lib": "ins-cnck-m3"
-   }
-  },
-  "washer_lid_fr": {
-   "mass_g": 0.133,
-   "material": "A2",
-   "com_mm": [
-    62.6,
-    -31.6,
-    28.895
-   ],
-   "volume_mm3": 16.7,
-   "color": [
-    0.78,
-    0.8,
-    0.83
-   ],
-   "part": {
-    "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "torque_src": "Conservative #6-32 thread-forming screw seating torque in PA612-CF15 pilot bore (0.60 N*m)"
    }
   },
   "screw_lid_fr": {
-   "mass_g": 1.596,
+   "mass_g": 2.317,
    "material": "A2",
    "com_mm": [
-    62.6,
-    -31.6,
-    22.903
+    62.8,
+    -31.8,
+    20.84
    ],
-   "volume_mm3": 201.2,
+   "volume_mm3": 292.2,
    "color": [
     0.78,
     0.8,
@@ -875,61 +742,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x20 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x20-a2",
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head screw, 18-8 stainless Type F / Plastite self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
     "torque_n_m": 0.6,
-    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
-   }
-  },
-  "insert_lid_rl": {
-   "mass_g": 0.239,
-   "material": "brass",
-   "com_mm": [
-    -62.6,
-    31.6,
-    11.93
-   ],
-   "volume_mm3": 28.1,
-   "color": [
-    0.82,
-    0.66,
-    0.24
-   ],
-   "part": {
-    "kind": "insert",
-    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
-    "lib": "ins-cnck-m3"
-   }
-  },
-  "washer_lid_rl": {
-   "mass_g": 0.133,
-   "material": "A2",
-   "com_mm": [
-    -62.6,
-    31.6,
-    28.895
-   ],
-   "volume_mm3": 16.7,
-   "color": [
-    0.78,
-    0.8,
-    0.83
-   ],
-   "part": {
-    "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "torque_src": "Conservative #6-32 thread-forming screw seating torque in PA612-CF15 pilot bore (0.60 N*m)"
    }
   },
   "screw_lid_rl": {
-   "mass_g": 1.596,
+   "mass_g": 2.317,
    "material": "A2",
    "com_mm": [
-    -62.6,
-    31.6,
-    22.903
+    -62.8,
+    31.8,
+    20.84
    ],
-   "volume_mm3": 201.2,
+   "volume_mm3": 292.2,
    "color": [
     0.78,
     0.8,
@@ -937,61 +764,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x20 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x20-a2",
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head screw, 18-8 stainless Type F / Plastite self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
     "torque_n_m": 0.6,
-    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
-   }
-  },
-  "insert_lid_rr": {
-   "mass_g": 0.239,
-   "material": "brass",
-   "com_mm": [
-    62.6,
-    31.6,
-    11.93
-   ],
-   "volume_mm3": 28.1,
-   "color": [
-    0.82,
-    0.66,
-    0.24
-   ],
-   "part": {
-    "kind": "insert",
-    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
-    "lib": "ins-cnck-m3"
-   }
-  },
-  "washer_lid_rr": {
-   "mass_g": 0.133,
-   "material": "A2",
-   "com_mm": [
-    62.6,
-    31.6,
-    28.895
-   ],
-   "volume_mm3": 16.7,
-   "color": [
-    0.78,
-    0.8,
-    0.83
-   ],
-   "part": {
-    "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "torque_src": "Conservative #6-32 thread-forming screw seating torque in PA612-CF15 pilot bore (0.60 N*m)"
    }
   },
   "screw_lid_rr": {
-   "mass_g": 1.596,
+   "mass_g": 2.317,
    "material": "A2",
    "com_mm": [
-    62.6,
-    31.6,
-    22.903
+    62.8,
+    31.8,
+    20.84
    ],
-   "volume_mm3": 201.2,
+   "volume_mm3": 292.2,
    "color": [
     0.78,
     0.8,
@@ -999,21 +786,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x20 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x20-a2",
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head screw, 18-8 stainless Type F / Plastite self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
     "torque_n_m": 0.6,
-    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+    "torque_src": "Conservative #6-32 thread-forming screw seating torque in PA612-CF15 pilot bore (0.60 N*m)"
    }
   },
   "mount_stud_fl": {
-   "mass_g": 2.489,
+   "mass_g": 3.467,
    "material": "A2",
    "com_mm": [
     -36.0,
     -38.4,
-    -1.722
+    -2.284
    ],
-   "volume_mm3": 313.9,
+   "volume_mm3": 437.2,
    "color": [
     0.78,
     0.8,
@@ -1021,19 +808,18 @@
    ],
    "part": {
     "kind": "bolt",
-    "spec": "ISO 4017 M4x16 fully threaded hex bolt (captive mounting stud), A2 stainless",
-    "lib": "blt-iso-4017-m4x16-a2"
+    "spec": "ASME B18.6.3 #8-32 x 3/4 in hex-head stainless machine screw (captive mounting stud, 11/32 in AF)"
    }
   },
   "mount_washer_fl": {
-   "mass_g": 0.35,
+   "mass_g": 0.781,
    "material": "A2",
    "com_mm": [
     -36.0,
     -38.4,
-    -3.5
+    -3.882
    ],
-   "volume_mm3": 44.2,
+   "volume_mm3": 98.5,
    "color": [
     0.78,
     0.8,
@@ -1041,19 +827,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M4 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m4-a2"
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
    }
   },
   "mount_nyloc_fl": {
-   "mass_g": 1.034,
+   "mass_g": 1.99,
    "material": "A2",
    "com_mm": [
     -36.0,
     -38.4,
-    -6.282
+    -7.09
    ],
-   "volume_mm3": 130.3,
+   "volume_mm3": 251.0,
    "color": [
     0.14,
     0.36,
@@ -1061,21 +847,21 @@
    ],
    "part": {
     "kind": "nut",
-    "spec": "DIN 982 M4 prevailing-torque nylon-insert locknut, A2 stainless",
-    "lib": "nut-din982-m4-a2",
-    "torque_n_m": 1.6,
-    "torque_src": "Conservative M4 A2 stainless locknut preload on 2.7 mm ABS-FR ear flange (1.6 N*m; >4,000 G margin)"
+    "spec": "ASME B18.16.6 #8-32 prevailing-torque Nyloc locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Conservative #8-32 stainless Nyloc preload on 2.6 mm PA612-CF15 ear flange (1.8 N*m)"
    }
   },
   "mount_stud_fr": {
-   "mass_g": 2.489,
+   "mass_g": 3.467,
    "material": "A2",
    "com_mm": [
     36.0,
     -38.4,
-    -1.722
+    -2.284
    ],
-   "volume_mm3": 313.9,
+   "volume_mm3": 437.2,
    "color": [
     0.78,
     0.8,
@@ -1083,19 +869,18 @@
    ],
    "part": {
     "kind": "bolt",
-    "spec": "ISO 4017 M4x16 fully threaded hex bolt (captive mounting stud), A2 stainless",
-    "lib": "blt-iso-4017-m4x16-a2"
+    "spec": "ASME B18.6.3 #8-32 x 3/4 in hex-head stainless machine screw (captive mounting stud, 11/32 in AF)"
    }
   },
   "mount_washer_fr": {
-   "mass_g": 0.35,
+   "mass_g": 0.781,
    "material": "A2",
    "com_mm": [
     36.0,
     -38.4,
-    -3.5
+    -3.882
    ],
-   "volume_mm3": 44.2,
+   "volume_mm3": 98.5,
    "color": [
     0.78,
     0.8,
@@ -1103,19 +888,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M4 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m4-a2"
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
    }
   },
   "mount_nyloc_fr": {
-   "mass_g": 1.034,
+   "mass_g": 1.99,
    "material": "A2",
    "com_mm": [
     36.0,
     -38.4,
-    -6.282
+    -7.09
    ],
-   "volume_mm3": 130.3,
+   "volume_mm3": 251.0,
    "color": [
     0.14,
     0.36,
@@ -1123,21 +908,21 @@
    ],
    "part": {
     "kind": "nut",
-    "spec": "DIN 982 M4 prevailing-torque nylon-insert locknut, A2 stainless",
-    "lib": "nut-din982-m4-a2",
-    "torque_n_m": 1.6,
-    "torque_src": "Conservative M4 A2 stainless locknut preload on 2.7 mm ABS-FR ear flange (1.6 N*m; >4,000 G margin)"
+    "spec": "ASME B18.16.6 #8-32 prevailing-torque Nyloc locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Conservative #8-32 stainless Nyloc preload on 2.6 mm PA612-CF15 ear flange (1.8 N*m)"
    }
   },
   "mount_stud_rl": {
-   "mass_g": 2.489,
+   "mass_g": 3.467,
    "material": "A2",
    "com_mm": [
     -36.0,
     38.4,
-    -1.722
+    -2.284
    ],
-   "volume_mm3": 313.9,
+   "volume_mm3": 437.2,
    "color": [
     0.78,
     0.8,
@@ -1145,19 +930,18 @@
    ],
    "part": {
     "kind": "bolt",
-    "spec": "ISO 4017 M4x16 fully threaded hex bolt (captive mounting stud), A2 stainless",
-    "lib": "blt-iso-4017-m4x16-a2"
+    "spec": "ASME B18.6.3 #8-32 x 3/4 in hex-head stainless machine screw (captive mounting stud, 11/32 in AF)"
    }
   },
   "mount_washer_rl": {
-   "mass_g": 0.35,
+   "mass_g": 0.781,
    "material": "A2",
    "com_mm": [
     -36.0,
     38.4,
-    -3.5
+    -3.882
    ],
-   "volume_mm3": 44.2,
+   "volume_mm3": 98.5,
    "color": [
     0.78,
     0.8,
@@ -1165,19 +949,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M4 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m4-a2"
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
    }
   },
   "mount_nyloc_rl": {
-   "mass_g": 1.034,
+   "mass_g": 1.99,
    "material": "A2",
    "com_mm": [
     -36.0,
     38.4,
-    -6.282
+    -7.09
    ],
-   "volume_mm3": 130.3,
+   "volume_mm3": 251.0,
    "color": [
     0.14,
     0.36,
@@ -1185,21 +969,21 @@
    ],
    "part": {
     "kind": "nut",
-    "spec": "DIN 982 M4 prevailing-torque nylon-insert locknut, A2 stainless",
-    "lib": "nut-din982-m4-a2",
-    "torque_n_m": 1.6,
-    "torque_src": "Conservative M4 A2 stainless locknut preload on 2.7 mm ABS-FR ear flange (1.6 N*m; >4,000 G margin)"
+    "spec": "ASME B18.16.6 #8-32 prevailing-torque Nyloc locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Conservative #8-32 stainless Nyloc preload on 2.6 mm PA612-CF15 ear flange (1.8 N*m)"
    }
   },
   "mount_stud_rr": {
-   "mass_g": 2.489,
+   "mass_g": 3.467,
    "material": "A2",
    "com_mm": [
     36.0,
     38.4,
-    -1.722
+    -2.284
    ],
-   "volume_mm3": 313.9,
+   "volume_mm3": 437.2,
    "color": [
     0.78,
     0.8,
@@ -1207,19 +991,18 @@
    ],
    "part": {
     "kind": "bolt",
-    "spec": "ISO 4017 M4x16 fully threaded hex bolt (captive mounting stud), A2 stainless",
-    "lib": "blt-iso-4017-m4x16-a2"
+    "spec": "ASME B18.6.3 #8-32 x 3/4 in hex-head stainless machine screw (captive mounting stud, 11/32 in AF)"
    }
   },
   "mount_washer_rr": {
-   "mass_g": 0.35,
+   "mass_g": 0.781,
    "material": "A2",
    "com_mm": [
     36.0,
     38.4,
-    -3.5
+    -3.882
    ],
-   "volume_mm3": 44.2,
+   "volume_mm3": 98.5,
    "color": [
     0.78,
     0.8,
@@ -1227,19 +1010,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M4 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m4-a2"
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
    }
   },
   "mount_nyloc_rr": {
-   "mass_g": 1.034,
+   "mass_g": 1.99,
    "material": "A2",
    "com_mm": [
     36.0,
     38.4,
-    -6.282
+    -7.09
    ],
-   "volume_mm3": 130.3,
+   "volume_mm3": 251.0,
    "color": [
     0.14,
     0.36,
@@ -1247,19 +1030,19 @@
    ],
    "part": {
     "kind": "nut",
-    "spec": "DIN 982 M4 prevailing-torque nylon-insert locknut, A2 stainless",
-    "lib": "nut-din982-m4-a2",
-    "torque_n_m": 1.6,
-    "torque_src": "Conservative M4 A2 stainless locknut preload on 2.7 mm ABS-FR ear flange (1.6 N*m; >4,000 G margin)"
+    "spec": "ASME B18.16.6 #8-32 prevailing-torque Nyloc locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Conservative #8-32 stainless Nyloc preload on 2.6 mm PA612-CF15 ear flange (1.8 N*m)"
    }
   }
  },
  "totals": {
-  "mass_g": 201.862,
+  "mass_g": 196.174,
   "cg_mm": [
-   1.221,
-   -2.169,
-   12.644
+   1.03,
+   -2.159,
+   11.705
   ]
  }
 }

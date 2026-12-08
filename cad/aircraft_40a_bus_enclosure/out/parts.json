@@ -1,8 +1,8 @@
 {
- "frame": "X left-to-right (-X = 28V IN, +X = 14V OUT), Y front-to-back (open SK 49 fin airflow axis), Z up (Z = 0 composite airframe bulkhead plane; SK 49 fin tips elevated at Z = 8.0 mm; M5 studs project below Z = 0), mm",
+ "frame": "X left-to-right (-X = 28V IN, +X = 14V OUT), Y front-to-back (open SK 49 fin airflow axis), Z up (Z = 0 composite airframe bulkhead plane; SK 49 fin tips elevated at Z = 8.0 mm; #10-32 studs project below Z=0), mm",
  "assembly": {
-  "title": "Aircraft 28V->14V 40A Bus Converter Enclosure (Composite Airframe + SK 49 100 SA)",
-  "summary": "Slim, lightweight, support-free UL 94 V-0 PC-FR vented shroud integrated directly onto a standalone Fischer Elektronik SK 49 100 SA extruded finned aluminum heatsink (250x100x28 mm, 0.85 K/W natural convection) for composite aircraft airframes. Features 8 mm elevated CNC 6061-T6 air-gap mounting brackets with 4x M5x20 stainless studs & 15 mm composite fender washers, 6x CHASSIS_RF metal spacers bonding PCB directly to the heatsink counterpoise, single-point M4 RF ground-strap lug, 3.8 mm Al spreader + Bergquist GP5000S35 gap pad, Formex THT insulators, open-top 8 mm deep-socket M5 REDCUBE bays with 4.4 mm divider, and D16/D17 ports.",
+  "title": "Aircraft 28V->14V 40A Bus Converter Enclosure (Zero-CNC PA612-CF15 SAE + SK 49 100 SA)",
+  "summary": "Zero-CNC, lightweight, support-free Polymaker PA612-CF15 (HDT 114/175 C) enclosure integrated onto a standalone Fischer Elektronik SK 49 100 SA extruded finned heatsink (250x100x28 mm, 0.85 K/W natural) for composite aircraft airframes. Features 3D-printed PA612-CF15 8 mm air-gap mounting feet (20.5x SF @ 20 G), 4x #10-32x1 studs + 5/8 in composite fender washers + Nylocs, plain saw-cut 1/8x2.5 in 6061 bar spreader + Bergquist GP5000S35-0.080 pad + Formex THT insulators, integral PA612-CF15 3/16 in PCB spacer sleeves with 6x #4-40x1/2 CHASSIS_RF screws, bare SK 49 metal-to-metal #8-32 copper RF ground-strap lug, 4x #6-32x1 self-tapping lid screws (zero inserts!), open-top 3/8 in / 8 mm deep-socket terminal bays, and D16/D17 ports.",
   "system": "aircraft_40a_bus_converter",
   "contains": [],
   "build_base": "heatsink_sk49",
@@ -15,18 +15,18 @@
  },
  "parts": {
   "heatsink_sk49": {
-   "mass_g": 879.718,
+   "mass_g": 880.045,
    "material": "6060",
    "com_mm": [
-    0.029,
+    0.031,
     -0.0,
-    25.772
+    25.775
    ],
-   "volume_mm3": 325821.4,
+   "volume_mm3": 325942.5,
    "color": [
+    0.1,
     0.11,
-    0.12,
-    0.14
+    0.13
    ],
    "part": {
     "kind": "heatsink",
@@ -34,14 +34,14 @@
    }
   },
   "spreader_bar": {
-   "mass_g": 83.802,
+   "mass_g": 71.592,
    "material": "6061",
    "com_mm": [
     -0.25,
-    -0.0,
-    37.907
+    0.0,
+    37.593
    ],
-   "volume_mm3": 31037.7,
+   "volume_mm3": 26515.6,
    "color": [
     0.78,
     0.81,
@@ -49,18 +49,18 @@
    ],
    "part": {
     "kind": "machined",
-    "spec": "6061-T6 aluminum thermal spreader bar (120.0 x 62.0 x 3.8 mm, k=167 W/m*K)"
+    "spec": "Off-the-shelf 1/8 x 2.5 in 6061-T6 aluminum flat bar stock (saw-cut to 5.25 in + 4 drilled #4-40 holes, ~$3, zero CNC)"
    }
   },
   "thermal_gap_pad": {
-   "mass_g": 26.742,
+   "mass_g": 35.733,
    "material": "silicone",
    "com_mm": [
     -0.25,
     0.0,
-    40.4
+    39.965
    ],
-   "volume_mm3": 8626.4,
+   "volume_mm3": 11526.7,
    "color": [
     0.2,
     0.66,
@@ -68,7 +68,7 @@
    ],
    "part": {
     "kind": "thermal_pad",
-    "spec": "Henkel/Bergquist GP5000S35-0.060-02-0816 (120x62x1.524->1.20 mm, 5.0 W/m*K, >5000 VAC, UL 94 V-0)"
+    "spec": "Henkel/Bergquist GP5000S35-0.080-02-0816 (120x62x2.032->1.588 mm, 5.0 W/m*K, >5000 VAC, UL 94 V-0)"
    }
   },
   "insulator_tht_in": {
@@ -109,91 +109,71 @@
     "spec": "UL 94 V-0 Formex GK-17 0.50 mm THT dielectric barrier (>15 kV, OUT bay)"
    }
   },
-  "mount_bracket_in": {
-   "mass_g": 41.656,
-   "material": "6061",
+  "air_gap_foot_in": {
+   "mass_g": 24.651,
+   "material": "PA612-CF15",
    "com_mm": [
-    -128.638,
-    -0.0,
-    17.28
+    -130.202,
+    -0.17,
+    17.463
    ],
-   "volume_mm3": 15428.1,
+   "volume_mm3": 23932.6,
    "color": [
-    0.64,
-    0.68,
-    0.73
-   ],
-   "part": {
-    "kind": "machined",
-    "spec": "CNC 6061-T6 aluminum composite-airframe 8 mm air-gap mounting bracket (IN end)"
-   }
-  },
-  "mount_bracket_out": {
-   "mass_g": 41.785,
-   "material": "6061",
-   "com_mm": [
-    128.607,
-    0.0,
-    17.342
-   ],
-   "volume_mm3": 15475.8,
-   "color": [
-    0.64,
-    0.68,
-    0.73
-   ],
-   "part": {
-    "kind": "machined",
-    "spec": "CNC 6061-T6 aluminum composite-airframe 8 mm air-gap mounting bracket (OUT end)"
-   }
-  },
-  "lower_collar": {
-   "mass_g": 20.739,
-   "material": "PC-FR",
-   "com_mm": [
-    0.0,
-    -0.0,
-    41.021
-   ],
-   "volume_mm3": 17575.1,
-   "color": [
+    0.17,
     0.19,
-    0.21,
-    0.25
+    0.22
    ],
    "part": {
     "kind": "printed",
-    "spec": "Bambu Lab PC FR (UL 94 V-0, HDT 108/113 C) slim 10.5 mm open-bottom perimeter collar"
+    "spec": "Polymaker PA612-CF15 (HDT 114/175 C) 3D-printed 8 mm air-gap composite mounting foot (IN end, zero CNC)"
    },
    "fastening": {
     "schema": "nihil-part-fastening/1",
     "holes": [
      {
-      "feature": "lid clamp M3x30 through-bore",
+      "feature": "SK 49 #8-32 foot mount bore",
       "kind": "clearance",
-      "fastener": "M3",
-      "material": "PC-FR",
+      "fastener": "#8-32",
+      "material": "PA612-CF15",
       "process": "fdm",
-      "count": 4,
+      "count": 2,
       "fit": "normal",
       "finish": "as_made",
-      "model_d_mm": 3.4,
-      "finished_d_mm": 3.4,
+      "model_d_mm": 4.9784,
+      "finished_d_mm": 4.9784,
       "face": "+z",
-      "axis": "vertical",
-      "tool": "3.4 mm drill",
+      "axis": "horizontal",
+      "tool": "#9 drill (4.978 mm)",
       "gaps": [
-       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+       "printer-specific horizontal hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "composite bulkhead #10-32 stud bore",
+      "kind": "clearance",
+      "fastener": "#10-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 2,
+      "fit": "normal",
+      "finish": "as_made",
+      "model_d_mm": 5.6134,
+      "finished_d_mm": 5.6134,
+      "face": "+z",
+      "axis": "horizontal",
+      "tool": "#2 drill (5.613 mm)",
+      "gaps": [
+       "printer-specific horizontal hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
       ]
      }
     ],
     "print": {
      "orientation": {
       "reason": [],
-      "up": "+z",
+      "up": "+y",
       "chosen": {
-       "up": "+z",
-       "reason": "as printed (cad/filaments/print_choice.json): open-bottom perimeter collar printed flat on SK 49 mating rim; upward-open lower intake U-notches, vertical corner M3 through-bores, and 40-deg corner alignment steps print 100% support-free"
+       "up": "+y",
+       "reason": "as printed (cad/filaments/print_choice.json): printed flat on its Y side face so continuous XY carbon-fiber grain wraps around the Z-bracket bends and triangular gussets for maximum shear/bending strength with 0.00 mm2 overhang"
       }
      },
      "walls": {},
@@ -207,41 +187,134 @@
     }
    }
   },
-  "vented_lid": {
-   "mass_g": 71.6,
-   "material": "PC-FR",
+  "air_gap_foot_out": {
+   "mass_g": 26.293,
+   "material": "PA612-CF15",
    "com_mm": [
-    0.009,
-    0.183,
-    56.436
+    129.5,
+    -0.004,
+    18.779
    ],
-   "volume_mm3": 60677.7,
+   "volume_mm3": 25527.7,
    "color": [
-    0.28,
-    0.31,
-    0.36
+    0.17,
+    0.19,
+    0.22
    ],
    "part": {
     "kind": "printed",
-    "spec": "Bambu Lab PC FR (UL 94 V-0, HDT 108/113 C) inverted-print vented shroud w/ M5 wrench bays, 4.4 mm divider & D16/D17 ports"
+    "spec": "Polymaker PA612-CF15 (HDT 114/175 C) 3D-printed 8 mm air-gap composite mounting foot (OUT end, zero CNC)"
    },
    "fastening": {
     "schema": "nihil-part-fastening/1",
     "holes": [
      {
-      "feature": "lid clamp M3x30 through-bore",
+      "feature": "SK 49 #8-32 foot mount bore",
       "kind": "clearance",
-      "fastener": "M3",
-      "material": "PC-FR",
+      "fastener": "#8-32",
+      "material": "PA612-CF15",
       "process": "fdm",
-      "count": 4,
+      "count": 2,
       "fit": "normal",
       "finish": "as_made",
-      "model_d_mm": 3.4,
-      "finished_d_mm": 3.4,
-      "face": "-z",
+      "model_d_mm": 4.9784,
+      "finished_d_mm": 4.9784,
+      "face": "+z",
+      "axis": "horizontal",
+      "tool": "#9 drill (4.978 mm)",
+      "gaps": [
+       "printer-specific horizontal hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "composite bulkhead #10-32 stud bore",
+      "kind": "clearance",
+      "fastener": "#10-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 2,
+      "fit": "normal",
+      "finish": "as_made",
+      "model_d_mm": 5.6134,
+      "finished_d_mm": 5.6134,
+      "face": "+z",
+      "axis": "horizontal",
+      "tool": "#2 drill (5.613 mm)",
+      "gaps": [
+       "printer-specific horizontal hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [],
+      "up": "+y",
+      "chosen": {
+       "up": "+y",
+       "reason": "as printed (cad/filaments/print_choice.json): printed flat on its Y side face so continuous XY carbon-fiber grain wraps around the Z-bracket bends and triangular gussets for maximum shear/bending strength with 0.00 mm2 overhang"
+      }
+     },
+     "walls": {},
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "lower_collar": {
+   "mass_g": 16.383,
+   "material": "PA612-CF15",
+   "com_mm": [
+    -0.032,
+    -0.0,
+    40.776
+   ],
+   "volume_mm3": 15905.8,
+   "color": [
+    0.13,
+    0.14,
+    0.16
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Polymaker PA612-CF15 (HDT 114/175 C) slim 2.0 mm collar w/ 6x integral 3/16 in PCB spacer sleeves & #6-32 self-tap bosses"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "integral 3/16 in PCB spacer sleeve #4-40 bore",
+      "kind": "clearance",
+      "fastener": "#4-40",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 6,
+      "fit": "close",
+      "finish": "drill_out",
+      "model_d_mm": 2.848,
+      "finished_d_mm": 3.048,
+      "face": "+z",
       "axis": "vertical",
-      "tool": "3.4 mm drill",
+      "tool": "#31 drill (3.048 mm)"
+     },
+     {
+      "feature": "lid corner pilaster #6-32 self-tap pilot",
+      "kind": "self_tap",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "finish": "as_made",
+      "model_d_mm": 2.9794,
+      "finished_d_mm": 2.9794,
+      "depth_mm": 10.1,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "2.979 mm drill",
       "gaps": [
        "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
       ]
@@ -250,10 +323,74 @@
     "print": {
      "orientation": {
       "reason": [],
+      "up": "+z",
+      "chosen": {
+       "up": "+z",
+       "reason": "as printed (cad/filaments/print_choice.json): open-bottom perimeter collar printed flat on SK 49 mating rim; upward-open lower intake U-notches and vertical #6-32 self-tapping corner pilot bores print 100% support-free"
+      }
+     },
+     "walls": {
+      "perimeters_min": {
+       "min": 2,
+       "reason": [
+        "lid corner pilaster #6-32 self-tap pilot (#6-32): 0.263 mm of thread and 0.4 mm more in perimeters (0.45 mm lines)"
+       ]
+      }
+     },
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "vented_lid": {
+   "mass_g": 51.703,
+   "material": "PA612-CF15",
+   "com_mm": [
+    0.011,
+    0.171,
+    57.105
+   ],
+   "volume_mm3": 50196.7,
+   "color": [
+    0.21,
+    0.23,
+    0.27
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Polymaker PA612-CF15 (HDT 114/175 C) lean 2.0 mm inverted-print vented shroud w/ open-top terminal bays & D16/D17 ports"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "lid closure #6-32 self-tap screw",
+      "kind": "clearance",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "fit": "close",
+      "finish": "drill_out",
+      "model_d_mm": 3.7116,
+      "finished_d_mm": 3.9116,
+      "face": "-z",
+      "axis": "vertical",
+      "tool": "#23 drill (3.912 mm)"
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [],
       "up": "-z",
       "chosen": {
        "up": "-z",
-       "reason": "as printed (cad/filaments/print_choice.json): printed inverted on flat roof face; top exhaust slots, D16/D17 LED view ports, open-top M5 REDCUBE wrench bays, 4.4 mm central dielectric barrier, 42-deg diamond side louvers and cable lacing slots print 100% support-free"
+       "reason": "as printed (cad/filaments/print_choice.json): printed inverted on flat roof face; top exhaust slots, D16/D17 LED view ports, open-top terminal wrench bays, central divider, 42-deg diamond side louvers and cable lacing slots print 100% support-free"
       }
      },
      "walls": {},
@@ -273,7 +410,7 @@
    "com_mm": [
     0.001,
     0.0,
-    41.8
+    41.56
    ],
    "volume_mm3": 29094.0,
    "color": [
@@ -292,7 +429,7 @@
    "com_mm": [
     -1.0,
     -0.0,
-    47.485
+    47.245
    ],
    "volume_mm3": 19150.1,
    "color": [
@@ -311,7 +448,7 @@
    "com_mm": [
     -77.0,
     0.0,
-    48.91
+    48.67
    ],
    "volume_mm3": 7557.8,
    "color": [
@@ -330,7 +467,7 @@
    "com_mm": [
     76.8,
     15.5,
-    48.91
+    48.67
    ],
    "volume_mm3": 7557.8,
    "color": [
@@ -349,7 +486,7 @@
    "com_mm": [
     76.8,
     -15.5,
-    48.91
+    48.67
    ],
    "volume_mm3": 7557.8,
    "color": [
@@ -368,7 +505,7 @@
    "com_mm": [
     -61.5,
     9.5,
-    47.31
+    47.07
    ],
    "volume_mm3": 826.7,
    "color": [
@@ -387,7 +524,7 @@
    "com_mm": [
     -61.5,
     -9.5,
-    47.31
+    47.07
    ],
    "volume_mm3": 826.7,
    "color": [
@@ -406,7 +543,7 @@
    "com_mm": [
     60.5,
     26.5,
-    47.31
+    47.07
    ],
    "volume_mm3": 826.7,
    "color": [
@@ -425,7 +562,7 @@
    "com_mm": [
     60.5,
     9.0,
-    47.31
+    47.07
    ],
    "volume_mm3": 826.7,
    "color": [
@@ -444,7 +581,7 @@
    "com_mm": [
     60.5,
     -8.5,
-    47.31
+    47.07
    ],
    "volume_mm3": 826.7,
    "color": [
@@ -463,7 +600,7 @@
    "com_mm": [
     60.5,
     -26.0,
-    47.31
+    47.07
    ],
    "volume_mm3": 826.7,
    "color": [
@@ -482,7 +619,7 @@
    "com_mm": [
     -35.0,
     -1.5,
-    47.61
+    47.37
    ],
    "volume_mm3": 1181.0,
    "color": [
@@ -501,7 +638,7 @@
    "com_mm": [
     44.5,
     -6.5,
-    47.61
+    47.37
    ],
    "volume_mm3": 1181.0,
    "color": [
@@ -520,7 +657,7 @@
    "com_mm": [
     44.5,
     -20.0,
-    47.61
+    47.37
    ],
    "volume_mm3": 1181.0,
    "color": [
@@ -539,7 +676,7 @@
    "com_mm": [
     -54.5,
     -23.8,
-    47.71
+    47.47
    ],
    "volume_mm3": 511.7,
    "color": [
@@ -558,7 +695,7 @@
    "com_mm": [
     -41.2,
     -23.8,
-    47.71
+    47.47
    ],
    "volume_mm3": 511.7,
    "color": [
@@ -577,7 +714,7 @@
    "com_mm": [
     -54.5,
     -35.2,
-    47.71
+    47.47
    ],
    "volume_mm3": 511.7,
    "color": [
@@ -596,7 +733,7 @@
    "com_mm": [
     -41.2,
     -35.2,
-    47.71
+    47.47
    ],
    "volume_mm3": 511.7,
    "color": [
@@ -615,7 +752,7 @@
    "com_mm": [
     28.5,
     -34.6,
-    47.71
+    47.47
    ],
    "volume_mm3": 799.5,
    "color": [
@@ -634,7 +771,7 @@
    "com_mm": [
     39.5,
     -34.6,
-    47.71
+    47.47
    ],
    "volume_mm3": 799.5,
    "color": [
@@ -653,7 +790,7 @@
    "com_mm": [
     50.5,
     -34.6,
-    47.71
+    47.47
    ],
    "volume_mm3": 799.5,
    "color": [
@@ -672,7 +809,7 @@
    "com_mm": [
     33.0,
     -18.5,
-    47.71
+    47.47
    ],
    "volume_mm3": 799.5,
    "color": [
@@ -691,7 +828,7 @@
    "com_mm": [
     -14.0,
     26.5,
-    43.01
+    42.77
    ],
    "volume_mm3": 1.0,
    "color": [
@@ -710,7 +847,7 @@
    "com_mm": [
     16.0,
     26.5,
-    43.01
+    42.77
    ],
    "volume_mm3": 1.0,
    "color": [
@@ -729,7 +866,7 @@
    "com_mm": [
     -96.0,
     15.5,
-    47.172
+    46.932
    ],
    "volume_mm3": 795.1,
    "color": [
@@ -748,7 +885,7 @@
    "com_mm": [
     -96.0,
     -15.5,
-    47.172
+    46.932
    ],
    "volume_mm3": 795.1,
    "color": [
@@ -767,7 +904,7 @@
    "com_mm": [
     96.0,
     15.5,
-    47.172
+    46.932
    ],
    "volume_mm3": 795.1,
    "color": [
@@ -786,7 +923,7 @@
    "com_mm": [
     96.0,
     -15.5,
-    47.172
+    46.932
    ],
    "volume_mm3": 795.1,
    "color": [
@@ -799,34 +936,15 @@
     "spec": "J4 Wurth 74650195 REDCUBE THR M5 blind internal thread (85A, 9-pin) (RTN_14V)"
    }
   },
-  "spacer_chassis_h1": {
-   "mass_g": 0.788,
-   "material": "steel",
-   "com_mm": [
-    -100.5,
-    37.5,
-    38.5
-   ],
-   "volume_mm3": 100.4,
-   "color": [
-    0.84,
-    0.72,
-    0.32
-   ],
-   "part": {
-    "kind": "spacer",
-    "spec": "Precision M3 x 5.0 mm steel unthreaded CHASSIS_RF spacer (6.0 mm OD, 3.2 mm ID, bonds PCB directly to SK 49)"
-   }
-  },
   "washer_pcb_h1": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     -100.5,
     37.5,
-    42.895
+    42.786
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.8,
     0.82,
@@ -834,19 +952,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow / internal-tooth CHASSIS_RF bond washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_h1": {
-   "mass_g": 1.18,
+   "mass_g": 0.93,
    "material": "A2",
    "com_mm": [
     -100.5,
     37.5,
-    40.49
+    39.466
    ],
-   "volume_mm3": 148.8,
+   "volume_mm3": 117.2,
    "color": [
     0.8,
     0.82,
@@ -854,40 +972,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x12 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x12-a2",
-    "torque_n_m": 0.9,
-    "torque_src": "ISO 3506-1 A2-70 M3x12 screw into EN AW-6060 tapped hole (1.63D engagement, 0.90 N*m CHASSIS_RF clamp)"
-   }
-  },
-  "spacer_chassis_h2": {
-   "mass_g": 0.788,
-   "material": "steel",
-   "com_mm": [
-    -100.5,
-    -37.5,
-    38.5
-   ],
-   "volume_mm3": 100.4,
-   "color": [
-    0.84,
-    0.72,
-    0.32
-   ],
-   "part": {
-    "kind": "spacer",
-    "spec": "Precision M3 x 5.0 mm steel unthreaded CHASSIS_RF spacer (6.0 mm OD, 3.2 mm ID, bonds PCB directly to SK 49)"
+    "spec": "ASME B18.3 #4-40 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-4-40x1-2-a2",
+    "torque_n_m": 0.7,
+    "torque_src": "ASME B18.3 #4-40x1/2 into EN AW-6060 SK 49 (1.94D engagement, 0.70 N*m CHASSIS_RF & GP5000S35 clamp)"
    }
   },
   "washer_pcb_h2": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     -100.5,
     -37.5,
-    42.895
+    42.786
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.8,
     0.82,
@@ -895,19 +994,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow / internal-tooth CHASSIS_RF bond washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_h2": {
-   "mass_g": 1.18,
+   "mass_g": 0.93,
    "material": "A2",
    "com_mm": [
     -100.5,
     -37.5,
-    40.49
+    39.466
    ],
-   "volume_mm3": 148.8,
+   "volume_mm3": 117.2,
    "color": [
     0.8,
     0.82,
@@ -915,40 +1014,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x12 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x12-a2",
-    "torque_n_m": 0.9,
-    "torque_src": "ISO 3506-1 A2-70 M3x12 screw into EN AW-6060 tapped hole (1.63D engagement, 0.90 N*m CHASSIS_RF clamp)"
-   }
-  },
-  "spacer_chassis_h3": {
-   "mass_g": 0.788,
-   "material": "steel",
-   "com_mm": [
-    100.5,
-    37.5,
-    38.5
-   ],
-   "volume_mm3": 100.4,
-   "color": [
-    0.84,
-    0.72,
-    0.32
-   ],
-   "part": {
-    "kind": "spacer",
-    "spec": "Precision M3 x 5.0 mm steel unthreaded CHASSIS_RF spacer (6.0 mm OD, 3.2 mm ID, bonds PCB directly to SK 49)"
+    "spec": "ASME B18.3 #4-40 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-4-40x1-2-a2",
+    "torque_n_m": 0.7,
+    "torque_src": "ASME B18.3 #4-40x1/2 into EN AW-6060 SK 49 (1.94D engagement, 0.70 N*m CHASSIS_RF & GP5000S35 clamp)"
    }
   },
   "washer_pcb_h3": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     100.5,
     37.5,
-    42.895
+    42.786
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.8,
     0.82,
@@ -956,19 +1036,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow / internal-tooth CHASSIS_RF bond washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_h3": {
-   "mass_g": 1.18,
+   "mass_g": 0.93,
    "material": "A2",
    "com_mm": [
     100.5,
     37.5,
-    40.49
+    39.466
    ],
-   "volume_mm3": 148.8,
+   "volume_mm3": 117.2,
    "color": [
     0.8,
     0.82,
@@ -976,40 +1056,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x12 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x12-a2",
-    "torque_n_m": 0.9,
-    "torque_src": "ISO 3506-1 A2-70 M3x12 screw into EN AW-6060 tapped hole (1.63D engagement, 0.90 N*m CHASSIS_RF clamp)"
-   }
-  },
-  "spacer_chassis_h4": {
-   "mass_g": 0.788,
-   "material": "steel",
-   "com_mm": [
-    100.5,
-    -37.5,
-    38.5
-   ],
-   "volume_mm3": 100.4,
-   "color": [
-    0.84,
-    0.72,
-    0.32
-   ],
-   "part": {
-    "kind": "spacer",
-    "spec": "Precision M3 x 5.0 mm steel unthreaded CHASSIS_RF spacer (6.0 mm OD, 3.2 mm ID, bonds PCB directly to SK 49)"
+    "spec": "ASME B18.3 #4-40 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-4-40x1-2-a2",
+    "torque_n_m": 0.7,
+    "torque_src": "ASME B18.3 #4-40x1/2 into EN AW-6060 SK 49 (1.94D engagement, 0.70 N*m CHASSIS_RF & GP5000S35 clamp)"
    }
   },
   "washer_pcb_h4": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     100.5,
     -37.5,
-    42.895
+    42.786
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.8,
     0.82,
@@ -1017,19 +1078,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow / internal-tooth CHASSIS_RF bond washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_h4": {
-   "mass_g": 1.18,
+   "mass_g": 0.93,
    "material": "A2",
    "com_mm": [
     100.5,
     -37.5,
-    40.49
+    39.466
    ],
-   "volume_mm3": 148.8,
+   "volume_mm3": 117.2,
    "color": [
     0.8,
     0.82,
@@ -1037,40 +1098,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x12 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x12-a2",
-    "torque_n_m": 0.9,
-    "torque_src": "ISO 3506-1 A2-70 M3x12 screw into EN AW-6060 tapped hole (1.63D engagement, 0.90 N*m CHASSIS_RF clamp)"
-   }
-  },
-  "spacer_chassis_h5": {
-   "mass_g": 0.788,
-   "material": "steel",
-   "com_mm": [
-    -1.0,
-    37.5,
-    38.5
-   ],
-   "volume_mm3": 100.4,
-   "color": [
-    0.84,
-    0.72,
-    0.32
-   ],
-   "part": {
-    "kind": "spacer",
-    "spec": "Precision M3 x 5.0 mm steel unthreaded CHASSIS_RF spacer (6.0 mm OD, 3.2 mm ID, bonds PCB directly to SK 49)"
+    "spec": "ASME B18.3 #4-40 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-4-40x1-2-a2",
+    "torque_n_m": 0.7,
+    "torque_src": "ASME B18.3 #4-40x1/2 into EN AW-6060 SK 49 (1.94D engagement, 0.70 N*m CHASSIS_RF & GP5000S35 clamp)"
    }
   },
   "washer_pcb_h5": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     -1.0,
     37.5,
-    42.895
+    42.786
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.8,
     0.82,
@@ -1078,19 +1120,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow / internal-tooth CHASSIS_RF bond washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_h5": {
-   "mass_g": 1.18,
+   "mass_g": 0.93,
    "material": "A2",
    "com_mm": [
     -1.0,
     37.5,
-    40.49
+    39.466
    ],
-   "volume_mm3": 148.8,
+   "volume_mm3": 117.2,
    "color": [
     0.8,
     0.82,
@@ -1098,40 +1140,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x12 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x12-a2",
-    "torque_n_m": 0.9,
-    "torque_src": "ISO 3506-1 A2-70 M3x12 screw into EN AW-6060 tapped hole (1.63D engagement, 0.90 N*m CHASSIS_RF clamp)"
-   }
-  },
-  "spacer_chassis_h6": {
-   "mass_g": 0.788,
-   "material": "steel",
-   "com_mm": [
-    -1.0,
-    -37.5,
-    38.5
-   ],
-   "volume_mm3": 100.4,
-   "color": [
-    0.84,
-    0.72,
-    0.32
-   ],
-   "part": {
-    "kind": "spacer",
-    "spec": "Precision M3 x 5.0 mm steel unthreaded CHASSIS_RF spacer (6.0 mm OD, 3.2 mm ID, bonds PCB directly to SK 49)"
+    "spec": "ASME B18.3 #4-40 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-4-40x1-2-a2",
+    "torque_n_m": 0.7,
+    "torque_src": "ASME B18.3 #4-40x1/2 into EN AW-6060 SK 49 (1.94D engagement, 0.70 N*m CHASSIS_RF & GP5000S35 clamp)"
    }
   },
   "washer_pcb_h6": {
-   "mass_g": 0.133,
+   "mass_g": 0.268,
    "material": "A2",
    "com_mm": [
     -1.0,
     -37.5,
-    42.895
+    42.786
    ],
-   "volume_mm3": 16.7,
+   "volume_mm3": 33.8,
    "color": [
     0.8,
     0.82,
@@ -1139,19 +1162,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ANSI B18.22.1 #4 narrow / internal-tooth CHASSIS_RF bond washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-4-a2"
    }
   },
   "screw_pcb_h6": {
-   "mass_g": 1.18,
+   "mass_g": 0.93,
    "material": "A2",
    "com_mm": [
     -1.0,
     -37.5,
-    40.49
+    39.466
    ],
-   "volume_mm3": 148.8,
+   "volume_mm3": 117.2,
    "color": [
     0.8,
     0.82,
@@ -1159,21 +1182,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x12 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x12-a2",
-    "torque_n_m": 0.9,
-    "torque_src": "ISO 3506-1 A2-70 M3x12 screw into EN AW-6060 tapped hole (1.63D engagement, 0.90 N*m CHASSIS_RF clamp)"
+    "spec": "ASME B18.3 #4-40 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-4-40x1-2-a2",
+    "torque_n_m": 0.7,
+    "torque_src": "ASME B18.3 #4-40x1/2 into EN AW-6060 SK 49 (1.94D engagement, 0.70 N*m CHASSIS_RF & GP5000S35 clamp)"
    }
   },
   "screw_spreader_1": {
-   "mass_g": 0.527,
+   "mass_g": 0.552,
    "material": "A2",
    "com_mm": [
     -63.6,
     21.0,
-    36.378
+    35.081
    ],
-   "volume_mm3": 66.4,
+   "volume_mm3": 69.6,
    "color": [
     0.8,
     0.82,
@@ -1181,21 +1204,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 10642 M3x8 flat countersunk hex-socket screw, A2 stainless",
-    "lib": "scr-iso-10642-m3x8-a2",
-    "torque_n_m": 0.75,
-    "torque_src": "ISO 10642 A2-70 M3 countersunk screw in 6060 aluminum (0.75 N*m, flush beneath GP5000S35 pad)"
+    "spec": "ASME B18.6.3 #4-40 x 3/8 in 82-deg flat countersunk screw, 18-8 stainless",
+    "lib": "scr-asme-b18-6-3-flat-4-40x3-8-a2",
+    "torque_n_m": 0.65,
+    "torque_src": "ASME B18.6.3 #4-40 flathead in 6060 aluminum (2.01D engagement, 0.65 N*m on outer bar tabs)"
    }
   },
   "screw_spreader_2": {
-   "mass_g": 0.527,
+   "mass_g": 0.552,
    "material": "A2",
    "com_mm": [
     -63.6,
     -21.0,
-    36.378
+    35.081
    ],
-   "volume_mm3": 66.4,
+   "volume_mm3": 69.6,
    "color": [
     0.8,
     0.82,
@@ -1203,21 +1226,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 10642 M3x8 flat countersunk hex-socket screw, A2 stainless",
-    "lib": "scr-iso-10642-m3x8-a2",
-    "torque_n_m": 0.75,
-    "torque_src": "ISO 10642 A2-70 M3 countersunk screw in 6060 aluminum (0.75 N*m, flush beneath GP5000S35 pad)"
+    "spec": "ASME B18.6.3 #4-40 x 3/8 in 82-deg flat countersunk screw, 18-8 stainless",
+    "lib": "scr-asme-b18-6-3-flat-4-40x3-8-a2",
+    "torque_n_m": 0.65,
+    "torque_src": "ASME B18.6.3 #4-40 flathead in 6060 aluminum (2.01D engagement, 0.65 N*m on outer bar tabs)"
    }
   },
   "screw_spreader_3": {
-   "mass_g": 0.527,
+   "mass_g": 0.552,
    "material": "A2",
    "com_mm": [
     63.2,
     21.0,
-    36.378
+    35.081
    ],
-   "volume_mm3": 66.4,
+   "volume_mm3": 69.6,
    "color": [
     0.8,
     0.82,
@@ -1225,21 +1248,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 10642 M3x8 flat countersunk hex-socket screw, A2 stainless",
-    "lib": "scr-iso-10642-m3x8-a2",
-    "torque_n_m": 0.75,
-    "torque_src": "ISO 10642 A2-70 M3 countersunk screw in 6060 aluminum (0.75 N*m, flush beneath GP5000S35 pad)"
+    "spec": "ASME B18.6.3 #4-40 x 3/8 in 82-deg flat countersunk screw, 18-8 stainless",
+    "lib": "scr-asme-b18-6-3-flat-4-40x3-8-a2",
+    "torque_n_m": 0.65,
+    "torque_src": "ASME B18.6.3 #4-40 flathead in 6060 aluminum (2.01D engagement, 0.65 N*m on outer bar tabs)"
    }
   },
   "screw_spreader_4": {
-   "mass_g": 0.527,
+   "mass_g": 0.552,
    "material": "A2",
    "com_mm": [
     63.2,
     -21.0,
-    36.378
+    35.081
    ],
-   "volume_mm3": 66.4,
+   "volume_mm3": 69.6,
    "color": [
     0.8,
     0.82,
@@ -1247,21 +1270,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 10642 M3x8 flat countersunk hex-socket screw, A2 stainless",
-    "lib": "scr-iso-10642-m3x8-a2",
-    "torque_n_m": 0.75,
-    "torque_src": "ISO 10642 A2-70 M3 countersunk screw in 6060 aluminum (0.75 N*m, flush beneath GP5000S35 pad)"
+    "spec": "ASME B18.6.3 #4-40 x 3/8 in 82-deg flat countersunk screw, 18-8 stainless",
+    "lib": "scr-asme-b18-6-3-flat-4-40x3-8-a2",
+    "torque_n_m": 0.65,
+    "torque_src": "ASME B18.6.3 #4-40 flathead in 6060 aluminum (2.01D engagement, 0.65 N*m on outer bar tabs)"
    }
   },
-  "washer_bracket_in_l": {
-   "mass_g": 0.35,
+  "washer_foot_in_l": {
+   "mass_g": 0.781,
    "material": "A2",
    "com_mm": [
     -118.73,
     28.0,
-    39.49
+    41.662
    ],
-   "volume_mm3": 44.2,
+   "volume_mm3": 98.5,
    "color": [
     0.8,
     0.82,
@@ -1269,19 +1292,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M4 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m4-a2"
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
    }
   },
-  "screw_bracket_in_l": {
-   "mass_g": 2.127,
+  "screw_foot_in_l": {
+   "mass_g": 2.335,
    "material": "A2",
    "com_mm": [
     -118.73,
     28.0,
-    38.69
+    39.493
    ],
-   "volume_mm3": 268.2,
+   "volume_mm3": 294.4,
    "color": [
     0.8,
     0.82,
@@ -1289,21 +1312,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M4x10 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m4x10-a2",
-    "torque_n_m": 2.1,
-    "torque_src": "ISO 3506-1 A2-70 M4x10 into 6.0 mm SK 49 baseplate (1.5D engagement, 2.1 N*m structural metal clamp)"
+    "spec": "ASME B18.3 #8-32 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-8-32x1-2-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Conservative #8-32x1/2 preload on 5.0 mm PA612-CF15 air-gap foot into SK 49 (6.0 mm full tap, 1.8 N*m)"
    }
   },
-  "washer_bracket_in_r": {
-   "mass_g": 0.35,
+  "washer_foot_in_r": {
+   "mass_g": 0.781,
    "material": "A2",
    "com_mm": [
     -118.73,
     -28.0,
-    39.49
+    41.662
    ],
-   "volume_mm3": 44.2,
+   "volume_mm3": 98.5,
    "color": [
     0.8,
     0.82,
@@ -1311,19 +1334,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M4 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m4-a2"
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
    }
   },
-  "screw_bracket_in_r": {
-   "mass_g": 2.127,
+  "screw_foot_in_r": {
+   "mass_g": 2.335,
    "material": "A2",
    "com_mm": [
     -118.73,
     -28.0,
-    38.69
+    39.493
    ],
-   "volume_mm3": 268.2,
+   "volume_mm3": 294.4,
    "color": [
     0.8,
     0.82,
@@ -1331,21 +1354,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M4x10 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m4x10-a2",
-    "torque_n_m": 2.1,
-    "torque_src": "ISO 3506-1 A2-70 M4x10 into 6.0 mm SK 49 baseplate (1.5D engagement, 2.1 N*m structural metal clamp)"
+    "spec": "ASME B18.3 #8-32 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-8-32x1-2-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Conservative #8-32x1/2 preload on 5.0 mm PA612-CF15 air-gap foot into SK 49 (6.0 mm full tap, 1.8 N*m)"
    }
   },
-  "washer_bracket_out_l": {
-   "mass_g": 0.35,
+  "washer_foot_out_l": {
+   "mass_g": 0.781,
    "material": "A2",
    "com_mm": [
     118.73,
     28.0,
-    39.49
+    41.662
    ],
-   "volume_mm3": 44.2,
+   "volume_mm3": 98.5,
    "color": [
     0.8,
     0.82,
@@ -1353,19 +1376,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M4 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m4-a2"
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
    }
   },
-  "screw_bracket_out_l": {
-   "mass_g": 2.127,
+  "screw_foot_out_l": {
+   "mass_g": 2.335,
    "material": "A2",
    "com_mm": [
     118.73,
     28.0,
-    38.69
+    39.493
    ],
-   "volume_mm3": 268.2,
+   "volume_mm3": 294.4,
    "color": [
     0.8,
     0.82,
@@ -1373,21 +1396,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M4x10 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m4x10-a2",
-    "torque_n_m": 2.1,
-    "torque_src": "ISO 3506-1 A2-70 M4x10 into 6.0 mm SK 49 baseplate (1.5D engagement, 2.1 N*m structural metal clamp)"
+    "spec": "ASME B18.3 #8-32 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-8-32x1-2-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Conservative #8-32x1/2 preload on 5.0 mm PA612-CF15 air-gap foot into SK 49 (6.0 mm full tap, 1.8 N*m)"
    }
   },
-  "washer_bracket_out_r": {
-   "mass_g": 0.35,
+  "washer_foot_out_r": {
+   "mass_g": 0.781,
    "material": "A2",
    "com_mm": [
     118.73,
     -28.0,
-    39.49
+    41.662
    ],
-   "volume_mm3": 44.2,
+   "volume_mm3": 98.5,
    "color": [
     0.8,
     0.82,
@@ -1395,19 +1418,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M4 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m4-a2"
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
    }
   },
-  "screw_bracket_out_r": {
-   "mass_g": 2.127,
+  "screw_foot_out_r": {
+   "mass_g": 2.335,
    "material": "A2",
    "com_mm": [
     118.73,
     -28.0,
-    38.69
+    39.493
    ],
-   "volume_mm3": 268.2,
+   "volume_mm3": 294.4,
    "color": [
     0.8,
     0.82,
@@ -1415,21 +1438,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M4x10 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m4x10-a2",
-    "torque_n_m": 2.1,
-    "torque_src": "ISO 3506-1 A2-70 M4x10 into 6.0 mm SK 49 baseplate (1.5D engagement, 2.1 N*m structural metal clamp)"
+    "spec": "ASME B18.3 #8-32 x 1/2 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-8-32x1-2-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Conservative #8-32x1/2 preload on 5.0 mm PA612-CF15 air-gap foot into SK 49 (6.0 mm full tap, 1.8 N*m)"
    }
   },
   "rf_ground_lug": {
-   "mass_g": 1.12,
+   "mass_g": 0.956,
    "material": "copper_solid",
    "com_mm": [
-    -124.77,
-    0.0,
-    39.968
+    -118.73,
+    -3.448,
+    37.092
    ],
-   "volume_mm3": 125.0,
+   "volume_mm3": 106.6,
    "color": [
     0.86,
     0.56,
@@ -1437,18 +1460,18 @@
    ],
    "part": {
     "kind": "terminal",
-    "spec": "Single-point composite-airframe RF ground-strap tinned copper M4 ring lug (12-10 AWG braid)"
+    "spec": "Single-point composite-airframe RF ground-strap tinned copper #8 ring lug (bare SK 49 metal-to-metal)"
    }
   },
   "washer_rf_gnd": {
-   "mass_g": 0.35,
+   "mass_g": 0.781,
    "material": "A2",
    "com_mm": [
     -118.73,
-    0.0,
-    40.51
+    -0.0,
+    37.662
    ],
-   "volume_mm3": 44.2,
+   "volume_mm3": 98.5,
    "color": [
     0.8,
     0.82,
@@ -1456,61 +1479,61 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M4 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m4-a2"
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
    }
   },
-  "bolt_rf_gnd": {
-   "mass_g": 1.909,
+  "screw_rf_gnd": {
+   "mass_g": 2.002,
    "material": "A2",
    "com_mm": [
     -118.73,
-    0.0,
-    39.139
+    -0.0,
+    36.873
    ],
-   "volume_mm3": 240.7,
+   "volume_mm3": 252.5,
    "color": [
     0.8,
     0.82,
     0.85
    ],
    "part": {
-    "kind": "bolt",
-    "spec": "ISO 4017 M4x10 hex bolt (single-point RF ground-strap terminal), A2 stainless",
-    "lib": "blt-iso-4017-m4x10-a2",
+    "kind": "screw",
+    "spec": "ASME B18.3 #8-32 x 3/8 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-8-32x3-8-a2",
     "torque_n_m": 2.0,
-    "torque_src": "MIL-STD-464 / SAE ARP1870 M4 aircraft RF ground-bond terminal torque into aluminum (2.0 N*m)"
+    "torque_src": "MIL-STD-464 / SAE ARP1870 #8-32 aircraft RF ground-bond torque metal-to-metal on SK 49 (2.0 N*m)"
    }
   },
   "mount_stud_in_l": {
-   "mass_g": 4.578,
+   "mass_g": 5.168,
    "material": "A2",
    "com_mm": [
-    -137.0,
+    -139.5,
     26.0,
-    -2.532
+    -3.134
    ],
-   "volume_mm3": 577.3,
+   "volume_mm3": 651.7,
    "color": [
     0.8,
     0.82,
     0.85
    ],
    "part": {
-    "kind": "bolt",
-    "spec": "ISO 4017 M5x20 fully threaded hex mounting stud, A2 stainless",
-    "lib": "blt-iso-4017-m5x20-a2"
+    "kind": "screw",
+    "spec": "ASME B18.3 #10-32 x 1 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-10-32x1-a2"
    }
   },
   "mount_washer_in_l": {
-   "mass_g": 1.472,
+   "mass_g": 2.243,
    "material": "A2",
    "com_mm": [
-    -137.0,
+    -139.5,
     26.0,
-    -4.44
+    -4.84
    ],
-   "volume_mm3": 185.6,
+   "volume_mm3": 282.9,
    "color": [
     0.8,
     0.82,
@@ -1518,19 +1541,18 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7093-1 M5 large fender washer (15.0 mm OD, composite skin load spreader), A2 stainless",
-    "lib": "wsh-iso-7093-1-m5-a2"
+    "spec": "AN970-3 / #10 large composite fender washer (5/8 in = 15.88 mm OD), 18-8 stainless"
    }
   },
   "mount_nyloc_in_l": {
-   "mass_g": 1.571,
+   "mass_g": 2.664,
    "material": "A2",
    "com_mm": [
-    -137.0,
+    -139.5,
     26.0,
-    -7.974
+    -8.576
    ],
-   "volume_mm3": 198.2,
+   "volume_mm3": 335.9,
    "color": [
     0.14,
     0.36,
@@ -1538,41 +1560,41 @@
    ],
    "part": {
     "kind": "nut",
-    "spec": "DIN 982 M5 prevailing-torque Nyloc locknut, A2 stainless",
-    "lib": "nut-din982-m5-a2",
-    "torque_n_m": 4.2,
-    "torque_src": "Composite aircraft panel conservative M5 A2 Nyloc preload over 15 mm fender washer (4.2 N*m)"
+    "spec": "ASME B18.16.6 #10-32 prevailing-torque Nyloc locknut (3/8 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-10-32-a2",
+    "torque_n_m": 3.5,
+    "torque_src": "Composite aircraft panel conservative #10-32 Nyloc preload over 5/8 in fender washer (3.5 N*m)"
    }
   },
   "mount_stud_in_r": {
-   "mass_g": 4.578,
+   "mass_g": 5.168,
    "material": "A2",
    "com_mm": [
-    -137.0,
+    -139.5,
     -26.0,
-    -2.532
+    -3.134
    ],
-   "volume_mm3": 577.3,
+   "volume_mm3": 651.7,
    "color": [
     0.8,
     0.82,
     0.85
    ],
    "part": {
-    "kind": "bolt",
-    "spec": "ISO 4017 M5x20 fully threaded hex mounting stud, A2 stainless",
-    "lib": "blt-iso-4017-m5x20-a2"
+    "kind": "screw",
+    "spec": "ASME B18.3 #10-32 x 1 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-10-32x1-a2"
    }
   },
   "mount_washer_in_r": {
-   "mass_g": 1.472,
+   "mass_g": 2.243,
    "material": "A2",
    "com_mm": [
-    -137.0,
+    -139.5,
     -26.0,
-    -4.44
+    -4.84
    ],
-   "volume_mm3": 185.6,
+   "volume_mm3": 282.9,
    "color": [
     0.8,
     0.82,
@@ -1580,19 +1602,18 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7093-1 M5 large fender washer (15.0 mm OD, composite skin load spreader), A2 stainless",
-    "lib": "wsh-iso-7093-1-m5-a2"
+    "spec": "AN970-3 / #10 large composite fender washer (5/8 in = 15.88 mm OD), 18-8 stainless"
    }
   },
   "mount_nyloc_in_r": {
-   "mass_g": 1.571,
+   "mass_g": 2.664,
    "material": "A2",
    "com_mm": [
-    -137.0,
+    -139.5,
     -26.0,
-    -7.974
+    -8.576
    ],
-   "volume_mm3": 198.2,
+   "volume_mm3": 335.9,
    "color": [
     0.14,
     0.36,
@@ -1600,41 +1621,41 @@
    ],
    "part": {
     "kind": "nut",
-    "spec": "DIN 982 M5 prevailing-torque Nyloc locknut, A2 stainless",
-    "lib": "nut-din982-m5-a2",
-    "torque_n_m": 4.2,
-    "torque_src": "Composite aircraft panel conservative M5 A2 Nyloc preload over 15 mm fender washer (4.2 N*m)"
+    "spec": "ASME B18.16.6 #10-32 prevailing-torque Nyloc locknut (3/8 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-10-32-a2",
+    "torque_n_m": 3.5,
+    "torque_src": "Composite aircraft panel conservative #10-32 Nyloc preload over 5/8 in fender washer (3.5 N*m)"
    }
   },
   "mount_stud_out_l": {
-   "mass_g": 4.578,
+   "mass_g": 5.168,
    "material": "A2",
    "com_mm": [
-    137.0,
+    139.5,
     26.0,
-    -2.532
+    -3.134
    ],
-   "volume_mm3": 577.3,
+   "volume_mm3": 651.7,
    "color": [
     0.8,
     0.82,
     0.85
    ],
    "part": {
-    "kind": "bolt",
-    "spec": "ISO 4017 M5x20 fully threaded hex mounting stud, A2 stainless",
-    "lib": "blt-iso-4017-m5x20-a2"
+    "kind": "screw",
+    "spec": "ASME B18.3 #10-32 x 1 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-10-32x1-a2"
    }
   },
   "mount_washer_out_l": {
-   "mass_g": 1.472,
+   "mass_g": 2.243,
    "material": "A2",
    "com_mm": [
-    137.0,
+    139.5,
     26.0,
-    -4.44
+    -4.84
    ],
-   "volume_mm3": 185.6,
+   "volume_mm3": 282.9,
    "color": [
     0.8,
     0.82,
@@ -1642,19 +1663,18 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7093-1 M5 large fender washer (15.0 mm OD, composite skin load spreader), A2 stainless",
-    "lib": "wsh-iso-7093-1-m5-a2"
+    "spec": "AN970-3 / #10 large composite fender washer (5/8 in = 15.88 mm OD), 18-8 stainless"
    }
   },
   "mount_nyloc_out_l": {
-   "mass_g": 1.571,
+   "mass_g": 2.664,
    "material": "A2",
    "com_mm": [
-    137.0,
+    139.5,
     26.0,
-    -7.974
+    -8.576
    ],
-   "volume_mm3": 198.2,
+   "volume_mm3": 335.9,
    "color": [
     0.14,
     0.36,
@@ -1662,41 +1682,41 @@
    ],
    "part": {
     "kind": "nut",
-    "spec": "DIN 982 M5 prevailing-torque Nyloc locknut, A2 stainless",
-    "lib": "nut-din982-m5-a2",
-    "torque_n_m": 4.2,
-    "torque_src": "Composite aircraft panel conservative M5 A2 Nyloc preload over 15 mm fender washer (4.2 N*m)"
+    "spec": "ASME B18.16.6 #10-32 prevailing-torque Nyloc locknut (3/8 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-10-32-a2",
+    "torque_n_m": 3.5,
+    "torque_src": "Composite aircraft panel conservative #10-32 Nyloc preload over 5/8 in fender washer (3.5 N*m)"
    }
   },
   "mount_stud_out_r": {
-   "mass_g": 4.578,
+   "mass_g": 5.168,
    "material": "A2",
    "com_mm": [
-    137.0,
+    139.5,
     -26.0,
-    -2.532
+    -3.134
    ],
-   "volume_mm3": 577.3,
+   "volume_mm3": 651.7,
    "color": [
     0.8,
     0.82,
     0.85
    ],
    "part": {
-    "kind": "bolt",
-    "spec": "ISO 4017 M5x20 fully threaded hex mounting stud, A2 stainless",
-    "lib": "blt-iso-4017-m5x20-a2"
+    "kind": "screw",
+    "spec": "ASME B18.3 #10-32 x 1 socket head cap screw, 18-8 stainless",
+    "lib": "scr-asme-b18-3-10-32x1-a2"
    }
   },
   "mount_washer_out_r": {
-   "mass_g": 1.472,
+   "mass_g": 2.243,
    "material": "A2",
    "com_mm": [
-    137.0,
+    139.5,
     -26.0,
-    -4.44
+    -4.84
    ],
-   "volume_mm3": 185.6,
+   "volume_mm3": 282.9,
    "color": [
     0.8,
     0.82,
@@ -1704,19 +1724,18 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7093-1 M5 large fender washer (15.0 mm OD, composite skin load spreader), A2 stainless",
-    "lib": "wsh-iso-7093-1-m5-a2"
+    "spec": "AN970-3 / #10 large composite fender washer (5/8 in = 15.88 mm OD), 18-8 stainless"
    }
   },
   "mount_nyloc_out_r": {
-   "mass_g": 1.571,
+   "mass_g": 2.664,
    "material": "A2",
    "com_mm": [
-    137.0,
+    139.5,
     -26.0,
-    -7.974
+    -8.576
    ],
-   "volume_mm3": 198.2,
+   "volume_mm3": 335.9,
    "color": [
     0.14,
     0.36,
@@ -1724,41 +1743,21 @@
    ],
    "part": {
     "kind": "nut",
-    "spec": "DIN 982 M5 prevailing-torque Nyloc locknut, A2 stainless",
-    "lib": "nut-din982-m5-a2",
-    "torque_n_m": 4.2,
-    "torque_src": "Composite aircraft panel conservative M5 A2 Nyloc preload over 15 mm fender washer (4.2 N*m)"
-   }
-  },
-  "washer_lid_fl": {
-   "mass_g": 0.133,
-   "material": "A2",
-   "com_mm": [
-    -113.0,
-    -42.5,
-    60.795
-   ],
-   "volume_mm3": 16.7,
-   "color": [
-    0.8,
-    0.82,
-    0.85
-   ],
-   "part": {
-    "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ASME B18.16.6 #10-32 prevailing-torque Nyloc locknut (3/8 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-10-32-a2",
+    "torque_n_m": 3.5,
+    "torque_src": "Composite aircraft panel conservative #10-32 Nyloc preload over 5/8 in fender washer (3.5 N*m)"
    }
   },
   "screw_lid_fl": {
-   "mass_g": 2.163,
+   "mass_g": 2.348,
    "material": "A2",
    "com_mm": [
-    -113.0,
-    -42.5,
-    50.078
+    -112.4,
+    -41.8,
+    53.852
    ],
-   "volume_mm3": 272.7,
+   "volume_mm3": 296.0,
    "color": [
     0.8,
     0.82,
@@ -1766,41 +1765,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x30 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x30-a2",
-    "torque_n_m": 0.7,
-    "torque_src": "Conservative M3x30 shroud clamp torque on UL 94 V-0 PC-FR corner columns into 6060 aluminum (0.70 N*m)"
-   }
-  },
-  "washer_lid_fr": {
-   "mass_g": 0.133,
-   "material": "A2",
-   "com_mm": [
-    113.0,
-    -42.5,
-    60.795
-   ],
-   "volume_mm3": 16.7,
-   "color": [
-    0.8,
-    0.82,
-    0.85
-   ],
-   "part": {
-    "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head screw, 18-8 stainless Type F / Plastite self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 thread-forming lid screw torque in PA612-CF15 lower_collar pilot bore (0.60 N*m)"
    }
   },
   "screw_lid_fr": {
-   "mass_g": 2.163,
+   "mass_g": 2.348,
    "material": "A2",
    "com_mm": [
-    113.0,
-    -42.5,
-    50.078
+    112.4,
+    -41.8,
+    53.852
    ],
-   "volume_mm3": 272.7,
+   "volume_mm3": 296.0,
    "color": [
     0.8,
     0.82,
@@ -1808,41 +1787,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x30 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x30-a2",
-    "torque_n_m": 0.7,
-    "torque_src": "Conservative M3x30 shroud clamp torque on UL 94 V-0 PC-FR corner columns into 6060 aluminum (0.70 N*m)"
-   }
-  },
-  "washer_lid_rl": {
-   "mass_g": 0.133,
-   "material": "A2",
-   "com_mm": [
-    -113.0,
-    42.5,
-    60.795
-   ],
-   "volume_mm3": 16.7,
-   "color": [
-    0.8,
-    0.82,
-    0.85
-   ],
-   "part": {
-    "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head screw, 18-8 stainless Type F / Plastite self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 thread-forming lid screw torque in PA612-CF15 lower_collar pilot bore (0.60 N*m)"
    }
   },
   "screw_lid_rl": {
-   "mass_g": 2.163,
+   "mass_g": 2.348,
    "material": "A2",
    "com_mm": [
-    -113.0,
-    42.5,
-    50.078
+    -112.4,
+    41.8,
+    53.852
    ],
-   "volume_mm3": 272.7,
+   "volume_mm3": 296.0,
    "color": [
     0.8,
     0.82,
@@ -1850,41 +1809,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x30 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x30-a2",
-    "torque_n_m": 0.7,
-    "torque_src": "Conservative M3x30 shroud clamp torque on UL 94 V-0 PC-FR corner columns into 6060 aluminum (0.70 N*m)"
-   }
-  },
-  "washer_lid_rr": {
-   "mass_g": 0.133,
-   "material": "A2",
-   "com_mm": [
-    113.0,
-    42.5,
-    60.795
-   ],
-   "volume_mm3": 16.7,
-   "color": [
-    0.8,
-    0.82,
-    0.85
-   ],
-   "part": {
-    "kind": "washer",
-    "spec": "ISO 7089 M3 plain washer, A2 stainless",
-    "lib": "wsh-iso-7089-m3-a2"
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head screw, 18-8 stainless Type F / Plastite self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 thread-forming lid screw torque in PA612-CF15 lower_collar pilot bore (0.60 N*m)"
    }
   },
   "screw_lid_rr": {
-   "mass_g": 2.163,
+   "mass_g": 2.348,
    "material": "A2",
    "com_mm": [
-    113.0,
-    42.5,
-    50.078
+    112.4,
+    41.8,
+    53.852
    ],
-   "volume_mm3": 272.7,
+   "volume_mm3": 296.0,
    "color": [
     0.8,
     0.82,
@@ -1892,21 +1831,21 @@
    ],
    "part": {
     "kind": "screw",
-    "spec": "ISO 4762 M3x30 socket head cap screw, A2 stainless",
-    "lib": "scr-iso-4762-m3x30-a2",
-    "torque_n_m": 0.7,
-    "torque_src": "Conservative M3x30 shroud clamp torque on UL 94 V-0 PC-FR corner columns into 6060 aluminum (0.70 N*m)"
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head screw, 18-8 stainless Type F / Plastite self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 thread-forming lid screw torque in PA612-CF15 lower_collar pilot bore (0.60 N*m)"
    }
   },
   "washer_term_j1": {
-   "mass_g": 0.493,
+   "mass_g": 1.011,
    "material": "A2",
    "com_mm": [
     -96.0,
     15.5,
-    52.67
+    52.502
    ],
-   "volume_mm3": 62.1,
+   "volume_mm3": 127.5,
    "color": [
     0.8,
     0.82,
@@ -1914,19 +1853,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M5 plain washer (ring-lug clamping washer), A2 stainless",
-    "lib": "wsh-iso-7089-m5-a2"
+    "spec": "ANSI B18.22.1 #10 / M5 ring-lug clamping plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-10-a2"
    }
   },
   "bolt_term_j1": {
-   "mass_g": 2.754,
+   "mass_g": 2.725,
    "material": "A2",
    "com_mm": [
     -96.0,
     15.5,
-    52.452
+    52.391
    ],
-   "volume_mm3": 347.3,
+   "volume_mm3": 343.6,
    "color": [
     0.8,
     0.82,
@@ -1934,21 +1873,21 @@
    ],
    "part": {
     "kind": "bolt",
-    "spec": "ISO 4017 M5x8 hex power terminal bolt (V28_IN), A2 stainless",
+    "spec": "Power terminal hex bolt for Wurth 74650195 (V28_IN), 18-8 stainless",
     "lib": "blt-iso-4017-m5x8-a2",
     "torque_n_m": 2.5,
-    "torque_src": "Wurth Elektronik 74650195 REDCUBE THR M5 datasheet maximum tightening torque (2.5 N*m)"
+    "torque_src": "Wurth Elektronik 74650195 REDCUBE THR maximum tightening torque (2.5 N*m)"
    }
   },
   "washer_term_j2": {
-   "mass_g": 0.493,
+   "mass_g": 1.011,
    "material": "A2",
    "com_mm": [
     -96.0,
     -15.5,
-    52.67
+    52.502
    ],
-   "volume_mm3": 62.1,
+   "volume_mm3": 127.5,
    "color": [
     0.8,
     0.82,
@@ -1956,19 +1895,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M5 plain washer (ring-lug clamping washer), A2 stainless",
-    "lib": "wsh-iso-7089-m5-a2"
+    "spec": "ANSI B18.22.1 #10 / M5 ring-lug clamping plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-10-a2"
    }
   },
   "bolt_term_j2": {
-   "mass_g": 2.754,
+   "mass_g": 2.725,
    "material": "A2",
    "com_mm": [
     -96.0,
     -15.5,
-    52.452
+    52.391
    ],
-   "volume_mm3": 347.3,
+   "volume_mm3": 343.6,
    "color": [
     0.8,
     0.82,
@@ -1976,21 +1915,21 @@
    ],
    "part": {
     "kind": "bolt",
-    "spec": "ISO 4017 M5x8 hex power terminal bolt (RTN_28V), A2 stainless",
+    "spec": "Power terminal hex bolt for Wurth 74650195 (RTN_28V), 18-8 stainless",
     "lib": "blt-iso-4017-m5x8-a2",
     "torque_n_m": 2.5,
-    "torque_src": "Wurth Elektronik 74650195 REDCUBE THR M5 datasheet maximum tightening torque (2.5 N*m)"
+    "torque_src": "Wurth Elektronik 74650195 REDCUBE THR maximum tightening torque (2.5 N*m)"
    }
   },
   "washer_term_j3": {
-   "mass_g": 0.493,
+   "mass_g": 1.011,
    "material": "A2",
    "com_mm": [
     96.0,
     15.5,
-    52.67
+    52.502
    ],
-   "volume_mm3": 62.1,
+   "volume_mm3": 127.5,
    "color": [
     0.8,
     0.82,
@@ -1998,19 +1937,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M5 plain washer (ring-lug clamping washer), A2 stainless",
-    "lib": "wsh-iso-7089-m5-a2"
+    "spec": "ANSI B18.22.1 #10 / M5 ring-lug clamping plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-10-a2"
    }
   },
   "bolt_term_j3": {
-   "mass_g": 2.754,
+   "mass_g": 2.725,
    "material": "A2",
    "com_mm": [
     96.0,
     15.5,
-    52.452
+    52.391
    ],
-   "volume_mm3": 347.3,
+   "volume_mm3": 343.6,
    "color": [
     0.8,
     0.82,
@@ -2018,21 +1957,21 @@
    ],
    "part": {
     "kind": "bolt",
-    "spec": "ISO 4017 M5x8 hex power terminal bolt (V14_OUT), A2 stainless",
+    "spec": "Power terminal hex bolt for Wurth 74650195 (V14_OUT), 18-8 stainless",
     "lib": "blt-iso-4017-m5x8-a2",
     "torque_n_m": 2.5,
-    "torque_src": "Wurth Elektronik 74650195 REDCUBE THR M5 datasheet maximum tightening torque (2.5 N*m)"
+    "torque_src": "Wurth Elektronik 74650195 REDCUBE THR maximum tightening torque (2.5 N*m)"
    }
   },
   "washer_term_j4": {
-   "mass_g": 0.493,
+   "mass_g": 1.011,
    "material": "A2",
    "com_mm": [
     96.0,
     -15.5,
-    52.67
+    52.502
    ],
-   "volume_mm3": 62.1,
+   "volume_mm3": 127.5,
    "color": [
     0.8,
     0.82,
@@ -2040,19 +1979,19 @@
    ],
    "part": {
     "kind": "washer",
-    "spec": "ISO 7089 M5 plain washer (ring-lug clamping washer), A2 stainless",
-    "lib": "wsh-iso-7089-m5-a2"
+    "spec": "ANSI B18.22.1 #10 / M5 ring-lug clamping plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-10-a2"
    }
   },
   "bolt_term_j4": {
-   "mass_g": 2.754,
+   "mass_g": 2.725,
    "material": "A2",
    "com_mm": [
     96.0,
     -15.5,
-    52.452
+    52.391
    ],
-   "volume_mm3": 347.3,
+   "volume_mm3": 343.6,
    "color": [
     0.8,
     0.82,
@@ -2060,19 +1999,19 @@
    ],
    "part": {
     "kind": "bolt",
-    "spec": "ISO 4017 M5x8 hex power terminal bolt (RTN_14V), A2 stainless",
+    "spec": "Power terminal hex bolt for Wurth 74650195 (RTN_14V), 18-8 stainless",
     "lib": "blt-iso-4017-m5x8-a2",
     "torque_n_m": 2.5,
-    "torque_src": "Wurth Elektronik 74650195 REDCUBE THR M5 datasheet maximum tightening torque (2.5 N*m)"
+    "torque_src": "Wurth Elektronik 74650195 REDCUBE THR maximum tightening torque (2.5 N*m)"
    }
   }
  },
  "totals": {
-  "mass_g": 1708.304,
+  "mass_g": 1658.24,
   "cg_mm": [
-   1.988,
-   -0.815,
-   33.408
+   2.137,
+   -0.847,
+   33.177
   ]
  }
 }

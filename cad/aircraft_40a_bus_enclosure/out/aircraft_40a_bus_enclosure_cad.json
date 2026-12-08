@@ -1,7 +1,7 @@
 {
  "assembly": {
-  "title": "Aircraft 28V->14V 40A Bus Converter Enclosure (Composite Airframe + SK 49 100 SA)",
-  "summary": "Slim, lightweight, support-free UL 94 V-0 PC-FR vented shroud integrated directly onto a standalone Fischer Elektronik SK 49 100 SA extruded finned aluminum heatsink (250x100x28 mm, 0.85 K/W natural convection) for composite aircraft airframes. Features 8 mm elevated CNC 6061-T6 air-gap mounting brackets with 4x M5x20 stainless studs & 15 mm composite fender washers, 6x CHASSIS_RF metal spacers bonding PCB directly to the heatsink counterpoise, single-point M4 RF ground-strap lug, 3.8 mm Al spreader + Bergquist GP5000S35 gap pad, Formex THT insulators, open-top 8 mm deep-socket M5 REDCUBE bays with 4.4 mm divider, and D16/D17 ports.",
+  "title": "Aircraft 28V->14V 40A Bus Converter Enclosure (Zero-CNC PA612-CF15 SAE + SK 49 100 SA)",
+  "summary": "Zero-CNC, lightweight, support-free Polymaker PA612-CF15 (HDT 114/175 C) enclosure integrated onto a standalone Fischer Elektronik SK 49 100 SA extruded finned heatsink (250x100x28 mm, 0.85 K/W natural) for composite aircraft airframes. Features 3D-printed PA612-CF15 8 mm air-gap mounting feet (20.5x SF @ 20 G), 4x #10-32x1 studs + 5/8 in composite fender washers + Nylocs, plain saw-cut 1/8x2.5 in 6061 bar spreader + Bergquist GP5000S35-0.080 pad + Formex THT insulators, integral PA612-CF15 3/16 in PCB spacer sleeves with 6x #4-40x1/2 CHASSIS_RF screws, bare SK 49 metal-to-metal #8-32 copper RF ground-strap lug, 4x #6-32x1 self-tapping lid screws (zero inserts!), open-top 3/8 in / 8 mm deep-socket terminal bays, and D16/D17 ports.",
   "system": "aircraft_40a_bus_converter",
   "contains": [],
   "build_base": "heatsink_sk49",
@@ -14,50 +14,51 @@
  },
  "pcb_interface_status": "locked_to_pcb_40a_73_and_researcher_74",
  "material_primary": {
-  "material": "PC-FR",
-  "catalog_id": "bambu-lab-bambu-filament-pc-fr",
-  "ul94": "V-0 (@ 3.3 mm, 70 C aged CTI report)",
-  "hdt_1p8_mpa_c": 108.0,
-  "hdt_0p45_mpa_c": 113.0,
-  "tg_c": 145.0,
-  "density_g_cm3": 1.18,
-  "approved_upgrades": [
+  "material": "PA612-CF15",
+  "catalog_id": "polymaker-fiberon-pa612-cf15",
+  "ul94": "HB (@ 1.5 mm, maker TDS)",
+  "hdt_1p8_mpa_c": 114.0,
+  "hdt_0p45_mpa_c": 175.0,
+  "density_g_cm3": 1.03,
+  "approved_alternates": [
+   "bambu-lab-bambu-filament-pc-fr",
    "polymaker-fiberon-pps-gf20"
-  ],
-  "airflow_only_alternate": "sunlu-abs-fr (viable only with >= 1.0 m/s airflow; T_hs <= 79 C)"
+  ]
  },
+ "fastener_standard": "US SAE (#4-40 CHASSIS_RF & bar stock, #6-32 self-tapping lid, #8-32 air-gap feet & bare-SK49 RF lug, #10-32 bulkhead studs \u2014 zero CNC, zero loose spacers, zero inserts!)",
  "thermal_system": {
   "airframe": "composite_non_conductive (zero aluminum shelf conduction)",
   "heatsink_mpn": "Fischer Elektronik SK 49 100 SA",
   "heatsink_rth_natural_k_w": 0.85,
   "heatsink_rth_airflow_1p5ms_k_w": 0.35,
-  "gap_pad_mpn": "Henkel/Bergquist GP5000S35-0.060-02-0816",
-  "spreader_bar": "6061-T6 aluminum 120.0 x 62.0 x 3.8 mm",
+  "gap_pad_mpn": "Henkel/Bergquist GP5000S35-0.080-02-0816",
+  "spreader_bar": "Plain saw-cut 1/8 x 2.5 in 6061-T6 bar stock (zero CNC, ~$3)",
   "tht_insulators": "2x 0.50 mm UL 94 V-0 Formex GK-17 (>15 kV)",
   "bulkhead_air_gap_mm": 8.0,
-  "rf_ground_bond": "6x M3x5 mm metal CHASSIS_RF spacers into SK 49 + single-point M4 copper lug at (-118.73, 0)"
+  "rf_ground_bond": "6x #4-40x1/2 CHASSIS_RF screws into SK 49 + bare metal-to-metal #8-32 copper RF lug at (-118.73, 0)"
  },
  "mass_breakdown_g": {
-  "printed_pc_fr_shroud_g": 92.34,
-  "sk49_heatsink_g": 879.72,
-  "thermal_bridge_and_insulators_g": 112.9,
-  "cnc_6061_air_gap_brackets_g": 83.44,
-  "fasteners_spacers_and_rf_lug_g": 80.66,
-  "enclosure_heatsink_hardware_subtotal_g": 1249.06,
+  "printed_pa612_cf15_shroud_g": 68.09,
+  "printed_pa612_cf15_air_gap_feet_g": 50.94,
+  "printed_pa612_cf15_total_g": 119.03,
+  "sk49_heatsink_g": 880.04,
+  "thermal_bridge_and_insulators_g": 109.69,
+  "fasteners_and_rf_lug_g": 90.23,
+  "enclosure_heatsink_hardware_subtotal_g": 1198.99,
   "populated_40a_pcba_g": 459.25,
-  "total_flight_ready_unit_g": 1708.304
+  "total_flight_ready_unit_g": 1658.24
  },
  "outline_mm": {
-  "overall_x_with_brackets_mm": 291.0,
+  "overall_x_with_feet_mm": 297.0,
   "heatsink_x_mm": 250.0,
   "heatsink_y_mm": 100.0,
-  "shroud_x_mm": 219.6,
-  "shroud_y_mm": 93.6,
-  "total_z_above_bulkhead_mm": 60.5,
-  "total_z_with_m5_studs_mm": 77.0,
-  "mounting_stud_pattern_x_mm": 274.0,
+  "shroud_x_mm": 218.4,
+  "shroud_y_mm": 92.4,
+  "total_z_above_bulkhead_mm": 61.6,
+  "total_z_with_studs_mm": 82.0,
+  "mounting_stud_pattern_x_mm": 279.0,
   "mounting_stud_pattern_y_mm": 52.0,
-  "mounting_stud_protrusion_below_z0_mm": 16.5
+  "mounting_stud_protrusion_below_z0_mm": 20.4
  },
  "checks": {
   "pass": true,
@@ -65,27 +66,27 @@
   "plugins": {
    "interference": {
     "pass": true,
-    "pairs_checked": 4753,
+    "pairs_checked": 3828,
     "clashes": []
    },
    "pcb_and_thermal_clearance": {
     "pass": true,
     "heatsink_bulkhead_air_gap_mm": 8.0,
     "pcb_edge_clr_mm": 1.2,
-    "tht_pin_to_formex_air_gap_mm": 1.3,
+    "tht_pin_to_formex_air_gap_mm": 1.06,
     "formex_insulator_mm": 0.5,
-    "shield_top_clr_mm": 5.55,
-    "tall_comp_clr_mm": 2.7,
-    "m5_terminal_recess_below_shroud_with_lug_mm": 2.4
+    "shield_top_clr_mm": 7.49,
+    "tall_comp_clr_mm": 4.64,
+    "terminal_recess_below_shroud_with_lug_mm": 3.6
    },
    "tool_access": {
     "pass": true,
     "tools_verified": [
-     "8 mm deep socket (13.2 mm OD) on all 4x M5 74650195 REDCUBE terminal bolts with vented_lid installed",
-     "7 mm socket (10.5 mm OD) on single-point M4 composite-airframe RF ground-strap hex bolt",
-     "8 mm socket (13.2 mm OD) top & bottom on all 4x M5x20 aircraft mounting studs & DIN 982 Nyloc locknuts",
-     "3 mm hex driver (8.0 mm OD) on all 4x M4x10 CNC air-gap bracket attachment SHCS",
-     "2.5 mm hex driver (6.5 mm OD) on all 4x M3x30 shroud clamp SHCS and 6x M3x12 CHASSIS_RF PCB screws"
+     "3/8 in / 8 mm deep socket (14.5 mm OD) on all 4x J1..J4 terminal bolts with vented_lid installed",
+     "9/64 in hex key (8.5 mm OD) on bare-SK 49 #8-32 RF ground-strap screw & 4x #8-32 air-gap foot screws",
+     "5/32 in hex key top & 3/8 in socket bottom on all 4x #10-32x1 composite bulkhead studs & Nylocs",
+     "Phillips #2 screwdriver on 4x #6-32x1 self-tapping lid screws & 4x #4-40 spreader countersunk screws",
+     "3/32 in hex key on all 6x #4-40x1/2 CHASSIS_RF PCB clamping screws"
     ],
     "hits": []
    },
@@ -101,18 +102,19 @@
    },
    "wall_and_thread_strength": {
     "pass": true,
-    "perimeter_wall_mm": 2.6,
-    "central_dielectric_barrier_mm": 4.4,
-    "lid_corner_column_radial_wall_mm": 2.5,
-    "m3_pcb_engagement_in_sk49_mm": 4.85,
-    "m3_lid_engagement_in_sk49_mm": 4.95,
-    "m4_bracket_engagement_in_sk49_mm": 6.0,
-    "aluminum_bracket_foot_mm": 3.5
+    "perimeter_wall_mm": 2.0,
+    "central_divider_mm": 4.4,
+    "lid_6_32_column_radial_wall_mm": 2.64,
+    "s4_40_pcb_engagement_in_sk49_mm": 5.53,
+    "s6_32_self_tap_bite_in_collar_mm": 10.3,
+    "s8_32_foot_engagement_in_sk49_mm": 6.0,
+    "pa612_cf15_air_gap_foot_thickness_mm": 5.0,
+    "air_gap_foot_20g_safety_factor": 20.5
    },
    "printability_mesh": {
     "pass": true,
-    "filament": "bambu-lab-bambu-filament-pc-fr",
-    "shrinkage_max_pct": 0.8,
+    "filament": "polymaker-fiberon-pa612-cf15",
+    "shrinkage_max_pct": 0.6,
     "parts": {
      "lower_collar": {
       "pass": true,
@@ -121,7 +123,7 @@
       "unsupported_mm2": 0.0,
       "worst_overhang_deg": 0.0,
       "min_wall_required_mm": 1.8,
-      "min_wall_measured_mm": 2.499,
+      "min_wall_measured_mm": 2.0,
       "thin_samples": 0,
       "wall_samples": 1200
      },
@@ -132,7 +134,29 @@
       "unsupported_mm2": 0.0,
       "worst_overhang_deg": 0.0,
       "min_wall_required_mm": 1.8,
-      "min_wall_measured_mm": 2.189,
+      "min_wall_measured_mm": 2.0,
+      "thin_samples": 0,
+      "wall_samples": 1200
+     },
+     "air_gap_foot_in": {
+      "pass": true,
+      "orientation": "+y",
+      "watertight": true,
+      "unsupported_mm2": 0.0,
+      "worst_overhang_deg": 0.0,
+      "min_wall_required_mm": 1.8,
+      "min_wall_measured_mm": 2.758,
+      "thin_samples": 0,
+      "wall_samples": 1200
+     },
+     "air_gap_foot_out": {
+      "pass": true,
+      "orientation": "+y",
+      "watertight": true,
+      "unsupported_mm2": 0.0,
+      "worst_overhang_deg": 0.0,
+      "min_wall_required_mm": 1.8,
+      "min_wall_measured_mm": 2.759,
       "thin_samples": 0,
       "wall_samples": 1200
      }
@@ -142,14 +166,14 @@
       "pair": "vented_lid/lower_collar",
       "nominal_mm": 88.4,
       "designed_mm": 1.1,
-      "required_mm": 0.907,
+      "required_mm": 0.73,
       "pass": true
      },
      {
       "pair": "lower_collar/bus_40a_pcba",
       "nominal_mm": 86.0,
       "designed_mm": 2.4,
-      "required_mm": 0.888,
+      "required_mm": 0.716,
       "pass": true
      }
     ]
