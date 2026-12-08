@@ -12,7 +12,7 @@
 
 This architecture delivers an avionics-grade, **10 A continuous @ 12 V–14.4 V** (5 A @ 24 V–28.8 V, **140 W nominal**, 12.48 A overcurrent ceiling) 2:1 switched-capacitor converter based on the **Analog Devices `LTC7820IUFD#PBF`**. Every architectural choice targets three uncompromising objectives simultaneously:
 
-1. **Ultra-High Efficiency & Low Thermal Rise:** **98.40% converter core efficiency** and **96.53% full end-to-end system efficiency** at 140 W (97.7% at 70 W), producing only **5.04 W total board dissipation** across all protection semiconductors, four common-mode chokes, two differential-mode inductors, and copper pours — ensuring < 18 °C temperature rise inside a compact vented 3D-printed housing at **+70 °C avionics bay ambient**.
+1. **Ultra-High Efficiency & Low Thermal Rise:** **98.40% converter core efficiency** and **96.40% full end-to-end system efficiency** at 140 W (97.6% at 70 W), producing only **5.23 W total board dissipation** across all protection semiconductors, four common-mode chokes, two differential-mode inductors, and copper pours — ensuring < 21 °C temperature rise inside a compact vented 3D-printed housing at **+70 °C avionics bay ambient**.
 2. **Zero Aviation Radio Interference (DO-160G Section 21 Category M):** Bidirectional 3-stage CM + DM EMI filtering on **BOTH** the 28 V input and 14 V output, a 2-piece soldered **Laird `BMI-S-230` nickel-silver RF shield can** over the switching core, `≤ λ/20` (3.5 mm) perimeter via stitching, gate slew-rate control ($t_r \approx 30\text{ ns}$), and zero-ground-loop airframe RF referencing — targeting **≤ 20 dBµV/m @ 1 m** across VHF NAV (108–118 MHz) and VHF COM (118–137 MHz) (**≥ 14 dB margin below the 34 dBµV/m Cat M limit**).
 3. **Zero Ground-Potential Bounce Under Aggressive Switching Loads:** Bidirectional local low-ESL charge reservoirs + dual-stage output CM chokes + outer Y-caps to `CHASSIS_RF` + unbroken solid internal GND planes isolate internal `PGND` and aircraft `28V_RTN`/airframe ground by **> 45 dB** even when a 10 A / 5 ns PWM or pulsed TX load switches directly on the 14 V output.
 
@@ -27,7 +27,7 @@ This architecture delivers an avionics-grade, **10 A continuous @ 12 V–14.4 V*
 | **Continuous Input Current** | 0 A | **5.0 A** | **8.33 A** input eFuse (`LT4363-2`, 6 mΩ) | Coordinated hierarchy: output trips first |
 | **Switching Frequency ($f_{SW}$)** | — | **202.2 kHz** | — | $R_{\text{FREQ}} = 64.9\text{ k}\Omega$ 1%; output ripple @ 404.4 kHz |
 | **Core Efficiency (LTC7820 Stage)** | — | **98.40% @ 10 A** | **98.9% @ 5 A** | 28 V → 14 V, 25–70 °C |
-| **Full End-to-End System Efficiency** | — | **96.53% @ 10 A** | **97.7% @ 5 A** | Includes ALL protection + 4 CM chokes + 2 DM inductors |
+| **Full End-to-End System Efficiency** | — | **96.40% @ 10 A** | **97.61% @ 5 A** | Includes ALL protection + 4 CM chokes + 2 DM inductors |
 | **Output Voltage Ripple (DM)** | — | **< 2 mVpp** | **< 5 mVpp** | After 2-stage output LC filter + damping |
 | **Operating Ambient Temperature** | −20 °C | +25 °C | **+70 °C** | Experimental aircraft avionics bay (`D-001`) |
 
@@ -51,9 +51,9 @@ To satisfy `EMC-04` and `LOOK-02` (`pcb/DESIGN_STANDARDS.md`), all power flows *
  │   Surge Clamp @ 33.8V +      │   1mH Nanocrystalline) │ │ • NFM31HK103 Feedthru  │ │   eFuse, 2.7mΩ, EN  │
  │   8.33A eFuse + -60V RevPol  │ • L_CM_IN2 (PLT10HH401 │ │ • 6×4.7µF+2×2.2µF 100V │ │   via INTVCC/FAULT!)│
  │   per 4363fb Fig. 6!)        │   400Ω HF NiZn Choke)  │ │ • R_SENSE 3mΩ (16.7Apk)│ │ • L_DM_OUT (XAL1010 │
- │   (100V Linear FET, 2mΩ)     │ • L_DM_IN (XAL7070-222 │ │ • LTC7820IUFD#PBF      │ │   1µH, 1.1mΩ, 55A)  │
- │ • Q_IN2: BSC040N10NS5 (Rev)  │   2.2µH, 19.6A Isat)   │ │ • 4× BSC027N06LS5 60V  │ │ • 2×EEH-ZA1H101P +  │
- │ • R_SNS_IN: 6mΩ (WSL2512)    │ • Middlebrook Damper:  │ │ • 12× GRM32 10µF 50V   │ │   0.18Ω Damper      │
+ │ • Q_IN1: IPB020N10N5LF (2mΩ) │ • L_DM_IN (XAL7070-472 │ │ • LTC7820IUFD#PBF      │ │   1µH, 1.1mΩ, 55A)  │
+ │ • Q_IN2: BSC040N10NS5 (Rev)  │   4.7µH, 15.2A Isat)   │ │ • 4× BSC027N06LS5 60V  │ │ • 2×EEH-ZA1H101P +  │
+ │ • R_SNS_IN: 6mΩ (WSL2512)    │ • 4×4.7µF C_IN_PRE +   │ │ • 12× GRM32 10µF 50V   │ │   0.18Ω Damper      │
  │                              │   2×EEH-ZA1K330P+0.39Ω │ │   C_FLY (92µF eff)     │ │ • L_CM_OUT1 (1mH)   │
  │ [CHASSIS_RF Y-Cap Return]    │                        │ │ • 6×10µF 50V C_OUT_LOC │ │ • L_CM_OUT2 (15A HF)│
  │                              │                        │ │ • 2×NFM31HK103 Exit    │ │ • Local 14V MLCC    │
@@ -158,7 +158,7 @@ Per owner guidance (`D-002` and board post #11), protection is **compact, high-e
 |---|---|---|---|---|---|---|
 | Input CM1 (`7448031501`, 15 A @ 70 °C) | 5.0 A | $6.4\text{ m}\Omega$ (2 windings) | 0.160 W | 0.040 W | 76 °C | +49 °C (125 °C) |
 | Input CM2 (`PLT10HH401100PNL`, 10 A) | 5.0 A | $8.2\text{ m}\Omega$ (2 windings) | 0.205 W | 0.051 W | 79 °C | +46 °C (125 °C) |
-| Input DM (`XAL7070-222ME`) + Feedthru | 5.0 A | $7.8\text{ m}\Omega$ | 0.195 W | 0.049 W | 78 °C | +87 °C (165 °C) |
+| Input DM (`XAL7070-472ME`) + Feedthru | 5.0 A | $15.8\text{ m}\Omega$ | 0.394 W | 0.099 W | 80 °C | +85 °C (165 °C) |
 | `LT4363HMS-2` + `IPB020` + `BSC040` + `6mΩ` | 5.0 A | $13.5\text{ m}\Omega$ + 42 mW Iq | 0.380 W | 0.126 W | 82 °C | +43 °C (125 °C) |
 | **LTC7820 Core** (4× `BSC027`, `C_FLY`, `3mΩ`, Gate) | 10 A out | $R_{\text{eq}} = 17.64\text{ m}\Omega$ + 0.50 W sw/gate | **2.264 W** | **0.941 W** | **88 °C** (IC: 80 °C) | **+62 °C** (FET 150 °C) / **+45 °C** (IC 125 °C) |
 | Output eFuse (`TPS259827ONRGER`) | 10.0 A | $3.4\text{ m}\Omega$ (@ 85 °C) | 0.340 W | 0.085 W | 86 °C | +39 °C (125 °C) |
@@ -166,11 +166,11 @@ Per owner guidance (`D-002` and board post #11), protection is **compact, high-e
 | Output CM1 (`7448031501`, 15 A @ 70 °C) | 10.0 A | $6.4\text{ m}\Omega$ (2 windings) | 0.640 W | 0.160 W | 89 °C | +36 °C (125 °C) |
 | Output CM2 (`PLT10HH101150PNL`, 15 A) | 10.0 A | $4.6\text{ m}\Omega$ (2 windings) | 0.460 W | 0.115 W | 91 °C | +34 °C (125 °C) |
 | 2 oz Copper Pours + REDCUBE Studs | 5–10 A | ~2 mΩ total | 0.200 W | 0.050 W | 78 °C | +77 °C (FR4 Tg155) |
-| **TOTAL END-TO-END SYSTEM** | **10 A / 140 W** | — | **5.03 W** | **1.66 W** | **Max 91 °C** | **≥ 34 °C everywhere!** |
+| **TOTAL END-TO-END SYSTEM** | **10 A / 140 W** | — | **5.23 W** | **1.71 W** | **Max 91 °C** | **≥ 34 °C everywhere!** |
 
 - **LTC7820 Core Efficiency:** **98.41% @ 10 A (140 W)** | **98.67% @ 5 A (70 W)**
-- **Full System End-to-End Efficiency:** **96.53% @ 10 A (140 W)** | **97.68% @ 5 A (70 W)**
-- **24 V → 12 V (10 A / 120 W) System Efficiency:** **96.05%** (Core: **98.18%**)
+- **Full System End-to-End Efficiency:** **96.40% @ 10 A (140 W)** | **97.61% @ 5 A (70 W)**
+- **24 V → 12 V (10 A / 120 W) System Efficiency:** **95.88%** (Core: **98.18%**)
 
 ---
 

@@ -128,12 +128,12 @@ To guarantee the EMI filters can **never oscillate** with the LTC7820 or a downs
 ### 4.1 28 V Input Port Stability
 - **Worst-Case Reflected Negative Input Impedance** (at minimum cranking voltage $V_{\text{IN,min}} = 18\text{ V}$, 140 W constant-power downstream load, $\eta = 0.965$):
   $$|Z_{\text{in,neg}}(18\text{ V})| = \frac{V_{\text{IN,min}}^2}{\eta P_{\text{OUT}}} = \frac{18^2}{0.965 \times 140} = \mathbf{2.40\ \Omega} \quad (\text{and } \mathbf{5.81\ \Omega} \text{ at } 28\text{ V nominal})$$
-- **Input DM Filter LC Parameters:** $L_{\text{DM,IN}} = 2.2\ \mu\text{H}$ (`XAL7070-222ME`), $C_{\text{f,IN}} = 22\ \mu\text{F}$ effective MLCC → resonant frequency $f_{0,\text{IN}} = \frac{1}{2\pi\sqrt{2.2\,\mu\text{H} \cdot 22\,\mu\text{F}}} = \mathbf{22.9\text{ kHz}}$, characteristic impedance $Z_{0,\text{IN}} = \sqrt{2.2\,\mu / 22\,\mu} = \mathbf{0.316\ \Omega}$.
+- **Input DM Filter LC Parameters:** $L_{\text{DM,IN}} = 4.7\ \mu\text{H}$ (`XAL7070-472ME`, upgraded from 2.2 µH per native Nihil EMI verification #29 for +19.8 dB DO-160G / +11.5 dB CISPR 25 Class 5 margin @ 202.2 kHz!), $C_{\text{f,IN}} = 22\ \mu\text{F}$ effective core MLCC (+ `4× 4.7 µF = 12.8 µF` eff pre-filter bank) → resonant frequency $f_{0,\text{IN}} = \frac{1}{2\pi\sqrt{4.7\,\mu\text{H} \cdot 22\,\mu\text{F}}} = \mathbf{15.6\text{ kHz}}$, characteristic impedance $Z_{0,\text{IN}} = \sqrt{4.7\,\mu / 22\,\mu} = \mathbf{0.462\ \Omega}$.
 - **Optimal Middlebrook R-C Damper** (Middlebrook 1976: $n = C_d / C_f \ge 3$, $R_d = Z_0 \sqrt{\frac{(2+n)(4+3n)}{2n^2(4+n)}} \approx Z_0$):
   - Use **2× `EEH-ZA1K330P`** ($2 \times 33\ \mu\text{F} = 66\ \mu\text{F}$, 80 V, $n = 3.0$) in series with discrete **$R_{d,\text{IN}} = 0.39\ \Omega$** (2512, 1 W, pulse-rated)!
-  - Peak damped output impedance of input filter:
-    $$|Z_{\text{out,IN}}|_{\max} \approx Z_{0,\text{IN}} \sqrt{\frac{2(2+n)}{n^2}} = 0.316 \times 1.054 = \mathbf{0.33\ \Omega}$$
-  - **Middlebrook Margin:** $20\log_{10}(2.40 / 0.33) = \mathbf{+17.2\text{ dB}}$ at 18 V worst-case brownout (**+24.9 dB** at 28 V nominal!!). Zero possibility of oscillation!
+  - Peak damped output impedance of input filter (verified in native Nihil `loop interface` sweep):
+    $$|Z_{\text{out,IN}}|_{\max} = \mathbf{0.381\ \Omega}$$
+  - **Middlebrook Margin:** $20\log_{10}(2.40 / 0.381) = \mathbf{+16.0\text{ dB}}$ at 18 V worst-case brownout (**+23.7 dB** at 28 V nominal!!). Zero possibility of oscillation!
 
 ### 4.2 14 V Output Port Stability
 - **Worst-Case Downstream Constant-Power Load Negative Impedance** (at $V_{\text{OUT,min}} = 9\text{ V}$ cranking, 140 W load):
