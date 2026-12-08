@@ -7,8 +7,8 @@
    "evaluated": true,
    "findings": [
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C1",
@@ -16,13 +16,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.42964266790761,
+     "t_s": 0.0010000385525765494,
+     "value": 15.430120464300689,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": -50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "GND_IN",
      "part": "C1",
@@ -30,13 +30,13 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003103295125427903,
-     "value": -1.950025499865641,
+     "t_s": 0.0031042800484717887,
+     "value": -1.9462731045041732,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C1589 / CL10B103KB8NNNC: 1e-08 F, 50 V, X7R, +/-10%, ESR 20 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C84709 / CL10B103KC8NNNC: 1e-08 F, 100 V, X7R, +/-10%, ESR 20 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C2",
@@ -44,13 +44,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.430697418917692,
+     "t_s": 0.0010000385525765494,
+     "value": 15.431175943612905,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C1589 / CL10B103KB8NNNC: 1e-08 F, 50 V, X7R, +/-10%, ESR 20 mOhm)",
-     "limit": -50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C84709 / CL10B103KC8NNNC: 1e-08 F, 100 V, X7R, +/-10%, ESR 20 mOhm)",
+     "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "GND_IN",
      "part": "C2",
@@ -58,8 +58,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003103295125427903,
-     "value": -1.950025979525297,
+     "t_s": 0.0031042800484717887,
+     "value": -1.9462735355848102,
      "violated": false
     },
     {
@@ -72,8 +72,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.429613712373136,
+     "t_s": 0.0010000385525765494,
+     "value": 15.430120464300689,
      "violated": false
     },
     {
@@ -86,8 +86,8 @@
      "pin": "IN-",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003103295125427903,
-     "value": -1.9498955661087072,
+     "t_s": 0.0031042800484717887,
+     "value": -1.9461777205010762,
      "violated": false
     },
     {
@@ -100,68 +100,68 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.431377129648803,
+     "t_s": 0.0010000385525765494,
+     "value": 15.432127742264724,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 60.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "Q1",
      "peak": null,
      "pin": "S1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.431375612926981,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 60.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "Q1",
      "peak": null,
      "pin": "S2",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.43137637946562,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 60.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "Q1",
      "peak": null,
      "pin": "S3",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.431376569877688,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 81.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_BGATE",
      "part": "Q1",
      "peak": null,
      "pin": "G",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 25.431376552959495,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -198,8 +198,8 @@
      "pin": "S",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.431377129592395,
+     "t_s": 0.0010000385525765494,
+     "value": 15.432127567081587,
      "violated": false
     },
     {
@@ -212,8 +212,8 @@
      "pin": "D",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 25.431376552855454,
+     "t_s": 0.0010000385525765494,
+     "value": 25.432126786012084,
      "violated": false
     },
     {
@@ -268,8 +268,8 @@
      "pin": "IN_SYS",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.431377129601708,
+     "t_s": 0.0010000385525765494,
+     "value": 15.432127697368358,
      "violated": false
     },
     {
@@ -483,7 +483,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C22783 / UNI-ROYAL 0603WAF1153T5E: 115k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C22961 / UNI-ROYAL 0603WAF2203T5E: 220k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -492,12 +492,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 15.431371547929977,
+     "t_s": 0.0010000385525765494,
+     "value": 15.432120455678579,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C22783 / UNI-ROYAL 0603WAF1153T5E: 115k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C22961 / UNI-ROYAL 0603WAF2203T5E: 220k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -506,12 +506,12 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 3.5927251588718563,
+     "t_s": 0.0010000385525765494,
+     "value": 3.561106745491983,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C23206 / UNI-ROYAL 0603WAF5602T5E: 56k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -520,12 +520,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 3.5927249034550175,
+     "t_s": 0.0010000385525765494,
+     "value": 3.561106464350189,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C23206 / UNI-ROYAL 0603WAF5602T5E: 56k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_OVP",
@@ -534,8 +534,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 1.0294306485936915,
+     "t_s": 0.0010000385525765494,
+     "value": 0.539558401687991,
      "violated": false
     },
     {
@@ -548,8 +548,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000385860327449,
-     "value": 1.0294302519020504,
+     "t_s": 0.0010000385525765494,
+     "value": 0.5395581889573664,
      "violated": false
     },
     {
@@ -562,8 +562,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.0132121977162,
+     "t_s": 0.003156472043539498,
+     "value": 14.084553629111873,
      "violated": false
     },
     {
@@ -576,8 +576,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 3.3902932738499887,
+     "t_s": 0.003156472043539498,
+     "value": 3.407552872620118,
      "violated": false
     },
     {
@@ -590,26 +590,26 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 3.3902924386509405,
+     "t_s": 0.003156472043539498,
+     "value": 3.407552204139548,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23162 / UNI-ROYAL 0603WAF4701T5E: 4.7k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
-     "net": "VIN_EFUSE",
+     "net": "VIN_IN",
      "part": "R7",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.013212197715546,
+     "t_s": 0.0010000385525765494,
+     "value": 15.432120534129876,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23162 / UNI-ROYAL 0603WAF4701T5E: 4.7k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "LED_FLT_A",
@@ -618,13 +618,13 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.013210884057079,
+     "t_s": 0.0010000385525765494,
+     "value": 15.431773444292803,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C4",
@@ -632,13 +632,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.01324833687445,
+     "t_s": 0.003156472043539498,
+     "value": 14.084726007778416,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C5",
@@ -646,8 +646,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.013248378472863,
+     "t_s": 0.003156472043539498,
+     "value": 14.084725993185346,
      "violated": false
     },
     {
@@ -660,8 +660,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.013253219188607,
+     "t_s": 0.003156472043539498,
+     "value": 14.0847379757415,
      "violated": false
     },
     {
@@ -674,8 +674,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092602876027902,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392142742918844,
      "violated": false
     },
     {
@@ -688,8 +688,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.091028480645944,
+     "t_s": 0.0031450479678159092,
+     "value": 14.389438348104358,
      "violated": false
     },
     {
@@ -702,13 +702,13 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.035008713646373,
+     "t_s": 0.0031509908137461132,
+     "value": 14.31165186694691,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C6",
@@ -716,13 +716,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.03504185933787,
+     "t_s": 0.0031509908137461132,
+     "value": 14.31164420833823,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C39",
@@ -730,13 +730,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.0350669236994,
+     "t_s": 0.0031509908137461132,
+     "value": 14.311634164136155,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C40",
@@ -744,13 +744,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.035081901248494,
+     "t_s": 0.0031509908137461132,
+     "value": 14.31162626186809,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C7",
@@ -758,13 +758,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092631071297552,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392038066330846,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C163508 / CL10C102JB8NNNC: 1e-09 F, 50 V, C0G, +/-5%, ESR 25 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113793 / CC0603JRNPO0BN102: 1e-09 F, 100 V, C0G, +/-5%, ESR 25 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C8",
@@ -772,13 +772,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092629426406145,
+     "t_s": 0.0031450479678159092,
+     "value": 14.39203806543574,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C14858 / CL10C101JB8NNNC: 1e-10 F, 50 V, C0G, +/-5%, ESR 40 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C126576 / GCM1885C2A101JA16D: 1e-10 F, 100 V, C0G, +/-5%, ESR 40 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C9",
@@ -786,13 +786,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092631071378909,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392038066297458,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C318677 / CL10C100CB8NNNC: 1e-11 F, 50 V, C0G, +/-2.5%, ESR 80 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C126575 / GCM1885C2A100JA16D: 1e-11 F, 100 V, C0G, +/-5%, ESR 70 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C41",
@@ -800,8 +800,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092631071307244,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392062302484867,
      "violated": false
     },
     {
@@ -959,8 +959,8 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C10",
@@ -968,13 +968,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092575248495317,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392067883390377,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C11",
@@ -982,13 +982,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092572769715103,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392075761433363,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C12",
@@ -996,13 +996,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092557168629058,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392071157929472,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C13",
@@ -1010,8 +1010,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.09255756109291,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392069770093066,
      "violated": false
     },
     {
@@ -1029,8 +1029,8 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_BST",
      "part": "C15",
@@ -1038,13 +1038,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014500299812517754,
-     "value": 14.042595253095715,
+     "t_s": 0.014500257790675434,
+     "value": 14.031282535148712,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_SW",
      "part": "C15",
@@ -1052,8 +1052,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014500299812517754,
-     "value": 14.042601694453484,
+     "t_s": 0.014500257790675434,
+     "value": 14.031289347954328,
      "violated": false
     },
     {
@@ -1094,8 +1094,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.09257330564142,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392073074181006,
      "violated": false
     },
     {
@@ -1108,8 +1108,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 4.505786124608927,
+     "t_s": 0.0031450479678159092,
+     "value": 4.601544062776852,
      "violated": false
     },
     {
@@ -1122,8 +1122,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 4.505785002435467,
+     "t_s": 0.0031450479678159092,
+     "value": 4.601543084623162,
      "violated": false
     },
     {
@@ -1164,8 +1164,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014500299812517754,
-     "value": 14.042601694456883,
+     "t_s": 0.014500257790675434,
+     "value": 14.031289347955457,
      "violated": false
     },
     {
@@ -1178,8 +1178,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.091044163164906,
+     "t_s": 0.039513551957388336,
+     "value": 12.091197369522384,
      "violated": false
     },
     {
@@ -1192,8 +1192,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.090563040373604,
+     "t_s": 0.039513551957388336,
+     "value": 12.090834537361918,
      "violated": false
     },
     {
@@ -1206,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090727902325588,
+     "t_s": 0.039513551957388336,
+     "value": 12.090803079408039,
      "violated": false
     },
     {
@@ -1220,8 +1220,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090708174443721,
+     "t_s": 0.039513551957388336,
+     "value": 12.09080137770364,
      "violated": false
     },
     {
@@ -1234,8 +1234,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090708145314919,
+     "t_s": 0.039513551957388336,
+     "value": 12.09080132631318,
      "violated": false
     },
     {
@@ -1248,8 +1248,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090463633838457,
+     "t_s": 0.039513551957388336,
+     "value": 12.090807461508772,
      "violated": false
     },
     {
@@ -1262,8 +1262,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 3.751220219455996,
+     "t_s": 0.039511531196322315,
+     "value": 3.7511872013582646,
      "violated": false
     },
     {
@@ -1276,8 +1276,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 3.7512197165810446,
+     "t_s": 0.039511531196322315,
+     "value": 3.751186782348298,
      "violated": false
     },
     {
@@ -1290,8 +1290,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010094543561767798,
-     "value": 0.9903530701869501,
+     "t_s": 0.01008855861758228,
+     "value": 0.9909146568056126,
      "violated": false
     },
     {
@@ -1304,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090707978186547,
+     "t_s": 0.039513551957388336,
+     "value": 12.090801076937217,
      "violated": false
     },
     {
@@ -1318,8 +1318,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010094543561767798,
-     "value": 0.990352891620654,
+     "t_s": 0.01008855861758228,
+     "value": 0.9909145317446134,
      "violated": false
     },
     {
@@ -1332,8 +1332,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010094543561767798,
-     "value": 0.9903528820572094,
+     "t_s": 0.01008855861758228,
+     "value": 0.990914520939063,
      "violated": false
     },
     {
@@ -1346,8 +1346,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090464000606115,
+     "t_s": 0.039513551957388336,
+     "value": 12.090807679181335,
      "violated": false
     },
     {
@@ -1360,8 +1360,8 @@
      "pin": "S1",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 5.3998491642159195e-08,
-     "value": -2.6221181090983702e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -2.650156340779623e-08,
      "violated": false
     },
     {
@@ -1374,8 +1374,8 @@
      "pin": "S2",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 5.3998491642159195e-08,
-     "value": -2.6256087296320496e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -2.658560032354101e-08,
      "violated": false
     },
     {
@@ -1388,8 +1388,8 @@
      "pin": "S3",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 5.3998491642159195e-08,
-     "value": -2.6424530733144734e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -2.679315622616634e-08,
      "violated": false
     },
     {
@@ -1402,8 +1402,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.012010812492205012,
-     "value": -0.08989924580910606,
+     "t_s": 0.012010415333578243,
+     "value": -0.08273655469386919,
      "violated": false
     },
     {
@@ -1416,8 +1416,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010048306949789226,
-     "value": -5.227486379112752e-283,
+     "t_s": 0.010049969588312951,
+     "value": -5.228351764337317e-283,
      "violated": false
     },
     {
@@ -1430,8 +1430,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.090724533828494,
+     "t_s": 0.039513551957388336,
+     "value": 12.090694303852684,
      "violated": false
     },
     {
@@ -1444,8 +1444,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.00376382259956712,
-     "value": 5.055546489470203,
+     "t_s": 0.003760953808289084,
+     "value": 5.05503324010209,
      "violated": false
     },
     {
@@ -1458,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.00376382259956712,
-     "value": 5.055546489479023,
+     "t_s": 0.003760953808289084,
+     "value": 5.0550332401087195,
      "violated": false
     },
     {
@@ -1472,8 +1472,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.00376382259956712,
-     "value": 5.055559755875831,
+     "t_s": 0.003760953808289084,
+     "value": 5.055044521850902,
      "violated": false
     },
     {
@@ -1486,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.09070789436249,
+     "t_s": 0.039513551957388336,
+     "value": 12.090800088669395,
      "violated": false
     },
     {
@@ -1500,8 +1500,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.00376382259956712,
-     "value": 5.055559755879095,
+     "t_s": 0.003760953808289084,
+     "value": 5.055044521853111,
      "violated": false
     },
     {
@@ -1514,8 +1514,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090709250247345,
+     "t_s": 0.039513551957388336,
+     "value": 12.09079957190318,
      "violated": false
     },
     {
@@ -1570,8 +1570,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.0183796180687734,
+     "t_s": 0.010075888576749766,
+     "value": 0.021922346163483354,
      "violated": false
     },
     {
@@ -1584,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.020579903810850418,
+     "t_s": 0.010075888576749766,
+     "value": 0.02454674389057977,
      "violated": false
     },
     {
@@ -1598,8 +1598,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.020564284586559126,
+     "t_s": 0.010075888576749766,
+     "value": 0.02453163658198228,
      "violated": false
     },
     {
@@ -1612,8 +1612,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.02056427927676083,
+     "t_s": 0.010075888576749766,
+     "value": 0.024531632308034745,
      "violated": false
     },
     {
@@ -1626,8 +1626,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090704789500201,
+     "t_s": 0.039513551957388336,
+     "value": 12.090793351168807,
      "violated": false
     },
     {
@@ -1640,8 +1640,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 2.756909636344557,
+     "t_s": 0.039513551957388336,
+     "value": 2.756913528918086,
      "violated": false
     },
     {
@@ -1654,8 +1654,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.053214588809876,
+     "t_s": 0.039513551957388336,
+     "value": 12.053653711358596,
      "violated": false
     },
     {
@@ -1668,8 +1668,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.058055806134522,
+     "t_s": 0.039511531196322315,
+     "value": 12.056659001301744,
      "violated": false
     },
     {
@@ -1682,8 +1682,8 @@
      "pin": "IN-",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.020579904257875068,
+     "t_s": 0.010075888576749766,
+     "value": 0.02454674430471647,
      "violated": false
     },
     {
@@ -1696,8 +1696,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.056786418943766,
+     "t_s": 0.039511531196322315,
+     "value": 12.055176278015223,
      "violated": false
     },
     {
@@ -1710,8 +1710,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.03935007289209,
+     "t_s": 0.039511531196322315,
+     "value": 12.037859207218343,
      "violated": false
     },
     {
@@ -1724,8 +1724,8 @@
      "pin": "OUT-",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10711151706467144,
+     "t_s": 0.010075888576749766,
+     "value": 0.12066249308597973,
      "violated": false
     },
     {
@@ -1794,8 +1794,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10798097792387444,
+     "t_s": 0.010075888576749766,
+     "value": 0.1216953282488805,
      "violated": false
     },
     {
@@ -1808,8 +1808,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.1079809779250879,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169532824964091,
      "violated": false
     },
     {
@@ -1822,8 +1822,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10799142726027396,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169497402412573,
      "violated": false
     },
     {
@@ -1836,8 +1836,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10799142726174396,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169497402622798,
      "violated": false
     },
     {
@@ -1850,8 +1850,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10798097792516911,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169532824966078,
      "violated": false
     },
     {
@@ -1864,8 +1864,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10798136909509767,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169574448031302,
      "violated": false
     },
     {
@@ -1878,8 +1878,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10799142726178086,
+     "t_s": 0.010075888576749766,
+     "value": 0.1216949740262559,
      "violated": false
     },
     {
@@ -1892,8 +1892,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10799176792557581,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169541543028442,
      "violated": false
     },
     {
@@ -1906,8 +1906,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.039229394796438,
+     "t_s": 0.039511531196322315,
+     "value": 12.037643527676746,
      "violated": false
     },
     {
@@ -1920,8 +1920,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10797998760943989,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169446286363679,
      "violated": false
     },
     {
@@ -1934,8 +1934,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.039209359616454,
+     "t_s": 0.039511531196322315,
+     "value": 12.03758214344116,
      "violated": false
     },
     {
@@ -1948,8 +1948,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10798182475054897,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169616223978187,
      "violated": false
     },
     {
@@ -1962,8 +1962,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.039209361124833,
+     "t_s": 0.039511531196322315,
+     "value": 12.037582135718479,
      "violated": false
     },
     {
@@ -1976,8 +1976,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10798281318883765,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169542614121931,
      "violated": false
     },
     {
@@ -1990,8 +1990,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.039209362496075,
+     "t_s": 0.039511531196322315,
+     "value": 12.037582131205212,
      "violated": false
     },
     {
@@ -2004,8 +2004,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10798490259249159,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169924083482354,
      "violated": false
     },
     {
@@ -2018,8 +2018,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.035148773471535,
+     "t_s": 0.039511531196322315,
+     "value": 12.037385683612175,
      "violated": false
     },
     {
@@ -2032,8 +2032,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.10798110778576353,
+     "t_s": 0.010075888576749766,
+     "value": 0.12169568634704525,
      "violated": false
     },
     {
@@ -2046,8 +2046,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.039178147694445,
+     "t_s": 0.039511531196322315,
+     "value": 12.037501469806063,
      "violated": false
     },
     {
@@ -2060,8 +2060,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.11059547418042451,
+     "t_s": 0.010075888576749766,
+     "value": 0.12481995339942288,
      "violated": false
     },
     {
@@ -2074,8 +2074,8 @@
      "pin": "VBUS_P_CTRL",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 5.3998491642159195e-08,
-     "value": -1.7745475565760973e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -1.5160418009443655e-08,
      "violated": false
     },
     {
@@ -2088,8 +2088,8 @@
      "pin": "VBUS_C_MON_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010048306949789226,
-     "value": -5.227486379112752e-283,
+     "t_s": 0.010049969588312951,
+     "value": -5.228351764337064e-283,
      "violated": false
     },
     {
@@ -2102,8 +2102,8 @@
      "pin": "CC2",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010086027625238898,
-     "value": -0.07056880678686292,
+     "t_s": 0.010082359305087227,
+     "value": -0.09290487642204291,
      "violated": false
     },
     {
@@ -2116,8 +2116,8 @@
      "pin": "CC1",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010086027625238898,
-     "value": -0.07056852538210373,
+     "t_s": 0.010082359305087227,
+     "value": -0.09290481769313942,
      "violated": false
     },
     {
@@ -2158,8 +2158,8 @@
      "pin": "VBUS_IN_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 5.3998491642159195e-08,
-     "value": -1.750845815903079e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -1.504036261441242e-08,
      "violated": false
     },
     {
@@ -2172,8 +2172,8 @@
      "pin": "CSP",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010092385490764653,
-     "value": -0.004343373062661311,
+     "t_s": 0.010085594669255958,
+     "value": -0.005523414975291774,
      "violated": false
     },
     {
@@ -2220,7 +2220,7 @@
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C1",
@@ -2228,13 +2228,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000304992263816,
-     "value": 17.301729626654218,
+     "t_s": 0.0010000304992418374,
+     "value": 17.30258182742201,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C2",
@@ -2242,8 +2242,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0010000358904306238,
-     "value": 16.306713522503845,
+     "t_s": 0.0010000358681316454,
+     "value": 16.30907027504514,
      "violated": false
     },
     {
@@ -2276,7 +2276,7 @@
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C4",
@@ -2284,13 +2284,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.013253745029141,
+     "t_s": 0.003156472043539498,
+     "value": 14.084708502857342,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C5",
@@ -2298,13 +2298,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.013248546901076,
+     "t_s": 0.003156472043539498,
+     "value": 14.084724591592272,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C6",
@@ -2312,13 +2312,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.035055281855819,
+     "t_s": 0.0031509908137461132,
+     "value": 14.311645152541674,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C39",
@@ -2326,13 +2326,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.035078898948779,
+     "t_s": 0.0031509908137461132,
+     "value": 14.311630002862268,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C40",
@@ -2340,13 +2340,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.035092973027258,
+     "t_s": 0.0031509908137461132,
+     "value": 14.311618945650165,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C7",
@@ -2354,13 +2354,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092653754645317,
+     "t_s": 0.0031450479678159092,
+     "value": 14.391978399410325,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C8",
@@ -2368,13 +2368,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092629441499533,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392038006090715,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C9",
@@ -2382,13 +2382,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092631073783496,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392038056802333,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C41",
@@ -2396,13 +2396,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092631071787148,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392062300869355,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C10",
@@ -2410,13 +2410,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092599565856318,
+     "t_s": 0.0031450479678159092,
+     "value": 14.3920139778026,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C11",
@@ -2424,13 +2424,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092573740455318,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392072585822929,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C12",
@@ -2438,13 +2438,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092581541466105,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392017398026693,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C13",
@@ -2452,8 +2452,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092558523365687,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392066563113243,
      "violated": false
     },
     {
@@ -2472,7 +2472,7 @@
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_BST",
      "part": "C15",
@@ -2481,7 +2481,7 @@
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 5.152911782602132e-05,
+     "value": 5.477946917586962e-05,
      "violated": false
     },
     {
@@ -2508,8 +2508,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090623089181493,
+     "t_s": 0.039513551957388336,
+     "value": 12.090944207995182,
      "violated": false
     },
     {
@@ -2522,8 +2522,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090801202441758,
+     "t_s": 0.039513551957388336,
+     "value": 12.090910545695838,
      "violated": false
     },
     {
@@ -2536,8 +2536,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090709518257153,
+     "t_s": 0.039513551957388336,
+     "value": 12.090803461184512,
      "violated": false
     },
     {
@@ -2550,8 +2550,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.09070816706363,
+     "t_s": 0.039513551957388336,
+     "value": 12.090801360422958,
      "violated": false
     },
     {
@@ -2564,8 +2564,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 11.114079056425354,
+     "t_s": 0.039513551957388336,
+     "value": 11.114250753654698,
      "violated": false
     },
     {
@@ -2578,8 +2578,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090538941505859,
+     "t_s": 0.039513551957388336,
+     "value": 12.090913429117057,
      "violated": false
     },
     {
@@ -2592,8 +2592,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.04194561074202394,
-     "value": 12.036907544576446,
+     "t_s": 0.04285349460857074,
+     "value": 12.03666178785262,
      "violated": false
     },
     {
@@ -2606,8 +2606,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090710586188264,
+     "t_s": 0.039513551957388336,
+     "value": 12.090801656809768,
      "violated": false
     },
     {
@@ -2662,8 +2662,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010073311894187387,
-     "value": 0.02056427302752659,
+     "t_s": 0.010075888576749766,
+     "value": 0.024531626267036612,
      "violated": false
     },
     {
@@ -2677,7 +2677,7 @@
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 0.00025556526402513435,
+     "value": 0.00024110252631887041,
      "violated": false
     },
     {
@@ -2691,7 +2691,7 @@
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 0.0002496934112086943,
+     "value": 0.00024351707378081344,
      "violated": false
     },
     {
@@ -2704,8 +2704,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.008878278129535,
+     "t_s": 0.039511531196322315,
+     "value": 12.00696152309999,
      "violated": false
     },
     {
@@ -2718,8 +2718,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.008861153160959,
+     "t_s": 0.039511531196322315,
+     "value": 12.006902661879048,
      "violated": false
     },
     {
@@ -2732,8 +2732,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.008862710285864,
+     "t_s": 0.039511531196322315,
+     "value": 12.006901533941813,
      "violated": false
     },
     {
@@ -2746,8 +2746,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.00886584406929,
+     "t_s": 0.039511531196322315,
+     "value": 12.006906827686956,
      "violated": false
     },
     {
@@ -2760,8 +2760,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.004798913297371,
+     "t_s": 0.039511531196322315,
+     "value": 12.006703485935006,
      "violated": false
     },
     {
@@ -2774,8 +2774,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.00901318359773,
+     "t_s": 0.039511531196322315,
+     "value": 12.006655230871639,
      "violated": false
     }
    ],
@@ -2796,12 +2796,12 @@
      "quantity": "p_peak",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.0010000019999999998,
-     "value": 6.874512406765023e-07,
+     "value": 6.875853636394452e-07,
      "violated": false
     },
     {
      "basis": "model.ipp against the instantaneous current",
-     "limit": 20.6,
+     "limit": 11.3,
      "mode": "averaged/behavioral",
      "net": "",
      "part": "D1",
@@ -2810,7 +2810,7 @@
      "quantity": "i_peak",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.001000001,
-     "value": 1.1113573547883798e-07,
+     "value": 1.1116102165295398e-07,
      "violated": false
     },
     {
@@ -2849,13 +2849,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R2",
-     "peak": 0.001212842799243986,
+     "peak": 0.0006373739550603224,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0010000385860327449,
+     "t_peak_s": 0.0010000385525765494,
      "t_s": 0.055,
-     "value": 0.0009798702599100161,
+     "value": 0.0005147788331122651,
      "violated": false
     },
     {
@@ -2864,13 +2864,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R3",
-     "peak": 0.0002625948759748108,
+     "peak": 0.00016220713656065595,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0010000385860327449,
+     "t_peak_s": 0.0010000385525765494,
      "t_s": 0.055,
-     "value": 0.00021216298726540778,
+     "value": 0.00013103417886194861,
      "violated": false
     },
     {
@@ -2879,13 +2879,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R4",
-     "peak": 0.00010545772458964362,
+     "peak": 2.8964751090866957e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0010000385860327449,
+     "t_peak_s": 0.0010000385525765494,
      "t_s": 0.055,
-     "value": 8.520598009198586e-05,
+     "value": 2.3398949697297896e-05,
      "violated": false
     },
     {
@@ -2894,13 +2894,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.0024008986120449757,
+     "peak": 0.0024253110954314564,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0032004927513563856,
+     "t_peak_s": 0.0031581980222806613,
      "t_s": 0.055,
-     "value": 0.002320286122433149,
+     "value": 0.002319452604996635,
      "violated": false
     },
     {
@@ -2909,13 +2909,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.0007662438300761567,
+     "peak": 0.0007740349322228838,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0032004927513563856,
+     "t_peak_s": 0.0031581980222806613,
      "t_s": 0.055,
-     "value": 0.0007405163656069651,
+     "value": 0.0007402502879548323,
      "violated": false
     },
     {
@@ -2924,13 +2924,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R7",
-     "peak": 2.1371473365829134e-15,
+     "peak": 7.159873073134526e-08,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0031032931254279033,
+     "t_peak_s": 0.0010000019999999998,
      "t_s": 0.055,
-     "value": 3.261484185797793e-16,
+     "value": 1.37012399946931e-15,
      "violated": false
     },
     {
@@ -2943,8 +2943,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014574216239447333,
-     "value": 2.696395194179028e-10,
+     "t_s": 0.0010000019999999998,
+     "value": 1.0150272209160334e-06,
      "violated": false
     },
     {
@@ -2957,8 +2957,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014574216239447333,
-     "value": 2.6500379668448204e-10,
+     "t_s": 0.001000001,
+     "value": 1.1318188792852624e-06,
      "violated": false
     },
     {
@@ -2967,13 +2967,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 2.2158306651988875,
+     "peak": 2.740786634946014,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0031227618969986524,
+     "t_peak_s": 0.0031159925881298505,
      "t_s": 0.055,
-     "value": 0.0001161022077761672,
+     "value": 9.625817526343292e-05,
      "violated": false
     },
     {
@@ -2997,13 +2997,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.0009190295667427794,
+     "peak": 0.0009583884971590263,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0031820779690590844,
+     "t_peak_s": 0.0031463627901617344,
      "t_s": 0.055,
-     "value": 0.000869385529962453,
+     "value": 0.0008690944092417849,
      "violated": false
     },
     {
@@ -3012,13 +3012,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 0.00043194293887831883,
+     "peak": 0.0004504415081388313,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0031820779690590844,
+     "t_peak_s": 0.0031463627901617344,
      "t_s": 0.055,
-     "value": 0.00040861176549509084,
+     "value": 0.0004084746064960903,
      "violated": false
     },
     {
@@ -3042,13 +3042,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 0.0004636333555617325,
+     "peak": 0.00046359290989432186,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.03951312757913672,
+     "t_peak_s": 0.039513551957388336,
      "t_s": 0.055,
-     "value": 0.0004607269010252099,
+     "value": 0.0004607460979945059,
      "violated": false
     },
     {
@@ -3057,13 +3057,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 0.00015423520237373953,
+     "peak": 0.0001542217659705003,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.03951312757913672,
+     "t_peak_s": 0.039513551957388336,
      "t_s": 0.055,
-     "value": 0.00015326839625836339,
+     "value": 0.0001532747683957069,
      "violated": false
     },
     {
@@ -3076,8 +3076,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 3.7510982303860154e-14,
+     "t_s": 0.039513551957388336,
+     "value": 3.751071907530301e-14,
      "violated": false
     },
     {
@@ -3086,13 +3086,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 2.0648112585022874e-05,
+     "peak": 2.0670841085941936e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.010094543561767798,
+     "t_peak_s": 0.010089013110085511,
      "t_s": 0.055,
-     "value": 1.981044400462439e-05,
+     "value": 1.98099615899005e-05,
      "violated": false
     },
     {
@@ -3101,13 +3101,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 0.0014583905940205204,
+     "peak": 0.0014582433121215362,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.03951312757913672,
+     "t_peak_s": 0.039513551957388336,
      "t_s": 0.055,
-     "value": 0.0014488729118574222,
+     "value": 0.0014488624386865619,
      "violated": false
     },
     {
@@ -3116,13 +3116,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.0024969828671840403,
+     "peak": 0.0024969316633593457,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.010000005000000001,
+     "t_peak_s": 0.010000007,
      "t_s": 0.055,
-     "value": 1.3535870440717483e-07,
+     "value": 1.353372130841476e-07,
      "violated": false
     },
     {
@@ -3131,13 +3131,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.05297611200081656,
+     "peak": 0.07665927674467114,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.010079669759713143,
+     "t_peak_s": 0.010075888576749766,
      "t_s": 0.055,
-     "value": 0.024270457752360294,
+     "value": 0.024283453023521438,
      "violated": false
     },
     {
@@ -3146,13 +3146,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 7.720012051104791e-12,
+     "peak": 2.4160297603461474e-11,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.010086027625238898,
+     "t_peak_s": 0.010082359305087227,
      "t_s": 0.055,
-     "value": 3.332565046049144e-16,
+     "value": 3.9773911368907464e-16,
      "violated": false
     },
     {
@@ -3161,13 +3161,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 0.026399744826621357,
+     "peak": 0.026396435186781697,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.03951312757913672,
+     "t_peak_s": 0.039513551957388336,
      "t_s": 0.055,
-     "value": 0.026166333539781865,
+     "value": 0.02616604335159249,
      "violated": false
     },
     {
@@ -3180,8 +3180,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 0.007797654286949387,
+     "t_s": 0.039513551957388336,
+     "value": 0.007797150448299227,
      "violated": false
     },
     {
@@ -3194,8 +3194,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 0.0028284194274413644,
+     "t_s": 0.039513551957388336,
+     "value": 0.002828445090043541,
      "violated": false
     },
     {
@@ -3204,13 +3204,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB1",
-     "peak": 3.675923770158364,
+     "peak": 4.384469384111769,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.010073311894187387,
+     "t_peak_s": 0.010075888576749766,
      "t_s": 0.055,
-     "value": 2.203196171264617,
+     "value": 2.20378610749582,
      "violated": false
     },
     {
@@ -3219,13 +3219,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB2",
-     "peak": 5.820271398676075e-09,
+     "peak": 4.859697984935997e-09,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.012000001,
      "t_s": 0.055,
-     "value": 3.2754296887944133e-13,
+     "value": 2.669906473150083e-13,
      "violated": false
     },
     {
@@ -3234,13 +3234,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB3",
-     "peak": 7.760493207649558e-09,
+     "peak": 1.555004896312197e-08,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.012000001,
      "t_s": 0.055,
-     "value": 4.298238637964175e-13,
+     "value": 8.631656529197941e-13,
      "violated": false
     },
     {
@@ -3254,7 +3254,7 @@
      "quantity": "p_peak",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.012000007,
-     "value": 9.106857900336991e-10,
+     "value": 9.113228241475651e-10,
      "violated": false
     },
     {
@@ -3268,7 +3268,7 @@
      "quantity": "i_peak",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.012000001,
-     "value": 9.70110850610477e-10,
+     "value": 9.71962455786462e-10,
      "violated": false
     }
    ],
@@ -3280,7 +3280,7 @@
    "findings": [
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C1",
@@ -3288,13 +3288,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.005366241865339,
+     "t_s": 0.0031581980222806613,
+     "value": 14.034902507228898,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C2",
@@ -3302,8 +3302,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.005366464287121,
+     "t_s": 0.0031581980222806613,
+     "value": 14.03490301373615,
      "violated": false
     },
     {
@@ -3316,7 +3316,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0020423145851953583,
+     "t_s": 0.002004464201216857,
      "value": 0.0,
      "violated": false
     },
@@ -3330,13 +3330,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0020423145851953583,
+     "t_s": 0.002004464201216857,
      "value": 0.0,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C4",
@@ -3344,13 +3344,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.013253745029141,
+     "t_s": 0.003156472043539498,
+     "value": 14.084708502857342,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C5",
@@ -3358,13 +3358,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0032004927513563856,
-     "value": 14.013248546901076,
+     "t_s": 0.003156472043539498,
+     "value": 14.084724591592272,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C6",
@@ -3372,13 +3372,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.035055281855819,
+     "t_s": 0.0031509908137461132,
+     "value": 14.311645152541674,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C39",
@@ -3386,13 +3386,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.035078898948779,
+     "t_s": 0.0031509908137461132,
+     "value": 14.311630002862268,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C40",
@@ -3400,13 +3400,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031979175970953786,
-     "value": 14.035092973027258,
+     "t_s": 0.0031509908137461132,
+     "value": 14.311618945650165,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C7",
@@ -3414,13 +3414,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092653754645317,
+     "t_s": 0.0031450479678159092,
+     "value": 14.391978399410325,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C8",
@@ -3428,13 +3428,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092629441499533,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392038006090715,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C9",
@@ -3442,13 +3442,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092631073783496,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392038056802333,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C41",
@@ -3456,13 +3456,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092631071787148,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392062300869355,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C10",
@@ -3470,13 +3470,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092599565856318,
+     "t_s": 0.0031450479678159092,
+     "value": 14.3920139778026,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C11",
@@ -3484,13 +3484,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092573740455318,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392072585822929,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C12",
@@ -3498,13 +3498,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092581541466105,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392017398026693,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C13",
@@ -3512,8 +3512,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031820779690590844,
-     "value": 14.092558523365687,
+     "t_s": 0.0031450479678159092,
+     "value": 14.392066563113243,
      "violated": false
     },
     {
@@ -3526,13 +3526,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0020423145851953583,
+     "t_s": 0.002004464201216857,
      "value": 0.0,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_BST",
      "part": "C15",
@@ -3541,7 +3541,7 @@
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 5.152911782602132e-05,
+     "value": 5.477946917586962e-05,
      "violated": false
     },
     {
@@ -3554,7 +3554,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0020423145851953583,
+     "t_s": 0.002004464201216857,
      "value": 0.0,
      "violated": false
     },
@@ -3568,8 +3568,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090623089181493,
+     "t_s": 0.039513551957388336,
+     "value": 12.090944207995182,
      "violated": false
     },
     {
@@ -3582,8 +3582,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090801202441758,
+     "t_s": 0.039513551957388336,
+     "value": 12.090910545695838,
      "violated": false
     },
     {
@@ -3596,8 +3596,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090709518257153,
+     "t_s": 0.039513551957388336,
+     "value": 12.090803461184512,
      "violated": false
     },
     {
@@ -3610,8 +3610,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.09070816706363,
+     "t_s": 0.039513551957388336,
+     "value": 12.090801360422958,
      "violated": false
     },
     {
@@ -3624,8 +3624,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 11.114079056425354,
+     "t_s": 0.039513551957388336,
+     "value": 11.114250753654698,
      "violated": false
     },
     {
@@ -3638,8 +3638,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090538941505859,
+     "t_s": 0.039513551957388336,
+     "value": 12.090913429117057,
      "violated": false
     },
     {
@@ -3652,8 +3652,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.04194561074202394,
-     "value": 12.036907544576446,
+     "t_s": 0.04285349460857074,
+     "value": 12.03666178785262,
      "violated": false
     },
     {
@@ -3666,8 +3666,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090710586188264,
+     "t_s": 0.039513551957388336,
+     "value": 12.090801656809768,
      "violated": false
     },
     {
@@ -3680,7 +3680,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0020423145851953583,
+     "t_s": 0.002004464201216857,
      "value": 0.0,
      "violated": false
     },
@@ -3694,7 +3694,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0020423145851953583,
+     "t_s": 0.002004464201216857,
      "value": 0.0,
      "violated": false
     },
@@ -3708,7 +3708,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0020423145851953583,
+     "t_s": 0.002004464201216857,
      "value": 0.0,
      "violated": false
     },
@@ -3722,8 +3722,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039507009151986294,
-     "value": 0.01513397255070719,
+     "t_s": 0.03950757816717907,
+     "value": 0.015048348821310653,
      "violated": false
     },
     {
@@ -3737,7 +3737,7 @@
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 0.00025556526402513435,
+     "value": 0.00024110252631887041,
      "violated": false
     },
     {
@@ -3751,7 +3751,7 @@
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 0.0002496934112086943,
+     "value": 0.00024351707378081344,
      "violated": false
     },
     {
@@ -3764,8 +3764,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.008878278129535,
+     "t_s": 0.039511531196322315,
+     "value": 12.00696152309999,
      "violated": false
     },
     {
@@ -3778,8 +3778,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.008861153160959,
+     "t_s": 0.039511531196322315,
+     "value": 12.006902661879048,
      "violated": false
     },
     {
@@ -3792,8 +3792,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.008862710285864,
+     "t_s": 0.039511531196322315,
+     "value": 12.006901533941813,
      "violated": false
     },
     {
@@ -3806,8 +3806,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.00886584406929,
+     "t_s": 0.039511531196322315,
+     "value": 12.006906827686956,
      "violated": false
     },
     {
@@ -3820,8 +3820,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.004798913297371,
+     "t_s": 0.039511531196322315,
+     "value": 12.006703485935006,
      "violated": false
     },
     {
@@ -3834,8 +3834,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039512161246856775,
-     "value": 12.00901318359773,
+     "t_s": 0.039511531196322315,
+     "value": 12.006655230871639,
      "violated": false
     }
    ],
@@ -3855,8 +3855,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951312757913672,
-     "value": 12.090707978186531,
+     "t_s": 0.039513551957388336,
+     "value": 12.090801076937197,
      "violated": false
     },
     {
@@ -3869,8 +3869,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.012010812492205012,
-     "value": 5.038789511726133,
+     "t_s": 0.012010885240482405,
+     "value": 5.042079731061034,
      "violated": false
     }
    ],
@@ -3890,9 +3890,9 @@
      "pin": "",
      "quantity": "i_rms",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.00310354649597786,
+     "t_peak_s": 0.003104545728257862,
      "t_s": 0.055,
-     "value": 1.9783387232205065,
+     "value": 1.9791851422567917,
      "violated": false
     },
     {
@@ -3969,7 +3969,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.068020538078706,
+     "value": 25.052720228680585,
      "violated": false
     },
     {
@@ -3983,7 +3983,7 @@
      "quantity": "tj",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.003619012518218,
+     "value": 25.00423713490058,
      "violated": false
     },
     {
@@ -3997,7 +3997,7 @@
      "quantity": "tj",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.11290951850058,
+     "value": 25.083782428824982,
      "violated": false
     },
     {
@@ -4011,7 +4011,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.03502494376323,
+     "value": 25.034604993513558,
      "violated": false
     },
     {
@@ -4025,7 +4025,7 @@
      "quantity": "tj",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.09538764265038,
+     "value": 25.095366829372704,
      "violated": false
     },
     {
@@ -4039,7 +4039,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.06960835978692,
+     "value": 25.06992985496463,
      "violated": false
     },
     {
@@ -4053,7 +4053,7 @@
      "quantity": "tj",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.046599268014955,
+     "value": 25.046760173391345,
      "violated": false
     },
     {
@@ -4067,7 +4067,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.025280183509203,
+     "value": 25.025516213917488,
      "violated": false
     },
     {
@@ -4081,7 +4081,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.024025101357765,
+     "value": 25.024074551135822,
      "violated": false
     },
     {
@@ -4095,21 +4095,21 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.00094658195974,
+     "value": 25.000968095036804,
      "violated": false
     },
     {
-     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.USB_VBUS.18: T 26.6623 degC, I -2.20319 A, R 0.000619248 ohm; T = cell mean 25.0172 degC + own rise 1.64507 K",
+     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.USB_VBUS.10: T 25.3316 degC, I -2.20373 A, R 0.00119698 ohm; T = cell mean 25.0151 degC + own rise 0.316443 K",
      "limit": 90.0,
      "mode": "averaged/behavioral",
      "net": "USB_VBUS",
-     "part": "cu.USB_VBUS.18",
+     "part": "cu.USB_VBUS.10",
      "peak": null,
      "pin": "",
      "quantity": "copper_t",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.054095610742024285,
-     "value": 26.662314872962046,
+     "t_s": 0.05405349460857106,
+     "value": 25.331566576537067,
      "violated": false
     }
    ],
@@ -4132,7 +4132,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.967479473272826,
+     "value": 8.969675242962504,
      "window": [
       0.025,
       0.031
@@ -4150,7 +4150,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.967483582603135,
+     "value": 8.969677763875048,
      "window": [
       0.025,
       0.031
@@ -4168,7 +4168,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.94318461683024,
+     "value": 11.946128470198637,
      "window": [
       0.042,
       0.055
@@ -4186,7 +4186,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.943205141153301,
+     "value": 11.94613673900248,
      "window": [
       0.042,
       0.055
@@ -4218,7 +4218,7 @@
    "profile": "normal",
    "seed": 2,
    "start": "uic",
-   "steps": 9596.0,
+   "steps": 9613.0,
    "tick_overruns": 0.0
   }
  ],

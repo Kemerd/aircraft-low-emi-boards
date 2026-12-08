@@ -1,0 +1,227 @@
+{
+  "checks": [
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 8.55,
+      "line": 55,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "USB_VBUS",
+      "value": 8.979167360802295,
+      "window": [
+        0.027,
+        0.033
+      ]
+    },
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 9.45,
+      "line": 56,
+      "metric": "max",
+      "op": "<=",
+      "pass": true,
+      "probe": "USB_VBUS",
+      "value": 8.979168539725318,
+      "window": [
+        0.027,
+        0.033
+      ]
+    },
+    {
+      "after_s": 0.044,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 11.4,
+      "line": 57,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "USB_VBUS",
+      "value": 11.958780249711392,
+      "window": [
+        0.044,
+        0.06
+      ]
+    },
+    {
+      "after_s": 0.044,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 12.6,
+      "line": 58,
+      "metric": "max",
+      "op": "<=",
+      "pass": true,
+      "probe": "USB_VBUS",
+      "value": 11.95878653983938,
+      "window": [
+        0.044,
+        0.06
+      ]
+    },
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 0.0,
+      "line": 59,
+      "metric": "trips",
+      "op": "==",
+      "pass": true,
+      "probe": "U1",
+      "value": 0.0,
+      "window": [
+        0.0,
+        0.06
+      ]
+    }
+  ],
+  "fidelity_notes": [
+    "no copper network in this run (copper fidelity 0 or no copper section): trace heat is not modelled, only the pours' conduction is in the grid"
+  ],
+  "heat": {
+    "bench_j": 0.8652071852461239,
+    "boards": [
+      {
+        "board": "board",
+        "coupled_j": 0.0461028028182144,
+        "deposited_j": 0.04610280281821442,
+        "in_j": 0.04610280281821442,
+        "out_j": 1.722648588250952e-05,
+        "stored_j": 0.0460855763323295,
+        "t_max_c": 25.227404024940146
+      }
+    ],
+    "by_kind": {
+      "C": {
+        "dissipated_j": 1.451964134089798e-05,
+        "n": 40,
+        "to_grid_j": 1.451964134089798e-05,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "L": {
+        "dissipated_j": 0.006637940321886316,
+        "n": 2,
+        "to_grid_j": 0.006637940321886316,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "R": {
+        "dissipated_j": 0.003043726766928277,
+        "n": 20,
+        "to_grid_j": 0.003043726766928277,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "buck": {
+        "dissipated_j": 0.010667857184081725,
+        "n": 1,
+        "to_grid_j": 0.010667857184081725,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "cm_choke": {
+        "dissipated_j": 0.005572816843989406,
+        "n": 3,
+        "to_grid_j": 0.005572816843989406,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "connector": {
+        "dissipated_j": 0.0,
+        "n": 2,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "dc_source": {
+        "dissipated_j": 0.8652071852461239,
+        "n": 9,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.8652071852461239,
+        "to_own_node_j": 0.0
+      },
+      "efuse": {
+        "dissipated_j": 0.015385246315919318,
+        "n": 1,
+        "to_grid_j": 0.015385246315919318,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "ferrite": {
+        "dissipated_j": 0.0014434726730348385,
+        "n": 4,
+        "to_grid_j": 0.0014434726730348385,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "led": {
+        "dissipated_j": 0.00029571832374677894,
+        "n": 2,
+        "to_grid_j": 0.00029571832374677894,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "mosfet": {
+        "dissipated_j": 0.003041504698092576,
+        "n": 3,
+        "to_grid_j": 0.003041504698092576,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "tvs": {
+        "dissipated_j": 4.919255274800474e-11,
+        "n": 2,
+        "to_grid_j": 4.919255274800474e-11,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "usb_source": {
+        "dissipated_j": 0.0,
+        "n": 1,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "zener": {
+        "dissipated_j": 1.6998922290443414e-15,
+        "n": 1,
+        "to_grid_j": 1.6998922290443414e-15,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      }
+    },
+    "harness_own_node_j": 0.0,
+    "notes": [
+      "no copper network in this run (copper fidelity 0 or no copper section): trace heat is not modelled, only the pours' conduction is in the grid"
+    ],
+    "schema": "hil-heat/1",
+    "unlocated": [],
+    "unlocated_j": 0.0
+  },
+  "metrics": {
+    "duration_s": 0.06,
+    "steps": 8643,
+    "tick_overruns": 0
+  },
+  "name": "aircraft_28v_direct",
+  "pass": true,
+  "schema": "hil-circuit-result/1",
+  "seed": 2,
+  "solver": {
+    "ringing_rate_abstol": true,
+    "vetted_growth": true
+  },
+  "trace_fnv1a64": "86b4b818bf71d0e4"
+}

@@ -1,0 +1,59 @@
+# aircraft_28v_direct.cscn: Direct 28.0 V aircraft bus operation (14 V & 28 V universal 6-33 V input per #150!).
+# Verifies 28 V -> 9 V / 2.8 A iPad (~25 W) -> 12 V / 2.2 A Fast-QC (26.4 W) -> 32.2 V DO-160G abnormal ride-through!
+name = aircraft_28v_direct
+duration_s = 0.060
+start = uic
+
+at 0.000 set AIRCRAFT_14V.v 28.0
+at 0.001 set AIRCRAFT_14V.plugged 1
+at 0.001 set BGATE_PUMP.plugged 1
+at 0.012 set PD_VBUS_EN.plugged 1
+at 0.014 set USB_LOAD_QC.plugged 1
+
+# Step 5 V -> 9 V in 20 x 200 mV QC 3.0 increments on 28 V bus
+at 0.0160 set PD_FB_IDAC.v 0.770
+at 0.0165 set PD_FB_IDAC.v 0.570
+at 0.0170 set PD_FB_IDAC.v 0.370
+at 0.0175 set PD_FB_IDAC.v 0.170
+at 0.0180 set PD_FB_IDAC.v -0.030
+at 0.0185 set PD_FB_IDAC.v -0.230
+at 0.0190 set PD_FB_IDAC.v -0.430
+at 0.0195 set PD_FB_IDAC.v -0.630
+at 0.0200 set PD_FB_IDAC.v -0.830
+at 0.0205 set PD_FB_IDAC.v -1.030
+at 0.0210 set PD_FB_IDAC.v -1.230
+at 0.0215 set PD_FB_IDAC.v -1.430
+at 0.0220 set PD_FB_IDAC.v -1.630
+at 0.0225 set PD_FB_IDAC.v -1.830
+at 0.0230 set PD_FB_IDAC.v -2.030
+at 0.0235 set PD_FB_IDAC.v -2.230
+at 0.0240 set PD_FB_IDAC.v -2.430
+at 0.0245 set PD_FB_IDAC.v -2.630
+at 0.0250 set PD_FB_IDAC.v -2.830
+at 0.0255 set PD_FB_IDAC.v -3.030
+
+# Step 9 V -> 12 V in 15 x 200 mV QC 3.0 increments on 28 V bus
+at 0.0340 set PD_FB_IDAC.v -3.230
+at 0.0345 set PD_FB_IDAC.v -3.430
+at 0.0350 set PD_FB_IDAC.v -3.630
+at 0.0355 set PD_FB_IDAC.v -3.830
+at 0.0360 set PD_FB_IDAC.v -4.030
+at 0.0365 set PD_FB_IDAC.v -4.230
+at 0.0370 set PD_FB_IDAC.v -4.430
+at 0.0375 set PD_FB_IDAC.v -4.630
+at 0.0380 set PD_FB_IDAC.v -4.830
+at 0.0385 set PD_FB_IDAC.v -5.030
+at 0.0390 set PD_FB_IDAC.v -5.230
+at 0.0395 set PD_FB_IDAC.v -5.430
+at 0.0400 set PD_FB_IDAC.v -5.630
+at 0.0405 set PD_FB_IDAC.v -5.830
+at 0.0410 set PD_FB_IDAC.v -6.030
+
+# Ride through DO-160G Sec 16 abnormal high-voltage 32.2 V aircraft bus with zero U1 trips and rock-solid 12 V output!
+at 0.0480 set AIRCRAFT_14V.v 32.2
+
+accept min(USB_VBUS) >= 8.55 in 0.027 0.033
+accept max(USB_VBUS) <= 9.45 in 0.027 0.033
+accept min(USB_VBUS) >= 11.40 after 0.044
+accept max(USB_VBUS) <= 12.60 after 0.044
+accept trips(U1) == 0

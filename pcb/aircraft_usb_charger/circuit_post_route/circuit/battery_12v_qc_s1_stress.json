@@ -7,8 +7,8 @@
    "evaluated": true,
    "findings": [
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C1",
@@ -16,13 +16,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.91993917865432,
+     "t_s": 0.001000039296880926,
+     "value": 12.921170781020304,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": -50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "GND_IN",
      "part": "C1",
@@ -30,13 +30,13 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027622541859823654,
-     "value": -1.6342531289607076,
+     "t_s": 0.0027630757846790793,
+     "value": -1.630899482832326,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C1589 / CL10B103KB8NNNC: 1e-08 F, 50 V, X7R, +/-10%, ESR 20 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C84709 / CL10B103KC8NNNC: 1e-08 F, 100 V, X7R, +/-10%, ESR 20 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C2",
@@ -44,13 +44,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.920792801990666,
+     "t_s": 0.001000039296880926,
+     "value": 12.922027255013242,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C1589 / CL10B103KB8NNNC: 1e-08 F, 50 V, X7R, +/-10%, ESR 20 mOhm)",
-     "limit": -50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C84709 / CL10B103KC8NNNC: 1e-08 F, 100 V, X7R, +/-10%, ESR 20 mOhm)",
+     "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "GND_IN",
      "part": "C2",
@@ -58,8 +58,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027622541859823654,
-     "value": -1.6342535307443076,
+     "t_s": 0.0027630757846790793,
+     "value": -1.6308998439729354,
      "violated": false
     },
     {
@@ -72,8 +72,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.919915046556696,
+     "t_s": 0.001000039296880926,
+     "value": 12.921170781020304,
      "violated": false
     },
     {
@@ -86,8 +86,8 @@
      "pin": "IN-",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027622541859823654,
-     "value": -1.6341340722010638,
+     "t_s": 0.0027630757846790793,
+     "value": -1.630814778998977,
      "violated": false
     },
     {
@@ -100,68 +100,68 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.919850128219483,
+     "t_s": 0.001000039296880926,
+     "value": 12.921344439659652,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 60.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "Q1",
      "peak": null,
      "pin": "S1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.9198485971859,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 60.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "Q1",
      "peak": null,
      "pin": "S2",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.919849370958506,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 60.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "Q1",
      "peak": null,
      "pin": "S3",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.91984956316774,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 81.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_BGATE",
      "part": "Q1",
      "peak": null,
      "pin": "G",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 22.919849992859362,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -198,8 +198,8 @@
      "pin": "S",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.919850128207097,
+     "t_s": 0.001000039296880926,
+     "value": 12.921344261814388,
      "violated": false
     },
     {
@@ -212,8 +212,8 @@
      "pin": "D",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 22.91984999283503,
+     "t_s": 0.001000039296880926,
+     "value": 22.92134419281392,
      "violated": false
     },
     {
@@ -268,8 +268,8 @@
      "pin": "IN_SYS",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.919850128209116,
+     "t_s": 0.001000039296880926,
+     "value": 12.921344394085024,
      "violated": false
     },
     {
@@ -483,7 +483,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C22783 / UNI-ROYAL 0603WAF1153T5E: 115k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C22961 / UNI-ROYAL 0603WAF2203T5E: 220k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -492,12 +492,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 12.919844508968389,
+     "t_s": 0.001000039296880926,
+     "value": 12.921337183135332,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C22783 / UNI-ROYAL 0603WAF1153T5E: 115k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C22961 / UNI-ROYAL 0603WAF2203T5E: 220k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -506,12 +506,12 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 3.008014725550557,
+     "t_s": 0.001000039296880926,
+     "value": 2.981809099071282,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C23206 / UNI-ROYAL 0603WAF5602T5E: 56k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -520,12 +520,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 3.0080145117029256,
+     "t_s": 0.001000039296880926,
+     "value": 2.9818088636659015,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C23206 / UNI-ROYAL 0603WAF5602T5E: 56k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_OVP",
@@ -534,8 +534,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 0.8618946887269785,
+     "t_s": 0.001000039296880926,
+     "value": 0.4517885316203231,
      "violated": false
     },
     {
@@ -548,8 +548,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000393357885162,
-     "value": 0.8618943565956608,
+     "t_s": 0.001000039296880926,
+     "value": 0.4517883534946326,
      "violated": false
     },
     {
@@ -562,8 +562,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.75953545223085,
+     "t_s": 0.0027830425607016647,
+     "value": 11.839080583869642,
      "violated": false
     },
     {
@@ -576,8 +576,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 2.8450489136658255,
+     "t_s": 0.0027830425607016647,
+     "value": 2.864293261916744,
      "violated": false
     },
     {
@@ -590,26 +590,26 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 2.8450482127878622,
+     "t_s": 0.0027830425607016647,
+     "value": 2.8642927000107763,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23162 / UNI-ROYAL 0603WAF4701T5E: 4.7k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
-     "net": "VIN_EFUSE",
+     "net": "VIN_IN",
      "part": "R7",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.759535452230145,
+     "t_s": 0.001000039296880926,
+     "value": 12.921337248825365,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23162 / UNI-ROYAL 0603WAF4701T5E: 4.7k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "LED_FLT_A",
@@ -618,13 +618,13 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.759534024242228,
+     "t_s": 0.001000039296880926,
+     "value": 12.921188550465908,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C4",
@@ -632,13 +632,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.759616100426621,
+     "t_s": 0.0027830425607016647,
+     "value": 11.838364532593362,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C5",
@@ -646,8 +646,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.759616197709063,
+     "t_s": 0.0027830425607016647,
+     "value": 11.838363755971704,
      "violated": false
     },
     {
@@ -660,8 +660,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.759627261526665,
+     "t_s": 0.0027830425607016647,
+     "value": 11.83844332930716,
      "violated": false
     },
     {
@@ -674,8 +674,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.896972691721624,
+     "t_s": 0.00280157864360241,
+     "value": 12.02034284346381,
      "violated": false
     },
     {
@@ -688,8 +688,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.894341880254885,
+     "t_s": 0.00280157864360241,
+     "value": 12.018589219579532,
      "violated": false
     },
     {
@@ -702,13 +702,13 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.80034380516915,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960135887292314,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C6",
@@ -716,13 +716,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.800362307393982,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960128064382648,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C39",
@@ -730,13 +730,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.800374461453798,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960118900602906,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C40",
@@ -744,13 +744,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.800380864259354,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960111984017502,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C7",
@@ -758,13 +758,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897022367551882,
+     "t_s": 0.00280157864360241,
+     "value": 12.020393284699928,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C163508 / CL10C102JB8NNNC: 1e-09 F, 50 V, C0G, +/-5%, ESR 25 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113793 / CC0603JRNPO0BN102: 1e-09 F, 100 V, C0G, +/-5%, ESR 25 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C8",
@@ -772,13 +772,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897019530729914,
+     "t_s": 0.00280157864360241,
+     "value": 12.020393285205246,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C14858 / CL10C101JB8NNNC: 1e-10 F, 50 V, C0G, +/-5%, ESR 40 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C126576 / GCM1885C2A101JA16D: 1e-10 F, 100 V, C0G, +/-5%, ESR 40 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C9",
@@ -786,13 +786,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.89702236769256,
+     "t_s": 0.00280157864360241,
+     "value": 12.020393284718773,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C318677 / CL10C100CB8NNNC: 1e-11 F, 50 V, C0G, +/-2.5%, ESR 80 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C126575 / GCM1885C2A100JA16D: 1e-11 F, 100 V, C0G, +/-5%, ESR 70 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C41",
@@ -800,8 +800,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897022367568598,
+     "t_s": 0.00280157864360241,
+     "value": 12.020381605860674,
      "violated": false
     },
     {
@@ -959,8 +959,8 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C10",
@@ -968,13 +968,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.896937753900373,
+     "t_s": 0.00280157864360241,
+     "value": 12.020306818301416,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C11",
@@ -982,13 +982,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.896926384101972,
+     "t_s": 0.00280157864360241,
+     "value": 12.020303265945785,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C12",
@@ -996,13 +996,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.896931416935152,
+     "t_s": 0.00280157864360241,
+     "value": 12.020303427362856,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C13",
@@ -1010,8 +1010,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.89693209710338,
+     "t_s": 0.00280157864360241,
+     "value": 12.020304405345486,
      "violated": false
     },
     {
@@ -1029,8 +1029,8 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_BST",
      "part": "C15",
@@ -1038,13 +1038,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03850051633967917,
-     "value": 11.825403387665965,
+     "t_s": 0.0385004606244542,
+     "value": 11.822906310591629,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_SW",
      "part": "C15",
@@ -1052,8 +1052,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03850051633967917,
-     "value": 11.825433103810834,
+     "t_s": 0.0385004606244542,
+     "value": 11.822938420458561,
      "violated": false
     },
     {
@@ -1094,8 +1094,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.896931898860283,
+     "t_s": 0.00280157864360241,
+     "value": 12.020303922375245,
      "violated": false
     },
     {
@@ -1108,8 +1108,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 3.803778311837848,
+     "t_s": 0.00280157864360241,
+     "value": 3.843223401602074,
      "violated": false
     },
     {
@@ -1122,8 +1122,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 3.803777364500846,
+     "t_s": 0.00280157864360241,
+     "value": 3.8432225846452415,
      "violated": false
     },
     {
@@ -1164,8 +1164,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03850051633967917,
-     "value": 11.825433103814415,
+     "t_s": 0.0385004606244542,
+     "value": 11.822938420459808,
      "violated": false
     },
     {
@@ -1178,8 +1178,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737940950683864,
+     "t_s": 0.0390709041852744,
+     "value": 11.738162058342601,
      "violated": false
     },
     {
@@ -1192,8 +1192,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737503142073702,
+     "t_s": 0.0390709041852744,
+     "value": 11.73772373401515,
      "violated": false
     },
     {
@@ -1206,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737640304894633,
+     "t_s": 0.0390709041852744,
+     "value": 11.737658486827682,
      "violated": false
     },
     {
@@ -1220,8 +1220,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737641495299824,
+     "t_s": 0.0390709041852744,
+     "value": 11.737655509698834,
      "violated": false
     },
     {
@@ -1234,8 +1234,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.73764149569173,
+     "t_s": 0.0390709041852744,
+     "value": 11.737655511178572,
      "violated": false
     },
     {
@@ -1248,8 +1248,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.73738690840931,
+     "t_s": 0.0390709041852744,
+     "value": 11.737636983561433,
      "violated": false
     },
     {
@@ -1262,8 +1262,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03854262476894094,
-     "value": 3.649073624890963,
+     "t_s": 0.03854404514222233,
+     "value": 3.652419830150104,
      "violated": false
     },
     {
@@ -1276,8 +1276,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03854262476894094,
-     "value": 3.649073140297517,
+     "t_s": 0.03854404514222233,
+     "value": 3.652419426087995,
      "violated": false
     },
     {
@@ -1290,8 +1290,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010094779594862118,
-     "value": 0.9925017761843973,
+     "t_s": 0.010087758984086414,
+     "value": 0.9922140184708658,
      "violated": false
     },
     {
@@ -1304,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737641497940116,
+     "t_s": 0.0390709041852744,
+     "value": 11.737655518358725,
      "violated": false
     },
     {
@@ -1318,8 +1318,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010094779594862118,
-     "value": 0.9925015972409078,
+     "t_s": 0.010087758984086414,
+     "value": 0.9922138931279058,
      "violated": false
     },
     {
@@ -1332,8 +1332,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010094779594862118,
-     "value": 0.9925015876325957,
+     "t_s": 0.010087758984086414,
+     "value": 0.9922138823913046,
      "violated": false
     },
     {
@@ -1346,8 +1346,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.73738726433585,
+     "t_s": 0.0390709041852744,
+     "value": 11.7376371947959,
      "violated": false
     },
     {
@@ -1360,8 +1360,8 @@
      "pin": "S1",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 5.3998491642159195e-08,
-     "value": -2.6221181090983702e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -2.650156340779623e-08,
      "violated": false
     },
     {
@@ -1374,8 +1374,8 @@
      "pin": "S2",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 5.3998491642159195e-08,
-     "value": -2.6256087296320496e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -2.658560032354101e-08,
      "violated": false
     },
     {
@@ -1388,8 +1388,8 @@
      "pin": "S3",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 5.3998491642159195e-08,
-     "value": -2.6424530733144734e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -2.679315622616634e-08,
      "violated": false
     },
     {
@@ -1402,8 +1402,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.012010805993487663,
-     "value": -0.10394435734813803,
+     "t_s": 0.012010999186327786,
+     "value": -0.0888477991404114,
      "violated": false
     },
     {
@@ -1416,8 +1416,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010050377211115577,
-     "value": -5.228563376411087e-283,
+     "t_s": 0.01004953910203567,
+     "value": -5.22812781363546e-283,
      "violated": false
     },
     {
@@ -1430,8 +1430,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737649836623252,
+     "t_s": 0.0390709041852744,
+     "value": 11.737616000494027,
      "violated": false
     },
     {
@@ -1444,8 +1444,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0037546794941830967,
-     "value": 5.055351820767277,
+     "t_s": 0.0037409707757825425,
+     "value": 5.055087709678095,
      "violated": false
     },
     {
@@ -1458,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0037546794941830967,
-     "value": 5.055351820776149,
+     "t_s": 0.0037409707757825425,
+     "value": 5.055087709684704,
      "violated": false
     },
     {
@@ -1472,8 +1472,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0037546794941830967,
-     "value": 5.055365192874593,
+     "t_s": 0.0037409707757825425,
+     "value": 5.055098957618272,
      "violated": false
     },
     {
@@ -1486,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737641037990185,
+     "t_s": 0.0390709041852744,
+     "value": 11.737655283521521,
      "violated": false
     },
     {
@@ -1500,8 +1500,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0037546794941830967,
-     "value": 5.055365192877908,
+     "t_s": 0.0037409707757825425,
+     "value": 5.055098957620472,
      "violated": false
     },
     {
@@ -1514,8 +1514,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737640065723195,
+     "t_s": 0.0390709041852744,
+     "value": 11.737654756370354,
      "violated": false
     },
     {
@@ -1570,8 +1570,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.020061646015039354,
+     "t_s": 0.010075921748768889,
+     "value": 0.021734690818298805,
      "violated": false
     },
     {
@@ -1584,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.0224632930009983,
+     "t_s": 0.010075921748768889,
+     "value": 0.02433662368217887,
      "violated": false
     },
     {
@@ -1598,8 +1598,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.022447477114366572,
+     "t_s": 0.010075921748768889,
+     "value": 0.02432123541104115,
      "violated": false
     },
     {
@@ -1612,8 +1612,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.022447471737713158,
+     "t_s": 0.010075921748768889,
+     "value": 0.02432123105760721,
      "violated": false
     },
     {
@@ -1626,8 +1626,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737634556190518,
+     "t_s": 0.0390709041852744,
+     "value": 11.737648816683869,
      "violated": false
     },
     {
@@ -1640,8 +1640,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 2.7536898564720027,
+     "t_s": 0.0390709041852744,
+     "value": 2.753692966408331,
      "violated": false
     },
     {
@@ -1654,8 +1654,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.69910596928846,
+     "t_s": 0.0390709041852744,
+     "value": 11.698831724675522,
      "violated": false
     },
     {
@@ -1668,8 +1668,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.679828124936884,
+     "t_s": 0.039076949526154106,
+     "value": 11.679533892777526,
      "violated": false
     },
     {
@@ -1682,8 +1682,8 @@
      "pin": "IN-",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.022463293453651462,
+     "t_s": 0.010075921748768889,
+     "value": 0.02433662410401766,
      "violated": false
     },
     {
@@ -1696,8 +1696,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.678595438190872,
+     "t_s": 0.039076949526154106,
+     "value": 11.678142681515121,
      "violated": false
     },
     {
@@ -1710,8 +1710,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.64642283984199,
+     "t_s": 0.039076949526154106,
+     "value": 11.645960543770139,
      "violated": false
     },
     {
@@ -1724,8 +1724,8 @@
      "pin": "OUT-",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.1144333550287963,
+     "t_s": 0.010075921748768889,
+     "value": 0.12046130912522224,
      "violated": false
     },
     {
@@ -1794,8 +1794,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.1153823834997496,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148527493153888,
      "violated": false
     },
     {
@@ -1808,8 +1808,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.1153823835010748,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148527493255265,
      "violated": false
     },
     {
@@ -1822,8 +1822,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11539378090344321,
+     "t_s": 0.010075921748768889,
+     "value": 0.1214849408473653,
      "violated": false
     },
     {
@@ -1836,8 +1836,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11539378090522474,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148494085059931,
      "violated": false
     },
     {
@@ -1850,8 +1850,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11538238350115593,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148527493257563,
      "violated": false
     },
     {
@@ -1864,8 +1864,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11538281236357761,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148571589124504,
      "violated": false
     },
     {
@@ -1878,8 +1878,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11539378090526282,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148494085063352,
      "violated": false
     },
     {
@@ -1892,8 +1892,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11539416287629288,
+     "t_s": 0.010075921748768889,
+     "value": 0.1214853896581272,
      "violated": false
     },
     {
@@ -1906,8 +1906,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.646305848123095,
+     "t_s": 0.039076949526154106,
+     "value": 11.645756484000204,
      "violated": false
     },
     {
@@ -1920,8 +1920,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11538130444681101,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148444524616181,
      "violated": false
     },
     {
@@ -1934,8 +1934,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.646286424967638,
+     "t_s": 0.039076949526154106,
+     "value": 11.645698406817415,
      "violated": false
     },
     {
@@ -1948,8 +1948,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11538330971906702,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148613007461034,
      "violated": false
     },
     {
@@ -1962,8 +1962,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.646286424952368,
+     "t_s": 0.039076949526154106,
+     "value": 11.645698406861182,
      "violated": false
     },
     {
@@ -1976,8 +1976,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11538438861465505,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148540027833418,
      "violated": false
     },
     {
@@ -1990,8 +1990,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.646286424938507,
+     "t_s": 0.039076949526154106,
+     "value": 11.645698406886778,
      "violated": false
     },
     {
@@ -2004,8 +2004,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11538666919501805,
+     "t_s": 0.010075921748768889,
+     "value": 0.1214891823321609,
      "violated": false
     },
     {
@@ -2018,8 +2018,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.642363132393667,
+     "t_s": 0.039076949526154106,
+     "value": 11.6455128655225,
      "violated": false
     },
     {
@@ -2032,8 +2032,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11538252704842678,
+     "t_s": 0.010075921748768889,
+     "value": 0.12148565828865251,
      "violated": false
     },
     {
@@ -2046,8 +2046,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.646254767779434,
+     "t_s": 0.039076949526154106,
+     "value": 11.645634065209688,
      "violated": false
     },
     {
@@ -2060,8 +2060,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.11823615058699424,
+     "t_s": 0.010075921748768889,
+     "value": 0.12458318124084178,
      "violated": false
     },
     {
@@ -2074,8 +2074,8 @@
      "pin": "VBUS_P_CTRL",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 5.3998491642159195e-08,
-     "value": -1.7745475565760973e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -1.5160418009443655e-08,
      "violated": false
     },
     {
@@ -2088,8 +2088,8 @@
      "pin": "VBUS_C_MON_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010050377211115577,
-     "value": -5.228563376411101e-283,
+     "t_s": 0.01004953910203567,
+     "value": -5.2281278136352865e-283,
      "violated": false
     },
     {
@@ -2102,8 +2102,8 @@
      "pin": "CC2",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010087505788258299,
-     "value": -0.059267556745088934,
+     "t_s": 0.010080533628844316,
+     "value": -0.09925439883335108,
      "violated": false
     },
     {
@@ -2116,8 +2116,8 @@
      "pin": "CC1",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010087505788258299,
-     "value": -0.05926562634053769,
+     "t_s": 0.010080533628844316,
+     "value": -0.09925432540087828,
      "violated": false
     },
     {
@@ -2158,8 +2158,8 @@
      "pin": "VBUS_IN_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 5.3998491642159195e-08,
-     "value": -1.750845815903079e-08,
+     "t_s": 5.409601787763015e-08,
+     "value": -1.504036261441242e-08,
      "violated": false
     },
     {
@@ -2172,8 +2172,8 @@
      "pin": "CSP",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010087505788258299,
-     "value": -0.003814412061306672,
+     "t_s": 0.010085350532339048,
+     "value": -0.0067146327254589706,
      "violated": false
     },
     {
@@ -2220,7 +2220,7 @@
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C1",
@@ -2228,13 +2228,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000304992259974,
-     "value": 14.496372949958802,
+     "t_s": 0.0010000304992414555,
+     "value": 14.497087153428353,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C2",
@@ -2242,8 +2242,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0010000344265871169,
-     "value": 13.684075667057778,
+     "t_s": 0.0010000344093034424,
+     "value": 13.682672183849702,
      "violated": false
     },
     {
@@ -2276,7 +2276,7 @@
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C4",
@@ -2284,13 +2284,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.759627833836054,
+     "t_s": 0.0027830425607016647,
+     "value": 11.838592827401238,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C5",
@@ -2298,13 +2298,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.759616584114367,
+     "t_s": 0.0027830425607016647,
+     "value": 11.83830859268161,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C6",
@@ -2312,13 +2312,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.800371489218012,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960127776555346,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C39",
@@ -2326,13 +2326,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.800380904170828,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960114832803002,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C40",
@@ -2340,13 +2340,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.800385597374689,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960105580381276,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C7",
@@ -2354,13 +2354,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897061487842286,
+     "t_s": 0.00280157864360241,
+     "value": 12.020422035725746,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C8",
@@ -2368,13 +2368,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897019556827093,
+     "t_s": 0.00280157864360241,
+     "value": 12.020393318707951,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C9",
@@ -2382,13 +2382,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897022371849978,
+     "t_s": 0.00280157864360241,
+     "value": 12.020393290079197,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C41",
@@ -2396,13 +2396,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897022368399227,
+     "t_s": 0.00280157864360241,
+     "value": 12.020381606831211,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C10",
@@ -2410,13 +2410,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.89697981446003,
+     "t_s": 0.00280157864360241,
+     "value": 12.020339635737129,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C11",
@@ -2424,13 +2424,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.896928067361559,
+     "t_s": 0.00280157864360241,
+     "value": 12.020305547729283,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C12",
@@ -2438,13 +2438,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.896973571403402,
+     "t_s": 0.00280157864360241,
+     "value": 12.020336350906492,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C13",
@@ -2452,8 +2452,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.89693376479177,
+     "t_s": 0.00280157864360241,
+     "value": 12.020306665245743,
      "violated": false
     },
     {
@@ -2472,7 +2472,7 @@
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_BST",
      "part": "C15",
@@ -2481,7 +2481,7 @@
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 5.035785275175897e-05,
+     "value": 5.433744528637874e-05,
      "violated": false
     },
     {
@@ -2508,8 +2508,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737502739117371,
+     "t_s": 0.0390709041852744,
+     "value": 11.737721453657908,
      "violated": false
     },
     {
@@ -2522,8 +2522,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737639808756871,
+     "t_s": 0.0390709041852744,
+     "value": 11.737656180109687,
      "violated": false
     },
     {
@@ -2536,8 +2536,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737641479515428,
+     "t_s": 0.0390709041852744,
+     "value": 11.737655452941505,
      "violated": false
     },
     {
@@ -2550,8 +2550,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737641495419096,
+     "t_s": 0.0390709041852744,
+     "value": 11.737655510224721,
      "violated": false
     },
     {
@@ -2564,8 +2564,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03950183099999999,
-     "value": 10.814214346574555,
+     "t_s": 0.039504791000000004,
+     "value": 10.812002958530531,
      "violated": false
     },
     {
@@ -2578,8 +2578,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737386800980895,
+     "t_s": 0.0390709041852744,
+     "value": 11.737634866731389,
      "violated": false
     },
     {
@@ -2592,8 +2592,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.041145879000000024,
-     "value": 11.721636172846113,
+     "t_s": 0.041082119000000056,
+     "value": 11.719052239793877,
      "violated": false
     },
     {
@@ -2606,8 +2606,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737640049829114,
+     "t_s": 0.0390709041852744,
+     "value": 11.737654699630607,
      "violated": false
     },
     {
@@ -2662,8 +2662,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010074509375931379,
-     "value": 0.0224474654104488,
+     "t_s": 0.010075921748768889,
+     "value": 0.024321224902571936,
      "violated": false
     },
     {
@@ -2677,7 +2677,7 @@
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 0.0002546682075283066,
+     "value": 0.00023250815314846546,
      "violated": false
     },
     {
@@ -2691,7 +2691,7 @@
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 0.00024787706468764464,
+     "value": 0.00023937479427605518,
      "violated": false
     },
     {
@@ -2704,8 +2704,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.601591964729211,
+     "t_s": 0.039076949526154106,
+     "value": 11.601033764885342,
      "violated": false
     },
     {
@@ -2718,8 +2718,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.601575345968383,
+     "t_s": 0.039076949526154106,
+     "value": 11.600978154858016,
      "violated": false
     },
     {
@@ -2732,8 +2732,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.601576841365464,
+     "t_s": 0.039076949526154106,
+     "value": 11.600977074702108,
      "violated": false
     },
     {
@@ -2746,8 +2746,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.601579818650409,
+     "t_s": 0.039076949526154106,
+     "value": 11.600982361629773,
      "violated": false
     },
     {
@@ -2760,8 +2760,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.597650042906114,
+     "t_s": 0.039076949526154106,
+     "value": 11.600791029013859,
      "violated": false
     },
     {
@@ -2774,8 +2774,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.60155454404341,
+     "t_s": 0.039076949526154106,
+     "value": 11.600928609024612,
      "violated": false
     }
    ],
@@ -2796,12 +2796,12 @@
      "quantity": "p_peak",
      "scenario": "battery_12v_qc",
      "t_s": 0.0010000019999999998,
-     "value": 4.825942850374195e-07,
+     "value": 4.826885625032624e-07,
      "violated": false
     },
     {
      "basis": "model.ipp against the instantaneous current",
-     "limit": 20.6,
+     "limit": 11.3,
      "mode": "averaged/behavioral",
      "net": "",
      "part": "D1",
@@ -2810,7 +2810,7 @@
      "quantity": "i_peak",
      "scenario": "battery_12v_qc",
      "t_s": 0.001000001,
-     "value": 9.311569574375846e-08,
+     "value": 9.313679240720703e-08,
      "violated": false
     },
     {
@@ -2849,13 +2849,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R2",
-     "peak": 0.0008532127519895261,
+     "peak": 0.00044841917079535093,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0010000393357885162,
+     "t_peak_s": 0.001000039296880926,
      "t_s": 0.055,
-     "value": 0.0006819804759320853,
+     "value": 0.0003582496519907898,
      "violated": false
     },
     {
@@ -2864,13 +2864,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R3",
-     "peak": 0.00018473376873619243,
+     "peak": 0.00011412790718305887,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0010000393357885162,
+     "t_peak_s": 0.001000039296880926,
      "t_s": 0.055,
-     "value": 0.00014766345147914465,
+     "value": 9.119047012383076e-05,
      "violated": false
     },
     {
@@ -2879,13 +2879,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R4",
-     "peak": 7.418934861138966e-05,
+     "peak": 2.03796178647212e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0010000393357885162,
+     "t_peak_s": 0.001000039296880926,
      "t_s": 0.055,
-     "value": 5.930256344511651e-05,
+     "value": 1.6284003137270763e-05,
      "violated": false
     },
     {
@@ -2894,13 +2894,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.0016905100208507412,
+     "peak": 0.0017112935397161765,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0028441384354812175,
+     "t_peak_s": 0.0027835545607016645,
      "t_s": 0.055,
-     "value": 0.001609607229668823,
+     "value": 0.0016088766216278219,
      "violated": false
     },
     {
@@ -2909,13 +2909,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.0005395242158890942,
+     "peak": 0.0005461571141953656,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0028441384354812175,
+     "t_peak_s": 0.0027835545607016645,
      "t_s": 0.055,
-     "value": 0.0005137041260410279,
+     "value": 0.0005134708859284661,
      "violated": false
     },
     {
@@ -2924,13 +2924,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R7",
-     "peak": 1.5402761598250235e-15,
+     "peak": 4.897871535488657e-08,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0027622521859823656,
+     "t_peak_s": 0.0010000019999999998,
      "t_s": 0.055,
-     "value": 2.2417823670299963e-16,
+     "value": 8.38634944038121e-16,
      "violated": false
     },
     {
@@ -2943,8 +2943,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002792903036563865,
-     "value": 2.4261581446753195e-10,
+     "t_s": 0.0010000019999999998,
+     "value": 8.257734635608601e-07,
      "violated": false
     },
     {
@@ -2957,8 +2957,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002792902036563865,
-     "value": 2.393167886083347e-10,
+     "t_s": 0.001000001,
+     "value": 9.21488262806136e-07,
      "violated": false
     },
     {
@@ -2967,13 +2967,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 2.191068449716566,
+     "peak": 2.7751812933197955,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0027808467869629215,
+     "t_peak_s": 0.002774765662428227,
      "t_s": 0.055,
-     "value": 0.00011692927790375115,
+     "value": 0.00011004113053353115,
      "violated": false
     },
     {
@@ -2997,13 +2997,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.00065489940554793,
+     "peak": 0.0006686001657527892,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0028256159842008637,
+     "t_peak_s": 0.00280157864360241,
      "t_s": 0.055,
-     "value": 0.0006008386103613972,
+     "value": 0.000600588557136732,
      "violated": false
     },
     {
@@ -3012,13 +3012,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 0.00030780192251240123,
+     "peak": 0.0003142412153140505,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0028256159842008637,
+     "t_peak_s": 0.00280157864360241,
      "t_s": 0.055,
-     "value": 0.00028239447099188747,
+     "value": 0.00028227689526989346,
      "violated": false
     },
     {
@@ -3042,13 +3042,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 0.0004389694976449489,
+     "peak": 0.00043880992795206346,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.03950234299999999,
+     "t_peak_s": 0.039504791000000004,
      "t_s": 0.055,
-     "value": 0.0004389702583696464,
+     "value": 0.000438816272753909,
      "violated": false
     },
     {
@@ -3057,13 +3057,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 0.00014603041494889603,
+     "peak": 0.00014597732857078705,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.03950234299999999,
+     "t_peak_s": 0.039504791000000004,
      "t_s": 0.055,
-     "value": 0.00014603069202468727,
+     "value": 0.00014597942913137287,
      "violated": false
     },
     {
@@ -3076,8 +3076,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03854262476894094,
-     "value": 3.648887021837728e-14,
+     "t_s": 0.0385482995933271,
+     "value": 3.6518822557724366e-14,
      "violated": false
     },
     {
@@ -3086,13 +3086,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 2.0737722955556214e-05,
+     "peak": 2.0725982262258685e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.010095100031651101,
+     "t_peak_s": 0.010087799085488259,
      "t_s": 0.055,
-     "value": 1.7858173428199113e-05,
+     "value": 1.784374149620243e-05,
      "violated": false
     },
     {
@@ -3101,13 +3101,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 0.0013748134761605042,
+     "peak": 0.0013748275476982634,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.03908452437235498,
+     "t_peak_s": 0.039076949526154106,
      "t_s": 0.055,
-     "value": 0.0013739692661881655,
+     "value": 0.0013733706789160645,
      "violated": false
     },
     {
@@ -3116,13 +3116,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.002497118878268612,
+     "peak": 0.0024969327187929448,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.01000000175,
+     "t_peak_s": 0.010000007,
      "t_s": 0.055,
-     "value": 1.3534937142417946e-07,
+     "value": 1.3515505049379802e-07,
      "violated": false
     },
     {
@@ -3131,13 +3131,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.0626374172452943,
+     "peak": 0.0883596911054311,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.010074509375931379,
+     "t_peak_s": 0.010077012259385362,
      "t_s": 0.055,
-     "value": 0.023014361898537575,
+     "value": 0.0230168084458058,
      "violated": false
     },
     {
@@ -3146,13 +3146,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 1.0890215097332327e-11,
+     "peak": 3.57366417907674e-11,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.010087505788258299,
+     "t_peak_s": 0.010080533628844316,
      "t_s": 0.055,
-     "value": 3.6080000923411695e-16,
+     "value": 3.75324349833243e-16,
      "violated": false
     },
     {
@@ -3161,13 +3161,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 0.02445715253441813,
+     "peak": 0.024457941915206477,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.03908452437235498,
+     "t_peak_s": 0.039076949526154106,
      "t_s": 0.055,
-     "value": 0.02443489827440424,
+     "value": 0.024421269362334283,
      "violated": false
     },
     {
@@ -3180,8 +3180,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03908452437235498,
-     "value": 0.007496515082149241,
+     "t_s": 0.039076949526154106,
+     "value": 0.007496639749441008,
      "violated": false
     },
     {
@@ -3194,8 +3194,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 0.0027224042613710696,
+     "t_s": 0.0390709041852744,
+     "value": 0.0027224076412162733,
      "violated": false
     },
     {
@@ -3204,13 +3204,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB1",
-     "peak": 4.012329361380197,
+     "peak": 4.346938317892778,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.010074509375931379,
+     "t_peak_s": 0.010075921748768889,
      "t_s": 0.055,
-     "value": 2.145426923420758,
+     "value": 2.1455409469285165,
      "violated": false
     },
     {
@@ -3219,13 +3219,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB2",
-     "peak": 5.833380369655507e-09,
+     "peak": 4.863086057586714e-09,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.012000001,
      "t_s": 0.055,
-     "value": 3.3516207979974357e-13,
+     "value": 2.6611589367748193e-13,
      "violated": false
     },
     {
@@ -3234,13 +3234,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB3",
-     "peak": 7.777657760257092e-09,
+     "peak": 1.556079207406827e-08,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.012000001,
      "t_s": 0.055,
-     "value": 4.522828832205399e-13,
+     "value": 8.560957019762797e-13,
      "violated": false
     },
     {
@@ -3254,7 +3254,7 @@
      "quantity": "p_peak",
      "scenario": "battery_12v_qc",
      "t_s": 0.012000007,
-     "value": 9.147407269272719e-10,
+     "value": 9.126186734255023e-10,
      "violated": false
     },
     {
@@ -3268,7 +3268,7 @@
      "quantity": "i_peak",
      "scenario": "battery_12v_qc",
      "t_s": 0.012000001,
-     "value": 9.72266246589837e-10,
+     "value": 9.726533607732042e-10,
      "violated": false
     }
    ],
@@ -3280,7 +3280,7 @@
    "findings": [
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C1",
@@ -3288,13 +3288,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.742312980478829,
+     "t_s": 0.002814607918431319,
+     "value": 11.755618767918147,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C2",
@@ -3302,8 +3302,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.742313270163267,
+     "t_s": 0.002814607918431319,
+     "value": 11.755618666777112,
      "violated": false
     },
     {
@@ -3316,7 +3316,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002032405299265848,
+     "t_s": 0.0020341568837929547,
      "value": 0.0,
      "violated": false
     },
@@ -3330,13 +3330,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002032405299265848,
+     "t_s": 0.0020341568837929547,
      "value": 0.0,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C4",
@@ -3344,13 +3344,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.759627833836054,
+     "t_s": 0.0027830425607016647,
+     "value": 11.838592827401238,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C5",
@@ -3358,13 +3358,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028441384354812175,
-     "value": 11.759616584114367,
+     "t_s": 0.0027830425607016647,
+     "value": 11.83830859268161,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C6",
@@ -3372,13 +3372,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.800371489218012,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960127776555346,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C39",
@@ -3386,13 +3386,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.800380904170828,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960114832803002,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C40",
@@ -3400,13 +3400,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028406001639273135,
-     "value": 11.800385597374689,
+     "t_s": 0.0028068619479360794,
+     "value": 11.960105580381276,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C7",
@@ -3414,13 +3414,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897061487842286,
+     "t_s": 0.00280157864360241,
+     "value": 12.020422035725746,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C8",
@@ -3428,13 +3428,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897019556827093,
+     "t_s": 0.00280157864360241,
+     "value": 12.020393318707951,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C9",
@@ -3442,13 +3442,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897022371849978,
+     "t_s": 0.00280157864360241,
+     "value": 12.020393290079197,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C41",
@@ -3456,13 +3456,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.897022368399227,
+     "t_s": 0.00280157864360241,
+     "value": 12.020381606831211,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C10",
@@ -3470,13 +3470,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.89697981446003,
+     "t_s": 0.00280157864360241,
+     "value": 12.020339635737129,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C11",
@@ -3484,13 +3484,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.896928067361559,
+     "t_s": 0.00280157864360241,
+     "value": 12.020305547729283,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C12",
@@ -3498,13 +3498,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.896973571403402,
+     "t_s": 0.00280157864360241,
+     "value": 12.020336350906492,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C13",
@@ -3512,8 +3512,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028256159842008637,
-     "value": 11.89693376479177,
+     "t_s": 0.00280157864360241,
+     "value": 12.020306665245743,
      "violated": false
     },
     {
@@ -3526,13 +3526,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002032405299265848,
+     "t_s": 0.0020341568837929547,
      "value": 0.0,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_QC.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_BST",
      "part": "C15",
@@ -3541,7 +3541,7 @@
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 5.035785275175897e-05,
+     "value": 5.433744528637874e-05,
      "violated": false
     },
     {
@@ -3554,7 +3554,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002032405299265848,
+     "t_s": 0.0020341568837929547,
      "value": 0.0,
      "violated": false
     },
@@ -3568,8 +3568,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737502739117371,
+     "t_s": 0.0390709041852744,
+     "value": 11.737721453657908,
      "violated": false
     },
     {
@@ -3582,8 +3582,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737639808756871,
+     "t_s": 0.0390709041852744,
+     "value": 11.737656180109687,
      "violated": false
     },
     {
@@ -3596,8 +3596,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737641479515428,
+     "t_s": 0.0390709041852744,
+     "value": 11.737655452941505,
      "violated": false
     },
     {
@@ -3610,8 +3610,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737641495419096,
+     "t_s": 0.0390709041852744,
+     "value": 11.737655510224721,
      "violated": false
     },
     {
@@ -3624,8 +3624,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03950183099999999,
-     "value": 10.814214346574555,
+     "t_s": 0.039504791000000004,
+     "value": 10.812002958530531,
      "violated": false
     },
     {
@@ -3638,8 +3638,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737386800980895,
+     "t_s": 0.0390709041852744,
+     "value": 11.737634866731389,
      "violated": false
     },
     {
@@ -3652,8 +3652,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.041145879000000024,
-     "value": 11.721636172846113,
+     "t_s": 0.041082119000000056,
+     "value": 11.719052239793877,
      "violated": false
     },
     {
@@ -3666,8 +3666,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.737640049829114,
+     "t_s": 0.0390709041852744,
+     "value": 11.737654699630607,
      "violated": false
     },
     {
@@ -3680,7 +3680,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002032405299265848,
+     "t_s": 0.0020341568837929547,
      "value": 0.0,
      "violated": false
     },
@@ -3694,7 +3694,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002032405299265848,
+     "t_s": 0.0020341568837929547,
      "value": 0.0,
      "violated": false
     },
@@ -3708,7 +3708,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002032405299265848,
+     "t_s": 0.0020341568837929547,
      "value": 0.0,
      "violated": false
     },
@@ -3722,8 +3722,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03650890763609913,
-     "value": 0.013572755464775993,
+     "t_s": 0.03550838552219197,
+     "value": 0.013473432290532748,
      "violated": false
     },
     {
@@ -3737,7 +3737,7 @@
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 0.0002546682075283066,
+     "value": 0.00023250815314846546,
      "violated": false
     },
     {
@@ -3751,7 +3751,7 @@
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 0.00024787706468764464,
+     "value": 0.00023937479427605518,
      "violated": false
     },
     {
@@ -3764,8 +3764,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.601591964729211,
+     "t_s": 0.039076949526154106,
+     "value": 11.601033764885342,
      "violated": false
     },
     {
@@ -3778,8 +3778,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.601575345968383,
+     "t_s": 0.039076949526154106,
+     "value": 11.600978154858016,
      "violated": false
     },
     {
@@ -3792,8 +3792,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.601576841365464,
+     "t_s": 0.039076949526154106,
+     "value": 11.600977074702108,
      "violated": false
     },
     {
@@ -3806,8 +3806,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.601579818650409,
+     "t_s": 0.039076949526154106,
+     "value": 11.600982361629773,
      "violated": false
     },
     {
@@ -3820,8 +3820,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.597650042906114,
+     "t_s": 0.039076949526154106,
+     "value": 11.600791029013859,
      "violated": false
     },
     {
@@ -3834,8 +3834,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.60155454404341,
+     "t_s": 0.039076949526154106,
+     "value": 11.600928609024612,
      "violated": false
     }
    ],
@@ -3855,8 +3855,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.039074097769954706,
-     "value": 11.7376414979401,
+     "t_s": 0.0390709041852744,
+     "value": 11.737655518358707,
      "violated": false
     },
     {
@@ -3869,8 +3869,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.012011681588319837,
-     "value": 5.034912506290062,
+     "t_s": 0.012010999186327786,
+     "value": 5.039089106780649,
      "violated": false
     }
    ],
@@ -3890,9 +3890,9 @@
      "pin": "",
      "quantity": "i_rms",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.002762560594037739,
+     "t_peak_s": 0.0027634009408538337,
      "t_s": 0.055,
-     "value": 2.258536563647042,
+     "value": 2.258677800578088,
      "violated": false
     },
     {
@@ -3969,7 +3969,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.067807865275658,
+     "value": 25.05843124113534,
      "violated": false
     },
     {
@@ -3983,7 +3983,7 @@
      "quantity": "tj",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.00468421131963,
+     "value": 25.00562582182152,
      "violated": false
     },
     {
@@ -3997,7 +3997,7 @@
      "quantity": "tj",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.110190394510308,
+     "value": 25.090685528813093,
      "violated": false
     },
     {
@@ -4011,7 +4011,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.046268939383573,
+     "value": 25.04599901490299,
      "violated": false
     },
     {
@@ -4025,7 +4025,7 @@
      "quantity": "tj",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.096931143230243,
+     "value": 25.096895569492013,
      "violated": false
     },
     {
@@ -4039,7 +4039,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.06805829677364,
+     "value": 25.068335086772645,
      "violated": false
     },
     {
@@ -4053,7 +4053,7 @@
      "quantity": "tj",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.04549758825744,
+     "value": 25.045620481085326,
      "violated": false
     },
     {
@@ -4067,7 +4067,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.024540452702343,
+     "value": 25.02476226030375,
      "violated": false
     },
     {
@@ -4081,7 +4081,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.0233515816281,
+     "value": 25.023393952722806,
      "violated": false
     },
     {
@@ -4095,21 +4095,21 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.000932229998067,
+     "value": 25.000953266218914,
      "violated": false
     },
     {
-     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.USB_VBUS.18: T 26.6164 degC, I -2.14542 A, R 0.00061914 ohm; T = cell mean 25.0168 degC + own rise 1.59969 K",
+     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.USB_VBUS.10: T 25.3222 degC, I -2.14552 A, R 0.00119694 ohm; T = cell mean 25.0147 degC + own rise 0.307518 K",
      "limit": 90.0,
      "mode": "averaged/behavioral",
      "net": "USB_VBUS",
-     "part": "cu.USB_VBUS.18",
+     "part": "cu.USB_VBUS.10",
      "peak": null,
      "pin": "",
      "quantity": "copper_t",
      "scenario": "battery_12v_qc",
-     "t_s": 0.054095879000000395,
-     "value": 26.61644206031147,
+     "t_s": 0.05408211900000043,
+     "value": 25.322197164693616,
      "violated": false
     }
    ],
@@ -4132,7 +4132,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.967479976856369,
+     "value": 8.969676041665913,
      "window": [
       0.025,
       0.031
@@ -4150,7 +4150,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.967485891623914,
+     "value": 8.969677076430784,
      "window": [
       0.025,
       0.031
@@ -4168,7 +4168,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.630027948561104,
+     "value": 11.63056315737018,
      "window": [
       0.042,
       0.055
@@ -4186,7 +4186,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.630044100971986,
+     "value": 11.630569411444998,
      "window": [
       0.042,
       0.055
@@ -4218,7 +4218,7 @@
    "profile": "normal",
    "seed": 1,
    "start": "uic",
-   "steps": 9452.0,
+   "steps": 8953.0,
    "tick_overruns": 0.0
   }
  ],

@@ -7,8 +7,8 @@
    "evaluated": true,
    "findings": [
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C1",
@@ -16,13 +16,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.684832578833924,
+     "t_s": 0.0010000406902139667,
+     "value": 6.684722714473901,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": -50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "GND_IN",
      "part": "C1",
@@ -31,12 +31,12 @@
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
      "t_s": 0.001000001,
-     "value": -0.4373813155108424,
+     "value": -0.4362439747956792,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C1589 / CL10B103KB8NNNC: 1e-08 F, 50 V, X7R, +/-10%, ESR 20 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C84709 / CL10B103KC8NNNC: 1e-08 F, 100 V, X7R, +/-10%, ESR 20 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C2",
@@ -44,13 +44,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.684832578833924,
+     "t_s": 0.0010000406902139667,
+     "value": 6.684722714473901,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C1589 / CL10B103KB8NNNC: 1e-08 F, 50 V, X7R, +/-10%, ESR 20 mOhm)",
-     "limit": -50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C84709 / CL10B103KC8NNNC: 1e-08 F, 100 V, X7R, +/-10%, ESR 20 mOhm)",
+     "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "GND_IN",
      "part": "C2",
@@ -59,7 +59,7 @@
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
      "t_s": 0.001000001,
-     "value": -0.4373813155108424,
+     "value": -0.4362439747956792,
      "violated": false
     },
     {
@@ -72,8 +72,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.684832578833924,
+     "t_s": 0.0010000406902139667,
+     "value": 6.684722714473901,
      "violated": false
     },
     {
@@ -87,7 +87,7 @@
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
      "t_s": 0.001000001,
-     "value": -0.4373813155108424,
+     "value": -0.4362439747956792,
      "violated": false
     },
     {
@@ -100,54 +100,54 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.6828520420136535,
+     "t_s": 0.0010000406902139667,
+     "value": 6.682650490301978,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 60.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "Q1",
      "peak": null,
      "pin": "S1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.6828520420136535,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 60.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "Q1",
      "peak": null,
      "pin": "S2",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.6828520420136535,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
-     "limit": 60.0,
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
+     "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "Q1",
      "peak": null,
      "pin": "S3",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.6828520420136535,
+     "t_s": 0.0,
+     "value": 0.0,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
      "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_BGATE",
@@ -161,7 +161,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC028N06LS3 G datasheet (LCSC C534316): VDS 60 V, VGS +/-20 V, Vth 1.6 V, RDS(on) 2.8 mOhm max @ 10 V)",
+     "basis": "pin rating as the model holds it after build (model.src: Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -198,8 +198,8 @@
      "pin": "S",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.6828520420136535,
+     "t_s": 0.0010000406902139667,
+     "value": 6.682650490301978,
      "violated": false
     },
     {
@@ -483,7 +483,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C22783 / UNI-ROYAL 0603WAF1153T5E: 115k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C22961 / UNI-ROYAL 0603WAF2203T5E: 220k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -492,12 +492,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.682850739969103,
+     "t_s": 0.0010000406902139667,
+     "value": 6.682648792653969,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C22783 / UNI-ROYAL 0603WAF1153T5E: 115k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C22961 / UNI-ROYAL 0603WAF2203T5E: 220k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -506,12 +506,12 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 1.5559098166773326,
+     "t_s": 0.0010000406902139667,
+     "value": 1.5421425453472308,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C23206 / UNI-ROYAL 0603WAF5602T5E: 56k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -520,12 +520,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 1.5559098166773326,
+     "t_s": 0.0010000406902139667,
+     "value": 1.5421425453472308,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C23206 / UNI-ROYAL 0603WAF5602T5E: 56k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_OVP",
@@ -534,8 +534,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 0.44581914490094743,
+     "t_s": 0.0010000406902139667,
+     "value": 0.23365778377945873,
      "violated": false
     },
     {
@@ -548,8 +548,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 0.44581914490094743,
+     "t_s": 0.0010000406902139667,
+     "value": 0.23365778377945873,
      "violated": false
     },
     {
@@ -562,8 +562,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.067829553697242,
+     "t_s": 0.0020885136458575087,
+     "value": 6.190290585765682,
      "violated": false
     },
     {
@@ -576,8 +576,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 1.468023260039524,
+     "t_s": 0.0020885136458575087,
+     "value": 1.4976509287312945,
      "violated": false
     },
     {
@@ -590,26 +590,26 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 1.468023260039524,
+     "t_s": 0.0020885136458575087,
+     "value": 1.4976509287312945,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23162 / UNI-ROYAL 0603WAF4701T5E: 4.7k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
-     "net": "VIN_EFUSE",
+     "net": "VIN_IN",
      "part": "R7",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.067829553697242,
+     "t_s": 0.0010000406902139667,
+     "value": 6.682648792653969,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23162 / UNI-ROYAL 0603WAF4701T5E: 4.7k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25962 / UNI-ROYAL 0603WAF2492T5E: 24.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "LED_FLT_A",
@@ -618,13 +618,13 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.067829461909957,
+     "t_s": 0.0010000406902139667,
+     "value": 6.682602837420521,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C4",
@@ -632,13 +632,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.067829553697242,
+     "t_s": 0.0020885136458575087,
+     "value": 6.190290585765682,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C5",
@@ -646,8 +646,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.067829553697242,
+     "t_s": 0.0020885136458575087,
+     "value": 6.190290585765682,
      "violated": false
     },
     {
@@ -660,8 +660,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.067829553697242,
+     "t_s": 0.0020885136458575087,
+     "value": 6.190290585765682,
      "violated": false
     },
     {
@@ -674,8 +674,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
@@ -688,8 +688,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
@@ -702,13 +702,13 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012115971784596167,
-     "value": 6.091501210177093,
+     "t_s": 0.01210305263109929,
+     "value": 6.411066992200697,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C6",
@@ -716,13 +716,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012115971784596167,
-     "value": 6.091501210177093,
+     "t_s": 0.01210305263109929,
+     "value": 6.411066992200697,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C39",
@@ -730,13 +730,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012115971784596167,
-     "value": 6.091501210177093,
+     "t_s": 0.01210305263109929,
+     "value": 6.411066992200697,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C40",
@@ -744,13 +744,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012115971784596167,
-     "value": 6.091501210177093,
+     "t_s": 0.01210305263109929,
+     "value": 6.411066992200697,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C7",
@@ -758,13 +758,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C163508 / CL10C102JB8NNNC: 1e-09 F, 50 V, C0G, +/-5%, ESR 25 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113793 / CC0603JRNPO0BN102: 1e-09 F, 100 V, C0G, +/-5%, ESR 25 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C8",
@@ -772,13 +772,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C14858 / CL10C101JB8NNNC: 1e-10 F, 50 V, C0G, +/-5%, ESR 40 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C126576 / GCM1885C2A101JA16D: 1e-10 F, 100 V, C0G, +/-5%, ESR 40 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C9",
@@ -786,13 +786,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C318677 / CL10C100CB8NNNC: 1e-11 F, 50 V, C0G, +/-2.5%, ESR 80 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C126575 / GCM1885C2A100JA16D: 1e-11 F, 100 V, C0G, +/-5%, ESR 70 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C41",
@@ -800,8 +800,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
@@ -814,8 +814,8 @@
      "pin": "BIAS",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 5.34901996264263e-08,
-     "value": -3.291051554364904e-08,
+     "t_s": 5.349019962800975e-08,
+     "value": -3.2910515309838945e-08,
      "violated": false
     },
     {
@@ -959,8 +959,8 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C10",
@@ -968,13 +968,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C11",
@@ -982,13 +982,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C12",
@@ -996,13 +996,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C13",
@@ -1010,8 +1010,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
@@ -1029,8 +1029,8 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_BST",
      "part": "C15",
@@ -1038,13 +1038,13 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015006417007997135,
-     "value": 6.185362954960565,
+     "t_s": 0.01500562053694653,
+     "value": 6.112896028367826,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C129621 / C0603C104K5RACAUTO: 1e-07 F, 50 V, X7R, +/-10%, ESR 15 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C113803 / CC0603KRX7R0BB104: 1e-07 F, 100 V, X7R, +/-10%, ESR 15 mOhm)",
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_SW",
      "part": "C15",
@@ -1052,8 +1052,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015006417007997135,
-     "value": 6.185364793755694,
+     "t_s": 0.01500562053694653,
+     "value": 6.112897862903543,
      "violated": false
     },
     {
@@ -1094,8 +1094,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971625807,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783959687089,
      "violated": false
     },
     {
@@ -1108,8 +1108,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 1.9731779810893928,
+     "t_s": 0.01209640769435632,
+     "value": 2.080400324026228,
      "violated": false
     },
     {
@@ -1122,8 +1122,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 1.9731779810893928,
+     "t_s": 0.01209640769435632,
+     "value": 2.080400324026228,
      "violated": false
     },
     {
@@ -1164,8 +1164,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015006417007997135,
-     "value": 6.185364793755694,
+     "t_s": 0.01500562053694653,
+     "value": 6.112897862903543,
      "violated": false
     },
     {
@@ -1178,8 +1178,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1192,8 +1192,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1206,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1220,8 +1220,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1234,8 +1234,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1248,8 +1248,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1262,8 +1262,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012086971640453604,
-     "value": 2.033856482754712,
+     "t_s": 0.012087695312856568,
+     "value": 2.0338866091276664,
      "violated": false
     },
     {
@@ -1276,8 +1276,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012086971640453604,
-     "value": 2.033856482754712,
+     "t_s": 0.012087695312856568,
+     "value": 2.0338866091276664,
      "violated": false
     },
     {
@@ -1290,8 +1290,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012086187336074796,
-     "value": 0.9909840047612701,
+     "t_s": 0.012087047612847578,
+     "value": 0.9906626940721502,
      "violated": false
     },
     {
@@ -1304,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1318,8 +1318,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012086187336074796,
-     "value": 0.9909840047612701,
+     "t_s": 0.012087047612847578,
+     "value": 0.9906626940721502,
      "violated": false
     },
     {
@@ -1332,8 +1332,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012086187336074796,
-     "value": 0.9909840047612701,
+     "t_s": 0.012087047612847578,
+     "value": 0.9906626940721502,
      "violated": false
     },
     {
@@ -1346,8 +1346,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1360,8 +1360,8 @@
      "pin": "S1",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 5.34901996264263e-08,
-     "value": -3.291051554364904e-08,
+     "t_s": 5.349019962800975e-08,
+     "value": -3.2910515309838945e-08,
      "violated": false
     },
     {
@@ -1374,8 +1374,8 @@
      "pin": "S2",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 5.34901996264263e-08,
-     "value": -3.291051554364904e-08,
+     "t_s": 5.349019962800975e-08,
+     "value": -3.2910515309838945e-08,
      "violated": false
     },
     {
@@ -1388,8 +1388,8 @@
      "pin": "S3",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 5.34901996264263e-08,
-     "value": -3.291051554364904e-08,
+     "t_s": 5.349019962800975e-08,
+     "value": -3.2910515309838945e-08,
      "violated": false
     },
     {
@@ -1402,8 +1402,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015009356628317646,
-     "value": -0.18155564558786733,
+     "t_s": 0.015009559570383756,
+     "value": -0.18920652865301368,
      "violated": false
     },
     {
@@ -1416,8 +1416,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012049827862957036,
-     "value": -6.268739153963815e-283,
+     "t_s": 0.012050899606946807,
+     "value": -6.269296710599078e-283,
      "violated": false
     },
     {
@@ -1430,8 +1430,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1444,8 +1444,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.003736811613227498,
-     "value": 5.0555827641906514,
+     "t_s": 0.0037623338678080967,
+     "value": 5.054913188749937,
      "violated": false
     },
     {
@@ -1458,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.003736811613227498,
-     "value": 5.0555827641906514,
+     "t_s": 0.0037623338678080967,
+     "value": 5.054913188749937,
      "violated": false
     },
     {
@@ -1472,8 +1472,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.003736811613227498,
-     "value": 5.055582762108819,
+     "t_s": 0.0037623338678080967,
+     "value": 5.054913186816234,
      "violated": false
     },
     {
@@ -1486,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1500,8 +1500,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.003736811613227498,
-     "value": 5.055582762108819,
+     "t_s": 0.0037623338678080967,
+     "value": 5.054913186816234,
      "violated": false
     },
     {
@@ -1514,8 +1514,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1570,8 +1570,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01207580525656253,
-     "value": 0.021794887627433857,
+     "t_s": 0.012076521415330648,
+     "value": 0.020703651703539036,
      "violated": false
     },
     {
@@ -1584,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01207580525656253,
-     "value": 0.021794887627433857,
+     "t_s": 0.012076521415330648,
+     "value": 0.020703651703539036,
      "violated": false
     },
     {
@@ -1598,8 +1598,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01207580525656253,
-     "value": 0.021781846604302952,
+     "t_s": 0.012076521415330648,
+     "value": 0.020699334409075502,
      "violated": false
     },
     {
@@ -1612,8 +1612,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01207580525656253,
-     "value": 0.021781846604302952,
+     "t_s": 0.012076521415330648,
+     "value": 0.020699334409075502,
      "violated": false
     },
     {
@@ -1626,8 +1626,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -1640,8 +1640,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 2.6619713540449563,
+     "t_s": 0.012088990712874547,
+     "value": 2.661988384003521,
      "violated": false
     },
     {
@@ -1654,8 +1654,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012084618727317182,
-     "value": 5.21755773120558,
+     "t_s": 0.012085752212829603,
+     "value": 5.206165012981199,
      "violated": false
     },
     {
@@ -1668,8 +1668,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082800991851418,
-     "value": 5.260373577988293,
+     "t_s": 0.012083138518652281,
+     "value": 5.239265172957673,
      "violated": false
     },
     {
@@ -1682,8 +1682,8 @@
      "pin": "IN-",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01207580525656253,
-     "value": 0.021794887627433857,
+     "t_s": 0.012076521415330648,
+     "value": 0.020703651703539036,
      "violated": false
     },
     {
@@ -1696,8 +1696,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082800991851418,
-     "value": 5.260373577988293,
+     "t_s": 0.012083138518652281,
+     "value": 5.239265172957673,
      "violated": false
     },
     {
@@ -1710,8 +1710,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.345611459041753,
+     "t_s": 0.0120825888424884,
+     "value": 5.301809997130897,
      "violated": false
     },
     {
@@ -1725,7 +1725,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705878835415876,
+     "value": 0.2773611553547008,
      "violated": false
     },
     {
@@ -1795,7 +1795,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705530495164316,
+     "value": 0.2773576521465134,
      "violated": false
     },
     {
@@ -1809,7 +1809,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705871004915456,
+     "value": 0.27736106096019336,
      "violated": false
     },
     {
@@ -1823,7 +1823,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2770553049593806,
+     "value": 0.2773576429731122,
      "violated": false
     },
     {
@@ -1837,7 +1837,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2770587100568937,
+     "value": 0.27736105178679066,
      "violated": false
     },
     {
@@ -1851,7 +1851,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705871004915456,
+     "value": 0.27736106096019336,
      "violated": false
     },
     {
@@ -1865,7 +1865,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705878835415876,
+     "value": 0.2773611553547008,
      "violated": false
     },
     {
@@ -1879,7 +1879,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2770587100568937,
+     "value": 0.27736105178679066,
      "violated": false
     },
     {
@@ -1893,7 +1893,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705878835415876,
+     "value": 0.2773611553547008,
      "violated": false
     },
     {
@@ -1906,8 +1906,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.345611459041753,
+     "t_s": 0.0120825888424884,
+     "value": 5.301809997130897,
      "violated": false
     },
     {
@@ -1921,7 +1921,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705878835415876,
+     "value": 0.2773611553547008,
      "violated": false
     },
     {
@@ -1934,8 +1934,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.345611459041753,
+     "t_s": 0.0120825888424884,
+     "value": 5.301809997130897,
      "violated": false
     },
     {
@@ -1949,7 +1949,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705878835415876,
+     "value": 0.2773611553547008,
      "violated": false
     },
     {
@@ -1962,8 +1962,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.345611459041753,
+     "t_s": 0.0120825888424884,
+     "value": 5.301809997130897,
      "violated": false
     },
     {
@@ -1977,7 +1977,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705878835415876,
+     "value": 0.2773611553547008,
      "violated": false
     },
     {
@@ -1990,8 +1990,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.345611459041753,
+     "t_s": 0.0120825888424884,
+     "value": 5.301809997130897,
      "violated": false
     },
     {
@@ -2005,7 +2005,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705878835415876,
+     "value": 0.2773611553547008,
      "violated": false
     },
     {
@@ -2018,8 +2018,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.345611459041753,
+     "t_s": 0.0120825888424884,
+     "value": 5.301809997130897,
      "violated": false
     },
     {
@@ -2033,7 +2033,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705878835415876,
+     "value": 0.2773611553547008,
      "violated": false
     },
     {
@@ -2046,8 +2046,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.345611459041753,
+     "t_s": 0.0120825888424884,
+     "value": 5.301809997130897,
      "violated": false
     },
     {
@@ -2061,7 +2061,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27705878835415876,
+     "value": 0.2773611553547008,
      "violated": false
     },
     {
@@ -2074,8 +2074,8 @@
      "pin": "VBUS_P_CTRL",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 5.34901996264263e-08,
-     "value": -3.2910418878985276e-08,
+     "t_s": 5.349019962800975e-08,
+     "value": -3.2910418645175655e-08,
      "violated": false
     },
     {
@@ -2088,8 +2088,8 @@
      "pin": "VBUS_C_MON_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012049827862957036,
-     "value": -6.268739153963815e-283,
+     "t_s": 0.012050899606946807,
+     "value": -6.269296710599078e-283,
      "violated": false
     },
     {
@@ -2102,8 +2102,8 @@
      "pin": "CC2",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012080257088110006,
-     "value": -0.10259080930167754,
+     "t_s": 0.012081489490160639,
+     "value": -0.0835914688761942,
      "violated": false
     },
     {
@@ -2116,8 +2116,8 @@
      "pin": "CC1",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012080257088110006,
-     "value": -0.10259080744187477,
+     "t_s": 0.012081489490160639,
+     "value": -0.08359146918665539,
      "violated": false
     },
     {
@@ -2158,8 +2158,8 @@
      "pin": "VBUS_IN_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 5.34901996264263e-08,
-     "value": -3.291051554364904e-08,
+     "t_s": 5.349019962800975e-08,
+     "value": -3.2910515309838945e-08,
      "violated": false
     },
     {
@@ -2172,8 +2172,8 @@
      "pin": "CSP",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012083998736444923,
-     "value": -0.005521896239158137,
+     "t_s": 0.012085017263963218,
+     "value": -0.004112935328841369,
      "violated": false
     },
     {
@@ -2220,7 +2220,7 @@
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C1",
@@ -2228,13 +2228,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000286700168858,
-     "value": 7.482036693516596,
+     "t_s": 0.0010000286902139667,
+     "value": 7.4825856037747345,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C2",
@@ -2242,8 +2242,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406700168857,
-     "value": 6.9277711180813135,
+     "t_s": 0.0010000406902139667,
+     "value": 6.925365811219972,
      "violated": false
     },
     {
@@ -2276,7 +2276,7 @@
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C4",
@@ -2284,13 +2284,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.069586431218186,
+     "t_s": 0.0020885136458575087,
+     "value": 6.193220746075862,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C5",
@@ -2298,13 +2298,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.067869620166972,
+     "t_s": 0.0020885136458575087,
+     "value": 6.190422747027571,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C6",
@@ -2312,13 +2312,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012115971784596167,
-     "value": 6.091510772250905,
+     "t_s": 0.01210305263109929,
+     "value": 6.411194847693794,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C39",
@@ -2326,13 +2326,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012115971784596167,
-     "value": 6.091510772250905,
+     "t_s": 0.01210305263109929,
+     "value": 6.411194847693794,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C40",
@@ -2340,13 +2340,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012115971784596167,
-     "value": 6.091510772250905,
+     "t_s": 0.01210305263109929,
+     "value": 6.411194847693794,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C7",
@@ -2354,13 +2354,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.1714324624345895,
+     "t_s": 0.01209640769435632,
+     "value": 6.506703441637943,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C8",
@@ -2368,13 +2368,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428975570059,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783879082975,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C9",
@@ -2382,13 +2382,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428972256812,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783946790915,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C41",
@@ -2396,13 +2396,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171428971751568,
+     "t_s": 0.01209640769435632,
+     "value": 6.506783957429864,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C10",
@@ -2410,13 +2410,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.1714324624345895,
+     "t_s": 0.01209640769435632,
+     "value": 6.506703441637943,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C11",
@@ -2424,13 +2424,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171429204407537,
+     "t_s": 0.01209640769435632,
+     "value": 6.506779104439874,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C12",
@@ -2438,13 +2438,13 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.1714324624345895,
+     "t_s": 0.01209640769435632,
+     "value": 6.506703441637943,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C13",
@@ -2452,8 +2452,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102859766774944,
-     "value": 6.171429204407537,
+     "t_s": 0.01209640769435632,
+     "value": 6.506779104439874,
      "violated": false
     },
     {
@@ -2472,7 +2472,7 @@
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
+     "limit": 100.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_BST",
      "part": "C15",
@@ -2481,7 +2481,7 @@
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 4.146628485912629e-06,
+     "value": 4.142500576342911e-06,
      "violated": false
     },
     {
@@ -2508,8 +2508,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.171430494738288,
+     "t_s": 0.012088990712874547,
+     "value": 5.172135066098937,
      "violated": false
     },
     {
@@ -2522,8 +2522,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.171430494738288,
+     "t_s": 0.012088990712874547,
+     "value": 5.172135066098937,
      "violated": false
     },
     {
@@ -2536,8 +2536,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.171307043785427,
+     "t_s": 0.012088990712874547,
+     "value": 5.171991444433937,
      "violated": false
     },
     {
@@ -2550,8 +2550,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.171305674614361,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989184556463,
      "violated": false
     },
     {
@@ -2564,8 +2564,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 4.181835051240795,
+     "t_s": 0.012088990712874547,
+     "value": 4.182725591524689,
      "violated": false
     },
     {
@@ -2578,8 +2578,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.171430494738288,
+     "t_s": 0.012088990712874547,
+     "value": 5.172135066098937,
      "violated": false
     },
     {
@@ -2592,8 +2592,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012831865360020029,
-     "value": 5.139023897788568,
+     "t_s": 0.012820097247571029,
+     "value": 5.1445494849909235,
      "violated": false
     },
     {
@@ -2606,8 +2606,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.171307043785427,
+     "t_s": 0.012088990712874547,
+     "value": 5.171991444433937,
      "violated": false
     },
     {
@@ -2662,8 +2662,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01207580525656253,
-     "value": 0.02178184139225452,
+     "t_s": 0.012076521415330648,
+     "value": 0.02069933270236953,
      "violated": false
     },
     {
@@ -2677,7 +2677,7 @@
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 1.9384526127326496e-05,
+     "value": 1.9395538981545335e-05,
      "violated": false
     },
     {
@@ -2691,7 +2691,7 @@
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 1.9400781588491123e-05,
+     "value": 1.9413592537632918e-05,
      "violated": false
     },
     {
@@ -2704,8 +2704,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.437584329019511,
+     "t_s": 0.0120825888424884,
+     "value": 5.374068853365441,
      "violated": false
     },
     {
@@ -2718,8 +2718,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.437584347516337,
+     "t_s": 0.0120825888424884,
+     "value": 5.374068863912381,
      "violated": false
     },
     {
@@ -2732,8 +2732,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.4375843987715715,
+     "t_s": 0.0120825888424884,
+     "value": 5.374068893164537,
      "violated": false
     },
     {
@@ -2746,8 +2746,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.437584871067411,
+     "t_s": 0.0120825888424884,
+     "value": 5.3740691659263895,
      "violated": false
     },
     {
@@ -2760,8 +2760,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.43758889745024,
+     "t_s": 0.015000025038729046,
+     "value": 5.40322423478678,
      "violated": false
     },
     {
@@ -2774,8 +2774,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081529039980712,
-     "value": 5.4389696213454855,
+     "t_s": 0.0120825888424884,
+     "value": 5.374975530550196,
      "violated": false
     }
    ],
@@ -2796,12 +2796,12 @@
      "quantity": "p_peak",
      "scenario": "low_voltage_6v",
      "t_s": 0.001000001,
-     "value": 1.2364478837166807e-07,
+     "value": 1.236743622268605e-07,
      "violated": false
     },
     {
      "basis": "model.ipp against the instantaneous current",
-     "limit": 20.6,
+     "limit": 11.3,
      "mode": "averaged/behavioral",
      "net": "",
      "part": "D1",
@@ -2810,7 +2810,7 @@
      "quantity": "i_peak",
      "scenario": "low_voltage_6v",
      "t_s": 0.001000001,
-     "value": 4.75916510576559e-08,
+     "value": 4.7603029729025725e-08,
      "violated": false
     },
     {
@@ -2849,13 +2849,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R2",
-     "peak": 0.00022217614012619419,
+     "peak": 0.00011673426166936213,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.0010000486700168856,
+     "t_peak_s": 0.0010000486902139666,
      "t_s": 0.03,
-     "value": 0.0001708023329812857,
+     "value": 8.96577614123432e-05,
      "violated": false
     },
     {
@@ -2864,13 +2864,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R3",
-     "peak": 4.8105866395725035e-05,
+     "peak": 2.9714062894932278e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.0010000486700168856,
+     "t_peak_s": 0.0010000486902139666,
      "t_s": 0.03,
-     "value": 3.698241497320341e-05,
+     "value": 2.2821972537348025e-05,
      "violated": false
     },
     {
@@ -2879,13 +2879,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R4",
-     "peak": 1.9319613797310995e-05,
+     "peak": 5.306079607666116e-06,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.0010000486700168856,
+     "t_peak_s": 0.0010000486902139666,
      "t_s": 0.03,
-     "value": 1.4852374918121611e-05,
+     "value": 4.075352089117671e-06,
      "violated": false
     },
     {
@@ -2894,13 +2894,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.00044561416153181125,
+     "peak": 0.00046354309585331396,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012121143748565336,
+     "t_peak_s": 0.0020885136458575087,
      "t_s": 0.03,
-     "value": 0.00039634237754516407,
+     "value": 0.000395870270313369,
      "violated": false
     },
     {
@@ -2909,13 +2909,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.0001422172786729572,
+     "peak": 0.0001479392800826356,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012121143748565336,
+     "t_peak_s": 0.0020885136458575087,
      "t_s": 0.03,
-     "value": 0.00012649223932892232,
+     "value": 0.00012634156803809175,
      "violated": false
     },
     {
@@ -2924,13 +2924,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R7",
-     "peak": 6.158264440497704e-18,
+     "peak": 1.710278724817129e-10,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.002084551483492261,
+     "t_peak_s": 0.001000003,
      "t_s": 0.03,
-     "value": 1.2429907977264252e-18,
+     "value": 7.311150024565501e-18,
      "violated": false
     },
     {
@@ -2943,8 +2943,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002084551483492261,
-     "value": 1.48180961086818e-11,
+     "t_s": 0.001000003,
+     "value": 4.973262348531352e-08,
      "violated": false
     },
     {
@@ -2957,8 +2957,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002084551483492261,
-     "value": 2.677214006041595e-11,
+     "t_s": 0.001000001,
+     "value": 7.375025445899297e-08,
      "violated": false
     },
     {
@@ -2967,13 +2967,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 0.7086696747692796,
+     "peak": 0.7687564495587569,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.01501574353316425,
+     "t_peak_s": 0.012088990712874547,
      "t_s": 0.03,
-     "value": 2.9884933834927463e-05,
+     "value": 2.3712172275727883e-05,
      "violated": false
     },
     {
@@ -2997,13 +2997,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.00017619470232154127,
+     "peak": 0.0001958903019697657,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012104367256630236,
+     "t_peak_s": 0.012097491943906994,
      "t_s": 0.03,
-     "value": 0.00014505739959073244,
+     "value": 0.0001448786122548652,
      "violated": false
     },
     {
@@ -3012,13 +3012,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 8.281150685961566e-05,
+     "peak": 9.20684382819717e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012104367256630236,
+     "t_peak_s": 0.012097491943906994,
      "t_s": 0.03,
-     "value": 6.817717310740689e-05,
+     "value": 6.809314289198117e-05,
      "violated": false
     },
     {
@@ -3042,13 +3042,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 6.561070836463585e-05,
+     "peak": 6.563568307567147e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.01208775594483241,
+     "t_peak_s": 0.012090316666074644,
      "t_s": 0.03,
-     "value": 6.255927436475346e-05,
+     "value": 6.256046813264097e-05,
      "violated": false
     },
     {
@@ -3057,13 +3057,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 2.182649134589812e-05,
+     "peak": 2.1834799627726533e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.01208775594483241,
+     "t_peak_s": 0.012090316666074644,
      "t_s": 0.03,
-     "value": 2.0811381352742734e-05,
+     "value": 2.081177847848446e-05,
      "violated": false
     },
     {
@@ -3076,8 +3076,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 2.033603039189499e-14,
+     "t_s": 0.012088990712874547,
+     "value": 2.0336257251574814e-14,
      "violated": false
     },
     {
@@ -3086,13 +3086,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 2.0673907507868336e-05,
+     "peak": 2.066020325867986e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012086187336074796,
+     "t_peak_s": 0.012087047612847578,
      "t_s": 0.03,
-     "value": 1.981004974096749e-05,
+     "value": 1.9810401487774153e-05,
      "violated": false
     },
     {
@@ -3101,13 +3101,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 0.0002645443185663643,
+     "peak": 0.0002650157160650509,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.01208775594483241,
+     "t_peak_s": 0.012418948396630162,
      "t_s": 0.03,
-     "value": 0.0002547379481197557,
+     "value": 0.00025474171577112494,
      "violated": false
     },
     {
@@ -3116,13 +3116,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.0024969430290756813,
+     "peak": 0.002496943029089762,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
      "t_peak_s": 0.012000003,
      "t_s": 0.03,
-     "value": 1.282893588120524e-07,
+     "value": 1.2833860967181058e-07,
      "violated": false
     },
     {
@@ -3131,13 +3131,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.09392939440307892,
+     "peak": 0.07630428809888666,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012076441232497884,
+     "t_peak_s": 0.012076521415330648,
      "t_s": 0.03,
-     "value": 0.04063190149905831,
+     "value": 0.04063250221373118,
      "violated": false
     },
     {
@@ -3146,13 +3146,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 3.08639240248841e-11,
+     "peak": 2.3136115207284828e-11,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012080257088110006,
+     "t_peak_s": 0.01500323546422873,
      "t_s": 0.03,
-     "value": 2.6783259014566275e-16,
+     "value": 2.270520065850021e-16,
      "violated": false
     },
     {
@@ -3161,13 +3161,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 0.0019072725039863,
+     "peak": 0.0019079485663422396,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.01208775594483241,
+     "t_peak_s": 0.012088990712874547,
      "t_s": 0.03,
-     "value": 0.0017359676745813512,
+     "value": 0.0017360127224079485,
      "violated": false
     },
     {
@@ -3180,8 +3180,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 0.002023720180787587,
+     "t_s": 0.012088990712874547,
+     "value": 0.0020240874121424095,
      "violated": false
     },
     {
@@ -3194,8 +3194,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 0.0007604042793093235,
+     "t_s": 0.012088990712874547,
+     "value": 0.0007606062383004097,
      "violated": false
     },
     {
@@ -3204,13 +3204,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB1",
-     "peak": 4.358977656031351,
+     "peak": 4.140730384010836,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.01207580525656253,
+     "t_peak_s": 0.012076521415330648,
      "t_s": 0.03,
-     "value": 2.8506765374932193,
+     "value": 2.8506976102351307,
      "violated": false
     },
     {
@@ -3219,13 +3219,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB2",
-     "peak": 2.7708517298789684e-09,
+     "peak": 2.773875624145267e-09,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "low_voltage_6v",
      "t_peak_s": 0.015000000999999999,
      "t_s": 0.03,
-     "value": 1.3257788321365348e-13,
+     "value": 1.3269869540483606e-13,
      "violated": false
     },
     {
@@ -3234,13 +3234,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB3",
-     "peak": 2.7708516794142856e-09,
+     "peak": 2.773875624145267e-09,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "low_voltage_6v",
      "t_peak_s": 0.015000000999999999,
      "t_s": 0.03,
-     "value": 1.325778809195181e-13,
+     "value": 1.3269869585515515e-13,
      "violated": false
     },
     {
@@ -3254,7 +3254,7 @@
      "quantity": "p_peak",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000007,
-     "value": 2.3923598404264715e-09,
+     "value": 2.397583813471093e-09,
      "violated": false
     },
     {
@@ -3268,7 +3268,7 @@
      "quantity": "i_peak",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 2.770876422295018e-09,
+     "value": 2.7739004736873813e-09,
      "violated": false
     }
    ],
@@ -3280,7 +3280,7 @@
    "findings": [
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C1",
@@ -3288,13 +3288,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002138869245476967,
-     "value": 6.009465197884517,
+     "t_s": 0.002122456574110779,
+     "value": 6.021763884051914,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "+14V_IN",
      "part": "C2",
@@ -3302,8 +3302,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002138869245476967,
-     "value": 6.009465367116695,
+     "t_s": 0.002122456574110779,
+     "value": 6.021763831500924,
      "violated": false
     },
     {
@@ -3316,7 +3316,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002011669917122537,
+     "t_s": 0.002001161246782825,
      "value": 0.0,
      "violated": false
     },
@@ -3330,13 +3330,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002011669917122537,
+     "t_s": 0.002001161246782825,
      "value": 0.0,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C4",
@@ -3344,13 +3344,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.069586431218186,
+     "t_s": 0.0020885136458575087,
+     "value": 6.193220746075862,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
      "part": "C5",
@@ -3358,13 +3358,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0020894531334828565,
-     "value": 6.067869620166972,
+     "t_s": 0.0020885136458575087,
+     "value": 6.190422747027571,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C6",
@@ -3372,13 +3372,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002134392491398897,
-     "value": 6.0541127402056745,
+     "t_s": 0.0021154588802298584,
+     "value": 6.188153392656382,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C39",
@@ -3386,13 +3386,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002134392491398897,
-     "value": 6.0541127402056745,
+     "t_s": 0.0021154588802298584,
+     "value": 6.188153392656382,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_DAMP",
      "part": "C40",
@@ -3400,13 +3400,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002134392491398897,
-     "value": 6.0541127402056745,
+     "t_s": 0.0021154588802298584,
+     "value": 6.188153392656382,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C7",
@@ -3414,13 +3414,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002120563832890733,
-     "value": 6.112070658016834,
+     "t_s": 0.0021101975507683717,
+     "value": 6.231232071215061,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C8",
@@ -3428,13 +3428,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002119277233075151,
-     "value": 6.112076640487861,
+     "t_s": 0.0021101975507683717,
+     "value": 6.231176730845948,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C9",
@@ -3442,13 +3442,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002119277233075151,
-     "value": 6.1120766532997015,
+     "t_s": 0.0021101975507683717,
+     "value": 6.231176679668355,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C41",
@@ -3456,13 +3456,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002119277233075151,
-     "value": 6.112076655251661,
+     "t_s": 0.0021101975507683717,
+     "value": 6.231176671625717,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C10",
@@ -3470,13 +3470,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002120563832890733,
-     "value": 6.112070658016834,
+     "t_s": 0.0021101975507683717,
+     "value": 6.231232071215061,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C11",
@@ -3484,13 +3484,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002119277233075151,
-     "value": 6.112075738033383,
+     "t_s": 0.0021101975507683717,
+     "value": 6.231180317998701,
      "violated": false
     },
     {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "basis": "DER-01: ceramic (X7S) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C12",
@@ -3498,13 +3498,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002120563832890733,
-     "value": 6.112070658016834,
+     "t_s": 0.0021101975507683717,
+     "value": 6.231232071215061,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "VIN_FILT",
      "part": "C13",
@@ -3512,8 +3512,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002119277233075151,
-     "value": 6.112075738033383,
+     "t_s": 0.0021101975507683717,
+     "value": 6.231180317998701,
      "violated": false
     },
     {
@@ -3526,13 +3526,13 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002011669917122537,
+     "t_s": 0.002001161246782825,
      "value": 0.0,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.012 set PD_VBUS_EN.plugged 1` [0.012, 0.013], `at 0.015 set USB_LOAD_5V.plugged 1` [0.015, 0.016]",
-     "limit": 25.0,
+     "limit": 50.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_BST",
      "part": "C15",
@@ -3541,7 +3541,7 @@
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 4.146628485912629e-06,
+     "value": 4.142500576342911e-06,
      "violated": false
     },
     {
@@ -3554,7 +3554,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002011669917122537,
+     "t_s": 0.002001161246782825,
      "value": 0.0,
      "violated": false
     },
@@ -3568,8 +3568,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141616522692878,
+     "t_s": 0.013020097247571027,
+     "value": 5.147376498960379,
      "violated": false
     },
     {
@@ -3582,8 +3582,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141616522692878,
+     "t_s": 0.013020097247571027,
+     "value": 5.147376498960379,
      "violated": false
     },
     {
@@ -3596,8 +3596,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141615825585214,
+     "t_s": 0.013020097247571027,
+     "value": 5.147375800341862,
      "violated": false
     },
     {
@@ -3610,8 +3610,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.1416158096434925,
+     "t_s": 0.013020097247571027,
+     "value": 5.14737578436559,
      "violated": false
     },
     {
@@ -3624,8 +3624,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 4.157210217482236,
+     "t_s": 0.013020097247571027,
+     "value": 4.162042355845793,
      "violated": false
     },
     {
@@ -3638,8 +3638,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141616522692878,
+     "t_s": 0.013020097247571027,
+     "value": 5.147376498960379,
      "violated": false
     },
     {
@@ -3652,8 +3652,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.137509863591587,
+     "t_s": 0.013020097247571027,
+     "value": 5.143244493361604,
      "violated": false
     },
     {
@@ -3666,8 +3666,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141615825585214,
+     "t_s": 0.013020097247571027,
+     "value": 5.147375800341862,
      "violated": false
     },
     {
@@ -3680,7 +3680,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002011669917122537,
+     "t_s": 0.002001161246782825,
      "value": 0.0,
      "violated": false
     },
@@ -3694,7 +3694,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002011669917122537,
+     "t_s": 0.002001161246782825,
      "value": 0.0,
      "violated": false
     },
@@ -3708,7 +3708,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002011669917122537,
+     "t_s": 0.002001161246782825,
      "value": 0.0,
      "violated": false
     },
@@ -3722,8 +3722,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.016131883593207448,
-     "value": 0.01425331139840252,
+     "t_s": 0.016017090480006865,
+     "value": 0.014253310272672308,
      "violated": false
     },
     {
@@ -3737,7 +3737,7 @@
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 1.9384526127326496e-05,
+     "value": 1.9395538981545335e-05,
      "violated": false
     },
     {
@@ -3751,7 +3751,7 @@
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 1.9400781588491123e-05,
+     "value": 1.9413592537632918e-05,
      "violated": false
     },
     {
@@ -3764,8 +3764,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.14162356560403,
+     "t_s": 0.013020097247571027,
+     "value": 5.147383553982178,
      "violated": false
     },
     {
@@ -3778,8 +3778,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141623565613527,
+     "t_s": 0.013020097247571027,
+     "value": 5.147383553991695,
      "violated": false
     },
     {
@@ -3792,8 +3792,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141623565639028,
+     "t_s": 0.013020097247571027,
+     "value": 5.147383554017252,
      "violated": false
     },
     {
@@ -3806,8 +3806,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141623565866147,
+     "t_s": 0.013020097247571027,
+     "value": 5.147383554244863,
      "violated": false
     },
     {
@@ -3820,8 +3820,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141623567757582,
+     "t_s": 0.013020097247571027,
+     "value": 5.147383556140396,
      "violated": false
     },
     {
@@ -3834,8 +3834,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013031865360020028,
-     "value": 5.141623997912065,
+     "t_s": 0.013020097247571027,
+     "value": 5.1473839872271725,
      "violated": false
     }
    ],
@@ -3855,8 +3855,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.01208775594483241,
-     "value": 5.1713056538096,
+     "t_s": 0.012088990712874547,
+     "value": 5.171989147924531,
      "violated": false
     },
     {
@@ -3869,8 +3869,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015009356628317646,
-     "value": 4.926314184068338,
+     "t_s": 0.015009559570383756,
+     "value": 4.923403174057338,
      "violated": false
     }
    ],
@@ -3886,13 +3886,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "U1",
-     "peak": 3.5451008181607255,
+     "peak": 4.48,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.002086508782561197,
+     "t_peak_s": 0.015023321634088297,
      "t_s": 0.03,
-     "value": 2.721381781481689,
+     "value": 2.7231517239776015,
      "violated": false
     },
     {
@@ -3969,7 +3969,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.045413175952493,
+     "value": 25.044445514356042,
      "violated": false
     },
     {
@@ -3983,7 +3983,7 @@
      "quantity": "tj",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.003009752508284,
+     "value": 25.00447155236936,
      "violated": false
     },
     {
@@ -3997,7 +3997,7 @@
      "quantity": "tj",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.073417318285433,
+     "value": 25.067949871497763,
      "violated": false
     },
     {
@@ -4011,7 +4011,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.04228663601787,
+     "value": 25.042823761341378,
      "violated": false
     },
     {
@@ -4025,7 +4025,7 @@
      "quantity": "tj",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.080819167478303,
+     "value": 25.080847132212035,
      "violated": false
     },
     {
@@ -4039,7 +4039,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.06516069803459,
+     "value": 25.065189396969725,
      "violated": false
     },
     {
@@ -4053,7 +4053,7 @@
      "quantity": "tj",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.052303158220255,
+     "value": 25.052360931034748,
      "violated": false
     },
     {
@@ -4067,7 +4067,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.02158513578893,
+     "value": 25.021582279374726,
      "violated": false
     },
     {
@@ -4081,7 +4081,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.02057141751493,
+     "value": 25.020570590082723,
      "violated": false
     },
     {
@@ -4095,7 +4095,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.000408670161278,
+     "value": 25.00040863599953,
      "violated": false
     }
    ],
@@ -4118,7 +4118,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 4.9031191381354615,
+     "value": 4.903119117370361,
      "window": [
       0.018,
       0.03
@@ -4136,7 +4136,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 4.90313598946008,
+     "value": 4.903135986650734,
      "window": [
       0.018,
       0.03
@@ -4168,7 +4168,7 @@
    "profile": "normal",
    "seed": 1,
    "start": "uic",
-   "steps": 1472.0,
+   "steps": 1611.0,
    "tick_overruns": 0.0
   }
  ],
