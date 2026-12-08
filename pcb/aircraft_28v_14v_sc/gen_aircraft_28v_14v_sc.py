@@ -114,6 +114,8 @@ CAPS = {
                       "Capacitor_SMD:C_0603_1608Metric", 0.9, "100nF 50V"),
     "22n_50v_0603":  ("CL10B223KB8NNNC",    "C21122",   22e-9,   50.0,  "X7R", 0.040, 0.7e-9,
                       "Capacitor_SMD:C_0603_1608Metric", 0.9, "22nF 50V"),
+    "10n_50v_0603":  ("CL10B103KB8NNNC",    "C1589",    10.0e-9, 50.0,  "X7R", 0.045, 0.7e-9,
+                      "Capacitor_SMD:C_0603_1608Metric", 0.9, "10nF 50V"),
     "1n_50v_0603":   ("CL10B102KB8NNNC",    "C1588",    1.0e-9,  50.0,  "X7R", 0.060, 0.7e-9,
                       "Capacitor_SMD:C_0603_1608Metric", 0.9, "1.0nF 50V"),
     "100p_100v_0603": ("CL10C101JC8NNNC",   "C296717",  100e-12, 100.0, "C0G", 0.050, 0.65e-9,
@@ -1020,7 +1022,9 @@ def build(out: str) -> bp.Board:
     add_res_0603(b, "R31", "1k",   "EF_IMON",  "GND")          # IMON sense termination (1.0 V @ 10 A bench probe)
     add_res_0603(b, "R32", "10k",  "V14_EFUSE", "EF_PG")       # PG open-drain pull-up (PG abs max 30V)
     add_cap(b,      "C42", "1n_50v_0603",   "EF_DVDT",   "GND") # 1.0 nF -> 4.6 V/ms SOA-safe ramp into full 10A load
-    add_cap(b,      "C43", "100n_50v_0603", "EF_ITIMER", "GND") # Transient overload blanking timer
+    # TI SLVSEI3D p.24 Eq.(6)-(7) & Table 7-1 Note 2: C_ITIMER < t_GHI/53000 (39.4 nF min @ 18V crank / 77.9 nF @ 14V).
+    # 10 nF gives t_ITIMER = 10nF*0.98V/2.1uA = 4.67 ms (>> 100 us min) and 3.94x worst-case margin against false short-to-GND trip.
+    add_cap(b,      "C43", "10n_50v_0603",  "EF_ITIMER", "GND") # 10 nF transient overload blanking timer (SLVSEI3D safe)
     add_cap(b,      "C44", "100n_50v_0603", "EF_RETRY",  "GND") # ~160 ms auto-retry cooldown
     # Mandatory output Schottky freewheeling diode & local ceramic at U3 OUT (absorbs L4 flyback on hard short trip!)
     b.part(
@@ -1389,7 +1393,7 @@ def build(out: str) -> bp.Board:
     b.place("R31",  81.5,  8.0, 0, "bottom") # 1k IMON termination
     b.place("R32",  81.5, 10.8, 0, "bottom") # 10k PG pull-up
     b.place("C42",  86.0,  5.2, 0, "bottom") # 1.0 nF dV/dt soft-start (4.6 V/ms SOA-safe)
-    b.place("C43",  86.0,  8.0, 0, "bottom") # 100 nF ITIMER blanking
+    b.place("C43",  86.0,  8.0, 0, "bottom") # 10 nF ITIMER blanking (SLVSEI3D p.24 safe: 3.94x below 39.4 nF crank max)
     b.place("C44",  86.0, 10.8, 0, "bottom") # 100 nF RETRY_DLY auto-retry
     b.place("R33",  91.0, 47.0, 0, "bottom") # WSL2512 0.18 Ohm Output Middlebrook damping resistor
 

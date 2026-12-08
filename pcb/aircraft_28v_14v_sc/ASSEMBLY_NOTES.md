@@ -15,10 +15,10 @@ Upload `fab/aircraft_28v_14v_sc_gerbers.zip`, `fab/BOM_aircraft_28v_14v_sc.csv`,
 | Min trace / clearance | `0.180 mm` across all layers (`0` tracks `< 0.165 mm` JLCPCB 2 oz outer limit); `>= 0.17 mm` outer clearance |
 | Assembly side | Double-sided SMT (top + bottom); `J1..J4` and `SH1` excluded from SMT pick-and-place |
 
-## 2. BOM Sourcing & Turnkey Split (59 BOM Lines)
+## 2. BOM Sourcing & Turnkey Split (60 BOM Lines)
 
-- **52 / 54 LCSC SMT lines (96.3%)**: Live in-stock JLCPCB PCBA turnkey (`0` mismatch / `0` unverified in Step 13 live distributor check).
-- **2 / 54 LCSC SMT lines — JLCPCB Global Sourcing or DigiKey/Mouser Consigned SMT** (`0` JLCPCB local stock at verification):
+- **53 / 55 LCSC SMT lines (96.4%)**: Live in-stock JLCPCB PCBA turnkey (`0` mismatch / `0` unverified in Step 13 live distributor check, including `C43 = 10 nF 50 V X7R CL10B103KB8NNNC / C1589` sized per TI `SLVSEI3D` p.24 Eq. 6–7 with `3.94×` worst-case crank margin).
+- **2 / 55 LCSC SMT lines — JLCPCB Global Sourcing or DigiKey/Mouser Consigned SMT** (`0` JLCPCB local stock at verification):
   1. `U2` (Qty 1): Analog Devices **`LTC7820IUFD#PBF`** (`QFN-28-1EP 4×5 mm`, LCSC `C690243`)
   2. `L5, L6` (Qty 2): Murata **`PLT10HH101150PNL`** (`100 Ω @ 10 MHz, 15 A` output CM choke, LCSC `C668492`)
 - **2 Hand-Fit Mechanical / THT Parts (Qty 5 total — DigiKey / Mouser, install post-reflow)**:
