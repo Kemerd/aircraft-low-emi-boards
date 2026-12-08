@@ -1,58 +1,58 @@
 {
   "schema": "emf-volt-pcb-interface/1",
-  "status": "locked_to_pcb_lead_34",
+  "status": "locked_to_pcb_lead_59",
   "board_name": "aircraft_28v_14v_sc",
-  "source_note": "LOCKED exact mechanical interface from pcb-lead #34 (Steps 1-7 placement gate 100% GREEN; center-origin CAD frame: x_cad = x_kicad - 86.0, y_cad = 37.0 - y_kicad, +Y up).",
+  "source_note": "LOCKED ultra-compact v2 mechanical interface from pcb-lead #59 (118.0 x 56.0 x 1.6 mm 6L ENIG, Steps 1-7 GREEN; center-origin CAD: x_cad = x_kicad - 59.0, y_cad = 28.0 - y_kicad, +Y up).",
   "board": {
-    "width_x_mm": 172.0,
-    "height_y_mm": 74.0,
+    "width_x_mm": 118.0,
+    "height_y_mm": 56.0,
     "thickness_z_mm": 1.6,
     "corner_radius_mm": 0.0,
     "copper_oz": [2.0, 1.0, 1.0, 1.0, 1.0, 2.0]
   },
   "mounting_holes_mm": [
-    { "id": "MH_FL", "ref": "H2", "x_mm": -80.0, "y_mm": -31.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
-    { "id": "MH_FR", "ref": "H4", "x_mm":  80.0, "y_mm": -31.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
-    { "id": "MH_RL", "ref": "H1", "x_mm": -80.0, "y_mm":  31.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
-    { "id": "MH_RR", "ref": "H3", "x_mm":  80.0, "y_mm":  31.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" }
+    { "id": "MH_FL", "ref": "H2", "x_mm": -54.0, "y_mm": -23.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
+    { "id": "MH_FR", "ref": "H4", "x_mm":  54.0, "y_mm": -23.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
+    { "id": "MH_RL", "ref": "H1", "x_mm": -54.0, "y_mm":  23.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
+    { "id": "MH_RR", "ref": "H3", "x_mm":  54.0, "y_mm":  23.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" }
   ],
   "terminals_in_28v": [
-    { "id": "J_IN_POS", "ref": "J1", "net": "+28V_IN", "x_mm": -76.5, "y_mm":  13.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" },
-    { "id": "J_IN_GND", "ref": "J2", "net": "28V_RTN", "x_mm": -76.5, "y_mm": -13.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" }
+    { "id": "J_IN_POS", "ref": "J1", "net": "+28V_IN", "x_mm": -52.5, "y_mm":  12.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" },
+    { "id": "J_IN_GND", "ref": "J2", "net": "28V_RTN", "x_mm": -52.5, "y_mm": -12.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" }
   ],
   "terminals_out_14v": [
-    { "id": "J_OUT_POS", "ref": "J3", "net": "+14V_OUT", "x_mm":  76.5, "y_mm":  13.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" },
-    { "id": "J_OUT_GND", "ref": "J4", "net": "14V_RTN",  "x_mm":  76.5, "y_mm": -13.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" }
+    { "id": "J_OUT_POS", "ref": "J3", "net": "+14V_OUT", "x_mm":  52.5, "y_mm":  12.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" },
+    { "id": "J_OUT_GND", "ref": "J4", "net": "14V_RTN",  "x_mm":  52.5, "y_mm": -12.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" }
   ],
   "shield_can": {
     "ref": "SH1",
     "x_mm": 0.0,
     "y_mm": 0.0,
-    "width_x_mm": 50.8,
-    "height_y_mm": 38.1,
-    "z_height_mm": 5.23,
-    "mpn": "Laird BMI-S-230-F/C (50.80 x 38.10 x 5.23 mm)"
+    "width_x_mm": 36.83,
+    "height_y_mm": 33.68,
+    "z_height_mm": 5.08,
+    "mpn": "Laird BMI-S-206-F/C (36.83 x 33.68 x 5.08 mm)"
   },
   "tall_components": [
-    { "id": "L1",  "shape": "box", "x_mm": -57.5, "y_mm":   0.0, "width_x_mm": 23.5, "height_y_mm": 13.5, "z_height_mm": 25.0, "mpn": "Wurth 7448031501 1mH Nanocrystalline CM Choke (rot 90)" },
-    { "id": "L6",  "shape": "box", "x_mm":  61.2, "y_mm":   0.0, "width_x_mm": 23.5, "height_y_mm": 13.5, "z_height_mm": 25.0, "mpn": "Wurth 7448031501 1mH Nanocrystalline CM Choke (rot 90)" },
-    { "id": "L2",  "shape": "box", "x_mm": -40.5, "y_mm":   0.0, "width_x_mm":  6.6, "height_y_mm": 13.4, "z_height_mm":  9.4, "mpn": "Murata PLT10HH401100PNL HF NiZn CM Choke" },
-    { "id": "L5",  "shape": "box", "x_mm":  45.0, "y_mm":   0.0, "width_x_mm":  6.6, "height_y_mm": 13.4, "z_height_mm":  9.4, "mpn": "Murata PLT10HH101150PNL HF NiZn CM Choke" },
-    { "id": "L3",  "shape": "box", "x_mm": -31.5, "y_mm":   9.5, "width_x_mm":  7.5, "height_y_mm":  7.2, "z_height_mm":  7.0, "mpn": "Coilcraft XAL7070-472ME 4.7uH DM Inductor" },
-    { "id": "L4",  "shape": "box", "x_mm":  34.5, "y_mm":  -6.0, "width_x_mm": 11.3, "height_y_mm": 10.0, "z_height_mm": 10.0, "mpn": "Coilcraft XAL1010-102ME 1.0uH DM Inductor" },
-    { "id": "C6",  "shape": "cyl", "x_mm": -33.5, "y_mm": -14.0, "diameter_mm":  8.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1K330P Hybrid Polymer Cap (D8)" },
-    { "id": "C7",  "shape": "cyl", "x_mm": -33.5, "y_mm": -25.5, "diameter_mm":  8.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1K330P Hybrid Polymer Cap (D8)" },
-    { "id": "C45", "shape": "cyl", "x_mm":  34.5, "y_mm": -25.5, "diameter_mm": 10.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1H101P Hybrid Polymer Cap (D10)" },
-    { "id": "C46", "shape": "cyl", "x_mm":  50.0, "y_mm": -25.5, "diameter_mm": 10.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1H101P Hybrid Polymer Cap (D10)" }
+    { "id": "L1",  "shape": "box", "x_mm": -42.8, "y_mm":   0.0, "width_x_mm":  6.6, "height_y_mm": 13.4, "z_height_mm":  9.4, "mpn": "Murata PLT10HH401100PNL HF NiZn CM Choke (Stage 1 IN)" },
+    { "id": "L2",  "shape": "box", "x_mm": -34.6, "y_mm":   0.0, "width_x_mm":  6.6, "height_y_mm": 13.4, "z_height_mm":  9.4, "mpn": "Murata PLT10HH401100PNL HF NiZn CM Choke (Stage 2 IN)" },
+    { "id": "L5",  "shape": "box", "x_mm":  35.0, "y_mm":   0.0, "width_x_mm":  6.6, "height_y_mm": 13.4, "z_height_mm":  9.4, "mpn": "Murata PLT10HH101150PNL HF NiZn CM Choke (Stage 1 OUT)" },
+    { "id": "L6",  "shape": "box", "x_mm":  43.0, "y_mm":   0.0, "width_x_mm":  6.6, "height_y_mm": 13.4, "z_height_mm":  9.4, "mpn": "Murata PLT10HH101150PNL HF NiZn CM Choke (Stage 2 OUT)" },
+    { "id": "L3",  "shape": "box", "x_mm": -25.5, "y_mm":   0.0, "width_x_mm":  7.5, "height_y_mm":  7.2, "z_height_mm":  7.0, "mpn": "Coilcraft XAL7070-682MEC 6.8uH DM Inductor" },
+    { "id": "L4",  "shape": "box", "x_mm":  25.3, "y_mm":  -6.4, "width_x_mm": 11.0, "height_y_mm": 12.3, "z_height_mm": 10.0, "mpn": "Coilcraft XAL1010-102ME 1.0uH DM Inductor" },
+    { "id": "C6",  "shape": "cyl", "x_mm": -38.6, "y_mm": -19.8, "diameter_mm":  8.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1K330P Hybrid Polymer Cap (D8)" },
+    { "id": "C7",  "shape": "cyl", "x_mm": -25.7, "y_mm": -19.8, "diameter_mm":  8.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1K330P Hybrid Polymer Cap (D8)" },
+    { "id": "C45", "shape": "cyl", "x_mm":  25.8, "y_mm": -20.2, "diameter_mm": 10.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1H101P Hybrid Polymer Cap (D10)" },
+    { "id": "C46", "shape": "cyl", "x_mm":  37.8, "y_mm": -20.2, "diameter_mm": 10.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1H101P Hybrid Polymer Cap (D10)" }
   ],
   "status_leds": [
-    { "id": "D12", "label": "14V OK", "color": "green", "x_mm": -7.0, "y_mm": 26.0, "z_height_mm": 1.4 },
-    { "id": "D13", "label": "/FAULT", "color": "red",   "x_mm": 10.0, "y_mm": 26.0, "z_height_mm": 1.4 }
+    { "id": "D12", "label": "14V OK", "color": "green", "x_mm": -6.0, "y_mm": 21.2, "z_height_mm": 1.4 },
+    { "id": "D13", "label": "/FAULT", "color": "red",   "x_mm":  6.0, "y_mm": 21.2, "z_height_mm": 1.4 }
   ],
   "component_envelope": {
-    "max_top_comp_z_mm": 25.0,
+    "max_top_comp_z_mm": 10.2,
     "max_bot_comp_z_mm": 3.5,
-    "thermal_dissipation_w": 5.23,
+    "thermal_dissipation_w": 5.2,
     "ambient_max_c": 70.0
   }
 }
