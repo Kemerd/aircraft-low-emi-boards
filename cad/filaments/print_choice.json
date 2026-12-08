@@ -28,6 +28,27 @@
           "basis": "printed inverted on flat roof face; top exhaust slots, D12/D13 LED view ports, terminal wrench bays, and 42-deg diamond side louvers print 100% support-free"
         }
       }
+    },
+    "aircraft_40a_bus_enclosure": {
+      "materials": {
+        "PC-FR": "bambu-lab-bambu-filament-pc-fr"
+      },
+      "print": {
+        "nozzle_mm": 0.4,
+        "layer_mm": 0.2,
+        "line_mm": 0.45,
+        "basis": "stated, not measured (0.4 mm nozzle, 0.20 mm structural layers, 5 perimeters in UL 94 V-0 PC-FR for +16.3 C HDT margin over worst-case 91.7 C SK 49 heatsink)"
+      },
+      "orientation": {
+        "lower_collar": {
+          "up": "+z",
+          "basis": "open-bottom perimeter collar printed flat on SK 49 mating rim; upward-open lower intake U-notches, vertical corner M3 through-bores, and 40-deg corner alignment steps print 100% support-free"
+        },
+        "vented_lid": {
+          "up": "-z",
+          "basis": "printed inverted on flat roof face; top exhaust slots, D16/D17 LED view ports, open-top M5 REDCUBE wrench bays, 4.4 mm central dielectric barrier, 42-deg diamond side louvers and cable lacing slots print 100% support-free"
+        }
+      }
     }
   }
 }

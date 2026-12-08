@@ -1,0 +1,141 @@
+{
+  "schema": "emf-volt-pcb-interface/1",
+  "status": "locked_to_pcb_40a_73_and_researcher_74",
+  "source_board": "pcb/aircraft_40a_bus/kicad/aircraft_40a_bus.kicad_pcb",
+  "source_ref": "Board #73 (pcb-40a locked 212x86x1.6 mm 6L 2oz/all-layers) & Board #74 / MAX_AMP_HEADROOM_40A.md (researcher SK 49 100 SA + GP5000S35 composite-airframe thermal stack)",
+  "notes": "Origin = PCB geometric center (KiCad 106.0, 43.0) -> CAD (0, 0). X_cad = X_kicad - 106.0, Y_cad = 43.0 - Y_kicad. -X = 28V IN, +X = 14V OUT. 100% top-side components for flat bottom cold-plate zone X=[-61.0..+60.5], Y=[-31.0..+31.0].",
+  "board": {
+    "width_x_mm": 212.0,
+    "height_y_mm": 86.0,
+    "thickness_z_mm": 1.6,
+    "corner_radius_mm": 0.0,
+    "layers": 6,
+    "copper_oz": [2.0, 2.0, 2.0, 2.0, 2.0, 2.0]
+  },
+  "mounting_holes_mm": [
+    { "id": "H1", "x": -100.5, "y":  37.5, "drill_mm": 3.2, "pad_od_mm": 6.4, "net": "CHASSIS_RF" },
+    { "id": "H2", "x": -100.5, "y": -37.5, "drill_mm": 3.2, "pad_od_mm": 6.4, "net": "CHASSIS_RF" },
+    { "id": "H3", "x":  100.5, "y":  37.5, "drill_mm": 3.2, "pad_od_mm": 6.4, "net": "CHASSIS_RF" },
+    { "id": "H4", "x":  100.5, "y": -37.5, "drill_mm": 3.2, "pad_od_mm": 6.4, "net": "CHASSIS_RF" },
+    { "id": "H5", "x":   -1.0, "y":  37.5, "drill_mm": 3.2, "pad_od_mm": 6.4, "net": "CHASSIS_RF" },
+    { "id": "H6", "x":   -1.0, "y": -37.5, "drill_mm": 3.2, "pad_od_mm": 6.4, "net": "CHASSIS_RF" }
+  ],
+  "shield_can": {
+    "mpn": "Laird BMI-S-207-F/C",
+    "x_mm": -1.0,
+    "y_mm": 0.0,
+    "width_x_mm": 44.37,
+    "height_y_mm": 44.37,
+    "height_z_mm": 9.75
+  },
+  "component_envelope": {
+    "max_top_comp_z_mm": 12.6,
+    "max_bot_tht_pin_z_mm": 3.2,
+    "thermal_zone_mm": {
+      "x_min": -61.0,
+      "x_max": 60.5,
+      "y_min": -31.0,
+      "y_max": 31.0,
+      "notes": "100% SMD-free and THT-pin-free flat 2 oz B.Cu GND thermal landing directly beneath Q9..Q12, Q1..Q8, U2, and Q14..Q16."
+    },
+    "tall_components": [
+      { "ref": "L1",  "mpn": "ICMS2321ABEH700N10", "x_mm": -77.0, "y_mm":   0.0, "w_mm": 21.7, "d_mm": 27.7, "h_mm": 12.6, "shape": "box", "kind": "choke" },
+      { "ref": "L11", "mpn": "ICMS2321ABEH700N10", "x_mm":  76.8, "y_mm":  15.5, "w_mm": 21.7, "d_mm": 27.7, "h_mm": 12.6, "shape": "box", "kind": "choke" },
+      { "ref": "L12", "mpn": "ICMS2321ABEH700N10", "x_mm":  76.8, "y_mm": -15.5, "w_mm": 21.7, "d_mm": 27.7, "h_mm": 12.6, "shape": "box", "kind": "choke" },
+      { "ref": "L2",  "mpn": "PLT10HH101150PNL",   "x_mm": -61.5, "y_mm":   9.5, "w_mm":  6.6, "d_mm": 13.4, "h_mm":  9.4, "shape": "box", "kind": "choke" },
+      { "ref": "L3",  "mpn": "PLT10HH101150PNL",   "x_mm": -61.5, "y_mm":  -9.5, "w_mm":  6.6, "d_mm": 13.4, "h_mm":  9.4, "shape": "box", "kind": "choke" },
+      { "ref": "L7",  "mpn": "PLT10HH101150PNL",   "x_mm":  60.5, "y_mm":  26.5, "w_mm":  6.6, "d_mm": 13.4, "h_mm":  9.4, "shape": "box", "kind": "choke" },
+      { "ref": "L8",  "mpn": "PLT10HH101150PNL",   "x_mm":  60.5, "y_mm":   9.0, "w_mm":  6.6, "d_mm": 13.4, "h_mm":  9.4, "shape": "box", "kind": "choke" },
+      { "ref": "L9",  "mpn": "PLT10HH101150PNL",   "x_mm":  60.5, "y_mm":  -8.5, "w_mm":  6.6, "d_mm": 13.4, "h_mm":  9.4, "shape": "box", "kind": "choke" },
+      { "ref": "L10", "mpn": "PLT10HH101150PNL",   "x_mm":  60.5, "y_mm": -26.0, "w_mm":  6.6, "d_mm": 13.4, "h_mm":  9.4, "shape": "box", "kind": "choke" },
+      { "ref": "L4",  "mpn": "XAL1010-102MED",     "x_mm": -35.0, "y_mm":  -1.5, "w_mm": 10.5, "d_mm": 11.3, "h_mm": 10.0, "shape": "box", "kind": "inductor" },
+      { "ref": "L5",  "mpn": "XAL1010-102MED",     "x_mm":  44.5, "y_mm":  -6.5, "w_mm": 10.5, "d_mm": 11.3, "h_mm": 10.0, "shape": "box", "kind": "inductor" },
+      { "ref": "L6",  "mpn": "XAL1010-102MED",     "x_mm":  44.5, "y_mm": -20.0, "w_mm": 10.5, "d_mm": 11.3, "h_mm": 10.0, "shape": "box", "kind": "inductor" },
+      { "ref": "CD1", "mpn": "EEH-ZA1K330P",       "x_mm": -54.5, "y_mm": -23.8, "od_mm":  8.0, "h_mm": 10.2, "shape": "cyl", "kind": "cap" },
+      { "ref": "CD2", "mpn": "EEH-ZA1K330P",       "x_mm": -41.2, "y_mm": -23.8, "od_mm":  8.0, "h_mm": 10.2, "shape": "cyl", "kind": "cap" },
+      { "ref": "CD3", "mpn": "EEH-ZA1K330P",       "x_mm": -54.5, "y_mm": -35.2, "od_mm":  8.0, "h_mm": 10.2, "shape": "cyl", "kind": "cap" },
+      { "ref": "CD4", "mpn": "EEH-ZA1K330P",       "x_mm": -41.2, "y_mm": -35.2, "od_mm":  8.0, "h_mm": 10.2, "shape": "cyl", "kind": "cap" },
+      { "ref": "CD5", "mpn": "EEH-ZA1H101P",       "x_mm":  28.5, "y_mm": -34.6, "od_mm": 10.0, "h_mm": 10.2, "shape": "cyl", "kind": "cap" },
+      { "ref": "CD6", "mpn": "EEH-ZA1H101P",       "x_mm":  39.5, "y_mm": -34.6, "od_mm": 10.0, "h_mm": 10.2, "shape": "cyl", "kind": "cap" },
+      { "ref": "CD7", "mpn": "EEH-ZA1H101P",       "x_mm":  50.5, "y_mm": -34.6, "od_mm": 10.0, "h_mm": 10.2, "shape": "cyl", "kind": "cap" },
+      { "ref": "CD8", "mpn": "EEH-ZA1H101P",       "x_mm":  33.0, "y_mm": -18.5, "od_mm": 10.0, "h_mm": 10.2, "shape": "cyl", "kind": "cap" }
+    ],
+    "status_leds": [
+      { "ref": "D16", "label": "14V_OK", "color": "green", "x_mm": -14.0, "y_mm": 26.5, "w_mm": 1.6, "d_mm": 0.8, "h_mm": 0.8 },
+      { "ref": "D17", "label": "FAULT",  "color": "red",   "x_mm":  16.0, "y_mm": 26.5, "w_mm": 1.6, "d_mm": 0.8, "h_mm": 0.8 }
+    ]
+  },
+  "terminals_in_28v": [
+    {
+      "id": "J1", "net": "V28_IN", "x_mm": -96.0, "y_mm":  15.5,
+      "type": "Wurth 74650195 REDCUBE THR M5 blind internal thread (85A, 9-pin)",
+      "body_xy_mm": 10.0, "body_h_mm": 9.5, "thread": "M5"
+    },
+    {
+      "id": "J2", "net": "RTN_28V", "x_mm": -96.0, "y_mm": -15.5,
+      "type": "Wurth 74650195 REDCUBE THR M5 blind internal thread (85A, 9-pin)",
+      "body_xy_mm": 10.0, "body_h_mm": 9.5, "thread": "M5"
+    }
+  ],
+  "terminals_out_14v": [
+    {
+      "id": "J3", "net": "V14_OUT", "x_mm":  96.0, "y_mm":  15.5,
+      "type": "Wurth 74650195 REDCUBE THR M5 blind internal thread (85A, 9-pin)",
+      "body_xy_mm": 10.0, "body_h_mm": 9.5, "thread": "M5"
+    },
+    {
+      "id": "J4", "net": "RTN_14V", "x_mm":  96.0, "y_mm": -15.5,
+      "type": "Wurth 74650195 REDCUBE THR M5 blind internal thread (85A, 9-pin)",
+      "body_xy_mm": 10.0, "body_h_mm": 9.5, "thread": "M5"
+    }
+  ],
+  "thermal_stack": {
+    "airframe_type": "composite_non_conductive",
+    "heatsink": {
+      "manufacturer": "Fischer Elektronik",
+      "mpn": "SK 49 100 SA",
+      "material": "EN AW-6060 black anodized",
+      "width_x_mm": 250.0,
+      "length_y_mm": 100.0,
+      "height_z_mm": 28.0,
+      "base_t_mm": 6.0,
+      "fin_h_mm": 22.0,
+      "fin_count": 28,
+      "fin_root_mm": 3.4,
+      "fin_tip_mm": 2.3,
+      "rth_natural_k_w": 0.85,
+      "rth_airflow_1p5ms_k_w": 0.35,
+      "datasheet_mass_g": 880.0
+    },
+    "spreader_bar": {
+      "material": "6061-T6 aluminum flat bar",
+      "x_mm": -0.25,
+      "y_mm": 0.0,
+      "width_x_mm": 120.0,
+      "depth_y_mm": 62.0,
+      "thickness_z_mm": 3.8
+    },
+    "gap_pad": {
+      "manufacturer": "Henkel / Bergquist",
+      "mpn": "GP5000S35-0.060-02-0816",
+      "x_mm": -0.25,
+      "y_mm": 0.0,
+      "width_x_mm": 120.0,
+      "depth_y_mm": 62.0,
+      "uncompressed_mm": 1.524,
+      "compressed_mm": 1.20,
+      "k_w_mk": 5.0,
+      "dielectric_vac": 5000.0
+    },
+    "tht_insulators": {
+      "material": "UL 94 V-0 Formex GK-17 polypropylene",
+      "thickness_z_mm": 0.50,
+      "width_x_mm": 37.0,
+      "depth_y_mm": 62.0,
+      "x_centers_mm": [-86.0, 86.0]
+    }
+  },
+  "thermal_dissipation_w": 30.7,
+  "heatsink_heat_load_w": 25.5,
+  "avionics_ambient_max_c": 70.0
+}
