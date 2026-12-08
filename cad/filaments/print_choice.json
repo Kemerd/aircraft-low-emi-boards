@@ -57,6 +57,27 @@
           "basis": "printed flat on its Y side face so continuous XY carbon-fiber grain wraps around the Z-bracket bends and triangular gussets for maximum shear/bending strength with 0.00 mm2 overhang"
         }
       }
+    },
+    "aircraft_usb_charger_enclosure": {
+      "materials": {
+        "PA612-CF15": "polymaker-fiberon-pa612-cf15"
+      },
+      "print": {
+        "nozzle_mm": 0.4,
+        "layer_mm": 0.2,
+        "line_mm": 0.45,
+        "basis": "stated, not measured (0.4 mm hardened nozzle, 0.20 mm layers, 5 perimeters in Polymaker Fiberon PA612-CF15: HDT 114/175 C, annealed 100 C / 16 h)"
+      },
+      "orientation": {
+        "base_tray": {
+          "up": "+z",
+          "basis": "flat bottom sits on build plate; integral #2-56 corner PCB bosses, #6-32 vertical self-tap lid pilasters, J1 -X wire strain-relief lip & U-slot, J2 +X lower USB-C plug bay U-notch, lower intake notches, and side #6-32 mounting ears print 100% support-free"
+        },
+        "vented_lid": {
+          "up": "-z",
+          "basis": "printed inverted on flat roof face; top IP2X exhaust slots, D3/D4 status LED ports, upper J2 USB-C plug bay U-notch, optional J3/J4 wire-exit U-notches, 42-deg diamond side louvers, and internal 36-deg alignment lip ramps print 100% support-free"
+        }
+      }
     }
   }
 }

@@ -184,7 +184,7 @@ def render_engineering_sheet(target_png: Path) -> None:
     sy_pat = float(outline["mounting_stud_pattern_y_mm"])
     oz_box = float(outline["enclosure_z_box_mm"])
     stud_drop = float(outline["mounting_stud_protrusion_below_base_mm"])
-    oz_tot = float(outline["enclosure_z_with_m4_studs_mm"])
+    oz_tot = float(outline["enclosure_z_with_studs_mm"])
     cx_core = float(outline["core_tray_x_mm"])
     cy_core = float(outline["core_tray_y_mm"])
 
@@ -269,7 +269,7 @@ def render_engineering_sheet(target_png: Path) -> None:
     callout_tiers = [
         ((62.8, 31.8, 106.0), "4× #6-32 × 1\" Pan Self-Tap\nLid Screws (Phillips #2, 0 inserts!)"),
         ((58.0, 22.0,  78.0), "Vented Lid (PA612-CF15, 23.2 g)\nD12/D13 LED Ports, 0 supports"),
-        ((52.0, 18.0,  48.0), "4× #4-40 × 3/8\" SHCS + Copper\nCHASSIS_RF Lug (-X notch)"),
+        ((52.0, 18.0,  48.0), "4× #4-40 × 3/8\" Phillips Pan +\nCopper CHASSIS_RF Lug (-X notch)"),
         ((52.0, -10.0, 38.0), "118×56 mm 6L 10A PCB +\nBMI-S-206 + PLT10HH + J1..J4"),
         ((58.0, -20.0,  8.0), "Base Tray (PA612-CF15, 39.8 g)\nIntegral PCB Bosses & Tie Lips"),
         ((36.0, -38.4, -22.0), "4× Captive #8-32 × 3/4\" Studs\n+ Washers + #8-32 Nylocs (11/32\")"),
@@ -324,9 +324,9 @@ def render_engineering_sheet(target_png: Path) -> None:
         "US SAE AIRCRAFT HARDWARE & COMPOSITE CHASSIS_RF BONDING:",
         "• Airframe Mounts:   4× Captive #8-32 × 3/4\" Stainless Studs + #8 Washers + #8-32 Nylocs (11/32\")",
         "• Lid Closure:       4× #6-32 × 1\" Phillips #2 Pan Self-Tapping into PA612-CF15 (11.6 mm = 3.3D bite)",
-        "• PCB + RF Ground:   4× #4-40 × 3/8\" SHCS into integral bosses + copper #4 CHASSIS_RF lug (-X exit)",
+        "• PCB + RF Ground:   4× #4-40 × 3/8\" Phillips Pan into integral bosses + copper #4 CHASSIS_RF lug (-X)",
         f"• Power Terminals:   4× Bolted Studs recessed {pc.get('redcube_stud_recess_below_shroud_mm', 0):.1f} mm ({div_w:.1f} mm wall; clears 11/32\" / 7 mm socket)",
-        f"• Tool Clearances:   11/32\" deep socket, Phillips #2, 3/32\" hex key -> PASS ({len(ta.get('hits', []))} hits)",
+        f"• Tool Clearances:   Phillips #1/#2 + 11/32\" socket ONLY (0 Allen keys!) -> PASS ({len(ta.get('hits', []))} hits)",
         "",
         "AUTOMATED CAD, BUILD-GUIDE & FDM PRINTABILITY VERIFICATION:",
         f"• 3D B-Rep Clashes:  {len(ic.get('clashes', []))} clashes across {ic.get('pairs_checked', 0)} checked solid pairs  -> PASS",

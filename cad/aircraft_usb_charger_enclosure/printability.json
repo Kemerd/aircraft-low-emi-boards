@@ -1,0 +1,27 @@
+{
+  "schema": "nihil-printability/1",
+  "defaults": {
+    "filament": "polymaker-fiberon-pa612-cf15",
+    "max_overhang_deg": 45.0,
+    "min_wall_mm": 1.8
+  },
+  "parts": {
+    "base_tray": {
+      "orientation": "+z",
+      "max_overhang_deg": 45.0,
+      "min_wall_mm": 1.8
+    },
+    "vented_lid": {
+      "orientation": "-z",
+      "max_overhang_deg": 45.0,
+      "min_wall_mm": 1.8
+    }
+  },
+  "fits": [
+    {
+      "pair": "vented_lid/base_tray",
+      "nominal_mm": 27.6,
+      "clearance_mm": 1.0
+    }
+  ]
+}

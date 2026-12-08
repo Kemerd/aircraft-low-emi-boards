@@ -1,0 +1,69 @@
+{
+  "schema": "emf-volt-pcb-interface/1",
+  "status": "locked_to_usb_designer_115",
+  "board_name": "aircraft_usb_charger",
+  "source_note": "LOCKED Rev B ultra-compact aircraft USB-C QC 3.0 / USB-PD 3.0 charger PCB from usb-designer #115 (58.0 x 26.0 x 1.6 mm 4L [2,1,1,2] oz ENIG, 14/14 GREEN, STEP verified X=[0,58] Y=[-26,0] Z=[-2.58,7.59]; center-origin CAD: x_cad = x_kicad - 29.0, y_cad = 13.0 - y_kicad, +Y up).",
+  "board": {
+    "width_x_mm": 58.0,
+    "height_y_mm": 26.0,
+    "thickness_z_mm": 1.6,
+    "corner_radius_mm": 0.0,
+    "copper_oz": [2.0, 1.0, 1.0, 2.0]
+  },
+  "mounting_holes_mm": [
+    { "id": "MH_RL", "ref": "H1", "x_mm": -26.6, "y_mm":  10.6, "drill_d_mm": 2.2, "keepout_d_mm": 4.8, "net": "NPTH" },
+    { "id": "MH_RR", "ref": "H2", "x_mm":  26.6, "y_mm":  10.6, "drill_d_mm": 2.2, "keepout_d_mm": 4.8, "net": "NPTH" },
+    { "id": "MH_FL", "ref": "H3", "x_mm": -26.6, "y_mm": -10.6, "drill_d_mm": 2.2, "keepout_d_mm": 4.8, "net": "NPTH" },
+    { "id": "MH_FR", "ref": "H4", "x_mm":  26.6, "y_mm": -10.6, "drill_d_mm": 2.2, "keepout_d_mm": 4.8, "net": "NPTH" }
+  ],
+  "input_flying_leads_j1": {
+    "ref": "J1",
+    "pin1_pos_14v_mm": { "x_mm": -26.0, "y_mm":  2.7 },
+    "pin2_gnd_in_mm":  { "x_mm": -26.0, "y_mm": -2.7 },
+    "wire_awg": 18,
+    "spec": "Direct-soldered 18 AWG MIL-W-22759/16 Tefzel twisted-pair flying leads exiting -X"
+  },
+  "usbc_receptacle_j2": {
+    "ref": "J2",
+    "x_mm": 24.0,
+    "y_mm": 0.0,
+    "front_edge_x_mm": 29.0,
+    "shell_width_y_mm": 8.94,
+    "shell_depth_x_mm": 9.0,
+    "shell_height_z_mm": 3.55,
+    "plug_overmold_clearance_y_mm": 13.4,
+    "plug_overmold_clearance_z_mm": 7.8,
+    "mpn": "Amphenol CS 124019772112A IPX8 5A USB-C Receptacle"
+  },
+  "optional_headers": [
+    { "id": "J3", "x_mm": 19.4, "y_mm": -9.6, "width_x_mm": 10.0, "height_y_mm": 5.8, "z_height_mm": 6.6, "mated_z_height_mm": 11.4, "mpn": "BOOMELE PHD-2*4A 2.00mm Panel QC/PD Breakout (6.6 mm unmated / 11.4 mm mated)" },
+    { "id": "J4", "x_mm": -21.0, "y_mm": -10.8, "width_x_mm": 5.0, "height_y_mm": 3.0, "z_height_mm": 6.0, "mated_z_height_mm": 11.0, "mpn": "HCTL PZ200-1-02-Z 2.00mm Remote ON/OFF Header (optional)" }
+  ],
+  "shield_can": {
+    "ref": "SH1",
+    "x_mm": 0.8,
+    "y_mm": 0.0,
+    "width_x_mm": 16.5,
+    "height_y_mm": 16.5,
+    "z_height_mm": 3.6,
+    "mpn": "Laird BMI-S-202-F/C (16.50 x 16.50 x 3.60 mm)"
+  },
+  "tall_components": [
+    { "id": "L1", "shape": "box", "x_mm": -19.0, "y_mm":  0.0, "width_x_mm": 7.0, "height_y_mm": 6.0, "z_height_mm": 3.5, "mpn": "TDK ACM70V-701-2PL-TL00 Input CM Choke" },
+    { "id": "L2", "shape": "box", "x_mm": -11.2, "y_mm":  0.0, "width_x_mm": 4.0, "height_y_mm": 4.0, "z_height_mm": 2.1, "mpn": "Coilcraft XAL4020-222MEC Input DM Inductor" },
+    { "id": "L4", "shape": "box", "x_mm":  14.8, "y_mm":  8.8, "width_x_mm": 7.0, "height_y_mm": 6.0, "z_height_mm": 3.5, "mpn": "TDK ACM70V-701-2PL-TL00 Output USB CM Choke" },
+    { "id": "D1", "shape": "box", "x_mm": -20.0, "y_mm":  9.4, "width_x_mm": 5.4, "height_y_mm": 3.6, "z_height_mm": 2.45, "mpn": "Littelfuse SMBJ18CA Input TVS" },
+    { "id": "C36", "shape": "box", "x_mm": 23.2, "y_mm":  7.4, "width_x_mm": 3.2, "height_y_mm": 2.5, "z_height_mm": 2.65, "mpn": "Murata 10uF 50V 1210 X7R Port Damper" }
+  ],
+  "status_leds": [
+    { "id": "D3", "label": "/FLT", "color": "red",   "x_mm": -16.8, "y_mm": -6.0, "z_height_mm": 0.8 },
+    { "id": "D4", "label": "PG",   "color": "green", "x_mm":  11.6, "y_mm": -6.2, "z_height_mm": 0.8 }
+  ],
+  "component_envelope": {
+    "max_top_smt_z_mm": 3.6,
+    "max_top_header_z_mm": 6.0,
+    "max_bot_comp_z_mm": 2.65,
+    "thermal_dissipation_w": 2.1,
+    "ambient_max_c": 70.0
+  }
+}

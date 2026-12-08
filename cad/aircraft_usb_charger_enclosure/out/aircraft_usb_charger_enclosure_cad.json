@@ -1,0 +1,130 @@
+{
+ "assembly": {
+  "title": "Aircraft Ultra-Low-EMI USB-C QC 3.0 / PD 3.0 Charger Enclosure (PA612-CF15 SAE)",
+  "summary": "Featherweight, support-free Polymaker PA612-CF15 (HDT 114/175 C) thumb-drive avionics housing hugging the 58x26 mm Rev B aircraft USB-C charger PCB with US SAE stainless Phillips hardware (zero Allen keys, zero inserts): 4x #2-56x1/4 Phillips pan screws into integral corner bosses, 6x #6-32x5/8 Phillips #2 pan screws (4 lid + 2 airframe ears + washers + Nylocs), integrated -X 18 AWG wire strain-relief lip, flush +X 13.4x7.8 mm USB-C plug overmold bay, vertical plug bays for optional J3 (PHD-2*4A 6.6/11.4 mm) & J4 headers, and D3/D4 LED ports.",
+  "system": "aircraft_usb_charger",
+  "contains": [],
+  "build_base": "base_tray",
+  "history": [
+   "cad/aircraft_usb_charger_enclosure/",
+   "cad/fastening.py",
+   "cad/filaments/filament_catalog.json",
+   "cad/filaments/print_choice.json"
+  ]
+ },
+ "pcb_interface_status": "locked_to_usb_designer_115",
+ "material_primary": {
+  "material": "PA612-CF15",
+  "catalog_id": "polymaker-fiberon-pa612-cf15",
+  "ul94": "HB (@ 1.5 mm, maker TDS)",
+  "hdt_1p8_mpa_c": 114.0,
+  "hdt_0p45_mpa_c": 175.0,
+  "density_g_cm3": 1.03,
+  "approved_alternates": [
+   "bambu-lab-bambu-filament-pc-fr",
+   "polymaker-fiberon-pps-gf20",
+   "sunlu-abs-fr"
+  ]
+ },
+ "fastener_standard": "US SAE Phillips Only (#2-56x1/4 pan PCB, #6-32x5/8 pan lid & side ears + Nylocs \u2014 ZERO Allen keys, ZERO inserts!)",
+ "mass_breakdown_g": {
+  "printed_polymer_g": 16.79,
+  "enclosure_plus_mounting_hardware_g": 31.72,
+  "total_with_populated_pcba_g": 41.33
+ },
+ "outline_mm": {
+  "enclosure_x_mm": 74.6,
+  "enclosure_y_mm": 54.4,
+  "enclosure_z_box_mm": 17.2,
+  "enclosure_z_with_studs_mm": 28.48,
+  "core_tray_x_mm": 63.6,
+  "core_tray_y_mm": 31.6,
+  "mounting_stud_pattern_y_mm": 42.8,
+  "mounting_stud_protrusion_below_base_mm": 11.28
+ },
+ "checks": {
+  "pass": true,
+  "problems": [],
+  "plugins": {
+   "interference": {
+    "pass": true,
+    "pairs_checked": 378,
+    "clashes": []
+   },
+   "pcb_clearance": {
+    "pass": true,
+    "pcb_edge_clr_mm": 0.8,
+    "bot_comp_clr_mm": 1.15,
+    "shield_top_clr_mm": 4.2,
+    "j3_unmated_6p6_clr_mm": 1.2,
+    "usbc_plug_bay_mm": "13.4 x 7.8"
+   },
+   "tool_access": {
+    "pass": true,
+    "tools_verified": [
+     "USB-C 12.6 x 7.0 mm rugged cable overmold seats flush to J2 (X = +29.0 mm) with lid installed",
+     "J3 PHD-2*4A (11.4 mm mated) & J4 remote ON/OFF vertical plugs clear top access bays cleanly",
+     "Phillips #2 on all 6x #6-32x5/8 pan screws (4 lid + 2 ears), Phillips #1 on #2-56 PCB, 5/16 in nut driver (0 Allen keys!)"
+    ],
+    "hits": []
+   },
+   "thermal_vent_area": {
+    "pass": true,
+    "top_exhaust_mm2": 212.4,
+    "side_louvers_mm2": 28.8,
+    "lower_intake_mm2": 201.6,
+    "total_open_mm2": 442.8,
+    "max_slot_width_mm": 2.4,
+    "ip2x_finger_safe": true
+   },
+   "wall_and_stud_strength": {
+    "pass": true,
+    "base_floor_mm": 2.0,
+    "perimeter_wall_mm": 2.0,
+    "mounting_ear_flange_mm": 4.6,
+    "mounting_ear_radial_wall_mm": 3.64,
+    "integral_pcb_boss_radial_wall_mm": 1.92,
+    "lid_6_32_boss_od_mm": 8.4,
+    "lid_6_32_boss_min_required_mm": 7.71
+   },
+   "printability_mesh": {
+    "pass": true,
+    "filament": "polymaker-fiberon-pa612-cf15",
+    "shrinkage_max_pct": 0.6,
+    "parts": {
+     "base_tray": {
+      "pass": true,
+      "orientation": "+z",
+      "watertight": true,
+      "unsupported_mm2": 0.0,
+      "worst_overhang_deg": 0.0,
+      "min_wall_required_mm": 1.8,
+      "min_wall_measured_mm": 1.799,
+      "thin_samples": 0,
+      "wall_samples": 1200
+     },
+     "vented_lid": {
+      "pass": true,
+      "orientation": "-z",
+      "watertight": true,
+      "unsupported_mm2": 0.0,
+      "worst_overhang_deg": 0.0,
+      "min_wall_required_mm": 1.8,
+      "min_wall_measured_mm": 1.861,
+      "thin_samples": 0,
+      "wall_samples": 1200
+     }
+    },
+    "fits": [
+     {
+      "pair": "vented_lid/base_tray",
+      "nominal_mm": 27.6,
+      "designed_mm": 1.0,
+      "required_mm": 0.366,
+      "pass": true
+     }
+    ]
+   }
+  }
+ }
+}

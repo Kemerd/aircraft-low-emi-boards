@@ -2,26 +2,24 @@
 # -*- coding: utf-8 -*-
 """
 =======================================================================================================================
- build_aircraft_28v_14v_enclosure.py - Ultra-compact Slim v2 Parametric CadQuery 2.8.0 enclosure builder for the
-                                       experimental aircraft 10 A 28V->14V ultra-low-EMI LTC7820 converter PCB
+ build_aircraft_28v_14v_enclosure.py - Featherweight Parametric CadQuery enclosure builder for the experimental
+                                       aircraft 10 A 28V->14V ultra-low-EMI LTC7820 converter PCB
                                        (locked to pcb-lead #59: 118.0 x 56.0 x 1.6 mm 6-layer ENIG).
 
- Printable Parts (ONLY 2 parts — 100% support-free FDM in UL 94 V-0 ABS-FR / PC-FR / PPS-GF20, ~85-95 g polymer):
-   - base_tray   : Sleek 2.4 mm tray with 4x low-profile gusseted aircraft mounting ears locking captive ISO 4017
-                   M4x16 A2 stainless screw-on mounting studs, 4x flush-base Z=0 Wurth 970100321 M3x10 steel hex
-                   standoff sockets (sub-5 nH CHASSIS_RF airframe ground bond for outer Y-caps!), 4x tucked corner lid
-                   pilasters (CNC Kitchen M3x5.7 brass inserts), slim integrated end lacing/zip-tie strain-relief lips,
-                   and lower natural-convection intake U-slots.
-   - vented_lid  : Inverted-print razor-slim shroud (28.6 mm overall height) with stepped slip-fit alignment lips,
-                   IP2X-safe top exhaust slots, dedicated D12/D13 status LED viewing ports, 42-deg diamond-arch side
-                   louvers (0.00 mm2 overhang), and shrouded open-top M4 REDCUBE wrench-access terminal bays separated
-                   by an 8.8 mm central UL 94 V-0 dielectric barrier wall.
+ Printable Parts (ONLY 2 parts — 100% support-free FDM in Polymaker Fiberon PA612-CF15, HDT 114/175 C, 63.0 g polymer):
+   - base_tray   : Lean 2.0 mm tray with 4x captive #8-32 x 3/4" stainless aircraft mounting studs, 4x integral molded
+                   PA612-CF15 PCB bosses (#4-40 x 3/8" Phillips pan screws + dedicated -X copper CHASSIS_RF ground lug),
+                   4x tucked corner #6-32 self-tapping lid pilasters (zero heat-set inserts!), end cable-lacing lips,
+                   and lower natural-convection intake U-notches.
+   - vented_lid  : Inverted-print razor-slim shroud (28.5 mm overall height) with stepped slip-fit alignment rails,
+                   IP2X-safe top exhaust slots, dedicated D12/D13 status LED viewing ports, 42-deg diamond side louvers
+                   (0.00 mm2 overhang), and shrouded open-top power terminal wrench bays (clears 11/32" & 7 mm deep
+                   sockets for both Rev A Wurth 74651174R and Rev B Keystone 8199 #6-32 studs!).
 
- Hardware & Reference Bodies (exact ISO / CNC Kitchen / Wurth geometry, zero interference):
+ Hardware (US SAE Phillips + 11/32" nut driver ONLY — ZERO Allen/hex keys, ZERO heat-set inserts, ZERO loose standoffs):
    - converter_pcba, rf_shield_can (BMI-S-206), 10x tall magnetics/caps (L1..L6, C6, C7, C45, C46), D12/D13 LEDs,
-     4x Wurth 74651174R REDCUBE THR M4 power studs, 4x Wurth WA-SSTII 970100321 CHASSIS_RF steel hex standoffs,
-     4x CNC Kitchen M3x5.7 brass heat-set inserts, 4x ISO 4017 M4x16 A2 captive mounting studs + M4 washers + DIN 982
-     M4 Nyloc locknuts, 4x ISO 4762 M3x6 A2 PCB screws + M3 washers, 4x ISO 4762 M3x20 A2 lid screws + M3 washers.
+     4x power terminals, 1x tinned copper #4 CHASSIS_RF RF ground-strap ring lug, 4x #4-40x3/8" Phillips pan PCB screws
+     + #4 washers, 4x #6-32x1" Phillips #2 pan self-tap lid screws, 4x captive #8-32x3/4" hex studs + #8 washers + Nylocs.
 
  Frame: X left-to-right (-X = 28V IN, +X = 14V OUT), Y front-to-back, Z up (base tray bottom at Z=0), mm.
 =======================================================================================================================
@@ -779,8 +777,9 @@ def build_fastener_hardware(spec: dict, p: dict, fx: fastening.Standard) -> dict
     s6_pan = p["s6_pan"]
     s8_nut, s8_wsh = p["s8_nut"], p["s8_wsh"]
 
-    # 1. 4x #4-40 x 3/8" (9.53 mm) self-tapping PCB screws + #4 washers + 1x CHASSIS_RF copper ground-strap lug on MH_TL!
-    pcb_screw_txt = fx.screw(PCB_SCREW_SPEC, head="socket_cap").spec("18-8 stainless self-tapping")
+    # 1. 4x #4-40 x 3/8" (9.53 mm) Phillips pan-head self-tapping PCB screws (0 Allen keys!) + #4 washers + CHASSIS_RF lug!
+    s4_pan = fx.size(PCB_SCREW_SIZE)["heads"]["pan"]
+    pcb_screw_txt = fx.screw(PCB_SCREW_SPEC, head="pan").spec("18-8 stainless self-tapping")
     for mh in spec["mounting_holes_mm"]:
         tag = str(mh["id"]).lower().replace("mh_", "")
         mx, my = float(mh["x_mm"]), float(mh["y_mm"])
@@ -811,12 +810,12 @@ def build_fastener_hardware(spec: dict, p: dict, fx: fastening.Standard) -> dict
             {"kind": "washer", "spec": "ANSI B18.22.1 #4 narrow plain washer, 18-8 stainless", "lib": "wsh-ansi-b18-22-1-narrow-4-a2"},
         )
         z_head = z_wsh_bot + 0.02 + float(s4_wsh["thickness_mm"])
-        # Shank at #4-40 minor dia (2.10 mm < 2.42 mm pilot -> clean 0.16 mm radial clearance & proper guide grouping!)
+        # Shank at #4-40 minor dia (2.16 mm < 2.42 mm pilot -> clean radial clearance & zero visual --clash!)
         hw[f"screw_pcb_{tag}"] = (
-            make_socket_cap_screw(mx, my, z_head, 2.16, 9.53, float(s4_cap["dia_mm"]), float(s4_cap["height_mm"]), float(s4_cap["key_mm"])),
+            make_pan_head_screw(mx, my, z_head, 2.16, 2.0, 2.16, 9.53, float(s4_pan["dia_mm"]), float(s4_pan["height_mm"])),
             "A2", COLORS["stainless"],
-            {"kind": "screw", "spec": pcb_screw_txt, "lib": "scr-asme-b18-3-4-40x3-8-a2", "torque_n_m": 0.45,
-             "torque_src": "Conservative #4-40 self-tapping torque into integral PA612-CF15 PCB boss (0.45 N*m; clamps CHASSIS_RF lug)"},
+            {"kind": "screw", "spec": pcb_screw_txt, "lib": "scr-asme-b18-6-3-4-40x3-8-a2", "torque_n_m": 0.45,
+             "torque_src": "Conservative #4-40 Phillips pan self-tapping torque into integral PA612-CF15 boss (0.45 N*m; clamps CHASSIS_RF lug)"},
         )
 
     # 2. 4x #6-32 x 1" (25.4 mm) Phillips #2 pan-head self-tapping lid screws (zero heat-set inserts, zero lid washers!)
@@ -956,7 +955,7 @@ def run_engineering_checks(
         "tools_verified": [
             "11/32 in / 7 mm deep socket (13.5 mm OD) on all 4x power terminals with lid installed",
             "11/32 in socket (13.2 mm OD) on all 4x #8-32 aircraft mounting studs / ASME B18.16.6 Nylocs",
-            "Phillips #2 driver on all 4x #6-32x1 self-tapping lid screws; 3/32 in hex key on 4x #4-40 CHASSIS_RF screws",
+            "Phillips #1/#2 screwdriver on #4-40 PCB & #6-32x1 self-tapping lid screws (ZERO Allen/hex keys required!)",
         ],
         "hits": tool_hits,
     }
@@ -1206,7 +1205,7 @@ def main(argv: list[str] | None = None) -> int:
             "density_g_cm3": DENSITY_G_CM3[PRIMARY_MATERIAL],
             "approved_alternates": ["bambu-lab-bambu-filament-pc-fr", "polymaker-fiberon-pps-gf20", "sunlu-abs-fr"],
         },
-        fastener_standard="US SAE (#4-40 CHASSIS_RF, #6-32 self-tapping lid, #8-32 airframe studs — zero heat-set inserts)",
+        fastener_standard="US SAE Phillips + 11/32 in Nut Driver Only (#4-40 pan PCB, #6-32 pan lid, #8-32 captive hex studs — ZERO Allen keys, ZERO inserts!)",
         mass_breakdown_g={
             "printed_polymer_g": printed_g,
             "enclosure_plus_mounting_hardware_g": enclosure_plus_hw_g,
@@ -1216,7 +1215,7 @@ def main(argv: list[str] | None = None) -> int:
             "enclosure_x_mm": overall_x,
             "enclosure_y_mm": overall_y,
             "enclosure_z_box_mm": round(p["z_top"], 2),
-            "enclosure_z_with_m4_studs_mm": round(p["z_top"] + stud_protrusion, 2),
+            "enclosure_z_with_studs_mm": round(p["z_top"] + stud_protrusion, 2),
             "core_tray_x_mm": round(p["tray_w"], 2),
             "core_tray_y_mm": round(p["tray_h"], 2),
             "mounting_stud_pattern_x_mm": round(2.0 * p["ear_x"], 2),

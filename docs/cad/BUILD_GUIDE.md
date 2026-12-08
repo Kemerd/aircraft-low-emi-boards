@@ -2,8 +2,8 @@
 
 This is the complete builder's handbook for printing, assembling, wiring, and flight-installing the **Featherweight `PA612-CF15` + US SAE** enclosure for the `aircraft_28v_14v_sc` 10 A LTC7820 low-EMI converter.
 
-- **Zero CNC machining, zero brass heat-set inserts, zero loose standoffs.**
-- **Total flight-ready weight:** **`196.2 g` (`6.92 oz`)** including populated 6-layer PCBA (`63.0 g` printed polymer + `38.4 g` US SAE stainless hardware & copper RF lug).
+- **Zero CNC machining, zero brass heat-set inserts, zero loose standoffs, zero Allen/hex keys!**
+- **Total flight-ready weight:** **`196.5 g` (`6.93 oz`)** including populated 6-layer PCBA (`63.0 g` printed polymer + `38.7 g` US SAE stainless hardware & copper RF lug).
 - **Mechanical & thermal engineering spec:** [`MATERIAL_AND_MECHANICAL_SPEC.md`](MATERIAL_AND_MECHANICAL_SPEC.md)
 - **Exported STLs / STEPs:** [`cad/aircraft_28v_14v_enclosure/out/stl/`](../../cad/aircraft_28v_14v_enclosure/out/stl/) (`base_tray.stl`, `vented_lid.stl`)
 
@@ -14,9 +14,8 @@ This is the complete builder's handbook for printing, assembling, wiring, and fl
 Only standard US experimental-aircraft hangar hand tools are needed:
 
 - **Drill bit (1 size):** `#23` (`3.91 mm`, or `5/32"` `3.97 mm` substitute) to chase the 4 lid screw clearance holes in `vented_lid`.
-- **Drivers & sockets:**
-  - `Phillips #2` screwdriver (for the `4× #6-32 × 1"` self-tapping lid screws)
-  - `3/32"` Allen / hex key (for the `4× #4-40 × 3/8"` PCB & `CHASSIS_RF` screws)
+- **Drivers & sockets (ZERO Allen/hex keys!):**
+  - `Phillips #1` / `#2` screwdriver (drives BOTH the `4× #4-40 × 3/8"` PCB screws AND `4× #6-32 × 1"` self-tapping lid screws!)
   - `11/32"` deep socket (`7 mm` deep socket as well if building Rev A with Würth M4 REDCUBE terminals) + `11/32"` nut driver/wrench for the `#8-32` airframe Nylocs
   - Inch-pound torque screwdriver (`4–20 in-lbf` range)
 - **Electrical & aircraft consumables:**
@@ -54,19 +53,21 @@ Both printed parts are **100% support-free (`0.00 mm²` overhang)** with lean `2
 
 ---
 
-## 3. Complete Enclosure Hardware BOM & Cost Rollup
+## 3. Complete Enclosure Hardware BOM & Production Batch COGS (`Qty 5 / Qty 25 / Qty 100`)
 
-| Item | Qty | Specification / Supplier Reference | Qty 1 Est. | Qty 5 (per unit) |
-|---|---:|---|---:|---:|
-| **3D-Printed Parts (2×)** | `63.0 g` | Polymaker Fiberon `PA612-CF15` (`$34.99 / 500 g` spool -> `$0.070/g`) | `$4.41` | `$4.41` |
-| **Airframe Mounting Studs** | 4 | `#8-32 × 3/4"` hex-head machine screw, 18-8 SS (McMaster `92198A197` / Aircraft Spruce) | `$0.80` | `$0.50` |
-| **Airframe Washers** | 4 | `#8` ANSI B18.22.1 narrow plain washer, 18-8 SS *(use `1/2"` fender on thin fiberglass)* | `$0.25` | `$0.15` |
-| **Airframe Locknuts** | 4 | `#8-32` ASME B18.16.6 Nyloc locknut, 18-8 SS (McMaster `91831A009`) | `$0.50` | `$0.30` |
-| **PCB / RF Ground Screws** | 4 | `#4-40 × 3/8"` SHCS, 18-8 SS (McMaster `92196A108`) | `$0.60` | `$0.35` |
-| **PCB `#4` Washers** | 4 | `#4` ANSI B18.22.1 narrow plain washer, 18-8 SS (McMaster `92141A005`) | `$0.20` | `$0.12` |
-| **Lid Self-Tap Screws** | 4 | `#6-32 × 1"` pan-head Phillips #2 Type F / Plastite self-tapping, 18-8 SS (McMaster `90065A155`) | `$0.90` | `$0.55` |
-| **`CHASSIS_RF` Ground Lug** | 1 | Tinned copper `#4` uninsulated ring terminal (`16–14 AWG` / flat braid, TE `34104` / Panduit) | `$0.45` | `$0.25` |
-| **Total Mechanical + Hardware** | **25 pcs + 2 STL** | **Zero CNC, zero inserts, zero loose standoffs** | **`~$8.11`** *(+$15 pack min if buying first spool/bags)* | **`~$6.63 / unit`** |
+| Item | Qty | Specification / Supplier Reference | Qty 5 (ea) | Qty 25 (ea) | Qty 100 (ea) |
+|---|---:|---|---:|---:|---:|
+| **3D-Printed Parts (2×)** | `63.0 g` | Polymaker Fiberon `PA612-CF15` (`$34.99 / 500 g` retail -> bulk spool) | `$4.41` | `$3.90` | `$3.40` |
+| **Airframe Mounting Studs** | 4 | `#8-32 × 3/4"` hex-head machine screw, 18-8 SS (McMaster `92198A197`) | `$0.50` | `$0.36` | `$0.26` |
+| **Airframe Washers** | 4 | `#8` ANSI B18.22.1 narrow plain washer, 18-8 SS *(use `1/2"` fender on fiberglass)* | `$0.15` | `$0.10` | `$0.07` |
+| **Airframe Locknuts** | 4 | `#8-32` ASME B18.16.6 Nyloc locknut, 18-8 SS (McMaster `91831A009`) | `$0.30` | `$0.22` | `$0.16` |
+| **PCB / RF Ground Screws** | 4 | `#4-40 × 3/8"` Phillips pan-head machine screw, 18-8 SS (McMaster `91772A108`) | `$0.28` | `$0.20` | `$0.14` |
+| **PCB `#4` Washers** | 4 | `#4` ANSI B18.22.1 narrow plain washer, 18-8 SS (McMaster `92141A005`) | `$0.12` | `$0.08` | `$0.06` |
+| **Lid Self-Tap Screws** | 4 | `#6-32 × 1"` Phillips #2 pan-head Type F / Plastite, 18-8 SS (McMaster `90065A155`) | `$0.55` | `$0.40` | `$0.28` |
+| **`CHASSIS_RF` Ground Lug** | 1 | Tinned copper `#4` uninsulated ring terminal (`16–14 AWG` / flat braid, TE `34104`) | `$0.25` | `$0.18` | `$0.12` |
+| **Total Mechanical + Hardware COGS** | **25 pcs + 2 STL** | **Zero CNC, zero inserts, zero loose standoffs, zero Allen keys** | **`$6.56`** | **`$5.44`** | **`$4.49`** |
+
+*Single-prototype note:* Buying retail 100-packs of screws + one 500 g `PA612-CF15` spool (`~$70` upfront) yields enough filament and hardware for **~7–8 complete enclosures** (`~$8.10` raw BOM/unit)!
 
 ---
 
@@ -80,11 +81,11 @@ Follow this exact sequence (matching `nihil guide build --check` `20 steps, 0 pr
 2. **Seat the 10 A Converter PCBA (`aircraft_28v_14v_sc`):**
    - Blow out any stray dust from `base_tray`. Orient the board so the **`-X` (`28V IN`) end** faces the end of `base_tray` that has the **`4.4 mm` tall side-wall RF-lug notch at `Y = +23.0 mm`** (`MH_TL` corner).
    - Lower the PCBA straight down onto the 4 integral `PA612-CF15` standoff bosses. Confirm `1.0 mm` uniform gap all around the PCB edges and verify zero bottom components touch the `base_tray` floor (`4.0 mm` clearance).
-   - Install **3× `#4-40 × 3/8"` SHCS + `#4` plain washers** into the three non-lug corners (`FL`, `FR`, `RR`) with a `3/32"` hex key. Tighten gently to **`0.45 N·m` (`4.0 in-lbf`)** — stop immediately when seated; the molded `PA612-CF15` thread is the torque limit.
+   - Install **3× `#4-40 × 3/8"` Phillips pan-head screws + `#4` plain washers** into the three non-lug corners (`FL`, `FR`, `RR`) with a `Phillips #1/#2` screwdriver. Tighten gently to **`0.45 N·m` (`4.0 in-lbf`)** — stop immediately when seated; the molded `PA612-CF15` thread is the torque limit.
 3. **Install the `CHASSIS_RF` Composite-Airframe Copper RF Ground-Strap Lug:**
    - Pre-crimp your `1/4"` flat tinned-copper RF ground braid (length `<= 150 mm` / `6"` to the airframe avionics ground bus) into the **`#4` uninsulated tinned-copper ring lug** BEFORE bolting it to the PCB (never crimp on top of the circuit board!).
    - Place the ring lug directly onto the bare ENIG `CHASSIS_RF` mounting pad at **`MH_TL (-54.0, +23.0)`** with the crimp barrel pointing straight out **`-X`** through the molded notch in `base_tray`'s end wall.
-   - Add the final **`#4` plain washer** and **`#4-40 × 3/8"` SHCS**, and torque to **`0.45 N·m` (`4.0 in-lbf`)**.
+   - Add the final **`#4` plain washer** and **`#4-40 × 3/8"` Phillips pan-head screw**, and torque to **`0.45 N·m` (`4.0 in-lbf`)**.
    - *Ohmmeter check right now:* Verify **`< 0.05 Ω`** from the copper RF ground braid directly to the soldered `Laird BMI-S-206` RF shield can!
 4. **Install `vented_lid` (4× `#6-32 × 1"` Self-Tapping Screws):**
    - Confirm you chased the 4 corner holes in `vented_lid` with a **`#23` (`3.91 mm`)** drill.
