@@ -35,34 +35,44 @@
       "orientation": "+z",
       "min_wall_mm": 1.8
     },
-    "converter_pcba": { "print": false, "why": "fabricated 6-layer 2 oz FR-4 converter PCB" },
+    "converter_pcba": { "print": false, "why": "fabricated 6-layer 2 oz ENIG FR-4 converter PCB (172x74x1.6 mm)" },
     "rf_shield_can": { "print": false, "why": "stamped nickel-silver Laird BMI-S-230 RF shield can soldered to PCB" },
-    "comp_l_cm_in1": { "print": false, "why": "Wurth 7448031501 nanocrystalline common-mode choke (25 mm tall)" },
-    "comp_l_cm_out1": { "print": false, "why": "Wurth 7448031501 nanocrystalline common-mode choke (25 mm tall)" },
-    "term_j_in_pos": { "print": false, "why": "Wurth 74651174 REDCUBE THR M4 tin-plated brass power terminal stud" },
-    "term_j_in_gnd": { "print": false, "why": "Wurth 74651174 REDCUBE THR M4 tin-plated brass power terminal stud" },
-    "term_j_out_pos": { "print": false, "why": "Wurth 74651174 REDCUBE THR M4 tin-plated brass power terminal stud" },
-    "term_j_out_gnd": { "print": false, "why": "Wurth 74651174 REDCUBE THR M4 tin-plated brass power terminal stud" }
+    "comp_l1": { "print": false, "why": "Wurth 7448031501 nanocrystalline common-mode choke (25 mm tall)" },
+    "comp_l6": { "print": false, "why": "Wurth 7448031501 nanocrystalline common-mode choke (25 mm tall)" },
+    "comp_l2": { "print": false, "why": "Murata PLT10HH401100PNL HF NiZn common-mode choke" },
+    "comp_l5": { "print": false, "why": "Murata PLT10HH101150PNL HF NiZn common-mode choke" },
+    "comp_l3": { "print": false, "why": "Coilcraft XAL7070-472ME DM inductor" },
+    "comp_l4": { "print": false, "why": "Coilcraft XAL1010-102ME DM inductor" },
+    "comp_c6": { "print": false, "why": "Panasonic EEH-ZA1K330P hybrid polymer capacitor" },
+    "comp_c7": { "print": false, "why": "Panasonic EEH-ZA1K330P hybrid polymer capacitor" },
+    "comp_c45": { "print": false, "why": "Panasonic EEH-ZA1H101P hybrid polymer capacitor" },
+    "comp_c46": { "print": false, "why": "Panasonic EEH-ZA1H101P hybrid polymer capacitor" },
+    "led_d12": { "print": false, "why": "Green 14V OK status LED on converter PCB" },
+    "led_d13": { "print": false, "why": "Red /FAULT status LED on converter PCB" },
+    "term_j_in_pos": { "print": false, "why": "Wurth 74651174R REDCUBE THR M4 tin-plated brass power terminal stud" },
+    "term_j_in_gnd": { "print": false, "why": "Wurth 74651174R REDCUBE THR M4 tin-plated brass power terminal stud" },
+    "term_j_out_pos": { "print": false, "why": "Wurth 74651174R REDCUBE THR M4 tin-plated brass power terminal stud" },
+    "term_j_out_gnd": { "print": false, "why": "Wurth 74651174R REDCUBE THR M4 tin-plated brass power terminal stud" }
   },
   "fits": [
     {
       "a": "vented_lid",
       "b": "base_tray",
-      "nominal_mm": 70.8,
+      "nominal_mm": 76.8,
       "class": "normal",
       "designed_mm": 1.30
     },
     {
       "a": "clamp_in",
       "b": "base_tray",
-      "nominal_mm": 54.0,
+      "nominal_mm": 58.0,
       "class": "normal",
       "designed_mm": 2.00
     },
     {
       "a": "clamp_out",
       "b": "base_tray",
-      "nominal_mm": 54.0,
+      "nominal_mm": 58.0,
       "class": "normal",
       "designed_mm": 2.00
     }

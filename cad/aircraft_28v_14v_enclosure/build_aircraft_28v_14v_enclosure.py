@@ -117,6 +117,7 @@ DENSITY_G_CM3 = {
     "brass": 8.49,           # CuZn39Pb3 / C36000 knurled brass inserts and tin-plated brass REDCUBE posts
     "steel": 7.85,           # Wurth WA-SSTII 970100321 steel hex standoffs (CHASSIS_RF airframe ground bond)
     "copper": 4.20,          # Effective composite density of potted nanocrystalline CM choke (7448031501: ~41 g)
+    "Nylon 6.6": 1.14,       # Epoxy/polyamide SMD LED package & cable-tie polymer
     "A2": 7.93,              # ISO 3506 A2 (AISI 304 / 1.4301) austenitic stainless steel fasteners
 }
 
@@ -128,6 +129,10 @@ COLORS = {
     "pcb": (0.06, 0.32, 0.14),             # Solder-mask dark avionics green FR-4
     "shield": (0.76, 0.78, 0.80),          # Bright nickel-silver soldered RF shield can
     "choke": (0.15, 0.28, 0.48),           # Nanocrystalline WE-CMBNC CM choke housing accent
+    "inductor": (0.24, 0.26, 0.30),        # Molded Coilcraft/Murata filter inductor body
+    "cap_al": (0.78, 0.81, 0.85),          # Brushed aluminum Panasonic EEH-ZA hybrid polymer cap can
+    "led_green": (0.10, 0.88, 0.28),       # Green 14V OK status LED (D12)
+    "led_red": (0.94, 0.16, 0.14),         # Red /FAULT status LED (D13)
     "brass": (0.82, 0.66, 0.24),           # Knurled brass heat-set inserts / tin-brass terminals
     "standoff": (0.85, 0.72, 0.32),        # Zinc/tin-plated Wurth WA-SSTII CHASSIS_RF hex standoffs
     "redcube_pos": (0.78, 0.20, 0.16),     # Visual accent for +28V / +14V power terminal posts
@@ -164,10 +169,13 @@ def load_pcb_interface(path: Path) -> dict:
         raise ValueError(f"Invalid pcb_interface.json schema in {path}: expected 'emf-volt-pcb-interface/1'")
 
     board = spec.get("board") or {}
-    for key in ("width_x_mm", "height_y_mm", "thickness_z_mm", "corner_radius_mm"):
+    for key in ("width_x_mm", "height_y_mm", "thickness_z_mm"):
         val = board.get(key)
         if not isinstance(val, (int, float)) or isinstance(val, bool) or val <= 0:
             raise ValueError(f"pcb_interface.json: board.{key} must be positive number, got {val!r}")
+    cr = board.get("corner_radius_mm", 0.0)
+    if not isinstance(cr, (int, float)) or isinstance(cr, bool) or cr < 0:
+        raise ValueError(f"pcb_interface.json: board.corner_radius_mm must be >= 0, got {cr!r}")
 
     holes = spec.get("mounting_holes_mm") or []
     if len(holes) != 4:
@@ -234,13 +242,13 @@ def compute_params(spec: dict, fx: fastening.Standard) -> dict:
     # engage ~5.6 mm into the CNC Kitchen M3x5.7 brass inserts regardless of tall CM chokes!
     z_split = round(max(z_pcb_top + 3.4, z_top - 18.8), 2)  # 24.4 mm when z_top = 43.2 mm
 
-    # Corner lid-closure pilasters: positioned cleanly outside PCB corner radii with >= 3.4 mm radial insert wall
+    # Corner lid-closure pilasters: positioned cleanly outside sharp rectangular PCB corners with >= 3.4 mm insert wall
     lid_boss_r = 5.4                                        # Ø10.8 mm -> 3.4 mm wall around Ø4.0 mm M3 insert bore
-    lid_boss_x = round(cav_w / 2.0 + 3.0, 2)                # just outside inner cavity corner
-    lid_boss_y = round(cav_h / 2.0 + 3.0, 2)
+    lid_boss_x = round(cav_w / 2.0 + 3.4, 2)                # clears sharp 90-deg PCB corner by >= 1.39 mm!
+    lid_boss_y = round(cav_h / 2.0 + 3.4, 2)
 
     # Heavy-duty aircraft M5 captive mounting ears along +/-Y flanks (generous gap clear of corner lid pilasters!)
-    ear_x = round(min(bw / 2.0 - 19.0, lid_boss_x - lid_boss_r - 17.5), 2)
+    ear_x = round(min(bw / 2.0 - 22.0, lid_boss_x - lid_boss_r - 20.0), 2)
     ear_proj = 10.5                                         # stud center 10.5 mm outside outer tray wall -> full 8 mm socket room
     ear_y = round(tray_h / 2.0 + ear_proj, 2)
     ear_r = 9.5                                             # Ø19.0 mm beefy boss around 8.3 mm hex pocket
@@ -248,13 +256,16 @@ def compute_params(spec: dict, fx: fastening.Standard) -> dict:
     hex_af = float(m5_nut["across_flats_mm"]) + 0.30        # 8.30 mm captive anti-rotation pocket for 8.0 mm ISO 4017 M5 head
     hex_depth = 3.9                                         # sinks 3.5 mm M5 hex head cleanly flush beneath Z=7.6 mm (3.7 mm floor!)
 
-    # Outboard strain-relief cable decks at -X (28V IN) and +X (14V OUT)
+    # Outboard strain-relief cable decks at -X (28V IN) and +X (14V OUT), dynamically sized to terminal Y pitch
+    in_terms = spec["terminals_in_28v"]
+    out_terms = spec["terminals_out_14v"]
+    term_y_abs = min(abs(float(in_terms[0]["y_mm"])), abs(float(in_terms[1]["y_mm"])))
     sr_deck_len = 18.0
-    sr_deck_w = 54.0                                        # spans +/-27 mm (clears corner lid pilasters cleanly!)
+    sr_bolt_y = round(term_y_abs + 9.5, 1)                  # 22.5 mm for +/-13.0 mm terminals (plenty of wire land!)
+    sr_deck_w = round(2.0 * (sr_bolt_y + 6.5), 1)           # 58.0 mm deck width (clears corner pilasters cleanly!)
     sr_clamp_x = round(tray_w / 2.0 + sr_deck_len / 2.0, 2)
     sr_clamp_w = 14.0
-    sr_clamp_len = 52.0                                     # 1.0 mm per-side margin on 54 mm deck
-    sr_bolt_y = 20.5                                        # M3 clamp screw centers (+/-20.5 mm)
+    sr_clamp_len = round(sr_deck_w - 2.0, 1)                # 56.0 mm (2.0 mm fit clearance > 0.72 mm ABS-FR shrink req!)
     # Cable bed sits cleanly below REDCUBE ring-lug height (~21 mm) so 10-12 AWG Tefzel leads exit flat and stress-free!
     sr_cradle_z = round(min(z_split - 6.0, z_pcb_top + 4.4), 2)  # 16.0 mm
     sr_clamp_gap_z = 2.6                                    # controlled Tefzel 10-14 AWG wire pinch gap (clamp bottom at Z=18.6)
@@ -265,22 +276,30 @@ def compute_params(spec: dict, fx: fastening.Standard) -> dict:
     lip_wall_t = 2.4                                        # > 1.6 mm min wall
     lip_drop_z = 2.2
 
-    # Terminal wrench-access bays derived directly from pcb_interface.json terminal coordinates
-    in_terms = spec["terminals_in_28v"]
-    out_terms = spec["terminals_out_14v"]
-    term_y_abs = min(abs(float(in_terms[0]["y_mm"])), abs(float(in_terms[1]["y_mm"])))
-    term_bay_w = 15.6                                       # generous 15.6 mm U-channel (> 12 mm deep socket + ring lug)
-    # Central dielectric barrier thickness between + and GND terminal bays (must be >= 3.2 mm!)
-    barrier_half_y = term_y_abs - term_bay_w / 2.0
+    # Terminal wrench-access bays derived directly from pcb_interface.json terminal & tall-choke coordinates
+    term_bay_w = 16.0                                       # generous 16.0 mm U-channel (> 12 mm deep socket + ring lug)
+    barrier_half_y = term_y_abs - term_bay_w / 2.0          # 5.0 mm -> 10.0 mm thick central UL 94 V-0 barrier wall!
     if barrier_half_y < 1.6:
         raise ValueError(
             f"Terminal Y spacing (+/-{term_y_abs} mm) leaves insufficient dielectric barrier (< 3.2 mm) "
             f"for {term_bay_w} mm socket access bay!"
         )
-    # Inboard wall of terminal access bay: leaves >= 8.2 mm inboard of stud center for 7 mm deep socket + clearance
+    # Inboard wall of terminal access bay: leaves >= 8.5 mm inboard of stud center for 7 mm deep socket + clearance
     in_stud_x = abs(float(in_terms[0]["x_mm"]))
     out_stud_x = abs(float(out_terms[0]["x_mm"]))
     term_bay_inboard_x = round(min(in_stud_x, out_stud_x) - 8.5, 2)
+
+    # Choke-aware central dielectric divider start: automatically clears L1/L6 tall chokes on centerline by >= 1.3 mm!
+    div_inboard_x = term_bay_inboard_x
+    for tc in spec.get("tall_components", []):
+        tc_x = abs(float(tc["x_mm"]))
+        tc_y = abs(float(tc["y_mm"]))
+        tc_half_x = float(tc.get("width_x_mm", tc.get("diameter_mm", 0.0))) / 2.0
+        tc_half_y = float(tc.get("height_y_mm", tc.get("diameter_mm", 0.0))) / 2.0
+        tc_top_z = z_pcb_top + float(tc["z_height_mm"])
+        # If component rises above z_split and intrudes near central Y divider zone, start divider outboard of it!
+        if tc_top_z > z_split - 1.0 and (tc_y - tc_half_y) < (barrier_half_y + 1.5):
+            div_inboard_x = max(div_inboard_x, round(tc_x + tc_half_x + 1.3, 2))
 
     return {
         "bw": bw, "bh": bh, "bt": bt, "bcr": bcr,
@@ -300,7 +319,7 @@ def compute_params(spec: dict, fx: fastening.Standard) -> dict:
         "sr_cradle_z": sr_cradle_z, "sr_clamp_gap_z": sr_clamp_gap_z, "sr_clamp_h": sr_clamp_h,
         "lip_radial_clr": lip_radial_clr, "lip_wall_t": lip_wall_t, "lip_drop_z": lip_drop_z,
         "term_y_abs": term_y_abs, "term_bay_w": term_bay_w, "barrier_half_y": barrier_half_y,
-        "term_bay_inboard_x": term_bay_inboard_x,
+        "term_bay_inboard_x": term_bay_inboard_x, "div_inboard_x": div_inboard_x,
         "m3_ins": m3_ins, "m3_wsh": m3_wsh, "m3_cap": m3_cap,
         "m5_nut": m5_nut, "m5_wsh": m5_wsh,
     }
@@ -408,9 +427,9 @@ def build_base_tray(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wor
     h_sr_ins = base_fx.hole("heat_insert", CLAMP_SCREW_SIZE, face="+z", feature="strain-relief clamp brass insert", count=4)
     h_m5_stud = base_fx.hole("clearance", MOUNT_STUD_SIZE, face="+z", fit="normal", feature="captive M5 aircraft mounting stud", count=4)
 
-    # 1. Core perimeter tray shell: outer prism minus inner PCB cavity
+    # 1. Core perimeter tray shell: outer prism minus inner PCB cavity (1.6 mm inner corner fillet clears rectangular PCB!)
     outer_shell = rounded_rect_prism(p["tray_w"], p["tray_h"], 0.0, p["z_split"], r=5.0)
-    inner_cav = rounded_rect_prism(p["cav_w"], p["cav_h"], p["z_floor"], p["z_split"] + 1.0, r=3.0)
+    inner_cav = rounded_rect_prism(p["cav_w"], p["cav_h"], p["z_floor"], p["z_split"] + 1.0, r=1.6)
     body = outer_shell.cut(inner_cav)
 
     # 2. Four corner lid-closure pilasters seamlessly integrated into outer tray corners (Z=0..z_split)
@@ -600,8 +619,8 @@ def build_vented_lid(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wo
             col = cylinder_z(sx * p["lid_boss_x"], sy * p["lid_boss_y"], p["z_split"], p["z_top"], 2.0 * p["lid_boss_r"])
             outer = outer.union(col)
 
-    # Hollow out interior cavity up to z_lid_inner (leaving solid 3.2 mm roof + 3.2 mm perimeter walls)
-    inner = rounded_rect_prism(p["cav_w"], p["cav_h"], p["z_split"] - 0.5, p["z_lid_inner"], r=3.0)
+    # Hollow out interior cavity up to z_lid_inner (1.6 mm inner fillet matching base_tray cavity)
+    inner = rounded_rect_prism(p["cav_w"], p["cav_h"], p["z_split"] - 0.5, p["z_lid_inner"], r=1.6)
     body = outer.cut(inner)
 
     # 2. Stepped alignment guide rails dropping 2.2 mm below z_split along +/-Y inner sides (0.65 mm radial slip!)
@@ -645,8 +664,8 @@ def build_vented_lid(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wo
     #    0.0 mm2 overhang AND sits right above the PCB components (verify clearance against REDCUBE + filter bays!).
     #    Even cleaner: keep the central dielectric divider wall running cleanly between the two terminal bays!
     for sx in (-1.0, 1.0):
-        # Central dielectric barrier wall between + and GND studs (Z = z_split..z_top, thick = 2*barrier_half_y >= 6 mm!)
-        div_x0 = sx * p["term_bay_inboard_x"]
+        # Central dielectric barrier wall between + and GND studs (starts cleanly outboard of L1/L6 at div_inboard_x!)
+        div_x0 = sx * p["div_inboard_x"]
         div_x1 = sx * (p["tray_w"] / 2.0)
         div_cx = (div_x0 + div_x1) / 2.0
         div_lx = abs(div_x1 - div_x0)
@@ -674,11 +693,16 @@ def build_vented_lid(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wo
             )
             body = body.cut(bay_cut)
 
-    # 4. Top Roof Natural-Convection Exhaust Slots (IP2X safe 2.8 mm width, 3.8 mm ribs, strictly vertical = 0 overhang!)
-    #    Span X cleanly inside [-term_bay_inboard_x + 5.5, +term_bay_inboard_x - 5.5] directly over shield can & filters
+    # 4. Top Roof Natural-Convection Exhaust Slots + Dedicated Status LED Viewing Ports (strictly vertical = 0 overhang!)
+    #    Keep top slots cleanly clear of the +Y status LED strip (D12/D13 at y=+26.0 mm -> slots span y in [-29.0, +19.5])
+    leds = spec.get("status_leds", [])
+    has_top_leds = len(leds) > 0
+    slot_y_min = -(p["cav_h"] / 2.0 - 9.0)                  # -29.4 mm
+    slot_y_max = 19.5 if has_top_leds else (p["cav_h"] / 2.0 - 9.0)
+    top_slot_len = round(slot_y_max - slot_y_min, 1)        # 48.9 mm
+    top_slot_cy = round((slot_y_min + slot_y_max) / 2.0, 2)
     top_slot_w = 2.8
     top_slot_pitch = 6.6                                    # 3.8 mm solid ribs -> passes wall thickness check effortlessly
-    top_slot_len = round(p["cav_h"] - 14.0, 1)              # generous central exhaust span (~56.8 mm)
     max_slot_x = p["term_bay_inboard_x"] - 5.5
     n_top_half = int(max_slot_x // top_slot_pitch)
     top_slot_xs = [i * top_slot_pitch for i in range(-n_top_half, n_top_half + 1)]
@@ -686,7 +710,7 @@ def build_vented_lid(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wo
         slot = (
             cq.Workplane("XY")
             .workplane(offset=p["z_lid_inner"] - 0.5)
-            .center(tx, 0.0)
+            .center(tx, top_slot_cy)
             .rect(top_slot_w, top_slot_len)
             .extrude(p["z_lid_roof"] + 1.5)
             .edges("|Z")
@@ -694,6 +718,11 @@ def build_vented_lid(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wo
         )
         body = body.cut(slot)
     top_vent_area = len(top_slot_xs) * (top_slot_w * top_slot_len - (4.0 - math.pi) * 1.0 * 1.0)
+
+    # Cut dedicated Ø4.5 mm vertical line-of-sight viewing ports over D12 (Green 14V OK) and D13 (Red /FAULT)
+    for led in leds:
+        led_port = cylinder_z(float(led["x_mm"]), float(led["y_mm"]), p["z_lid_inner"] - 0.5, p["z_top"] + 0.5, 4.5)
+        body = body.cut(led_port)
 
     # 5. Side Wall Upper Convection Louver Slots with 42-deg Pointed Diamond Ends (0.0 mm2 overhang when printed -Z up!)
     #    Profile in XZ plane: vertical walls of width 3.0 mm, tapered at 42 deg from vertical at both top and bottom!
@@ -848,24 +877,47 @@ def build_pcb_and_onboard_hardware(spec: dict, p: dict) -> dict[str, tuple[cq.Wo
         {"kind": "shield", "spec": str(can["mpn"])},
     )
 
-    # 3. Tall onboard magnetic components (e.g. 2x Wurth 7448031501 25 mm nanocrystalline CM chokes) for explicit 3D clash check!
+    # 3. Tall onboard magnetic & capacitive components (> 6 mm Z) from pcb_interface.json for exact 3D B-Rep clash check!
     for tc in spec.get("tall_components", []):
         tc_z0 = p["z_pcb_top"] + 0.02
-        tc_solid = (
-            cq.Workplane("XY")
-            .workplane(offset=tc_z0)
-            .center(float(tc["x_mm"]), float(tc["y_mm"]))
-            .rect(float(tc["width_x_mm"]), float(tc["height_y_mm"]))
-            .extrude(float(tc["z_height_mm"]))
-            .edges("|Z")
-            .fillet(1.2)
-        )
+        tc_h = float(tc["z_height_mm"])
+        shape = str(tc.get("shape", "box")).lower()
+        if shape == "cyl":
+            tc_solid = cylinder_z(float(tc["x_mm"]), float(tc["y_mm"]), tc_z0, tc_z0 + tc_h, float(tc["diameter_mm"]))
+            col = COLORS["cap_al"]
+            mat = "steel"
+        else:
+            tc_solid = (
+                cq.Workplane("XY")
+                .workplane(offset=tc_z0)
+                .center(float(tc["x_mm"]), float(tc["y_mm"]))
+                .rect(float(tc["width_x_mm"]), float(tc["height_y_mm"]))
+                .extrude(tc_h)
+                .edges("|Z")
+                .fillet(0.8)
+            )
+            col = COLORS["choke"] if tc_h >= 20.0 else COLORS["inductor"]
+            mat = "copper"
         cname = "comp_" + str(tc["id"]).lower()
         parts[cname] = (
             tc_solid,
-            "copper",
-            COLORS["choke"],
+            mat,
+            col,
             {"kind": "component", "spec": str(tc["mpn"])},
+        )
+
+    # 3b. Status LEDs (D12 Green 14V OK, D13 Red /FAULT) aligned directly beneath lid roof viewing ports
+    for led in spec.get("status_leds", []):
+        lz0 = p["z_pcb_top"] + 0.02
+        lh = float(led.get("z_height_mm", 1.4))
+        led_solid = cylinder_z(float(led["x_mm"]), float(led["y_mm"]), lz0, lz0 + lh, 3.0)
+        lcol = COLORS["led_green"] if str(led.get("color", "")).lower() == "green" else COLORS["led_red"]
+        lname = "led_" + str(led["id"]).lower()
+        parts[lname] = (
+            led_solid,
+            "Nylon 6.6",
+            lcol,
+            {"kind": "led", "spec": f"Status LED {led['id']} ({led.get('label', '')})"},
         )
 
     # 4. Four Wurth REDCUBE THR M4 high-current screw-stud power terminals (-X 28V IN, +X 14V OUT)

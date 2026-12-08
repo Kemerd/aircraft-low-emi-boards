@@ -15,14 +15,14 @@
  },
  "parts": {
   "base_tray": {
-   "mass_g": 111.299,
+   "mass_g": 136.657,
    "material": "ABS-FR",
    "com_mm": [
     0.0,
-    -0.0,
-    7.068
+    0.0,
+    6.763
    ],
-   "volume_mm3": 105998.8,
+   "volume_mm3": 130149.8,
    "color": [
     0.17,
     0.19,
@@ -129,14 +129,14 @@
    }
   },
   "vented_lid": {
-   "mass_g": 51.949,
+   "mass_g": 71.148,
    "material": "ABS-FR",
    "com_mm": [
-    0.0,
-    0.0,
-    36.395
+    -0.002,
+    0.565,
+    36.802
    ],
-   "volume_mm3": 49474.9,
+   "volume_mm3": 67759.7,
    "color": [
     0.24,
     0.27,
@@ -189,14 +189,14 @@
    }
   },
   "clamp_in": {
-   "mass_g": 4.765,
+   "mass_g": 5.165,
    "material": "ABS-FR",
    "com_mm": [
-    -76.1,
+    -99.6,
     -0.0,
-    22.123
+    22.113
    ],
-   "volume_mm3": 4538.2,
+   "volume_mm3": 4919.0,
    "color": [
     0.76,
     0.25,
@@ -249,14 +249,14 @@
    }
   },
   "clamp_out": {
-   "mass_g": 4.765,
+   "mass_g": 5.165,
    "material": "ABS-FR",
    "com_mm": [
-    76.1,
+    99.6,
     -0.0,
-    22.123
+    22.113
    ],
-   "volume_mm3": 4538.2,
+   "volume_mm3": 4919.0,
    "color": [
     0.76,
     0.25,
@@ -309,14 +309,14 @@
    }
   },
   "converter_pcba": {
-   "mass_g": 25.076,
+   "mass_g": 37.63,
    "material": "FR4",
    "com_mm": [
     -0.0,
     0.0,
     10.8
    ],
-   "volume_mm3": 13197.8,
+   "volume_mm3": 19805.5,
    "color": [
     0.06,
     0.32,
@@ -324,7 +324,7 @@
    ],
    "part": {
     "kind": "pcba",
-    "spec": "aircraft_28v_14v_sc 4-layer 2 oz FR-4 converter PCB (125.0x68.0x1.6 mm)"
+    "spec": "aircraft_28v_14v_sc 4-layer 2 oz FR-4 converter PCB (172.0x74.0x1.6 mm)"
    }
   },
   "rf_shield_can": {
@@ -346,15 +346,15 @@
     "spec": "Laird BMI-S-230-F/C (50.80 x 38.10 x 5.23 mm)"
    }
   },
-  "comp_l_cm_in1": {
-   "mass_g": 40.925,
+  "comp_l1": {
+   "mass_g": 33.254,
    "material": "copper",
    "com_mm": [
-    -36.5,
-    -0.0,
+    -57.5,
+    0.0,
     24.12
    ],
-   "volume_mm3": 9744.1,
+   "volume_mm3": 7917.5,
    "color": [
     0.15,
     0.28,
@@ -362,18 +362,18 @@
    ],
    "part": {
     "kind": "component",
-    "spec": "Wurth 7448031501 WE-CMBNC 1mH 15A"
+    "spec": "Wurth 7448031501 1mH Nanocrystalline CM Choke (rot 90)"
    }
   },
-  "comp_l_cm_out1": {
-   "mass_g": 40.925,
+  "comp_l6": {
+   "mass_g": 33.254,
    "material": "copper",
    "com_mm": [
-    36.5,
-    -0.0,
+    61.2,
+    0.0,
     24.12
    ],
-   "volume_mm3": 9744.1,
+   "volume_mm3": 7917.5,
    "color": [
     0.15,
     0.28,
@@ -381,15 +381,205 @@
    ],
    "part": {
     "kind": "component",
-    "spec": "Wurth 7448031501 WE-CMBNC 1mH 15A"
+    "spec": "Wurth 7448031501 1mH Nanocrystalline CM Choke (rot 90)"
+   }
+  },
+  "comp_l2": {
+   "mass_g": 3.47,
+   "material": "copper",
+   "com_mm": [
+    -40.5,
+    0.0,
+    16.32
+   ],
+   "volume_mm3": 826.2,
+   "color": [
+    0.24,
+    0.26,
+    0.3
+   ],
+   "part": {
+    "kind": "component",
+    "spec": "Murata PLT10HH401100PNL HF NiZn CM Choke"
+   }
+  },
+  "comp_l5": {
+   "mass_g": 3.47,
+   "material": "copper",
+   "com_mm": [
+    45.0,
+    0.0,
+    16.32
+   ],
+   "volume_mm3": 826.2,
+   "color": [
+    0.24,
+    0.26,
+    0.3
+   ],
+   "part": {
+    "kind": "component",
+    "spec": "Murata PLT10HH101150PNL HF NiZn CM Choke"
+   }
+  },
+  "comp_l3": {
+   "mass_g": 1.571,
+   "material": "copper",
+   "com_mm": [
+    -31.5,
+    9.5,
+    15.12
+   ],
+   "volume_mm3": 374.2,
+   "color": [
+    0.24,
+    0.26,
+    0.3
+   ],
+   "part": {
+    "kind": "component",
+    "spec": "Coilcraft XAL7070-472ME 4.7uH DM Inductor"
+   }
+  },
+  "comp_l4": {
+   "mass_g": 4.723,
+   "material": "copper",
+   "com_mm": [
+    34.5,
+    -6.0,
+    16.62
+   ],
+   "volume_mm3": 1124.5,
+   "color": [
+    0.24,
+    0.26,
+    0.3
+   ],
+   "part": {
+    "kind": "component",
+    "spec": "Coilcraft XAL1010-102ME 1.0uH DM Inductor"
+   }
+  },
+  "comp_c6": {
+   "mass_g": 4.025,
+   "material": "steel",
+   "com_mm": [
+    -33.5,
+    -14.0,
+    16.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.78,
+    0.81,
+    0.85
+   ],
+   "part": {
+    "kind": "component",
+    "spec": "Panasonic EEH-ZA1K330P Hybrid Polymer Cap (D8)"
+   }
+  },
+  "comp_c7": {
+   "mass_g": 4.025,
+   "material": "steel",
+   "com_mm": [
+    -33.5,
+    -25.5,
+    16.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.78,
+    0.81,
+    0.85
+   ],
+   "part": {
+    "kind": "component",
+    "spec": "Panasonic EEH-ZA1K330P Hybrid Polymer Cap (D8)"
+   }
+  },
+  "comp_c45": {
+   "mass_g": 6.289,
+   "material": "steel",
+   "com_mm": [
+    34.5,
+    -25.5,
+    16.72
+   ],
+   "volume_mm3": 801.1,
+   "color": [
+    0.78,
+    0.81,
+    0.85
+   ],
+   "part": {
+    "kind": "component",
+    "spec": "Panasonic EEH-ZA1H101P Hybrid Polymer Cap (D10)"
+   }
+  },
+  "comp_c46": {
+   "mass_g": 6.289,
+   "material": "steel",
+   "com_mm": [
+    50.0,
+    -25.5,
+    16.72
+   ],
+   "volume_mm3": 801.1,
+   "color": [
+    0.78,
+    0.81,
+    0.85
+   ],
+   "part": {
+    "kind": "component",
+    "spec": "Panasonic EEH-ZA1H101P Hybrid Polymer Cap (D10)"
+   }
+  },
+  "led_d12": {
+   "mass_g": 0.011,
+   "material": "Nylon 6.6",
+   "com_mm": [
+    -7.0,
+    26.0,
+    12.32
+   ],
+   "volume_mm3": 9.9,
+   "color": [
+    0.1,
+    0.88,
+    0.28
+   ],
+   "part": {
+    "kind": "led",
+    "spec": "Status LED D12 (14V OK)"
+   }
+  },
+  "led_d13": {
+   "mass_g": 0.011,
+   "material": "Nylon 6.6",
+   "com_mm": [
+    10.0,
+    26.0,
+    12.32
+   ],
+   "volume_mm3": 9.9,
+   "color": [
+    0.94,
+    0.16,
+    0.14
+   ],
+   "part": {
+    "kind": "led",
+    "spec": "Status LED D13 (/FAULT)"
    }
   },
   "term_j_in_pos": {
    "mass_g": 6.681,
    "material": "brass",
    "com_mm": [
-    -53.5,
-    11.0,
+    -76.5,
+    13.0,
     18.198
    ],
    "volume_mm3": 787.0,
@@ -400,15 +590,15 @@
    ],
    "part": {
     "kind": "terminal",
-    "spec": "Wurth 74651174 REDCUBE THR M4 (50A) (+28V_IN)"
+    "spec": "Wurth 74651174R REDCUBE THR M4 (50A) (+28V_IN)"
    }
   },
   "term_j_in_gnd": {
    "mass_g": 6.681,
    "material": "brass",
    "com_mm": [
-    -53.5,
-    -11.0,
+    -76.5,
+    -13.0,
     18.198
    ],
    "volume_mm3": 787.0,
@@ -419,15 +609,15 @@
    ],
    "part": {
     "kind": "terminal",
-    "spec": "Wurth 74651174 REDCUBE THR M4 (50A) (28V_RTN)"
+    "spec": "Wurth 74651174R REDCUBE THR M4 (50A) (28V_RTN)"
    }
   },
   "term_j_out_pos": {
    "mass_g": 6.681,
    "material": "brass",
    "com_mm": [
-    53.5,
-    11.0,
+    76.5,
+    13.0,
     18.198
    ],
    "volume_mm3": 787.0,
@@ -438,15 +628,15 @@
    ],
    "part": {
     "kind": "terminal",
-    "spec": "Wurth 74651174 REDCUBE THR M4 (50A) (+14V_OUT)"
+    "spec": "Wurth 74651174R REDCUBE THR M4 (50A) (+14V_OUT)"
    }
   },
   "term_j_out_gnd": {
    "mass_g": 6.681,
    "material": "brass",
    "com_mm": [
-    53.5,
-    -11.0,
+    76.5,
+    -13.0,
     18.198
    ],
    "volume_mm3": 787.0,
@@ -457,15 +647,15 @@
    ],
    "part": {
     "kind": "terminal",
-    "spec": "Wurth 74651174 REDCUBE THR M4 (50A) (14V_RTN)"
+    "spec": "Wurth 74651174R REDCUBE THR M4 (50A) (14V_RTN)"
    }
   },
   "standoff_chassis_fl": {
    "mass_g": 1.481,
    "material": "steel",
    "com_mm": [
-    -57.0,
-    -28.5,
+    -80.0,
+    -31.0,
     5.0
    ],
    "volume_mm3": 188.6,
@@ -484,8 +674,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    -57.0,
-    -28.5,
+    -80.0,
+    -31.0,
     11.895
    ],
    "volume_mm3": 16.7,
@@ -504,8 +694,8 @@
    "mass_g": 0.842,
    "material": "A2",
    "com_mm": [
-    -57.0,
-    -28.5,
+    -80.0,
+    -31.0,
     11.912
    ],
    "volume_mm3": 106.2,
@@ -526,8 +716,8 @@
    "mass_g": 1.481,
    "material": "steel",
    "com_mm": [
-    57.0,
-    -28.5,
+    80.0,
+    -31.0,
     5.0
    ],
    "volume_mm3": 188.6,
@@ -546,8 +736,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    57.0,
-    -28.5,
+    80.0,
+    -31.0,
     11.895
    ],
    "volume_mm3": 16.7,
@@ -566,8 +756,8 @@
    "mass_g": 0.842,
    "material": "A2",
    "com_mm": [
-    57.0,
-    -28.5,
+    80.0,
+    -31.0,
     11.912
    ],
    "volume_mm3": 106.2,
@@ -588,8 +778,8 @@
    "mass_g": 1.481,
    "material": "steel",
    "com_mm": [
-    -57.0,
-    28.5,
+    -80.0,
+    31.0,
     5.0
    ],
    "volume_mm3": 188.6,
@@ -608,8 +798,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    -57.0,
-    28.5,
+    -80.0,
+    31.0,
     11.895
    ],
    "volume_mm3": 16.7,
@@ -628,8 +818,8 @@
    "mass_g": 0.842,
    "material": "A2",
    "com_mm": [
-    -57.0,
-    28.5,
+    -80.0,
+    31.0,
     11.912
    ],
    "volume_mm3": 106.2,
@@ -650,8 +840,8 @@
    "mass_g": 1.481,
    "material": "steel",
    "com_mm": [
-    57.0,
-    28.5,
+    80.0,
+    31.0,
     5.0
    ],
    "volume_mm3": 188.6,
@@ -670,8 +860,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    57.0,
-    28.5,
+    80.0,
+    31.0,
     11.895
    ],
    "volume_mm3": 16.7,
@@ -690,8 +880,8 @@
    "mass_g": 0.842,
    "material": "A2",
    "com_mm": [
-    57.0,
-    28.5,
+    80.0,
+    31.0,
     11.912
    ],
    "volume_mm3": 106.2,
@@ -712,8 +902,8 @@
    "mass_g": 0.239,
    "material": "brass",
    "com_mm": [
-    -66.9,
-    -38.4,
+    -90.8,
+    -41.8,
     21.53
    ],
    "volume_mm3": 28.1,
@@ -732,8 +922,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    -66.9,
-    -38.4,
+    -90.8,
+    -41.8,
     43.495
    ],
    "volume_mm3": 16.7,
@@ -752,8 +942,8 @@
    "mass_g": 1.865,
    "material": "A2",
    "com_mm": [
-    -66.9,
-    -38.4,
+    -90.8,
+    -41.8,
     35.163
    ],
    "volume_mm3": 235.2,
@@ -774,8 +964,8 @@
    "mass_g": 0.239,
    "material": "brass",
    "com_mm": [
-    66.9,
-    -38.4,
+    90.8,
+    -41.8,
     21.53
    ],
    "volume_mm3": 28.1,
@@ -794,8 +984,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    66.9,
-    -38.4,
+    90.8,
+    -41.8,
     43.495
    ],
    "volume_mm3": 16.7,
@@ -814,8 +1004,8 @@
    "mass_g": 1.865,
    "material": "A2",
    "com_mm": [
-    66.9,
-    -38.4,
+    90.8,
+    -41.8,
     35.163
    ],
    "volume_mm3": 235.2,
@@ -836,8 +1026,8 @@
    "mass_g": 0.239,
    "material": "brass",
    "com_mm": [
-    -66.9,
-    38.4,
+    -90.8,
+    41.8,
     21.53
    ],
    "volume_mm3": 28.1,
@@ -856,8 +1046,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    -66.9,
-    38.4,
+    -90.8,
+    41.8,
     43.495
    ],
    "volume_mm3": 16.7,
@@ -876,8 +1066,8 @@
    "mass_g": 1.865,
    "material": "A2",
    "com_mm": [
-    -66.9,
-    38.4,
+    -90.8,
+    41.8,
     35.163
    ],
    "volume_mm3": 235.2,
@@ -898,8 +1088,8 @@
    "mass_g": 0.239,
    "material": "brass",
    "com_mm": [
-    66.9,
-    38.4,
+    90.8,
+    41.8,
     21.53
    ],
    "volume_mm3": 28.1,
@@ -918,8 +1108,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    66.9,
-    38.4,
+    90.8,
+    41.8,
     43.495
    ],
    "volume_mm3": 16.7,
@@ -938,8 +1128,8 @@
    "mass_g": 1.865,
    "material": "A2",
    "com_mm": [
-    66.9,
-    38.4,
+    90.8,
+    41.8,
     35.163
    ],
    "volume_mm3": 235.2,
@@ -960,8 +1150,8 @@
    "mass_g": 0.239,
    "material": "brass",
    "com_mm": [
-    -76.1,
-    -20.5,
+    -99.6,
+    -22.5,
     13.13
    ],
    "volume_mm3": 28.1,
@@ -980,8 +1170,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    -76.1,
-    -20.5,
+    -99.6,
+    -22.5,
     25.695
    ],
    "volume_mm3": 16.7,
@@ -1000,8 +1190,8 @@
    "mass_g": 1.38,
    "material": "A2",
    "com_mm": [
-    -76.1,
-    -20.5,
+    -99.6,
+    -22.5,
     21.531
    ],
    "volume_mm3": 174.1,
@@ -1022,8 +1212,8 @@
    "mass_g": 0.239,
    "material": "brass",
    "com_mm": [
-    -76.1,
-    20.5,
+    -99.6,
+    22.5,
     13.13
    ],
    "volume_mm3": 28.1,
@@ -1042,8 +1232,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    -76.1,
-    20.5,
+    -99.6,
+    22.5,
     25.695
    ],
    "volume_mm3": 16.7,
@@ -1062,8 +1252,8 @@
    "mass_g": 1.38,
    "material": "A2",
    "com_mm": [
-    -76.1,
-    20.5,
+    -99.6,
+    22.5,
     21.531
    ],
    "volume_mm3": 174.1,
@@ -1084,8 +1274,8 @@
    "mass_g": 0.239,
    "material": "brass",
    "com_mm": [
-    76.1,
-    -20.5,
+    99.6,
+    -22.5,
     13.13
    ],
    "volume_mm3": 28.1,
@@ -1104,8 +1294,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    76.1,
-    -20.5,
+    99.6,
+    -22.5,
     25.695
    ],
    "volume_mm3": 16.7,
@@ -1124,8 +1314,8 @@
    "mass_g": 1.38,
    "material": "A2",
    "com_mm": [
-    76.1,
-    -20.5,
+    99.6,
+    -22.5,
     21.531
    ],
    "volume_mm3": 174.1,
@@ -1146,8 +1336,8 @@
    "mass_g": 0.239,
    "material": "brass",
    "com_mm": [
-    76.1,
-    20.5,
+    99.6,
+    22.5,
     13.13
    ],
    "volume_mm3": 28.1,
@@ -1166,8 +1356,8 @@
    "mass_g": 0.133,
    "material": "A2",
    "com_mm": [
-    76.1,
-    20.5,
+    99.6,
+    22.5,
     25.695
    ],
    "volume_mm3": 16.7,
@@ -1186,8 +1376,8 @@
    "mass_g": 1.38,
    "material": "A2",
    "com_mm": [
-    76.1,
-    20.5,
+    99.6,
+    22.5,
     21.531
    ],
    "volume_mm3": 174.1,
@@ -1208,8 +1398,8 @@
    "mass_g": 4.578,
    "material": "A2",
    "com_mm": [
-    -43.5,
-    -49.1,
+    -64.0,
+    -52.1,
     -2.332
    ],
    "volume_mm3": 577.3,
@@ -1228,8 +1418,8 @@
    "mass_g": 0.493,
    "material": "A2",
    "com_mm": [
-    -43.5,
-    -49.1,
+    -64.0,
+    -52.1,
     -3.6
    ],
    "volume_mm3": 62.1,
@@ -1248,8 +1438,8 @@
    "mass_g": 1.609,
    "material": "A2",
    "com_mm": [
-    -43.5,
-    -49.1,
+    -64.0,
+    -52.1,
     -7.111
    ],
    "volume_mm3": 202.9,
@@ -1270,8 +1460,8 @@
    "mass_g": 4.578,
    "material": "A2",
    "com_mm": [
-    43.5,
-    -49.1,
+    64.0,
+    -52.1,
     -2.332
    ],
    "volume_mm3": 577.3,
@@ -1290,8 +1480,8 @@
    "mass_g": 0.493,
    "material": "A2",
    "com_mm": [
-    43.5,
-    -49.1,
+    64.0,
+    -52.1,
     -3.6
    ],
    "volume_mm3": 62.1,
@@ -1310,8 +1500,8 @@
    "mass_g": 1.609,
    "material": "A2",
    "com_mm": [
-    43.5,
-    -49.1,
+    64.0,
+    -52.1,
     -7.111
    ],
    "volume_mm3": 202.9,
@@ -1332,8 +1522,8 @@
    "mass_g": 4.578,
    "material": "A2",
    "com_mm": [
-    -43.5,
-    49.1,
+    -64.0,
+    52.1,
     -2.332
    ],
    "volume_mm3": 577.3,
@@ -1352,8 +1542,8 @@
    "mass_g": 0.493,
    "material": "A2",
    "com_mm": [
-    -43.5,
-    49.1,
+    -64.0,
+    52.1,
     -3.6
    ],
    "volume_mm3": 62.1,
@@ -1372,8 +1562,8 @@
    "mass_g": 1.609,
    "material": "A2",
    "com_mm": [
-    -43.5,
-    49.1,
+    -64.0,
+    52.1,
     -7.111
    ],
    "volume_mm3": 202.9,
@@ -1394,8 +1584,8 @@
    "mass_g": 4.578,
    "material": "A2",
    "com_mm": [
-    43.5,
-    49.1,
+    64.0,
+    52.1,
     -2.332
    ],
    "volume_mm3": 577.3,
@@ -1414,8 +1604,8 @@
    "mass_g": 0.493,
    "material": "A2",
    "com_mm": [
-    43.5,
-    49.1,
+    64.0,
+    52.1,
     -3.6
    ],
    "volume_mm3": 62.1,
@@ -1434,8 +1624,8 @@
    "mass_g": 1.609,
    "material": "A2",
    "com_mm": [
-    43.5,
-    49.1,
+    64.0,
+    52.1,
     -7.111
    ],
    "volume_mm3": 202.9,
@@ -1454,11 +1644,11 @@
   }
  },
  "totals": {
-  "mass_g": 367.046,
+  "mass_g": 443.499,
   "cg_mm": [
-   0.0,
-   -0.0,
-   16.839
+   1.158,
+   -1.02,
+   16.662
   ]
  }
 }

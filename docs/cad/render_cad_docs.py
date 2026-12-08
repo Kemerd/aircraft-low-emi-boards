@@ -53,10 +53,10 @@ def run_nihil_renders(target_dir: Path) -> list[str]:
         stale.unlink()
 
     jobs = [
-        ("enclosure_iso_hero.png", ["--view", "cad", "--camera", '{"cam":[155,-175,135],"target":[0,0,14]}']),
-        ("enclosure_clash_check.png", ["--view", "cad", "--clash", "--camera", '{"cam":[155,-175,135],"target":[0,0,14]}']),
-        ("enclosure_top_vents.png", ["--view", "cad", "--camera", '{"cam":[0,-12,245],"target":[0,0,14]}']),
-        ("enclosure_bottom_studs.png", ["--view", "cad", "--camera", '{"cam":[145,-165,-125],"target":[0,0,4]}']),
+        ("enclosure_iso_hero.png", ["--view", "cad", "--camera", '{"cam":[190,-220,165],"target":[0,0,16]}']),
+        ("enclosure_clash_check.png", ["--view", "cad", "--clash", "--camera", '{"cam":[190,-220,165],"target":[0,0,16]}']),
+        ("enclosure_top_vents.png", ["--view", "cad", "--camera", '{"cam":[0,-14,300],"target":[0,0,16]}']),
+        ("enclosure_bottom_studs.png", ["--view", "cad", "--camera", '{"cam":[180,-205,-150],"target":[0,0,6]}']),
     ]
     written = []
     for fname, extra_args in jobs:
@@ -258,7 +258,7 @@ def render_engineering_sheet(target_png: Path) -> None:
             z_offsets[name] = -10.0
         elif name == "base_tray" or name.startswith(("insert_", "standoff_chassis_")):
             z_offsets[name] = 0.0
-        elif name in ("converter_pcba", "rf_shield_can") or name.startswith(("comp_", "term_", "washer_pcb_", "screw_pcb_")):
+        elif name in ("converter_pcba", "rf_shield_can") or name.startswith(("comp_", "led_", "term_", "washer_pcb_", "screw_pcb_")):
             z_offsets[name] = 38.0
         elif name in ("clamp_in", "clamp_out") or name.startswith(("washer_clamp_", "screw_clamp_")):
             z_offsets[name] = 66.0
@@ -279,16 +279,16 @@ def render_engineering_sheet(target_png: Path) -> None:
 
     # Clean right-hand leader annotations pointing directly to each exploded sub-assembly tier
     callout_tiers = [
-        ((ox / 2.0 - 15.0, 18.0, 148.0), "4× M3×25 Lid Screws\n+ Washers (2.5 mm hex)"),
-        ((ox / 2.0 - 10.0, 12.0, 118.0), "Vented Lid (ABS-FR)\nInverted print, 0 supports"),
+        ((ox / 2.0 - 18.0, 18.0, 148.0), "4× M3×25 Lid Screws\n+ Washers (2.5 mm hex)"),
+        ((ox / 2.0 - 12.0, 12.0, 118.0), "Vented Lid (ABS-FR) +\nD12/D13 LED View Ports"),
         ((ox / 2.0 - 4.0, 0.0, 88.0), "2× Bolted Strain-Relief\nClamps + M3×16 Screws"),
-        ((ox / 2.0 - 14.0, 0.0, 56.0), "10A PCB + BMI-S-230 + 2×\n25mm CM Chokes + REDCUBE"),
-        ((ox / 2.0 - 12.0, -18.0, 12.0), "Base Tray + 4× Wurth Steel\nCHASSIS_RF Standoffs (Z=0)"),
+        ((ox / 2.0 - 16.0, 0.0, 56.0), "172×74 mm 10A PCB +\nBMI-S-230 + L1..L6 + J1..J4"),
+        ((ox / 2.0 - 14.0, -18.0, 12.0), "Base Tray + 4× Wurth Steel\nCHASSIS_RF Standoffs (Z=0)"),
         ((sx_pat / 2.0, -sy_pat / 2.0, -24.0), "4× Captive M5×20 Studs\n+ Washers + DIN 982 Nylocs"),
     ]
     for (px, py, pz), txt in callout_tiers:
         u0, v0 = proj_pt(px, py, pz)
-        u_lbl = 108.0
+        u_lbl = 126.0
         ax_exp.annotate(
             txt, xy=(u0, v0), xytext=(u_lbl, v0),
             color="#e2e8f0", fontsize=8.4, fontweight="bold", va="center", ha="left",
@@ -296,8 +296,8 @@ def render_engineering_sheet(target_png: Path) -> None:
             bbox=dict(boxstyle="round,pad=0.22", facecolor="#1c2230", edgecolor="#3b82f6", lw=0.7),
         )
 
-    ax_exp.set_xlim(-124.0, 206.0)
-    ax_exp.set_ylim(-96.0, 128.0)
+    ax_exp.set_xlim(-142.0, 232.0)
+    ax_exp.set_ylim(-102.0, 134.0)
     ax_exp.set_aspect("equal")
     ax_exp.set_title("C. Solid Exploded Z-Axis Serviceability Stack (100% Straight-Line Tool Assembly)", color="#e2e8f0", fontsize=12, fontweight="bold", pad=8)
     ax_exp.set_xticks([])
@@ -317,7 +317,7 @@ def render_engineering_sheet(target_png: Path) -> None:
     ta = checks.get("tool_access", {})
 
     printed_mass = sum(parts_doc["parts"][k]["mass_g"] for k in ("base_tray", "vented_lid", "clamp_in", "clamp_out"))
-    pcba_mass = sum(parts_doc["parts"][k]["mass_g"] for k in parts_doc["parts"] if k in ("converter_pcba", "rf_shield_can") or k.startswith("comp_"))
+    pcba_mass = sum(parts_doc["parts"][k]["mass_g"] for k in parts_doc["parts"] if k in ("converter_pcba", "rf_shield_can") or k.startswith(("comp_", "led_")))
     hw_mass = totals["mass_g"] - printed_mass - pcba_mass
 
     lines = [
@@ -337,7 +337,7 @@ def render_engineering_sheet(target_png: Path) -> None:
         "STURDY MOUNTING HARDWARE & SERVICEABILITY:",
         "• Airframe Mounts:   4× Captive ISO 4017 M5×20 A2 Stainless Studs + ISO 7089 Washers + DIN 982 Nylocs",
         "• CHASSIS_RF Bond:   4× Wurth 970100321 M3×10 Steel Hex Standoffs flush at Z=0 (direct Y-cap RF ground!)",
-        "• Power Terminals:   4× Wurth 74651174 REDCUBE M4 Studs in shrouded wrench bays (6 mm dielectric wall)",
+        f"• Power Terminals:   4× Wurth 74651174R REDCUBE M4 Studs in shrouded wrench bays ({2.0 * (abs(float(iface_doc['terminals_in_28v'][0]['y_mm'])) - 8.0):.0f} mm dielectric wall)",
         "• Service Fasteners: 8× CNC Kitchen M3×5.7 Brass Inserts + A2 Socket Caps + Bolted Strain Clamps",
         f"• Tool Clearances:   7 mm deep socket (M4 studs), 8 mm socket (M5 studs), 2.5 mm hex key -> PASS ({len(ta.get('hits', []))} hits)",
         "",

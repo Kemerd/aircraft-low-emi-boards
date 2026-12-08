@@ -1,30 +1,31 @@
 {
   "schema": "emf-volt-pcb-interface/1",
-  "status": "preliminary_aligned_researcher_21_awaiting_pcb_lead_freeze",
+  "status": "locked_to_pcb_lead_34",
   "board_name": "aircraft_28v_14v_sc",
-  "source_note": "Aligned with researcher #21 BOM_SPEC.json & ARCHITECTURE.md (125x68x1.6 mm 6L target, Laird BMI-S-230 50.8x38.1x5.23 mm shield can, 4x Wurth 74651174 REDCUBE THR M4 16.5 mm studs >= 20 mm Y pitch, 2x Wurth 7448031501 23x17x25.0 mm CM chokes, 4x M3 CHASSIS_RF plated mounting holes). Update coordinates to locked_to_pcb_lead once pcb-lead finishes placement DRC.",
+  "source_note": "LOCKED exact mechanical interface from pcb-lead #34 (Steps 1-7 placement gate 100% GREEN; center-origin CAD frame: x_cad = x_kicad - 86.0, y_cad = 37.0 - y_kicad, +Y up).",
   "board": {
-    "width_x_mm": 125.0,
-    "height_y_mm": 68.0,
+    "width_x_mm": 172.0,
+    "height_y_mm": 74.0,
     "thickness_z_mm": 1.6,
-    "corner_radius_mm": 3.0,
+    "corner_radius_mm": 0.0,
     "copper_oz": [2.0, 1.0, 1.0, 1.0, 1.0, 2.0]
   },
   "mounting_holes_mm": [
-    { "id": "MH_FL", "x_mm": -57.0, "y_mm": -28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
-    { "id": "MH_FR", "x_mm":  57.0, "y_mm": -28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
-    { "id": "MH_RL", "x_mm": -57.0, "y_mm":  28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
-    { "id": "MH_RR", "x_mm":  57.0, "y_mm":  28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" }
+    { "id": "MH_FL", "ref": "H2", "x_mm": -80.0, "y_mm": -31.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
+    { "id": "MH_FR", "ref": "H4", "x_mm":  80.0, "y_mm": -31.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
+    { "id": "MH_RL", "ref": "H1", "x_mm": -80.0, "y_mm":  31.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
+    { "id": "MH_RR", "ref": "H3", "x_mm":  80.0, "y_mm":  31.0, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" }
   ],
   "terminals_in_28v": [
-    { "id": "J_IN_POS", "net": "+28V_IN", "x_mm": -53.5, "y_mm":  11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174 REDCUBE THR M4 (50A)" },
-    { "id": "J_IN_GND", "net": "28V_RTN", "x_mm": -53.5, "y_mm": -11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174 REDCUBE THR M4 (50A)" }
+    { "id": "J_IN_POS", "ref": "J1", "net": "+28V_IN", "x_mm": -76.5, "y_mm":  13.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" },
+    { "id": "J_IN_GND", "ref": "J2", "net": "28V_RTN", "x_mm": -76.5, "y_mm": -13.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" }
   ],
   "terminals_out_14v": [
-    { "id": "J_OUT_POS", "net": "+14V_OUT", "x_mm":  53.5, "y_mm":  11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174 REDCUBE THR M4 (50A)" },
-    { "id": "J_OUT_GND", "net": "14V_RTN",  "x_mm":  53.5, "y_mm": -11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174 REDCUBE THR M4 (50A)" }
+    { "id": "J_OUT_POS", "ref": "J3", "net": "+14V_OUT", "x_mm":  76.5, "y_mm":  13.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" },
+    { "id": "J_OUT_GND", "ref": "J4", "net": "14V_RTN",  "x_mm":  76.5, "y_mm": -13.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174R REDCUBE THR M4 (50A)" }
   ],
   "shield_can": {
+    "ref": "SH1",
     "x_mm": 0.0,
     "y_mm": 0.0,
     "width_x_mm": 50.8,
@@ -33,13 +34,25 @@
     "mpn": "Laird BMI-S-230-F/C (50.80 x 38.10 x 5.23 mm)"
   },
   "tall_components": [
-    { "id": "L_CM_IN1",  "x_mm": -36.5, "y_mm": 0.0, "width_x_mm": 17.0, "height_y_mm": 23.0, "z_height_mm": 25.0, "mpn": "Wurth 7448031501 WE-CMBNC 1mH 15A" },
-    { "id": "L_CM_OUT1", "x_mm":  36.5, "y_mm": 0.0, "width_x_mm": 17.0, "height_y_mm": 23.0, "z_height_mm": 25.0, "mpn": "Wurth 7448031501 WE-CMBNC 1mH 15A" }
+    { "id": "L1",  "shape": "box", "x_mm": -57.5, "y_mm":   0.0, "width_x_mm": 23.5, "height_y_mm": 13.5, "z_height_mm": 25.0, "mpn": "Wurth 7448031501 1mH Nanocrystalline CM Choke (rot 90)" },
+    { "id": "L6",  "shape": "box", "x_mm":  61.2, "y_mm":   0.0, "width_x_mm": 23.5, "height_y_mm": 13.5, "z_height_mm": 25.0, "mpn": "Wurth 7448031501 1mH Nanocrystalline CM Choke (rot 90)" },
+    { "id": "L2",  "shape": "box", "x_mm": -40.5, "y_mm":   0.0, "width_x_mm":  6.6, "height_y_mm": 13.4, "z_height_mm":  9.4, "mpn": "Murata PLT10HH401100PNL HF NiZn CM Choke" },
+    { "id": "L5",  "shape": "box", "x_mm":  45.0, "y_mm":   0.0, "width_x_mm":  6.6, "height_y_mm": 13.4, "z_height_mm":  9.4, "mpn": "Murata PLT10HH101150PNL HF NiZn CM Choke" },
+    { "id": "L3",  "shape": "box", "x_mm": -31.5, "y_mm":   9.5, "width_x_mm":  7.5, "height_y_mm":  7.2, "z_height_mm":  7.0, "mpn": "Coilcraft XAL7070-472ME 4.7uH DM Inductor" },
+    { "id": "L4",  "shape": "box", "x_mm":  34.5, "y_mm":  -6.0, "width_x_mm": 11.3, "height_y_mm": 10.0, "z_height_mm": 10.0, "mpn": "Coilcraft XAL1010-102ME 1.0uH DM Inductor" },
+    { "id": "C6",  "shape": "cyl", "x_mm": -33.5, "y_mm": -14.0, "diameter_mm":  8.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1K330P Hybrid Polymer Cap (D8)" },
+    { "id": "C7",  "shape": "cyl", "x_mm": -33.5, "y_mm": -25.5, "diameter_mm":  8.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1K330P Hybrid Polymer Cap (D8)" },
+    { "id": "C45", "shape": "cyl", "x_mm":  34.5, "y_mm": -25.5, "diameter_mm": 10.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1H101P Hybrid Polymer Cap (D10)" },
+    { "id": "C46", "shape": "cyl", "x_mm":  50.0, "y_mm": -25.5, "diameter_mm": 10.0, "z_height_mm": 10.2, "mpn": "Panasonic EEH-ZA1H101P Hybrid Polymer Cap (D10)" }
+  ],
+  "status_leds": [
+    { "id": "D12", "label": "14V OK", "color": "green", "x_mm": -7.0, "y_mm": 26.0, "z_height_mm": 1.4 },
+    { "id": "D13", "label": "/FAULT", "color": "red",   "x_mm": 10.0, "y_mm": 26.0, "z_height_mm": 1.4 }
   ],
   "component_envelope": {
     "max_top_comp_z_mm": 25.0,
     "max_bot_comp_z_mm": 3.5,
-    "thermal_dissipation_w": 5.04,
+    "thermal_dissipation_w": 5.23,
     "ambient_max_c": 70.0
   }
 }
