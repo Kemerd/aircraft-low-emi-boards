@@ -1,0 +1,39 @@
+# Storage tiers and Nihil local state (root-anchored where required)
+/.tmp/
+/.archive/
+/archive/
+/harness/
+.nihil/inbox/
+.nihil/build/
+.nihil/journal/
+.nihil/archive/history/
+
+# KiCad per-user state and automatic backups (never commit)
+*.kicad_prl
+*.kicad_pcb-bak
+*.kicad_sch-bak
+*-backups/
+fp-info-cache
+*.lck
+~*.lck
+
+# Router scratch
+.router/
+
+# Python and C/C++ build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.dll
+*.pyd
+*.obj
+*.o
+*.exe
+.pytest_cache/
+.mypy_cache/
+
+# OS noise
+.DS_Store
+Thumbs.db
+desktop.ini

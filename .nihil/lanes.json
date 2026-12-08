@@ -1,0 +1,41 @@
+{
+  "schema": "nihil-lanes/1",
+  "lanes": [
+    {
+      "id": "architecture",
+      "name": "Architecture & Avionics EMI",
+      "owner": "researcher",
+      "owns": ["docs/architecture/"]
+    },
+    {
+      "id": "pcb-primary",
+      "name": "Primary 10A 28V->14V Converter PCB",
+      "owner": "pcb-lead",
+      "owns": ["pcb/aircraft_28v_14v_sc/", "pcb/DESIGN_STANDARDS.md"]
+    },
+    {
+      "id": "emi-sim",
+      "name": "Circuit, EMI & Ground-Bounce Simulation",
+      "owner": "emi-sim",
+      "owns": ["sim/", "docs/data/emi_sim/"]
+    },
+    {
+      "id": "enclosure-cad",
+      "name": "Vented 3D-Printed Enclosure CAD",
+      "owner": "cad-engineer",
+      "owns": ["cad/", "docs/cad/"]
+    },
+    {
+      "id": "usb-charger",
+      "name": "Companion Ultra-Low-EMI USB Charger",
+      "owner": "usb-designer",
+      "owns": ["pcb/aircraft_usb_charger/", "docs/usb_charger/"]
+    },
+    {
+      "id": "verification",
+      "name": "Independent Compliance & Pipeline Audit",
+      "owner": "verifier",
+      "owns": ["docs/verification/"]
+    }
+  ]
+}
