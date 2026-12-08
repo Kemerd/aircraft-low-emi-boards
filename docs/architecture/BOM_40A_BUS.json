@@ -33,8 +33,8 @@
       "qty": 4,
       "category": "High-Current Bolted Power Terminal",
       "manufacturer": "Wurth Elektronik",
-      "mpn": "74650095",
-      "package": "REDCUBE THR WP-THRBU M5 Internal Thread (9-pin)",
+      "mpn": "74655095",
+      "package": "REDCUBE THR WP-THRBU M5 Internal Thread (8-pin)",
       "kicad_footprint": "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74655095_THR",
       "current_rating_A": 85.0,
       "voltage_rating_V": 250.0,
@@ -43,12 +43,12 @@
     {
       "refdes": ["D1", "D2"],
       "qty": 2,
-      "category": "Input TVS Bank (10 kW Parallel)",
+      "category": "Input Bidirectional TVS Bank (10 kW Parallel)",
       "manufacturer": "Littelfuse",
-      "mpn": "5.0SMDJ33A",
+      "mpn": "5.0SMDJ33CA",
       "package": "DO-214AB (SMC)",
       "voltage_rating_V": 33.0,
-      "parasitics": {"v_clamp_max_V": 53.3, "p_pp_W": 5000.0},
+      "parasitics": {"v_clamp_max_V": 53.3, "p_pp_W": 5000.0, "bidirectional": true},
       "citation": "[C6]"
     },
     {
@@ -126,10 +126,11 @@
     {
       "refdes": ["Q_IN2A", "Q_IN2B"],
       "qty": 2,
-      "category": "100V Reverse-Polarity Pass FETs (2x Parallel)",
+      "category": "100V Reverse-Polarity Pass FETs (2x Parallel, 4363fb Fig. 6 w/ MMBT5551LT1G + BAS16HT1G)",
       "manufacturer": "Infineon",
       "mpn": "BSC040N10NS5",
       "package": "PG-TDSON-8",
+      "kicad_footprint": "Package_TO_SOT_SMD:TDSON-8-1",
       "voltage_rating_V": 100.0,
       "parasitics": {"rds_on_10v_max_mOhm": 4.0},
       "citation": "[C5]"
@@ -218,14 +219,15 @@
       "citation": "[C13]"
     },
     {
-      "refdes": ["FL1", "FL2", "FL3", "FL4", "FL5", "FL6"],
-      "qty": 6,
-      "category": "3-Terminal 10A 100V Feedthrough Caps (2x IN = 20A; 4x OUT = 40A)",
+      "refdes": ["FL1", "FL2", "FL3", "FL4", "FL5", "FL6", "FL7", "FL8"],
+      "qty": 8,
+      "category": "3-Terminal 10A 100V Feedthrough Caps (2x IN = 20A; 6x OUT = 60A @ 105C / 36A+ >105C)",
       "manufacturer": "Murata",
       "mpn": "NFM31HK103R2A3L",
       "package": "1206 3-Terminal",
       "current_rating_A": 10.0,
       "voltage_rating_V": 100.0,
+      "derating_check": "6x parallel on 40A output gives 60A @ 105C (1.5x continuous margin at 70C ambient)",
       "citation": "[C9]"
     },
     {

@@ -10,7 +10,7 @@
 
 ## 1. System Overview & Electrical Specifications
 
-This architecture delivers an avionics-grade, **10 A continuous @ 12 V–14.4 V** (5 A @ 24 V–28.8 V, **140 W nominal**, 12.4 A overcurrent ceiling) 2:1 switched-capacitor converter based on the **Analog Devices `LTC7820IUFD#PBF`**. Every architectural choice targets three uncompromising objectives simultaneously:
+This architecture delivers an avionics-grade, **10 A continuous @ 12 V–14.4 V** (5 A @ 24 V–28.8 V, **140 W nominal**, 12.48 A overcurrent ceiling) 2:1 switched-capacitor converter based on the **Analog Devices `LTC7820IUFD#PBF`**. Every architectural choice targets three uncompromising objectives simultaneously:
 
 1. **Ultra-High Efficiency & Low Thermal Rise:** **98.40% converter core efficiency** and **96.53% full end-to-end system efficiency** at 140 W (97.7% at 70 W), producing only **5.04 W total board dissipation** across all protection semiconductors, four common-mode chokes, two differential-mode inductors, and copper pours — ensuring < 18 °C temperature rise inside a compact vented 3D-printed housing at **+70 °C avionics bay ambient**.
 2. **Zero Aviation Radio Interference (DO-160G Section 21 Category M):** Bidirectional 3-stage CM + DM EMI filtering on **BOTH** the 28 V input and 14 V output, a 2-piece soldered **Laird `BMI-S-230` nickel-silver RF shield can** over the switching core, `≤ λ/20` (3.5 mm) perimeter via stitching, gate slew-rate control ($t_r \approx 30\text{ ns}$), and zero-ground-loop airframe RF referencing — targeting **≤ 20 dBµV/m @ 1 m** across VHF NAV (108–118 MHz) and VHF COM (118–137 MHz) (**≥ 14 dB margin below the 34 dBµV/m Cat M limit**).
@@ -23,7 +23,7 @@ This architecture delivers an avionics-grade, **10 A continuous @ 12 V–14.4 V*
 | **Input Bus Voltage (`28V_IN`)** | 18.0 V (crank) | 24.0–28.8 V | 32.2 V cont. / 80 V 100 ms surge / 600 V 10 µs spike | DO-160G Sec. 16 Cat B/Z & Sec. 17 Cat A |
 | **Clamped Internal Bus (`VIN_CLAMP`)** | 18.0 V | 24.0–28.8 V | **33.8 V** (actively regulated by `LT4363HMS-2`) | Protects downstream 14 V avionics (≤ 16.9 V) |
 | **Output Voltage (`14V_OUT`)** | 8.7 V (crank) | **11.73–14.13 V** | **16.63 V** (during 80 V surge clamp) | Fixed $V_{\text{IN}}/2 - I_{\text{OUT}} R_{\text{eq,sys}}$ |
-| **Continuous Output Current** | 0 A | **10.0 A** | **12.36 A** eFuse trip (`TPS259827O`) | 100% continuous @ **+70 °C ambient** |
+| **Continuous Output Current** | 0 A | **10.0 A** | **12.48 A** eFuse trip (`TPS259827O`) | 100% continuous @ **+70 °C ambient** |
 | **Continuous Input Current** | 0 A | **5.0 A** | **8.33 A** input eFuse (`LT4363-2`, 6 mΩ) | Coordinated hierarchy: output trips first |
 | **Switching Frequency ($f_{SW}$)** | — | **202.2 kHz** | — | $R_{\text{FREQ}} = 64.9\text{ k}\Omega$ 1%; output ripple @ 404.4 kHz |
 | **Core Efficiency (LTC7820 Stage)** | — | **98.40% @ 10 A** | **98.9% @ 5 A** | 28 V → 14 V, 25–70 °C |
@@ -46,11 +46,11 @@ To satisfy `EMC-04` and `LOOK-02` (`pcb/DESIGN_STANDARDS.md`), all power flows *
  │ STAGE 1: Input Terminals &   │ STAGE 2: 28V Input     │ STAGE 3: SHIELDED LTC7820  │ STAGE 4: 14V Output │
  │ Compact Auto-Retry Protection│ Bidirectional EMI Bay  │ SWITCHING CORE (FARADAY)   │ eFuse & EMI Bay     │
  │ ───────────────────────────  │ ─────────────────────  │ ┌────────────────────────┐ │ ─────────────────── │
- │ • 5.0SMDJ33A (5kW TVS, 53.3V)│ • Outer Y-Caps → CHAS  │ │ Laird BMI-S-230 Shield │ │ • TPS259827ONRGER   │
- │ • LT4363HMS-2 (Auto-Retry    │ • L_CM_IN1 (7448031501 │ │   50.8 × 38.1 × 5.23mm │ │   (12.36A Auto-Retry│
+ │ • 5.0SMDJ33CA (5kW BiDir TVS)│ • Outer Y-Caps → CHAS  │ │ Laird BMI-S-230 Shield │ │ • TPS259827ONRGER   │
+ │ • LT4363HMS-2 (Auto-Retry    │ • L_CM_IN1 (7448031501 │ │   50.8 × 38.1 × 5.23mm │ │   (12.48A Auto-Retry│
  │   Surge Clamp @ 33.8V +      │   1mH Nanocrystalline) │ │ • NFM31HK103 Feedthru  │ │   eFuse, 2.7mΩ, EN  │
- │   8.33A eFuse + -60V RevPol) │ • L_CM_IN2 (PLT10HH401 │ │ • 6×4.7µF+2×2.2µF 100V │ │   from LTC /FAULT!) │
- │ • Q_IN1: IPB020N10N5LF       │   400Ω HF NiZn Choke)  │ │ • R_SENSE 3mΩ (16.7Apk)│ │ • L_DM_OUT (XAL1010 │
+ │   8.33A eFuse + -60V RevPol  │ • L_CM_IN2 (PLT10HH401 │ │ • 6×4.7µF+2×2.2µF 100V │ │   via INTVCC/FAULT!)│
+ │   per 4363fb Fig. 6!)        │   400Ω HF NiZn Choke)  │ │ • R_SENSE 3mΩ (16.7Apk)│ │ • L_DM_OUT (XAL1010 │
  │   (100V Linear FET, 2mΩ)     │ • L_DM_IN (XAL7070-222 │ │ • LTC7820IUFD#PBF      │ │   1µH, 1.1mΩ, 55A)  │
  │ • Q_IN2: BSC040N10NS5 (Rev)  │   2.2µH, 19.6A Isat)   │ │ • 4× BSC027N06LS5 60V  │ │ • 2×EEH-ZA1H101P +  │
  │ • R_SNS_IN: 6mΩ (WSL2512)    │ • Middlebrook Damper:  │ │ • 12× GRM32 10µF 50V   │ │   0.18Ω Damper      │
@@ -64,11 +64,11 @@ To satisfy `EMC-04` and `LOOK-02` (`pcb/DESIGN_STANDARDS.md`), all power flows *
 ```
 
 > **Wait — Look at Stage 1 vs. Stage 2 Order (Critical Avionics Design Choice!):**
-> Placing the **TVS (`5.0SMDJ33A`) right at the `-X` input terminal studs** before the Input EMI filter protects the CM/DM filter components from 600 V DO-160G Section 17 lightning/inductive spikes (`TVS-01`). Placing **Stage 2 (Input EMI Filter)** directly between the input studs/TVS and `LT4363-2` (OR placing `LT4363-2` right after Stage 2 before the shield can) has a subtle trade:
-> - **Recommended Physical Order:** `Input Studs (-X)` → **`5.0SMDJ33A` TVS** → **`L_CM_IN1` + `L_CM_IN2` + Outer Y-Caps (`CHASSIS_RF`)** → **`LT4363HMS-2` Surge Stopper / RevPol / eFuse** → **`L_DM_IN` + Middlebrook Damper** → **Shield Can Entry (`NFM31HK103`)**!
+> Placing the **bidirectional TVS (`5.0SMDJ33CA`) right at the `-X` input terminal studs** before the Input EMI filter protects the CM/DM filter components from ±600 V DO-160G Section 17 lightning/inductive spikes (`TVS-01`) while blocking reversed `-28.8 V` / `-32.2 V` aircraft batteries without shorting! Placing **Stage 2 (Input EMI Filter)** directly between the input studs/TVS and `LT4363-2` has four decisive benefits:
+> - **Recommended Physical Order:** `Input Studs (-X)` → **`5.0SMDJ33CA` Bidirectional TVS** → **`L_CM_IN1` + `L_CM_IN2` + Outer Y-Caps (`CHASSIS_RF`)** → **`LT4363HMS-2` Surge Stopper / RevPol / eFuse** → **`L_DM_IN` + Middlebrook Damper** → **Shield Can Entry (`NFM31HK103`)**!
 > - **Why this exact order is optimal:**
->   1. `5.0SMDJ33A` sits right at the board entry so 600 V spikes shunt straight across the input lugs without saturating `L_CM_IN1` or stressing traces (`TVS-01`).
->   2. All EMI filter components upstream of `LT4363-2` are rated **100 V** (`7448031501` = 300 VAC, `PLT10HH401100PNL` = 100 VDC, `C_Y` = 250–500 V, `C_IN` = 100 V) — strictly exceeding `5.0SMDJ33A`'s 53.3 V max clamp (`TVS-02`!).
+>   1. `5.0SMDJ33CA` sits right at the board entry so ±600 V spikes shunt straight across the input lugs without saturating `L_CM_IN1` or stressing traces (`TVS-01`), while its bidirectional `±33.0 V` standoff prevents forward-diode shorting on reversed battery hookup!
+>   2. All EMI filter components upstream of `LT4363-2` are rated **100 V** (`7448031501` = 300 VAC, `PLT10HH401100PNL` = 100 VDC, `C_Y` = 250–500 V, `C_IN` = 100 V) — strictly exceeding `5.0SMDJ33CA`'s ±53.3 V max clamp (`TVS-02`!).
 >   3. `LT4363-2`'s charge pump (internal ~300 kHz oscillator driving `GATE`) is **inside the filtered zone**, behind BOTH input CM chokes, so its charge-pump ripple can NEVER leak onto the 28 V aircraft harness!
 >   4. `L_DM_IN` and its Middlebrook damper sit right behind `LT4363-2` immediately outside the shield wall, seeing at most 33.8 V clamped voltage!
 
@@ -80,23 +80,27 @@ To satisfy `EMC-04` and `LOOK-02` (`pcb/DESIGN_STANDARDS.md`), all power flows *
 
 Per owner guidance (`D-002` and board post #11), protection is **compact, high-efficiency (0.50% total loss across BOTH input and output barriers), and 100% self-resetting (zero one-time fuses)**:
 
-1. **Input Transient Clamp (`5.0SMDJ33A`, DO-214AB SMC):**
-   - $V_{RWM} = 33.0\text{ V}$ (> 32.2 V DO-160G continuous abnormal OV → < 2 µA leakage); $V_{BR} = 36.7\text{–}40.6\text{ V}$; $V_C = 53.3\text{ V}$ @ 93.9 A (and ~41 V under DO-160G Sec. 17 Cat A 600 V / 50 Ω = 12 A, 10 µs spike → < 500 W vs. 5,000 W rating!).
-   - Every upstream/exposed part is rated $\ge 80\text{–}100\text{ V}$ (`TVS-02` clean!).
+1. **Input Bidirectional Transient Clamp (`5.0SMDJ33CA`, DO-214AB SMC):**
+   - **Bidirectional is mandatory (`CA` suffix, zero one-time fuses!):** A unidirectional TVS upstream of `Q_IN2` would dead-short a reversed 28 V battery (`V_f ~ 1 V`). `5.0SMDJ33CA` has $V_{RWM} = \pm 33.0\text{ V}$ (survives +32.2 V abnormal OV AND reversed −28.8 V / −32.2 V battery with < 2 µA leakage!), $V_{BR} = \pm 36.7\text{–}40.6\text{ V}$, and $V_C = \pm 53.3\text{ V}$ @ 93.9 A (~±41 V under DO-160G Sec. 17 Cat A ±600 V / 50 Ω = 12 A, 10 µs spikes → < 500 W vs. 5,000 W rating!).
+   - Every upstream/exposed part is rated $\ge 80\text{–}100\text{ V}$ forward and protected within `−53.3 V > −60 V` `LT4363` reverse max (`TVS-02` clean!).
 2. **Input Auto-Retry Surge Stopper, Reverse-Polarity & eFuse (`LT4363HMS-2#PBF`, MSOP-12, −40 to +125 °C):**
-   - **Active Surge Clamp (`FB` = 1.275 V):** $R_{FB1} = 255\text{ k}\Omega$ (1%), $R_{FB2} = 10.0\text{ k}\Omega$ (1%) → $V_{\text{CLAMP}} = 1.275 \times (1 + 25.5) = \mathbf{33.79\text{ V}}$. Transparent up to 32.2 V abnormal continuous; clamps 60–80 V surges cleanly to 33.8 V so `14V_OUT` never exceeds **16.9 V**!
-   - **Pass MOSFET (`Q_IN1` = Infineon `IPB020N10N5LF` Linear FET, D²PAK, 100 V, $2.0\text{ m}\Omega$ max):** Specifically engineered with wide linear FBSOA (eliminating trench Spirito hot-spot runaway!) to absorb $(80 - 33.8)\text{ V} \times 5\text{ A} = 231\text{ W}$ during aircraft surges without failure. At 5 A steady-state: $P = 5^2 \times 0.0025 = \mathbf{0.063\text{ W}}$!
-   - **Reverse-Polarity Back-to-Back MOSFET (`Q_IN2` = Infineon `BSC040N10NS5`, TDSON-8, 100 V, $4.0\text{ m}\Omega$ max):** Common-source back-to-back with `Q_IN1`, gate driven from `LT4363` `GATE` (with 12 V Zener/10 kΩ gate clamp to `OUT` per LT4363 datasheet Fig. 8 for −60 V reverse protection!). Loss at 5 A: $5^2 \times 0.005 = \mathbf{0.125\text{ W}}$ (vs. 3.5 W for a Schottky diode!).
+   - **Verified MSOP-12 Pinout (`4363fb.pdf` p. 2):** `1:FB, 2:OUT, 3:SNS, 4:GATE, 5:VCC, 6:SHDN, 7:OV, 8:UV, 9:GND, 10:FLT, 11:ENOUT, 12:TMR`.
+   - **Active Surge Clamp (`FB` = 1.275 V):** $R_{FB1} = 255\text{ k}\Omega$ (1%), $R_{FB2} = 10.0\text{ k}\Omega$ (1%) → $V_{\text{CLAMP}} = 1.275 \times (1 + 25.5) = \mathbf{33.79\text{ V}}$. Transparent up to 32.2 V abnormal continuous; clamps aircraft surges cleanly to 33.8 V so `14V_OUT` never exceeds **16.9 V**!
+   - **Pass MOSFET (`Q_IN1` = Infineon `IPB020N10N5LF` Linear FET, D²PAK, 100 V, $2.0\text{ m}\Omega$ max):** Wide linear FBSOA (10.2 A @ 56 V / 10 ms at $T_C = 25^\circ\text{C} \Rightarrow 360\text{ W}$ @ 10 ms derated to $T_C = 80^\circ\text{C}$) eliminates trench Spirito runaway. Steady-state loss at 5 A: $5^2 \times 0.0025 = \mathbf{0.063\text{ W}}$!
+   - **Reverse-Polarity Back-to-Back Stage (`4363fb.pdf` Fig. 6):** Common-source `Q_IN2` (`BSC040N10NS5`, TDSON-8, 100 V, $4.0\text{ m}\Omega$ max, 0.125 W loss at 5 A) paired with the exact `4363fb` Fig. 6 gate-isolation and pull-down network: **`Q_REV_NPN` (`MMBT5551LT1G`, 160 V NPN — upgraded over Fig. 6 `MMBT3904` 40 V for full `TVS-02` compliance at ±53.3 V!)**, **`D_REV_ISO` (`BAS16HT1G`, 100 V)**, **`R_REV_1M` (1.0 MΩ)**, **`R_REV_10K` (10.0 kΩ)**, and **`R_G_IN1/2` (10 Ω)**!
    - **Input Current Limit (`R_SNS_IN` = Vishay `WSL25126L000FEA`, 6.0 mΩ, 1 W, 1%):** $I_{\text{LIM,IN}} = 50\text{ mV} / 6.0\text{ m}\Omega = \mathbf{8.33\text{ A}}$ (1.67× nominal 5 A input — protects upstream aircraft bus on internal board faults while letting output eFuse trip first on load faults!).
-   - **UVLO / OV Window:** `UV` divider set to **15.5 V** (rides through 18 V engine cranking!); `OV` pin tied to GND (allows linear clamping through 80 V surge rather than cutting off prematurely!).
-   - **Fault Timer (`C_TMR` = 100 nF 50 V C0G):** Allows full ride-through of 100 ms DO-160G surges before shutting down; on sustained fault, `-2` auto-retries at < 1% thermal duty cycle (~10 s cooldown) automatically!
-3. **Output Auto-Retry eFuse & Mandatory LTC7820 Startup Disconnect (`TPS259827ONRGER`, 24-VQFN 4×4 mm):**
-   - **Solves LTC7820 Pre-Balance Startup (`DC2543B` Mandate!):** LTC7820 pre-balances `VLOW` to `VHIGH/2` at startup using an internal **+93 mA** current source (`7820fc`). While pre-balancing, LTC7820 holds open-drain `FAULT` (Pin 9) **LOW**. Wiring `LTC7820 /FAULT` (with a 10 kΩ pull-up to `VLOW`) directly into `TPS259827O EN/UVLO` (Pin 6) guarantees **0 mA load during pre-balance**, enabling < 3 ms startup into ANY downstream load, followed by controlled slew-rate soft-start via `C_DVDT = 22 nF` (~1.2 V/ms, limiting 1,000 µF capacitive load inrush to 1.2 A)!
-   - **No-OVLO (`7O`) + 30 V Abs Max:** Rides cleanly through 14.4 V cruise, 16.1 V abnormal continuous, and 16.9 V clamped surge without false tripping (`SMDJ17A` at output studs clamps external load-side transients to **27.6 V < 30 V** abs max → `TVS-02` PASS!).
-   - **Self-Resetting 12.36 A Circuit Breaker:** $R_{\text{ILIM}} = 118\ \Omega$ 1% → $I_{\text{ILIM}} = 1460 / (118 + 0.11) = \mathbf{12.36\text{ A}}$ (exact 1.24× nominal 10 A load!), `C_ITIMER = 100 nF` (transient blanking for brief TX/motor surges), `NRETRY` tied to **GND** (indefinite auto-retry!), `C_RETRY_DLY = 100 nF` (~160 ms retry interval), `< 400 ns` short-circuit fast trip!
+   - **UVLO / OV Window:** `UV` (Pin 8) divider (`100 kΩ / 8.87 kΩ`) set to **15.6 V** (rides through 18 V cranking!); `OV` (Pin 7) tied to `GND` (allows linear clamping through transients rather than cutting off prematurely!).
+   - **Fault Timer & Honest Surge SOA Coordination (`C_TMR = 220 nF` 50 V, `4363fb.pdf` pp. 4, 12):**
+     * **MIL-STD-704F Normal Overvoltage Transient (50 V / 12.5 ms):** $V_{DS} = 50 - 33.8 = 16.2\text{ V} \Rightarrow I_{\text{TMR,OV}} \approx 12.5\ \mu\text{A} \Rightarrow t_{\text{REG}} = 220\text{ nF} \times (0.775/12.5\mu + 0.1/6\mu) = \mathbf{17.3\text{ ms} > 12.5\text{ ms}}$ at $P = 81\text{ W}$ (4.4× below 360 W 10 ms FBSOA @ 80 °C) → **100% uninterrupted continuous ride-through!**
+     * **DO-160G Sec. 16 Cat B/Z Abnormal Surge (80 V / 100 ms):** $V_{DS} = 80 - 33.8 = 46.2\text{ V} \Rightarrow I_{\text{TMR,OV}} \approx 32.3\ \mu\text{A} \Rightarrow t_{\text{REG}} = 220\text{ nF} \times (0.775/32.3\mu + 0.1/6\mu) = \mathbf{8.95\text{ ms} < 10\text{ ms}}$! Opens `Q_IN1` safely at 8.95 ms while $P = 231\text{ W} < 360\text{ W}$ (**1.56× FBSOA safety margin** at 70 °C ambient / 80 °C case!), shields the downstream board for the remaining 91 ms of the 80 V fault, and **auto-retries automatically** (`-2` < 1% thermal duty cycle) once the 28 V bus recovers — meeting DO-160G Sec. 16 abnormal surge survival with zero thermal overstress!
+3. **Output Auto-Retry eFuse & Mandatory LTC7820 Startup Disconnect (`TPS259827ONRGER`, TI `RGE0024M` 24-VQFN 4×4 mm Split 2-EPAD):**
+   - **Solves LTC7820 Pre-Balance Startup Safely (`DC2543B` & `SLVSEI3D` p. 5!):** LTC7820 pre-balances `VLOW` to `VHIGH/2` at startup using an internal **+93 mA** current source while holding open-drain `FAULT` (Pin 9) **LOW**. Because `TPS25982` **`EN/UVLO` (Pin 6) has Abs Max = 7.0 V / Rec Max = 6.0 V**, `LTC7820 FAULT` MUST NOT pull up to 14 V `VLOW_SC`! Instead, `FAULT` pulls up to **`LTC7820 INTVCC` (5.6 V typ / 5.9 V max)** through a divider (`R_FLT_TOP = 10.0 kΩ`, `R_FLT_BOT = 39.2 kΩ` to `GND`), placing **4.46 V typ / 4.70 V max** on `EN/UVLO` (strictly `< 6.0 V` Rec Max and well above the 1.20 V ON threshold!). When `FAULT` pulls LOW during pre-balance, `EN/UVLO < 0.1 V` holds `U3` OFF (0 mA load → < 3 ms pre-balance!), then `U3` smoothly slew-rate soft-starts into capacitive avionics loads (`C_DVDT = 22 nF` → ~1.2 V/ms!).
+   - **Mandatory Split 2-EPAD Footprint & `LDSTRT` Tie (`SLVSEI3D` pp. 5, 55–56):** `U3` MUST use custom footprint **`emf_volt:TI_RGE0024M_VQFN-24-2EP_4x4mm`** (Pad 25 `IN` `2.70 × 1.45 mm`, Pad 26 `GND` `2.70 × 0.85 mm`, `0.40 mm` gap — never single-EPAD `RGE0024H`!) and **Pin 12 (`LDSTRT`) MUST tie to `GND`** (*"Do not leave floating"*).
+   - **No-OVLO (`7O`) + 30 V Abs Max:** Rides cleanly through 14.4 V cruise, 16.1 V abnormal continuous, and 16.9 V clamped transient (`SMDJ17A` at output studs clamps load-side transients to **27.6 V < 30 V** abs max → `TVS-02` PASS!).
+   - **Self-Resetting 12.48 A Circuit Breaker (`SLVSEI3D` p. 23):** $R_{\text{ILIM}} = \frac{1460}{I_{\text{ILIM}} - 0.11} \Rightarrow$ for $R_{\text{ILIM}} = 118\ \Omega$ 1%, $I_{\text{ILIM}} = \frac{1460}{118} + 0.11 = \mathbf{12.48\text{ A}}$ (1.25× nominal 10 A!), `C_ITIMER = 100 nF` transient blanking, `NRETRY` tied to **GND** (indefinite auto-retry!), `C_RETRY_DLY = 100 nF` (~160 ms retry), `< 400 ns` short-circuit fast trip!
    - **Ultra-Low Loss:** $R_{\text{ON}} = 2.7\text{ m}\Omega$ typ ($3.4\text{ m}\Omega$ @ 85 °C) → $10^2 \times 0.0034 = \mathbf{0.34\text{ W}}$!
 4. **Protection Coordination Hierarchy (Verified Zero-Conflict):**
-   - **Tier 1 (External 14 V Overload / Short):** `TPS259827O` trips at **12.36 A** (blanked) or **> 22 A** (< 400 ns) and auto-retries every ~160 ms; LTC7820 stays alive and uninterrupted!
+   - **Tier 1 (External 14 V Overload / Short):** `TPS259827O` trips at **12.48 A** (blanked) or **> 22 A** (< 400 ns) and auto-retries every ~160 ms; LTC7820 stays alive and uninterrupted!
    - **Tier 2 (Internal Switching Stage Short):** `LTC7820 ISENSE` (`3.0 mΩ` `WSL25123L000FEA`) trips at **16.7 A peak** (< 1 µs), pulls `/FAULT` LOW (instantly opening `TPS259827O`), and auto-retries via `C_TIMER = 100 nF`.
    - **Tier 3 (Catastrophic Input Short / Aircraft Surge):** `LT4363HMS-2` (`6.0 mΩ`) limits input current to **8.33 A** (or clamps 80 V surge to 33.8 V) and auto-retries at < 1% duty cycle!
 
@@ -104,34 +108,35 @@ Per owner guidance (`D-002` and board post #11), protection is **compact, high-e
 
 ### 3.2 LTC7820 Power Stage, Verified 29-Pin Pinout & Configuration Equations
 
-#### Verified `LTC7820IUFD#PBF` (28-Lead 4×5 mm QFN + EPAD) Pin Assignment (`7820fc.pdf`)
+#### Verified `LTC7820IUFD#PBF` (28-Lead 4×5 mm QFN + EPAD) Pin Assignment (`7820fc.pdf` p. 2)
 
 | Pin | Name | Net / Connection in 10 A Design | Pin | Name | Net / Connection in 10 A Design |
 |---:|---|---|---:|---|---|
-| **1** | `VHIGH_SENSE` | Kelvin tap to Q1 drain (`VIN_SC`) | **16** | `SW3` | Kelvin return to Q3 source / Q4 drain / `C_FLY-` |
-| **2** | `NC` | **LEAVE FLOATING** (HV clearance) | **17** | `G3` | Via `R_G3` (4.7 Ω // 2.2 Ω + D) to Q3 gate |
-| **3** | `HYS_PRGM` | `R_HYS = 100 kΩ` 1% to `SGND` (±1.0 V window) | **18** | `BOOST3` | `C_BST3` (220 nF 50 V) to `SW3`; `D_BST3` (`BAT46WJ`) from `INTVCC` |
-| **4** | `TIMER` | `C_TIMER = 100 nF` 50 V C0G to `SGND` (~65 ms retry) | **19** | `VLOW_SENSE` | Kelvin tap to `VLOW_SC` output node |
-| **5** | `FREQ` | `R_FREQ = 64.9 kΩ` 1% to `SGND` (**202.2 kHz**) | **20** | `VLOW` | Power tap to `VLOW_SC` (pre-balance +93/−50 mA) |
-| **6** | `RUN` | Divider from `VIN_CLAMP` (ON > 16.0 V, OFF < 14.9 V) | **21** | `G2` | Via `R_G2` (4.7 Ω // 2.2 Ω + D) to Q2 gate |
-| **7** | `PGOOD` | 10 kΩ pull-up to `INTVCC` + Green LED / Testpoint | **22** | `BOOST2` | `C_BST2` (220 nF 50 V) to `VLOW`; `D_BST2` (`BAT46WJ`) from `BOOST3` |
-| **8** | `UV` | Tied to `INTVCC` (or divider from `VLOW` @ 8.0 V) | **23** | `BOOST1` | `C_BST1` (220 nF 50 V) to `SW1`; `D_BST1` (`BAT46WJ`) from `BOOST2` |
-| **9** | `FAULT` | 10 kΩ pull-up to `VLOW_SC` → **`TPS259827O EN/UVLO`** + Red LED | **24** | `G1` | Via `R_G1` (4.7 Ω // 2.2 Ω + D) to Q1 gate |
-| **10** | `NC` | **LEAVE FLOATING** (HV clearance) | **25** | `SW1` | Kelvin return to Q1 source / Q2 drain / `C_FLY+` |
-| **11** | `EXTVCC` | Tied to `VLOW_SC` (14 V, cuts IC LDO heat by 62%!) | **26** | `NC` | **LEAVE FLOATING** (HV clearance) |
-| **12** | `INTVCC` | `4.7 µF` + `100 nF` 25 V X7R to `SGND/PGND` (5.5 V LDO) | **27** | `ISENSE+` | Kelvin+ to input side of `R_SENSE_SC` (3.0 mΩ) |
-| **13** | `NC` | **LEAVE FLOATING** (HV clearance) | **28** | `ISENSE-` | Kelvin− to Q1-drain side of `R_SENSE_SC` (3.0 mΩ) |
-| **14** | `VCC` | `10 Ω` RC-filtered from `VIN_CLAMP` + `1 µF` 100 V X7R | **29** | `EPAD` | Single-point star tie between `SGND` & `PGND` + 9× thermal vias |
+| **1** | `VHIGH_SENSE` | Kelvin tap to Q1 drain (`VIN_SC`) | **15** | `G4` | Via `R_G4` (4.7 Ω // 2.2 Ω + `NSR0340HT1G`) to Q4 gate |
+| **2** | `NC` | **LEAVE FLOATING** (HV clearance) | **16** | `SW3` | Kelvin return to Q3 source / Q4 drain / `C_FLY-` |
+| **3** | `HYS_PRGM` | `R_HYS = 100 kΩ` 1% to `SGND` (±1.0 V window) | **17** | `G3` | Via `R_G3` (4.7 Ω // 2.2 Ω + `NSR0340HT1G`) to Q3 gate |
+| **4** | `TIMER` | `C_TIMER = 100 nF` 50 V C0G to `SGND` (~65 ms retry) | **18** | `BOOST3` | `C_BST3` (220 nF 50 V) to `SW3`; `D_BST3` (`NSR0340HT1G`) from `INTVCC` |
+| **5** | `FREQ` | `R_FREQ = 64.9 kΩ` 1% to `SGND` (**202.2 kHz**) | **19** | `VLOW_SENSE` | Kelvin tap to `VLOW_SC` output node |
+| **6** | `RUN` | Divider (`100k/8.25k`) from `VIN_CLAMP` (ON > 16.0 V, OFF < 14.9 V) | **20** | `VLOW` | Power tap to `VLOW_SC` (pre-balance +93/−50 mA) |
+| **7** | `PGOOD` | 10 kΩ pull-up to `INTVCC` + Green LED / Testpoint | **21** | `G2` | Via `R_G2` (4.7 Ω // 2.2 Ω + `NSR0340HT1G`) to Q2 gate |
+| **8** | `UV` | Tied to `INTVCC` (or divider from `VLOW` @ 8.0 V) | **22** | `BOOST2` | `C_BST2` (220 nF 50 V) to `VLOW`; `D_BST2` (`NSR0340HT1G`) from `BOOST3` |
+| **9** | `FAULT` | `INTVCC` divider (`10k/39.2k` → max 4.70 V < 6.0 V!) → **`U3 EN/UVLO`** | **23** | `BOOST1` | `C_BST1` (220 nF 50 V) to `SW1`; `D_BST1` (`NSR0340HT1G`) from `BOOST2` |
+| **10** | `NC` | **LEAVE FLOATING** (HV clearance) | **24** | `G1` | Via `R_G1` (4.7 Ω // 2.2 Ω + `NSR0340HT1G`) to Q1 gate |
+| **11** | `EXTVCC` | Tied to `VLOW_SC` (14 V, cuts IC LDO heat by 62%!) | **25** | `SW1` | Kelvin return to Q1 source / Q2 drain / `C_FLY+` |
+| **12** | `INTVCC` | `4.7 µF` + `100 nF` 25 V X7R to `SGND/PGND` (**5.6 V** typ LDO) | **26** | `NC` | **LEAVE FLOATING** (HV clearance) |
+| **13** | `NC` | **LEAVE FLOATING** (HV clearance) | **27** | `ISENSE+` | Kelvin+ to input side of `R_SENSE_SC` (3.0 mΩ) |
+| **14** | `VCC` | `10 Ω` RC-filtered from `VIN_CLAMP` + `1 µF` 100 V X7R | **28** | `ISENSE-` | Via **`100 Ω + 100 nF` RC filter** (`7820fc` pp. 9, 11) to Q1 drain |
+| **29** | `EPAD` | Single-point star tie between `SGND` & `PGND` + 9× thermal vias | — | — | *(All 29 pins verified 1:1 against `7820fc.pdf` p. 2)* |
 
-> **Bootstrap Cascade Verification (`D_BST1–3` = Nexperia `BAT46WJ`, 100 V, 250 mA, SOD-323F):**
-> - When Q4 is ON (`SW3 = 0 V`), `C_BST3` charges from `INTVCC` (5.5 V) through `D_BST3` to ~4.9 V.
-> - When Q3 is ON (`SW3 = VLOW`), `BOOST3` rises to `VLOW + 4.9 V`, charging `C_BST2` (referenced to `VLOW`) through `D_BST2` to ~4.4–4.8 V!
-> - When Q2 is ON (`SW1 = VLOW`), `C_BST1` (referenced to `SW1`) charges from `BOOST2` through `D_BST1`! Using ultra-low-$V_F$ Schottky diodes (`NSR0340HT1G`, 40 V, $V_F \approx 0.30\text{ V}$ at 10 mA for `D_BST1`/`D_BST2`/`D_BST3` since each diode blocks at most $V_{\text{IN}}/2 = 17\text{ V} \ll 40\text{ V}$ — or `BAT46WJ` 100 V for > 3× voltage derating!) ensures $V_{GS} \ge 4.5\text{ V}$ on all 4 logic-level `BSC027N06LS5` MOSFETs! We specify **`NSR0340HT1G` (40 V, $V_F = 0.32\text{ V}$ @ 20 mA, 6 pF)** so `G1` retains full **4.55 V** gate drive after 3 cascaded Schottky drops (40 V / 17 V = 2.35× derating!).
+> **Bootstrap Cascade Verification (`D_BST1–3` = onsemi `NSR0340HT1G`, 40 V, 250 mA, $V_F = 0.32\text{ V}$ @ 20 mA, 6 pF, SOD-323):**
+> - When Q4 is ON (`SW3 = 0 V`), `C_BST3` charges from `INTVCC` (5.6 V typ) through `D_BST3` to ~5.28 V.
+> - When Q3 is ON (`SW3 = VLOW`), `BOOST3` rises to `VLOW + 5.28 V`, charging `C_BST2` (referenced to `VLOW`) through `D_BST2` to ~4.96 V.
+> - When Q2 is ON (`SW1 = VLOW`), `C_BST1` (referenced to `SW1`) charges from `BOOST2` through `D_BST1` to **~4.64 V** — preserving full logic-level enhancement ($V_{GS} > 4.5\text{ V}$) on all 4 `BSC027N06LS5` MOSFETs while retaining 2.35× voltage derating (40 V / 17 V max per stage)!
 
 #### Power MOSFETs, Flying Capacitors & Optional Resonant Inductor Proof
 
 - **Power MOSFETs (`Q1–Q4` = 4× Infineon `BSC027N06LS5`, 60 V Logic-Level OptiMOS 5, TDSON-8):**
-  - Why Logic-Level (`LS5`) is mandatory: `LTC7820` `INTVCC` = 5.5 V (cascaded `G1` ≈ 4.6 V). Standard 10 V MOSFETs (`NS`) would sit near threshold and overheat. `BSC027N06LS5` is guaranteed $R_{DS(on)\max} = 3.9\text{ m}\Omega$ at $V_{GS} = 4.5\text{ V}$ ($2.7\text{ m}\Omega$ @ 10 V), $Q_{G(0\text{–}4.5\text{V})} = 24\text{ nC}$ typ, $C_{oss} = 670\text{ pF}$ typ, $V_{DS} = 60\text{ V}$ ($1.78\times$ clamped 33.8 V → `DER-01` PASS!).
+  - Why Logic-Level (`LS5`) is mandatory: `LTC7820` `INTVCC` = 5.6 V typ (cascaded `G1` ≈ 4.64 V). Standard 10 V MOSFETs (`NS`) would sit near threshold and overheat. `BSC027N06LS5` is guaranteed $R_{DS(on)\max} = 3.9\text{ m}\Omega$ at $V_{GS} = 4.5\text{ V}$ ($2.7\text{ m}\Omega$ @ 10 V), $Q_{G(0\text{–}4.5\text{V})} = 24\text{ nC}$ typ, $C_{oss} = 670\text{ pF}$ typ, $V_{DS} = 60\text{ V}$ ($1.78\times$ clamped 33.8 V → `DER-01` PASS!).
   - Total gate current at 202.2 kHz: $I_{\text{GATE}} = 4 \times 28\text{ nC} \times 202.2\text{ kHz} = \mathbf{22.6\text{ mA}}$ (only 15% of `INTVCC`'s 150 mA peak limit!).
 - **Flying Capacitor Bank (`C_FLY` = 12× Murata `GRM32ER71H106KA12L`, 10 µF, 50 V, X7R, 1210):**
   - DC bias = $V_{\text{IN}}/2 = 14.4\text{ V}$ (3.47× voltage derating!). Effective capacitance after DC bias (~77% at 14.4 V): **$C_{\text{FLY,eff}} = 92.4\ \mu\text{F}$**!
