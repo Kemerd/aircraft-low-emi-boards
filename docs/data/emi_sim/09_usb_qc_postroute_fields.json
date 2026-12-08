@@ -6,36 +6,19 @@
     "evaluated": true,
     "pairs": [
       {
+        "layers": "F.Cu/In1.Cu",
+        "nets": "USB_GND/GND",
+        "resonances": []
+      },
+      {
         "layers": "In1.Cu/In2.Cu",
         "nets": "GND/VBUS_SW",
-        "resonances": [
-          {
-            "f_hz": 1731200185.26239,
-            "port": "P1",
-            "z_ohm": 158.17558649536164
-          },
-          {
-            "f_hz": 2533969923.004327,
-            "port": "P1",
-            "z_ohm": 105.70178827739156
-          }
-        ]
+        "resonances": []
       },
       {
         "layers": "In2.Cu/B.Cu",
         "nets": "VBUS_SW/GND",
-        "resonances": [
-          {
-            "f_hz": 1691544408.3625426,
-            "port": "P1",
-            "z_ohm": 190.85217401745876
-          },
-          {
-            "f_hz": 2345090907.0025163,
-            "port": "P1",
-            "z_ohm": 109.62399895500701
-          }
-        ]
+        "resonances": []
       }
     ]
   },
@@ -43,57 +26,33 @@
     "evaluated": true,
     "backend": "gpu",
     "backend_why": "CUDA on NVIDIA GeForce RTX 5090",
-    "runtime_s": 220.9,
+    "runtime_s": 34.3,
     "cells": [
-      260,
-      152,
+      172,
+      108,
       61
     ],
-    "steps": 1577888,
+    "steps": 493064,
     "simulated_distance_m": 3.0,
     "distance_correction_to_1m_db": 9.54,
     "fcc_15_109_b_3m_pass": true,
-    "fcc_15_109_b_3m_worst_dbuv_m": 34.39,
-    "fcc_15_109_b_3m_worst_freq_mhz": 55.99,
-    "shield_se_137mhz_db": 33.69,
+    "fcc_15_109_b_3m_worst_dbuv_m": 23.37,
+    "fcc_15_109_b_3m_worst_freq_mhz": 86.91,
+    "worst_fdtd_1m_bare_dbuv_m": 36.31,
+    "worst_fdtd_freq_mhz": 224.04,
+    "shield_se_137mhz_db": 37.77,
     "bare_band_audit_do160g_cat_m": [
       {
-        "band": "HF COM",
-        "short_label": "HF COM",
-        "f_start_mhz": 2.0,
-        "f_stop_mhz": 30.0,
-        "peak_level_db": 42.883267592713636,
-        "peak_freq_mhz": 30.0,
-        "worst_margin_db": -14.883267592713636,
-        "worst_margin_freq_mhz": 30.0,
-        "limit_at_worst_db": 28.0,
-        "level_at_worst_db": 42.883267592713636,
-        "pass": false
-      },
-      {
-        "band": "Marker Beacon",
-        "short_label": "MKR",
-        "f_start_mhz": 74.8,
-        "f_stop_mhz": 75.2,
-        "peak_level_db": 34.885379183067045,
-        "peak_freq_mhz": 74.8276455817307,
-        "worst_margin_db": -6.8853791830670446,
-        "worst_margin_freq_mhz": 74.8276455817307,
-        "limit_at_worst_db": 28.0,
-        "level_at_worst_db": 34.885379183067045,
-        "pass": false
-      },
-      {
-        "band": "VHF NAV (VOR/ILS)",
+        "band": "VOR / ILS Localizer (VHF NAV)",
         "short_label": "VHF NAV",
         "f_start_mhz": 108.0,
         "f_stop_mhz": 117.95,
-        "peak_level_db": 41.760739715437566,
-        "peak_freq_mhz": 114.0947178314555,
-        "worst_margin_db": -7.760739715437566,
-        "worst_margin_freq_mhz": 114.0947178314555,
+        "peak_level_db": 34.43399186291791,
+        "peak_freq_mhz": 113.57395332753991,
+        "worst_margin_db": -0.4339918629179067,
+        "worst_margin_freq_mhz": 113.57395332753991,
         "limit_at_worst_db": 34.0,
-        "level_at_worst_db": 41.760739715437566,
+        "level_at_worst_db": 34.43399186291791,
         "pass": false
       },
       {
@@ -101,79 +60,53 @@
         "short_label": "VHF COM",
         "f_start_mhz": 118.0,
         "f_stop_mhz": 137.0,
-        "peak_level_db": 41.779289414552935,
-        "peak_freq_mhz": 136.01923026431166,
-        "worst_margin_db": -7.7792894145529345,
-        "worst_margin_freq_mhz": 136.01923026431166,
+        "peak_level_db": 35.061980117464685,
+        "peak_freq_mhz": 129.39050702798392,
+        "worst_margin_db": -1.0619801174646852,
+        "worst_margin_freq_mhz": 129.39050702798392,
         "limit_at_worst_db": 34.0,
-        "level_at_worst_db": 41.779289414552935,
+        "level_at_worst_db": 35.061980117464685,
         "pass": false
       },
       {
-        "band": "ILS Glide Slope",
+        "band": "ILS Glideslope",
         "short_label": "GS",
         "f_start_mhz": 328.6,
         "f_stop_mhz": 335.4,
-        "peak_level_db": 33.96895606947673,
-        "peak_freq_mhz": 330.43871341782335,
-        "worst_margin_db": 6.031043930523268,
-        "worst_margin_freq_mhz": 330.43871341782335,
+        "peak_level_db": 35.73124242906668,
+        "peak_freq_mhz": 329.0096947317077,
+        "worst_margin_db": 4.268757570933317,
+        "worst_margin_freq_mhz": 329.0096947317077,
         "limit_at_worst_db": 40.0,
-        "level_at_worst_db": 33.96895606947673,
+        "level_at_worst_db": 35.73124242906668,
         "pass": true
       },
       {
-        "band": "DME / Transponder / ADS-B",
-        "short_label": "XPDR/ADS-B",
-        "f_start_mhz": 960.0,
-        "f_stop_mhz": 1215.0,
-        "peak_level_db": 24.847345813034302,
-        "peak_freq_mhz": 965.4572432808594,
-        "worst_margin_db": 29.308198086347353,
-        "worst_margin_freq_mhz": 965.4572432808594,
-        "limit_at_worst_db": 54.155543899381655,
-        "level_at_worst_db": 24.847345813034302,
+        "band": "ADS-B UAT (978 MHz)",
+        "short_label": "ADS-B 978",
+        "f_start_mhz": 975.0,
+        "f_stop_mhz": 981.0,
+        "peak_level_db": 13.56307743876261,
+        "peak_freq_mhz": 979.6240086474049,
+        "worst_margin_db": 40.735203406423224,
+        "worst_margin_freq_mhz": 979.6240086474049,
+        "limit_at_worst_db": 54.298280845185836,
+        "level_at_worst_db": 13.56307743876261,
         "pass": true
       }
     ],
     "shielded_band_audit_do160g_cat_m": [
       {
-        "band": "HF COM",
-        "short_label": "HF COM",
-        "f_start_mhz": 2.0,
-        "f_stop_mhz": 30.0,
-        "peak_level_db": -3.9974218484137296,
-        "peak_freq_mhz": 30.0,
-        "worst_margin_db": 31.99742184841373,
-        "worst_margin_freq_mhz": 30.0,
-        "limit_at_worst_db": 28.0,
-        "level_at_worst_db": -3.9974218484137296,
-        "pass": true
-      },
-      {
-        "band": "Marker Beacon",
-        "short_label": "MKR",
-        "f_start_mhz": 74.8,
-        "f_stop_mhz": 75.2,
-        "peak_level_db": -4.056493741310717,
-        "peak_freq_mhz": 74.8276455817307,
-        "worst_margin_db": 32.05649374131072,
-        "worst_margin_freq_mhz": 74.8276455817307,
-        "limit_at_worst_db": 28.0,
-        "level_at_worst_db": -4.056493741310717,
-        "pass": true
-      },
-      {
-        "band": "VHF NAV (VOR/ILS)",
+        "band": "VOR / ILS Localizer (VHF NAV)",
         "short_label": "VHF NAV",
         "f_start_mhz": 108.0,
         "f_stop_mhz": 117.95,
-        "peak_level_db": 6.4829359526365735,
-        "peak_freq_mhz": 114.0947178314555,
-        "worst_margin_db": 27.517064047363426,
-        "worst_margin_freq_mhz": 114.0947178314555,
+        "peak_level_db": -4.965947462858871,
+        "peak_freq_mhz": 113.57395332753991,
+        "worst_margin_db": 38.96594746285887,
+        "worst_margin_freq_mhz": 113.57395332753991,
         "limit_at_worst_db": 34.0,
-        "level_at_worst_db": 6.4829359526365735,
+        "level_at_worst_db": -4.965947462858871,
         "pass": true
       },
       {
@@ -181,41 +114,63 @@
         "short_label": "VHF COM",
         "f_start_mhz": 118.0,
         "f_stop_mhz": 137.0,
-        "peak_level_db": 8.028181135742258,
-        "peak_freq_mhz": 136.01923026431166,
-        "worst_margin_db": 25.97181886425774,
-        "worst_margin_freq_mhz": 136.01923026431166,
+        "peak_level_db": -2.8719537604237644,
+        "peak_freq_mhz": 134.8290809262154,
+        "worst_margin_db": 36.871953760423764,
+        "worst_margin_freq_mhz": 134.8290809262154,
         "limit_at_worst_db": 34.0,
-        "level_at_worst_db": 8.028181135742258,
+        "level_at_worst_db": -2.8719537604237644,
         "pass": true
       },
       {
-        "band": "ILS Glide Slope",
+        "band": "ILS Glideslope",
         "short_label": "GS",
         "f_start_mhz": 328.6,
         "f_stop_mhz": 335.4,
-        "peak_level_db": 7.927659984817126,
-        "peak_freq_mhz": 330.43871341782335,
-        "worst_margin_db": 32.072340015182874,
-        "worst_margin_freq_mhz": 330.43871341782335,
+        "peak_level_db": 5.569902145107996,
+        "peak_freq_mhz": 329.0096947317077,
+        "worst_margin_db": 34.430097854892004,
+        "worst_margin_freq_mhz": 329.0096947317077,
         "limit_at_worst_db": 40.0,
-        "level_at_worst_db": 7.927659984817126,
+        "level_at_worst_db": 5.569902145107996,
         "pass": true
       },
       {
-        "band": "DME / Transponder / ADS-B",
-        "short_label": "XPDR/ADS-B",
-        "f_start_mhz": 960.0,
-        "f_stop_mhz": 1215.0,
-        "peak_level_db": 8.118892180715605,
-        "peak_freq_mhz": 965.4572432808594,
-        "worst_margin_db": 46.03665171866605,
-        "worst_margin_freq_mhz": 965.4572432808594,
-        "limit_at_worst_db": 54.155543899381655,
-        "level_at_worst_db": 8.118892180715605,
+        "band": "ADS-B UAT (978 MHz)",
+        "short_label": "ADS-B 978",
+        "f_start_mhz": 975.0,
+        "f_stop_mhz": 981.0,
+        "peak_level_db": -7.121248344234269,
+        "peak_freq_mhz": 979.6240086474049,
+        "worst_margin_db": 61.4195291894201,
+        "worst_margin_freq_mhz": 979.6240086474049,
+        "limit_at_worst_db": 54.298280845185836,
+        "level_at_worst_db": -7.121248344234269,
         "pass": true
       }
     ],
-    "all_shielded_bands_pass_cat_m": true
+    "all_shielded_bands_pass_cat_m": true,
+    "dominant_radiators": [
+      {
+        "delta_db": -15.533272715653254,
+        "element": "part.U2.3"
+      },
+      {
+        "delta_db": -19.331025008994317,
+        "element": "part.U2.6"
+      },
+      {
+        "delta_db": -19.331063644429967,
+        "element": "part.U2.5"
+      },
+      {
+        "delta_db": -19.72490534008317,
+        "element": "part.C12.1"
+      },
+      {
+        "delta_db": -20.93373321867746,
+        "element": "part.C12.2"
+      }
+    ]
   }
 }

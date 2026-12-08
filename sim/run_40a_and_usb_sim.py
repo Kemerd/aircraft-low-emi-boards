@@ -320,26 +320,30 @@ def build_usb_qc_emi_netlist(
             "src": "TDK ACM70V-701-2PL-TL00 USB input CM choke [USB_CHARGER_BOM]",
         },
     })
-    # Pi-filter input leg C4 (10 uF -> 7 uF eff @ 14V) + C5 (100 nF) right at VIN_EFUSE (USB_IN_CM_P)!
-    parts.append(_part_2pin("C4", "C_EFUSE_10U", "USB_IN_CM_P", "USB_PGND",
-                            {"kind": "C", "c": 7.0e-6, "v_rated": 50.0, "esr": 0.005, "esl": 0.85e-9,
-                             "src": "C4 10uF 50V X7R Pi-filter input leg [USB_CHARGER_BOM]"}))
+    # Pi-filter input leg C4 (4.7 uF 100V -> 4.2 uF @ 14V / 3.2 uF @ 28V) + C5 (100 nF 100V) at VIN_EFUSE!
+    is_28v = v_in_v >= 20.0
+    c4_eff = 3.2e-6 if is_28v else 4.2e-6
+    parts.append(_part_2pin("C4", "C_EFUSE_4U7", "USB_IN_CM_P", "USB_PGND",
+                            {"kind": "C", "c": c4_eff, "v_rated": 100.0, "esr": 0.006, "esl": 0.85e-9,
+                             "src": "C4 4.7uF 100V X7R Pi-filter input leg [USB_CHARGER_BOM]"}))
     parts.append(_part_2pin("C5", "C_EFUSE_100N", "USB_IN_CM_P", "USB_PGND",
-                            {"kind": "C", "c": 100e-9, "v_rated": 50.0, "esr": 0.015, "esl": 0.6e-9,
-                             "src": "C5 100nF Pi-filter VHF leg [USB_CHARGER_BOM]"}))
+                            {"kind": "C", "c": 100e-9, "v_rated": 100.0, "esr": 0.015, "esl": 0.6e-9,
+                             "src": "C5 100nF 100V Pi-filter VHF leg [USB_CHARGER_BOM]"}))
     # Input DM Filter: Coilcraft XAL4020-222MEC (2.2 uH) + ceramic RC damper + local MLCCs + RF shunts (all on VIN_FILT!)
-    c_damp_uf = float(inf.get("c_damp_ceramic_eff_14v_uf", inf.get("c_damp_uf", 21.0)))
+    c_damp_uf = float(inf.get("c_damp_ceramic_eff_28v_uf" if is_28v else "c_damp_ceramic_eff_14v_uf",
+                              inf.get("c_damp_uf", 12.6)))
+    c_mlcc_uf = float(inf.get("c_mlcc_eff_28v_uf" if is_28v else "c_mlcc_eff_14v_uf", 12.6))
     r_damp_ohm = float(inf.get("r_damp_ohm", inf.get("c_damp_esr_ohm", 0.33)))
     parts.append(_part_2pin("L2", "XAL4020_222", "USB_IN_CM_P", "USB_IN_DM_P",
                             {"kind": "L", "l": float(inf["dm_l_uh"]) * 1e-6, "dcr": float(inf["dm_dcr_ohm"]),
                              "src": "Coilcraft XAL4020-222MEC [USB_CHARGER_BOM]"}))
     parts.append(_part_2pin("C10", "C_DAMP_RC", "USB_IN_DM_P", "USB_PGND",
-                            {"kind": "C", "c": c_damp_uf * 1e-6, "v_rated": 50.0,
-                             "esr": r_damp_ohm, "esl": 1.2e-9, "src": "3x 10uF ceramic + 0.33R Middlebrook damper"}))
+                            {"kind": "C", "c": c_damp_uf * 1e-6, "v_rated": 100.0,
+                             "esr": r_damp_ohm, "esl": 1.2e-9, "src": "3x 4.7uF 100V ceramic + 0.33R Middlebrook damper"}))
     parts.append(_part_2pin("C11", "C_MLCC_IN", "USB_IN_DM_P", "USB_PGND",
-                            {"kind": "C", "c": float(inf["c_mlcc_eff_14v_uf"]) * 1e-6, "v_rated": 50.0,
+                            {"kind": "C", "c": c_mlcc_uf * 1e-6, "v_rated": 100.0,
                              "esr": float(inf["c_mlcc_esr_ohm"]), "esl": float(inf["c_mlcc_esl_nh"]) * 1e-9,
-                             "src": "USB Silent Switcher local MLCC bank"}))
+                             "src": "USB Silent Switcher 100V local MLCC bank"}))
     for in_k, c_pf in enumerate(inf.get("in_rf_shunts_pf", []), start=70):
         parts.append(_part_2pin(f"C{in_k}", f"IN_RF_{int(c_pf)}pF", "USB_IN_DM_P", "USB_PGND",
                                 {"kind": "C", "c": float(c_pf) * 1e-12, "v_rated": 50.0,
@@ -458,62 +462,72 @@ def build_usb_qc_emi_netlist(
 
 
 def run_usb_qc_emi_suite() -> Dict[str, Any]:
-    """Run Priority #3 Companion QC USB Charger native Nihil AC CM + DM EMI & 1 m cable VHF check."""
-    print("[Priority #3] Running Companion QC 2.0/3.0 USB-C Charger native Nihil EMI & 1 m cable VHF check...")
+    """Run Priority #3 Universal 6-33 V USB-C Charger native Nihil AC CM + DM EMI (14 V & 28 V direct)."""
+    print("[Priority #3] Running Universal 6-33 V USB-C Charger native Nihil EMI (14 V rail & 28 V direct)...")
     usb_bom = json.loads(USB_BOM_PATH.read_text(encoding="utf-8"))
-
-    # Sweep 1: SW-node CM excitation (14 V @ 2 MHz, 2.5 ns edge) -> 1 m USB-C cable & 14 V bus CM!
-    nl_cm = build_usb_qc_emi_netlist(usb_bom, v_in_v=14.0, v_out_v=5.0, ac_mode="cm_sw")
-    nl_cm_p = _write_json(WORK_DIR / "usb_qc_ac_cm.json", nl_cm)
-    scn_cm_p = _write_text(WORK_DIR / "usb_qc_ac_cm.cscn", "\n".join([
-        "name = usb_qc_ac_cm", "duration_s = 1e-6", "start = dc_op",
-        "ac sweep at 0 source V99 from 1.5e5 to 6.0e9 per_decade 800 out MEAS14_P USB_CABLE_ANT",
-        "accept mean(LISN14_P) >= 13.0",
-    ]))
-    res_cm = run_nihil_circuit(nl_cm_p, scn_cm_p, WORK_DIR / "out_usb")["result"]
-
-    # Sweep 2: Buck input DM pulsed current excitation (3.0 A @ 2 MHz, 2.5 ns edge) -> 14 V bus DM!
-    nl_dm = build_usb_qc_emi_netlist(usb_bom, v_in_v=14.0, v_out_v=5.0, ac_mode="dm_in")
-    nl_dm_p = _write_json(WORK_DIR / "usb_qc_ac_dm.json", nl_dm)
-    scn_dm_p = _write_text(WORK_DIR / "usb_qc_ac_dm.cscn", "\n".join([
-        "name = usb_qc_ac_dm", "duration_s = 1e-6", "start = dc_op",
-        "ac sweep at 0 source I99 from 1.5e5 to 6.0e9 per_decade 800 out MEAS14_P USB_CABLE_ANT",
-        "accept mean(LISN14_P) >= 13.0",
-    ]))
-    res_dm = run_nihil_circuit(nl_dm_p, scn_dm_p, WORK_DIR / "out_usb")["result"]
-
-    f_hz, h_meas14_cm = extract_nihil_ac_curve(res_cm, "sweep", "MEAS14_P")
-    _, h_ant_v_cm = extract_nihil_ac_curve(res_cm, "sweep", "USB_CABLE_ANT")
-    _, h_meas14_dm = extract_nihil_ac_curve(res_dm, "sweep", "MEAS14_P")
-    _, h_ant_v_dm = extract_nihil_ac_curve(res_dm, "sweep", "USB_CABLE_ANT")
-
-    # LT8640SIV @ 2 MHz, 14 V swing / 3.0 A input pulse, 2.5 ns edge, 36% duty (5V/14V), with 20% SSFM
-    # (-10 dB narrowband peak reduction in 10 kHz RBW per Analog Devices LT8640S datasheet!).
     emi = usb_bom["emi_parameters_for_sim"]
     ssfm_factor = 10.0 ** (-10.0 / 20.0)  # Conservative -10 dB SSFM spreading (datasheet achieves 12-15 dB)
-    v_sw_usb = _trap_env(f_hz, float(emi["v_sw_swing_v"]), float(emi["f_sw_hz"]), 5.0 / 14.0, float(emi["t_rise_ns"]) * 1e-9, ssfm_spread_frac=0.20) * ssfm_factor
-    i_dm_usb = _trap_env(f_hz, 3.0, float(emi["f_sw_hz"]), 5.0 / 14.0, float(emi["t_rise_ns"]) * 1e-9, ssfm_spread_frac=0.20) * ssfm_factor
-
-    # 1 m USB-C cable common-mode current flowing into the 150 Ohm CM antenna radiation load (R52):
     z_ant_usb = float(emi["output_quarantine_filter"]["usb_cable_antenna_model"]["z_cm_ohm"])
-    i_usb_cable_cm_a = np.hypot(np.abs(h_ant_v_cm) * v_sw_usb, np.abs(h_ant_v_dm) * i_dm_usb) / z_ant_usb
-    e_usb_cable_v_m = cm_current_to_harness_efield_1m(f_hz, i_usb_cable_cm_a, cable_length_m=1.0)
-    e_usb_cable_dbuv_m = efield_to_dbuv_m(e_usb_cable_v_m)
 
-    # Combined CM + DM back-conducted EMI voltage injected onto primary 14 V rail (5 uH LISN 50 ohm port):
-    v_backfeed_14v_v = np.hypot(np.abs(h_meas14_cm) * v_sw_usb, np.abs(h_meas14_dm) * i_dm_usb)
-    v_backfeed_14v_dbuv = volts_to_dbuv(v_backfeed_14v_v)
+    def _run_usb_rail(tag: str, v_in_v: float, v_out_v: float, i_out_a: float) -> Dict[str, Any]:
+        nl_cm = build_usb_qc_emi_netlist(usb_bom, v_in_v=v_in_v, v_out_v=v_out_v, ac_mode="cm_sw")
+        nl_cm_p = _write_json(WORK_DIR / f"usb_{tag}_ac_cm.json", nl_cm)
+        scn_cm_p = _write_text(WORK_DIR / f"usb_{tag}_ac_cm.cscn", "\n".join([
+            f"name = usb_{tag}_ac_cm", "duration_s = 1e-6", "start = dc_op",
+            "ac sweep at 0 source V99 from 1.5e5 to 6.0e9 per_decade 800 out MEAS14_P USB_CABLE_ANT",
+            f"accept mean(LISN14_P) >= {v_in_v - 1.5:.1f}",
+        ]))
+        res_cm = run_nihil_circuit(nl_cm_p, scn_cm_p, WORK_DIR / "out_usb")["result"]
 
-    bands_usb = audit_band_margins(f_hz, e_usb_cable_dbuv_m, composite_aviation_radiated_limit_dbuv_m(f_hz, "M"))
-    vhf_com_row = next(b for b in bands_usb if b["short_label"] == "VHF COM")
+        nl_dm = build_usb_qc_emi_netlist(usb_bom, v_in_v=v_in_v, v_out_v=v_out_v, ac_mode="dm_in")
+        nl_dm_p = _write_json(WORK_DIR / f"usb_{tag}_ac_dm.json", nl_dm)
+        scn_dm_p = _write_text(WORK_DIR / f"usb_{tag}_ac_dm.cscn", "\n".join([
+            f"name = usb_{tag}_ac_dm", "duration_s = 1e-6", "start = dc_op",
+            "ac sweep at 0 source I99 from 1.5e5 to 6.0e9 per_decade 800 out MEAS14_P USB_CABLE_ANT",
+            f"accept mean(LISN14_P) >= {v_in_v - 1.5:.1f}",
+        ]))
+        res_dm = run_nihil_circuit(nl_dm_p, scn_dm_p, WORK_DIR / "out_usb")["result"]
+
+        f_hz, h_meas_cm = extract_nihil_ac_curve(res_cm, "sweep", "MEAS14_P")
+        _, h_ant_cm = extract_nihil_ac_curve(res_cm, "sweep", "USB_CABLE_ANT")
+        _, h_meas_dm = extract_nihil_ac_curve(res_dm, "sweep", "MEAS14_P")
+        _, h_ant_dm = extract_nihil_ac_curve(res_dm, "sweep", "USB_CABLE_ANT")
+
+        duty = min(0.95, max(0.10, v_out_v / v_in_v))
+        v_sw = _trap_env(f_hz, v_in_v, float(emi["f_sw_hz"]), duty, float(emi["t_rise_ns"]) * 1e-9, ssfm_spread_frac=0.20) * ssfm_factor
+        i_dm = _trap_env(f_hz, i_out_a, float(emi["f_sw_hz"]), duty, float(emi["t_rise_ns"]) * 1e-9, ssfm_spread_frac=0.20) * ssfm_factor
+
+        i_cable_a = np.hypot(np.abs(h_ant_cm) * v_sw, np.abs(h_ant_dm) * i_dm) / z_ant_usb
+        e_cable_dbuv_m = efield_to_dbuv_m(cm_current_to_harness_efield_1m(f_hz, i_cable_a, cable_length_m=1.0))
+        v_back_dbuv = volts_to_dbuv(np.hypot(np.abs(h_meas_cm) * v_sw, np.abs(h_meas_dm) * i_dm))
+        bands = audit_band_margins(f_hz, e_cable_dbuv_m, composite_aviation_radiated_limit_dbuv_m(f_hz, "M"))
+        vhf_row = next(b for b in bands if b["short_label"] == "VHF COM")
+        gps_row = next(b for b in bands if b["short_label"] == "GPS L1")
+        return {
+            "freqs_hz": f_hz,
+            "i_usb_cable_cm_dbua": amps_to_dbua(i_cable_a),
+            "e_usb_cable_1m_dbuv_m": e_cable_dbuv_m,
+            "v_backfeed_dbuv": v_back_dbuv,
+            "vhf_com_peak_dbuv_m": vhf_row["peak_level_db"],
+            "vhf_com_margin_db": vhf_row["worst_margin_db"],
+            "gps_l1_peak_dbuv_m": gps_row["peak_level_db"],
+            "gps_l1_margin_db": gps_row["worst_margin_db"],
+            "band_audit_cat_m": bands,
+        }
+
+    r14 = _run_usb_rail("14v", 14.0, 5.0, 3.0)
+    r28 = _run_usb_rail("28v", 28.0, 12.0, 2.2)
     return {
-        "freqs_hz": f_hz,
-        "i_usb_cable_cm_dbua": amps_to_dbua(i_usb_cable_cm_a),
-        "e_usb_cable_1m_dbuv_m": e_usb_cable_dbuv_m,
-        "v_backfeed_14v_dbuv": v_backfeed_14v_dbuv,
-        "vhf_com_peak_dbuv_m": vhf_com_row["peak_level_db"],
-        "vhf_com_margin_db": vhf_com_row["worst_margin_db"],
-        "band_audit_cat_m": bands_usb,
+        "freqs_hz": r14["freqs_hz"],
+        "i_usb_cable_cm_dbua": r14["i_usb_cable_cm_dbua"],
+        "e_usb_cable_1m_dbuv_m": r14["e_usb_cable_1m_dbuv_m"],
+        "e_usb_cable_28v_1m_dbuv_m": r28["e_usb_cable_1m_dbuv_m"],
+        "v_backfeed_14v_dbuv": r14["v_backfeed_dbuv"],
+        "v_backfeed_28v_dbuv": r28["v_backfeed_dbuv"],
+        "vhf_com_peak_dbuv_m": r14["vhf_com_peak_dbuv_m"],
+        "vhf_com_margin_db": r14["vhf_com_margin_db"],
+        "band_audit_cat_m": r14["band_audit_cat_m"],
+        "direct_28v_to_12v": r28,
     }
 
 
@@ -533,8 +547,11 @@ def plot_40a_and_usb_summary(res40: Dict[str, Any], res_usb: Dict[str, Any]) -> 
     ax1.plot(f40_mhz, lim_h, color=APPLE_PALETTE["orange"], lw=1.5, ls="--", label="DO-160G Sec 21 Cat H @ 1 m")
     ax1.plot(f40_mhz, res40["e_1m_dbuv_m"], color=APPLE_PALETTE["blue"], lw=2.1,
              label="Priority #2: 40 A (560 W) Bus Harness @ 1 m (Native Nihil)")
-    ax1.plot(f_usb_mhz, res_usb["e_usb_cable_1m_dbuv_m"], color="#EC4899", lw=2.1, ls="-.",
-             label="Priority #3: Companion QC USB 1 m Cable @ 1 m (Native Nihil)")
+    ax1.plot(f_usb_mhz, res_usb["e_usb_cable_1m_dbuv_m"], color="#EC4899", lw=2.0, ls="-.",
+             label="Priority #3: USB-C 1 m Cable @ 14 V Rail (Native Nihil)")
+    if "e_usb_cable_28v_1m_dbuv_m" in res_usb:
+        ax1.plot(f_usb_mhz, res_usb["e_usb_cable_28v_1m_dbuv_m"], color=APPLE_PALETTE["purple"], lw=1.7, ls=":",
+                 label="Priority #3: USB-C 1 m Cable @ 28 V Direct Bus (Native Nihil)")
     ax1.set_xscale("log")
     ax1.set_xlim(10.0, 6200.0)
     ax1.set_ylim(-55.0, 96.0)
@@ -583,6 +600,11 @@ def main() -> None:
             "vhf_com_1m_cable_margin_cat_m_db": round(res_usb["vhf_com_margin_db"], 2),
             "max_backfeed_onto_14v_bus_dbuv": round(float(np.max(res_usb["v_backfeed_14v_dbuv"])), 2),
             "radiated_1m_band_audit_cat_m": res_usb["band_audit_cat_m"],
+            "direct_28v_bus_vhf_com_peak_dbuv_m": round(res_usb["direct_28v_to_12v"]["vhf_com_peak_dbuv_m"], 2),
+            "direct_28v_bus_vhf_com_margin_cat_m_db": round(res_usb["direct_28v_to_12v"]["vhf_com_margin_db"], 2),
+            "direct_28v_bus_gps_l1_margin_cat_m_db": round(res_usb["direct_28v_to_12v"]["gps_l1_margin_db"], 2),
+            "max_backfeed_onto_28v_bus_dbuv": round(float(np.max(res_usb["v_backfeed_28v_dbuv"])), 2),
+            "direct_28v_radiated_1m_band_audit_cat_m": res_usb["direct_28v_to_12v"]["band_audit_cat_m"],
         },
     }
     _write_json(OUT_DATA_DIR / "metrics_40a_and_usb.json", digest)

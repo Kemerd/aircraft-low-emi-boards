@@ -191,7 +191,7 @@ def run_nihil_fields_re(
         env["HIL_GPU"] = "1"
     else:
         cmd.append("--cpu")
-    cmd.extend(["--re", str(netlist_path), str(currents_bin_path), str(report_json_path)])
+    cmd.extend(["--re", str(netlist_path), str(currents_bin_path), str(report_json_path), "--n-freq", "512"])
     if f_rep_hz is not None and f_rep_hz > 0.0:
         cmd.extend(["--f-rep", f"{f_rep_hz:.6g}"])
     if dominant > 0:
@@ -206,6 +206,7 @@ def run_nihil_fields_pdn(
     report_json_path: Path,
     ports: Optional[Sequence[str]] = None,
     edge_mode: str = "radiating",
+    f_max_hz: float = 2.6e9,
     timeout_s: int = 600,
 ) -> Dict[str, Any]:
     """Execute Nihil's native TLM parallel-plate PDN plane-resonance solver (`--solver tlm --pdn`)."""
@@ -213,7 +214,11 @@ def run_nihil_fields_pdn(
     if "fields" not in bins:
         raise FileNotFoundError("hil_circuit_fields.exe not found.")
     report_json_path.parent.mkdir(parents=True, exist_ok=True)
-    cmd = [str(bins["fields"]), "--solver", "tlm", "--pdn", str(netlist_path), str(report_json_path), "--edge", edge_mode]
+    cmd = [
+        str(bins["fields"]), "--solver", "tlm", "--pdn",
+        str(netlist_path), str(report_json_path),
+        "--edge", edge_mode, "--f-max", f"{f_max_hz:.6g}",
+    ]
     if ports:
         for p in ports:
             cmd.extend(["--port", p])

@@ -773,7 +773,7 @@ def plot_postroute_fdtd_re(
 
     ax.set_title(title, pad=12)
     ax.set_ylabel("Radiated Electric Field @ 1 m (dBµV/m Peak)")
-    ax.set_ylim(-45.0, 72.0)
+    ax.set_ylim(-45.0, 84.0)
     _format_log_freq_axis(ax, 25.0, 1250.0)
     ax.legend(loc="lower left", ncol=1, framealpha=0.94)
 
