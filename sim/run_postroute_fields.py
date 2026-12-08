@@ -57,7 +57,12 @@ def run_postroute_em_and_pdn(
     base_scenario_path: Optional[Path] = None,
     f_rep_hz: Optional[float] = None,
     dominant: int = 0,
-    shield_label: str = "Laird Shield Can (4 mm via pitch, 32 slots)",
+    shield_label: Optional[str] = "Laird Shield Can (2.5 mm via pitch, 32 slots)",
+    shield_aperture_mm: Optional[float] = 2.5,
+    warmup_us: float = 50.0,
+    dt_max_rec: float = 1.0e-8,
+    reuse_pdn: bool = False,
+    reuse_currents: bool = False,
 ) -> Dict[str, Any]:
     """
     Execute full post-route native Nihil 3-D Yee FDTD (--re) and TLM PDN
@@ -87,15 +92,19 @@ def run_postroute_em_and_pdn(
         run_netlist_path = work_dir / f"{board_name}_fields_3m_netlist.json"
         run_netlist_path.write_text(json.dumps(nl_copy), encoding="utf-8")
 
-    # 1. Run native Nihil TLM parallel-plate PDN plane resonance solver!
+    # 1. Run native Nihil TLM parallel-plate PDN plane resonance solver (or reuse fresh report)!
     pdn_report_path = work_dir / f"{out_prefix}_pdn_report.json"
-    print(f"[{board_name}] Running native Nihil TLM PDN solver (`--solver tlm --pdn`)...")
-    pdn_run = run_nihil_fields_pdn(
-        run_netlist_path, pdn_report_path, ports=pdn_ports, edge_mode="radiating"
-    )
-    print(pdn_run["stdout"].strip())
-    if pdn_run["stderr"].strip():
-        print(pdn_run["stderr"].strip(), file=sys.stderr)
+    if reuse_pdn and pdn_report_path.is_file() and pdn_report_path.stat().st_mtime >= netlist_path.stat().st_mtime:
+        print(f"[{board_name}] Reusing up-to-date TLM PDN report: {pdn_report_path}", flush=True)
+        pdn_run = {"report": json.loads(pdn_report_path.read_text(encoding="utf-8")), "stdout": "", "stderr": ""}
+    else:
+        print(f"[{board_name}] Running native Nihil TLM PDN solver (`--solver tlm --pdn`)...", flush=True)
+        pdn_run = run_nihil_fields_pdn(
+            run_netlist_path, pdn_report_path, ports=pdn_ports, edge_mode="radiating"
+        )
+        print(pdn_run["stdout"].strip(), flush=True)
+        if pdn_run["stderr"].strip():
+            print(pdn_run["stderr"].strip(), file=sys.stderr, flush=True)
 
     pdn_pairs: List[Dict[str, Any]] = []
     if pdn_report_path.is_file():
@@ -126,21 +135,54 @@ def run_postroute_em_and_pdn(
                 continue
             if s.startswith("record "):
                 continue
+            if s.startswith("window "):
+                continue
+            # Drop scheduled events or accepts that fall strictly beyond our clipped recording duration_s.
+            if s.startswith("at "):
+                toks = s.split()
+                if len(toks) >= 2:
+                    try:
+                        if float(toks[1]) > duration_s:
+                            continue
+                    except ValueError:
+                        pass
+            if s.startswith("accept ") and ("after " in s or " in " in s):
+                toks = s.split()
+                skip_acc = False
+                for i_t, tk in enumerate(toks):
+                    if tk == "after" and i_t + 1 < len(toks):
+                        try:
+                            if float(toks[i_t + 1]) >= duration_s:
+                                skip_acc = True
+                        except ValueError:
+                            pass
+                    if tk == "in" and i_t + 2 < len(toks):
+                        try:
+                            if float(toks[i_t + 1]) >= duration_s or float(toks[i_t + 2]) > duration_s:
+                                skip_acc = True
+                        except ValueError:
+                            pass
+                if skip_acc:
+                    continue
             base_lines.append(raw_line)
         has_explicit_fid = any("set fidelity." in l for l in base_lines)
-        t_sw_warm = max(0.0, record_t0_s - 5.0e-5)
+        t_sw_warm = max(0.0, record_t0_s - max(warmup_us, 0.2) * 1.0e-6)
+        t_sw_end = min(duration_s, record_t1_s + 5.0e-6)
         scn_lines = [
             f"name = {out_prefix}_re_record",
             f"duration_s = {duration_s}",
             "copper = 2",
         ]
         if not has_explicit_fid:
-            if t_sw_warm > 1.0e-4:
+            if t_sw_warm > 1.0e-5:
                 scn_lines.append(f"window 0 {t_sw_warm:.9g} averaged behavioral dt_max 5e-5")
-            scn_lines.append(f"window {t_sw_warm:.9g} {duration_s:.9g} switching behavioral dt_max 1e-8")
+            scn_lines.append(f"window {t_sw_warm:.9g} {t_sw_end:.9g} switching behavioral dt_max {dt_max_rec:.9g}")
+            if duration_s > t_sw_end + 1.0e-5:
+                scn_lines.append(f"window {t_sw_end:.9g} {duration_s:.9g} averaged behavioral dt_max 5e-5")
         else:
             # Base scenario already schedules `at <t> set fidelity.<ref> 1` — only tighten dt_max around record!
-            scn_lines.append(f"window {record_t0_s - 1.0e-5:.9g} {duration_s:.9g} switching behavioral dt_max 1e-8")
+            t_tight = max(0.0, record_t0_s - min(warmup_us, 10.0) * 1.0e-6)
+            scn_lines.append(f"window {t_tight:.9g} {t_sw_end:.9g} switching behavioral dt_max {dt_max_rec:.9g}")
         scn_lines.extend([
             f"record {record_t0_s:.9g} {record_t1_s:.9g} {cur_bin.name}",
             *base_lines,
@@ -166,25 +208,29 @@ def run_postroute_em_and_pdn(
         ])
     scn_path.write_text(scn_text, encoding="utf-8")
 
-    print(f"[{board_name}] Recording post-route copper currents ({record_t0_s*1e3:.3f}-{record_t1_s*1e3:.3f} ms)...")
-    rec_run = run_nihil_circuit(run_netlist_path, scn_path, work_dir / "rec_out", timeout_s=600)
-    print(rec_run["stdout"].strip())
+    actual_cur = cur_bin if cur_bin.is_file() else (work_dir / "rec_out" / cur_bin.name)
+    if reuse_currents and actual_cur.is_file() and actual_cur.stat().st_mtime >= netlist_path.stat().st_mtime:
+        print(f"[{board_name}] Reusing up-to-date copper currents binary: {actual_cur}", flush=True)
+    else:
+        print(f"[{board_name}] Recording post-route copper currents ({record_t0_s*1e3:.6f}-{record_t1_s*1e3:.6f} ms)...", flush=True)
+        rec_run = run_nihil_circuit(run_netlist_path, scn_path, work_dir / "rec_out", timeout_s=600)
+        print(rec_run["stdout"].strip(), flush=True)
+        actual_cur = cur_bin if cur_bin.is_file() else (work_dir / "rec_out" / cur_bin.name)
 
     re_report_path = work_dir / f"{out_prefix}_re_report.json"
     re_band_audit: List[Dict[str, Any]] = []
     re_summary: Dict[str, Any] = {"evaluated": False}
 
-    # Check if currents binary landed beside scenario or inside rec_out.
-    actual_cur = cur_bin if cur_bin.is_file() else (work_dir / "rec_out" / cur_bin.name)
+    # Execute 3-D Yee FDTD if the currents binary was written cleanly.
     if actual_cur.is_file():
-        print(f"[{board_name}] Running native Nihil 3-D Yee FDTD Radiated Emissions (`--re`, GPU={use_gpu})...")
+        print(f"[{board_name}] Running native Nihil 3-D Yee FDTD Radiated Emissions (`--re`, GPU={use_gpu})...", flush=True)
         re_run = run_nihil_fields_re(
             run_netlist_path, scn_path, actual_cur, re_report_path,
             use_gpu=use_gpu, f_rep_hz=f_rep_hz, dominant=dominant, timeout_s=1200,
         )
-        print(re_run["stdout"].strip())
+        print(re_run["stdout"].strip(), flush=True)
         if re_run["stderr"].strip():
-            print(re_run["stderr"].strip(), file=sys.stderr)
+            print(re_run["stderr"].strip(), file=sys.stderr, flush=True)
         if re_report_path.is_file():
             try:
                 f_re, e_re_raw_dbuv_m, re_blk = extract_nihil_re_spectrum(re_run["report"])
@@ -198,6 +244,7 @@ def run_postroute_em_and_pdn(
                     OUT_DATA_DIR / f"{out_prefix}_postroute_fdtd_re.png",
                     f"Post-Route 3-D Yee FDTD Radiated Emissions @ 1 m (RTX 5090 CUDA) — {board_name}",
                     f_re, e_re_1m_dbuv_m, shield_label=shield_label,
+                    shield_aperture_mm=shield_aperture_mm,
                 )
                 re_summary = {
                     "evaluated": True,
@@ -259,7 +306,12 @@ def main() -> None:
     parser.add_argument("--scenario", default=None, help="Optional base .cscn scenario to extend with copper=2 & record")
     parser.add_argument("--f-rep", type=float, default=None, help="Switching repetition rate Hz for --re --f-rep")
     parser.add_argument("--dominant", type=int, default=0, help="Number of dominant radiators to attribute (--dominant N)")
-    parser.add_argument("--shield-label", default="Laird BMI-S-230 Shield Can (4 mm via pitch, 32 slots)", help="Shield label for overlay")
+    parser.add_argument("--shield-label", default="Laird BMI-S-206 Shield Can (2.4 mm via pitch, 32 slots)", help="Shield label for overlay")
+    parser.add_argument("--shield-aperture-mm", type=float, default=2.5, help="Shield via/slot pitch mm (<=0 omits shield projection)")
+    parser.add_argument("--warmup-us", type=float, default=50.0, help="Pre-record high-res switching warmup window in us")
+    parser.add_argument("--dt-max-rec", type=float, default=1.0e-8, help="Max timestep (s) during switching/record window")
+    parser.add_argument("--reuse-pdn", action="store_true", help="Reuse existing TLM PDN report if newer than netlist")
+    parser.add_argument("--reuse-currents", action="store_true", help="Reuse existing copper currents .bin if newer than netlist")
     parser.add_argument("--cpu", action="store_true", help="Force CPU backend instead of GPU")
     args = parser.parse_args()
 
@@ -274,7 +326,12 @@ def main() -> None:
         base_scenario_path=Path(args.scenario) if args.scenario else None,
         f_rep_hz=args.f_rep,
         dominant=args.dominant,
-        shield_label=args.shield_label,
+        shield_label=args.shield_label if args.shield_aperture_mm > 0.0 else None,
+        shield_aperture_mm=args.shield_aperture_mm if args.shield_aperture_mm > 0.0 else None,
+        warmup_us=args.warmup_us,
+        dt_max_rec=args.dt_max_rec,
+        reuse_pdn=args.reuse_pdn,
+        reuse_currents=args.reuse_currents,
     )
     print(json.dumps(digest, indent=2))
 

@@ -1,0 +1,149 @@
+{
+  "schema": "emf-volt-postroute-fields/1.0",
+  "board": "aircraft_radio_filter",
+  "netlist": "L:\\Dev\\emf_volt\\pcb\\aircraft_radio_filter\\aircraft_radio_filter_netlist.json",
+  "tlm_pdn": {
+    "evaluated": true,
+    "pairs": [
+      {
+        "layers": "F.Cu/In1.Cu",
+        "nets": "CHASSIS_RF/CHASSIS_RF",
+        "resonances": [
+          {
+            "f_hz": 96747643.20585509,
+            "port": "P1",
+            "z_ohm": 10.078519595589773
+          },
+          {
+            "f_hz": 319029116.5460071,
+            "port": "P1",
+            "z_ohm": 21.77023055201245
+          },
+          {
+            "f_hz": 918683579.6431293,
+            "port": "P1",
+            "z_ohm": 53.06279579354669
+          },
+          {
+            "f_hz": 1483549682.187087,
+            "port": "P1",
+            "z_ohm": 170.6618434355106
+          },
+          {
+            "f_hz": 1812560713.991711,
+            "port": "P1",
+            "z_ohm": 859.738108147744
+          }
+        ]
+      },
+      {
+        "layers": "In1.Cu/In2.Cu",
+        "nets": "CHASSIS_RF/CHASSIS_RF",
+        "resonances": []
+      },
+      {
+        "layers": "In2.Cu/B.Cu",
+        "nets": "CHASSIS_RF/CHASSIS_RF",
+        "resonances": []
+      }
+    ]
+  },
+  "fdtd_re": {
+    "evaluated": true,
+    "backend": "gpu",
+    "backend_why": "CUDA on NVIDIA GeForce RTX 5090",
+    "runtime_s": 52.4,
+    "cells": [
+      156,
+      204,
+      41
+    ],
+    "steps": 740116,
+    "simulated_distance_m": 3.0,
+    "distance_correction_to_1m_db": 9.54,
+    "fcc_15_109_b_3m_pass": true,
+    "fcc_15_109_b_3m_worst_dbuv_m": -10.84,
+    "fcc_15_109_b_3m_worst_freq_mhz": 271.5,
+    "worst_fdtd_1m_bare_dbuv_m": -1.29,
+    "worst_fdtd_freq_mhz": 271.5,
+    "shield_se_137mhz_db": 0.0,
+    "bare_band_audit_do160g_cat_m": [
+      {
+        "band": "VOR / ILS Localizer (VHF NAV)",
+        "short_label": "VHF NAV",
+        "f_start_mhz": 108.0,
+        "f_stop_mhz": 117.95,
+        "peak_level_db": -15.930214000069313,
+        "peak_freq_mhz": 115.93626975757225,
+        "worst_margin_db": 49.93021400006931,
+        "worst_margin_freq_mhz": 115.93626975757225,
+        "limit_at_worst_db": 34.0,
+        "level_at_worst_db": -15.930214000069313,
+        "pass": true
+      },
+      {
+        "band": "VHF COM (Air-Band)",
+        "short_label": "VHF COM",
+        "f_start_mhz": 118.0,
+        "f_stop_mhz": 137.0,
+        "peak_level_db": -10.82514352600359,
+        "peak_freq_mhz": 119.98315814316078,
+        "worst_margin_db": 44.825143526003586,
+        "worst_margin_freq_mhz": 119.98315814316078,
+        "limit_at_worst_db": 34.0,
+        "level_at_worst_db": -10.82514352600359,
+        "pass": true
+      },
+      {
+        "band": "ILS Glideslope",
+        "short_label": "GS",
+        "f_start_mhz": 328.6,
+        "f_stop_mhz": 335.4,
+        "peak_level_db": -20.01146009002726,
+        "peak_freq_mhz": 329.0096947317077,
+        "worst_margin_db": 60.011460090027256,
+        "worst_margin_freq_mhz": 329.0096947317077,
+        "limit_at_worst_db": 40.0,
+        "level_at_worst_db": -20.01146009002726,
+        "pass": true
+      },
+      {
+        "band": "ADS-B UAT (978 MHz)",
+        "short_label": "ADS-B 978",
+        "f_start_mhz": 975.0,
+        "f_stop_mhz": 981.0,
+        "peak_level_db": -11.517415076500132,
+        "peak_freq_mhz": 979.6240086474049,
+        "worst_margin_db": 65.81569592168597,
+        "worst_margin_freq_mhz": 979.6240086474049,
+        "limit_at_worst_db": 54.298280845185836,
+        "level_at_worst_db": -11.517415076500132,
+        "pass": true
+      }
+    ],
+    "shielded_band_audit_do160g_cat_m": [],
+    "all_shielded_bands_pass_cat_m": true,
+    "dominant_radiators": [
+      {
+        "delta_db": 2.4385684318668304,
+        "element": "part.J504.1"
+      },
+      {
+        "delta_db": -0.9966151709223787,
+        "element": "part.L502.3"
+      },
+      {
+        "delta_db": -3.4340231220095383,
+        "element": "part.J503.1"
+      },
+      {
+        "delta_db": -5.146451546581079,
+        "element": "part.L502.1"
+      },
+      {
+        "delta_db": -10.982860584980235,
+        "element": "part.L502.4"
+      }
+    ]
+  }
+}

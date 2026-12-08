@@ -697,7 +697,14 @@ def plot_pdn_tlm_resonances(
     """Plot native Nihil `--solver tlm --pdn` power/ground plane impedance |Z_PDN(f)|."""
     apply_apple_plot_style()
     fig, ax = plt.subplots(figsize=(11.0, 5.4))
-    palette = [APPLE_PALETTE["blue"], APPLE_PALETTE["indigo"], APPLE_PALETTE["green"], APPLE_PALETTE["orange"]]
+    palette = [
+        APPLE_PALETTE["blue"],
+        APPLE_PALETTE["indigo"],
+        APPLE_PALETTE["green"],
+        APPLE_PALETTE["orange"],
+        APPLE_PALETTE["teal"],
+        APPLE_PALETTE["purple"],
+    ]
 
     c_idx = 0
     for pair in pdn_pairs:
@@ -736,26 +743,32 @@ def plot_postroute_fdtd_re(
     title: str,
     f_re_hz: np.ndarray,
     e_bare_1m_dbuv_m: np.ndarray,
-    shield_label: str = "Laird Shield Can (2.5 mm via pitch, 32 slots)",
-    shield_aperture_mm: float = 2.5,
+    shield_label: Optional[str] = "Laird Shield Can (2.5 mm via pitch, 32 slots)",
+    shield_aperture_mm: Optional[float] = 2.5,
     shield_slot_count: int = 32,
 ) -> Dict[str, Any]:
     """
     Generate a zoomed, publication-grade 25 MHz - 1.2 GHz plot of native Nihil
-    full-wave 3-D Yee FDTD radiated emissions (`--re`), showing BOTH:
+    full-wave 3-D Yee FDTD radiated emissions (`--re`), showing:
       1. Raw Bare-PCB 3-D Yee FDTD @ 1 m (unshielded KiCad copper mesh)
-      2. Shielded-Core Projected 3-D Yee FDTD @ 1 m (with conservative aperture-limited
-         Faraday shield can SE = 20*log10(lambda/(2*L_slot)) - 10*log10(N_slots))
+      2. Optional Shielded-Core Projected 3-D Yee FDTD @ 1 m (ONLY when a real
+         soldered metal shield can is present on the board; omitted when
+         `shield_aperture_mm is None`)
     against DO-160G Section 21 Category M (34 dBuV/m VHF COM!), Category H, and CISPR 25 Class 5.
     """
     apply_apple_plot_style()
     f_mhz = f_re_hz / 1.0e6
-    lam = C_LIGHT_M_S / f_re_hz
-    se_db = np.maximum(
-        20.0 * np.log10(lam / (2.0 * (shield_aperture_mm * 1e-3))) - 10.0 * math.log10(max(shield_slot_count, 1)),
-        0.0,
-    )
-    e_shielded_1m = e_bare_1m_dbuv_m - se_db
+    has_shield = (shield_aperture_mm is not None and shield_aperture_mm > 0.0 and bool(shield_label))
+    if has_shield:
+        lam = C_LIGHT_M_S / f_re_hz
+        se_db = np.maximum(
+            20.0 * np.log10(lam / (2.0 * (float(shield_aperture_mm) * 1e-3))) - 10.0 * math.log10(max(shield_slot_count, 1)),
+            0.0,
+        )
+        e_shielded_1m = e_bare_1m_dbuv_m - se_db
+    else:
+        se_db = np.zeros_like(f_re_hz)
+        e_shielded_1m = e_bare_1m_dbuv_m.copy()
 
     fig, ax = plt.subplots(figsize=(12.0, 6.2))
     lim_cat_m = do160g_radiated_limit_dbuv_m(f_re_hz, category="M", outside_nan=True)
@@ -766,16 +779,27 @@ def plot_postroute_fdtd_re(
     ax.plot(f_mhz, lim_cat_m, color=APPLE_PALETTE["red"], lw=2.4, label="DO-160G Sec 21 Cat M @ 1 m (34 dBµV/m VHF COM)")
     ax.plot(f_mhz, lim_cat_h, color=APPLE_PALETTE["orange"], lw=1.6, ls="--", label="DO-160G Sec 21 Cat H @ 1 m (24 dBµV/m VHF COM)")
     ax.plot(f_mhz, lim_c25_pk, color=APPLE_PALETTE["purple"], lw=1.5, ls=":", label="CISPR 25 Class 5 ALSE Peak @ 1 m")
-    ax.plot(f_mhz, e_bare_1m_dbuv_m, color="#1C1C1E", lw=1.4, alpha=0.85,
-            label="Bare-PCB 3-D Yee FDTD @ 1 m (Unshielded KiCad Copper, Native Nihil GPU)")
-    ax.plot(f_mhz, e_shielded_1m, color=APPLE_PALETTE["blue"], lw=2.0,
-            label=f"Core-Shielded Estimate ({shield_label}; in-can radiators only)")
+    ax.plot(f_mhz, e_bare_1m_dbuv_m, color=APPLE_PALETTE["blue"] if not has_shield else "#1C1C1E",
+            lw=2.0 if not has_shield else 1.4, alpha=0.92 if not has_shield else 0.85,
+            label="Full-Wave 3-D Yee FDTD @ 1 m (Actual Routed KiCad Copper, Native Nihil GPU)")
+    if has_shield:
+        ax.plot(f_mhz, e_shielded_1m, color=APPLE_PALETTE["blue"], lw=2.0,
+                label=f"Core-Shielded Estimate ({shield_label}; in-can radiators only)")
 
     ax.set_title(title, pad=12)
     ax.set_ylabel("Radiated Electric Field @ 1 m (dBµV/m Peak)")
-    ax.set_ylim(-45.0, 84.0)
+    y_floor = float(np.min(e_shielded_1m if has_shield else e_bare_1m_dbuv_m))
+    y_lo = max(-120.0, min(-45.0, math.floor((y_floor - 8.0) / 10.0) * 10.0))
+    ax.set_ylim(y_lo, 84.0)
     _format_log_freq_axis(ax, 25.0, 1250.0)
-    ax.legend(loc="lower left", ncol=1, framealpha=0.94)
+    # Place legend cleanly below the x-axis so zero aviation-band pills or FDTD curves are obscured.
+    ax.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.13),
+        ncol=2,
+        framealpha=0.96,
+        fontsize=8.6,
+    )
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png)
@@ -784,6 +808,6 @@ def plot_postroute_fdtd_re(
     lim_comp = composite_aviation_radiated_limit_dbuv_m(f_re_hz, category="M")
     return {
         "bare_band_audit_cat_m": audit_band_margins(f_re_hz, e_bare_1m_dbuv_m, lim_comp),
-        "shielded_band_audit_cat_m": audit_band_margins(f_re_hz, e_shielded_1m, lim_comp),
-        "se_137mhz_db": float(np.interp(137.0e6, f_re_hz, se_db)),
+        "shielded_band_audit_cat_m": audit_band_margins(f_re_hz, e_shielded_1m, lim_comp) if has_shield else [],
+        "se_137mhz_db": float(np.interp(137.0e6, f_re_hz, se_db)) if has_shield else 0.0,
     }

@@ -149,10 +149,18 @@ Script: [run_radio_filter_sim.py](file:///L:/Dev/emf_volt/sim/run_radio_filter_s
   - **`--dominant 5` Radiator Attribution (ZERO outside-can moat leakage!):** **5/5 top radiators are 100% INSIDE the soldered Laird `BMI-S-202` shield can** (`part.C12.2 -20.93 dB`, `part.C12.1 -19.72 dB`, `part.U2.5 -19.33 dB`, `part.U2.6 -19.33 dB`, `part.U2.3 -15.53 dB`).
   - **Core-Shielded Estimate (`Laird BMI-S-202`, `2.5 mm` via fence, `SE = 37.77 dB @ 137 MHz`, verified 5/5 in-can):** **ALL in-span modern aviation bands PASS DO-160G Cat M by `+34.4 to +61.4 dB`:** `VHF NAV` `-4.97 dBµV/m` (`+38.97 dB`), **`VHF COM` `-2.87 dBµV/m` (`+36.87 dB` PASS)**, `ILS GS` `+5.57 dBµV/m` (`+34.43 dB`), **`ADS-B 978` `-7.12 dBµV/m` (`+61.42 dB` PASS)**!
 
-### 5.2 Queued Post-Route Full-Wave Runs (Ready to Fire Upon Routed Copper Freeze)
-- **Priority #1 (`aircraft_28v_14v_sc` v2 `118 × 56 mm`):** Queued via [`sim/run_postroute_fields.py`](file:///L:/Dev/emf_volt/sim/run_postroute_fields.py) with `--f-rep 202200 --dominant 5 --n-freq 512` (RTX 5090 CUDA 3-D Yee FDTD `--re` + `--solver tlm --pdn` up to `2.6 GHz`!).
-- **Priority #2 (`aircraft_40a_bus` `212 × 86 mm`):** Queued with `--f-rep 178200 --dominant 5 --n-freq 512`.
-- **Priority #4 (`aircraft_radio_filter` `120 × 168 mm`) & Priority #5 (`pwm_amp_anti_emf` `140 × 64 mm`):** Queued upon 14/14 GREEN routed copper freeze!
+### 5.2 Priority #4 (`aircraft_radio_filter` Rev A `120 × 168 mm`, `0de4ce5`) — FINAL POST-ROUTE COMPLETE!
+- **TLM Parallel-Plate PDN (`--solver tlm --pdn --edge radiating --f-max 2.6e9`):** [11_radio_filter_tlm_pdn_impedance.png](file:///L:/Dev/emf_volt/docs/data/emi_sim/11_radio_filter_tlm_pdn_impedance.png)
+  - **0 cavity resonances inside ALL 10 modern aviation & cockpit wireless bands** up to `2.6 GHz` (`In1.Cu/In2.Cu` & `In2.Cu/B.Cu`: **0 resonances**; `F.Cu/In1.Cu`: 5 resonances strictly outside all 10 bands at `96.7, 319.0, 918.7, 1483.5, 1812.6 MHz`).
+- **Full-Wave 3-D Yee FDTD (`--re --f-rep 200000 --dominant 5 --n-freq 512`, CUDA on NVIDIA GeForce RTX 5090, `156×204×41 = 1.30M` cells, `740,116` steps, `52.4 s`/pass, unshielded bare passive PCB under **`+7.0 A` 250 W Mode-S ADS-B TX burst on CH5 @ 14.0 V**):** [11_radio_filter_postroute_fdtd_re.png](file:///L:/Dev/emf_volt/docs/data/emi_sim/11_radio_filter_postroute_fdtd_re.png), [11_radio_filter_postroute_fields.json](file:///L:/Dev/emf_volt/docs/data/emi_sim/11_radio_filter_postroute_fields.json)
+  - **Extracted `copper = 2` Post-Route Crosstalk (`71,508` copper mesh elements):** During CH5's `+7.0 A` Mode-S burst, adjacent CH3 GPS stayed **`13.9048 .. 13.9048 V`** (`0.0 mV` glitch) and CH4 VLOC stayed **`13.9600 .. 13.9600 V`** (`0.0 mV` glitch).
+  - **Bare Passive PCB (NO shield can, `shield_se = 0.0 dB`):** **FCC 15.109 Class B @ 3 m PASS `+56.86 dB`** (`-10.84 dBµV/m` vs `46.02 dBµV/m` @ `271.50 MHz`).
+  - **DO-160G Sec 21 Cat M @ 1 m (Bare Passive PCB, ALL in-span modern aviation bands PASS by `+44.8 to +65.8 dB`):** `VHF NAV` `-15.93 dBµV/m` (**`+49.93 dB`**), **`VHF COM` `-10.83 dBµV/m` (`+44.83 dB` PASS vs `34.0 dBµV/m`)**, `ILS GS` `-20.01 dBµV/m` (**`+60.01 dB`**), **`ADS-B 978` `-11.52 dBµV/m` (`+65.82 dB` PASS)**!
+  - **`--dominant 5` Radiator Attribution:** `part.L502.4 (-10.98 dB)`, `part.L502.1 (-5.15 dB)`, `part.J503.1 (-3.43 dB)`, `part.L502.3 (-1.00 dB)`, `part.J504.1 (+2.44 dB)` — 100% localized to active CH5 transponder filter exit (`L502`/`J503`/`J504`), zero parasitic coupling from quiet CH1–CH4/CH6 channels.
+
+### 5.3 Active & Queued Post-Route Full-Wave Runs
+- **Priority #1 (`aircraft_28v_14v_sc` Rev B `118 × 56 mm`, `d757556`):** `2.6 GHz` TLM PDN **DONE** ([08_10a_sc_tlm_pdn_impedance.png](file:///L:/Dev/emf_volt/docs/data/emi_sim/08_10a_sc_tlm_pdn_impedance.png): **0 cavity resonances across all 8 primary aviation RF bands**; `In3/In4` & `In4/B` 0 resonances); RTX 5090 CUDA 3-D Yee FDTD `--re --f-rep 202200 --dominant 5 --n-freq 512` running live!
+- **Priority #2 (`aircraft_40a_bus` `212 × 86 mm`) & Priority #5 (`pwm_amp_anti_emf` `150 × 64 mm` vs baseline demo `example_pwm_amp`):** Queued to execute immediately after Board #1 FDTD finishes and final routed copper commits land!
 
 ---
 

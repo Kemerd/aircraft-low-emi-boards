@@ -217,7 +217,7 @@ def run_nihil_fields_pdn(
     cmd = [
         str(bins["fields"]), "--solver", "tlm", "--pdn",
         str(netlist_path), str(report_json_path),
-        "--edge", edge_mode, "--f-max", f"{f_max_hz:.6g}",
+        "--edge", edge_mode, "--f-max", f"{f_max_hz:.6g}", "--threads", "8",
     ]
     if ports:
         for p in ports:
