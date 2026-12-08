@@ -1,0 +1,1413 @@
+{
+ "schema": "hil-board-results/2",
+ "board": "aircraft_usb_charger",
+ "rev": "B",
+ "layers": 4,
+ "steps": {
+  "library": {
+   "footprints": 26,
+   "pretty": "aircraft_usb_charger_lib.pretty",
+   "polarity_marks": {
+    "items": 8,
+    "footprints": {
+     "L_CommonModeChoke_Coilank_ACM2012": 1,
+     "L_CommonModeChoke_TDK_ACM7060": 1,
+     "PowerPAK_SO-8L_Single": 1,
+     "QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm": 1,
+     "SOT-23": 1,
+     "TDSON-8-1": 1,
+     "Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm": 1,
+     "VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm": 1
+    }
+   },
+   "models_3d": {
+    "parts_with_model": 85,
+    "parts_found": 80,
+    "hidden_lines": 0,
+    "missing": [
+     {
+      "ref": "J1",
+      "footprint": "Connector_Wire:SolderWire-1sqmm_1x02_P5.4mm_D1.4mm_OD2.7mm",
+      "model": "${KICAD10_3DMODEL_DIR}/Connector_Wire.3dshapes/SolderWire-1sqmm_1x02_P5.4mm_D1.4mm_OD2.7mm.step",
+      "why": "the file is not in KiCad's 3-D model library (3dmodels/Connector_Wire.3dshapes/SolderWire-1sqmm_1x02_P5.4mm_D1.4mm_OD2.7mm.step)"
+     },
+     {
+      "ref": "SH1",
+      "footprint": "RF_Shielding:Laird_Technologies_BMI-S-202-F_16.50x16.50mm",
+      "model": "${KICAD10_3DMODEL_DIR}/RF_Shielding.3dshapes/Laird_Technologies_BMI-S-202-F_16.50x16.50mm.step",
+      "why": "the file is not in KiCad's 3-D model library (3dmodels/RF_Shielding.3dshapes/Laird_Technologies_BMI-S-202-F_16.50x16.50mm.step)"
+     },
+     {
+      "ref": "U2",
+      "footprint": "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
+      "model": "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm.step",
+      "why": "the file is not in KiCad's 3-D model library (3dmodels/Package_DFN_QFN.3dshapes/VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm.step)"
+     },
+     {
+      "ref": "Q2",
+      "footprint": "Package_SO:PowerPAK_SO-8L_Single",
+      "model": "${KICAD10_3DMODEL_DIR}/Package_SO.3dshapes/PowerPAK_SO-8L_Single.step",
+      "why": "the file is not in KiCad's 3-D model library (3dmodels/Package_SO.3dshapes/PowerPAK_SO-8L_Single.step)"
+     },
+     {
+      "ref": "J2",
+      "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_124019772112A",
+      "model": "${KICAD10_3DMODEL_DIR}/Connector_USB.3dshapes/USB_C_Receptacle_Amphenol_124019772112A.step",
+      "why": "the file is not in KiCad's 3-D model library (3dmodels/Connector_USB.3dshapes/USB_C_Receptacle_Amphenol_124019772112A.step)"
+     }
+    ],
+    "without_model": []
+   }
+  },
+  "design": {
+   "parts": 85,
+   "nets": 48,
+   "protection": [
+    {
+     "net": "+14V_IN",
+     "worst_v": 29.2,
+     "basis": "D1 clamp 29.2 V",
+     "rated_pins": [
+      "C1.1 50 V",
+      "C2.1 50 V",
+      "L1.1 80 V"
+     ]
+    },
+    {
+     "net": "BUCK_EN",
+     "worst_v": 9.336054421768706,
+     "basis": "R9/R10 divider of D1 29.2 V clamp = 9.34 V << 42 V",
+     "rated_pins": [
+      "U1.16 67 V",
+      "U2.17 42 V",
+      "R9.2 75 V",
+      "R10.1 75 V"
+     ]
+    },
+    {
+     "net": "BUCK_FB",
+     "worst_v": 3.5112936344969197,
+     "basis": "R20 (49.9k) / R13 (47.5k) divider from D5 7.2 V clamp = 3.511 V < 4.0 V abs max",
+     "rated_pins": [
+      "U2.24 4 V",
+      "R20.2 75 V",
+      "C21.2 50 V",
+      "R13.1 75 V",
+      "U3.20 5.5 V"
+     ]
+    },
+    {
+     "net": "BUCK_SW",
+     "worst_v": 24.4,
+     "basis": "D2 clamp 24.4 V",
+     "rated_pins": [
+      "U2.8 42 V",
+      "C15.2 50 V",
+      "L3.1 42 V"
+     ]
+    },
+    {
+     "net": "EFUSE_BGATE",
+     "worst_v": 29.2,
+     "basis": "D1 clamp 29.2 V",
+     "rated_pins": [
+      "Q1.4 81 V",
+      "Q3.3 81 V"
+     ]
+    },
+    {
+     "net": "EFUSE_OVP",
+     "worst_v": 1.9479653102068044,
+     "basis": "R4/(R2+R3+R4) divider of D1 29.2 V clamp = 1.95 V < 5.5 V",
+     "rated_pins": [
+      "U1.7 5.5 V",
+      "R3.2 75 V",
+      "R4.1 75 V"
+     ]
+    },
+    {
+     "net": "EFUSE_PGTH",
+     "worst_v": 7.064516129032258,
+     "basis": "R5/R6 divider of D1 29.2 V clamp = 7.06 V << 67 V",
+     "rated_pins": [
+      "U1.15 67 V",
+      "R5.2 75 V",
+      "R6.1 75 V"
+     ]
+    },
+    {
+     "net": "EFUSE_SHDN",
+     "worst_v": 4.5,
+     "basis": "U1.12 internal 1.2 MOhm pull-up to 4.17 V only (< 5.5 V abs max); J4 dry-contact switch to GND",
+     "rated_pins": [
+      "U1.12 5.5 V",
+      "FB4.2 30 V",
+      "C38.1 50 V"
+     ]
+    },
+    {
+     "net": "EFUSE_UVLO",
+     "worst_v": 6.798398932621747,
+     "basis": "R2/(R3+R4) divider of D1 29.2 V clamp = 6.80 V << 67 V",
+     "rated_pins": [
+      "U1.6 67 V",
+      "R2.2 75 V",
+      "R3.1 75 V"
+     ]
+    },
+    {
+     "net": "FB_MID",
+     "worst_v": 7.2,
+     "basis": "D5 BZT52C6V8 sharp Zener clamp (max 7.2 V at 115 uA through 150k R12 under 24.4 V D2 surge)",
+     "rated_pins": [
+      "R12.2 75 V",
+      "R20.1 75 V"
+     ]
+    },
+    {
+     "net": "GND_IN",
+     "worst_v": 29.2,
+     "basis": "D1 clamp 29.2 V",
+     "rated_pins": [
+      "C1.2 50 V",
+      "C2.2 50 V",
+      "L1.2 80 V"
+     ]
+    },
+    {
+     "net": "Q2_GATE",
+     "worst_v": 24.4,
+     "basis": "D2 clamp 24.4 V",
+     "rated_pins": [
+      "Q2.4 60 V",
+      "R21.2 75 V",
+      "C37.2 50 V"
+     ]
+    },
+    {
+     "net": "SW_SHDN",
+     "worst_v": 4.5,
+     "basis": "J4 external ON/OFF switch terminal isolated via FB4 (1 kOhm @ 100 MHz) + C38 (10 nF)",
+     "rated_pins": [
+      "FB4.1 30 V"
+     ]
+    },
+    {
+     "net": "USB_GND",
+     "worst_v": 24.4,
+     "basis": "D2 clamp 24.4 V",
+     "rated_pins": [
+      "L4.4 80 V",
+      "C30.2 50 V",
+      "C31.2 50 V",
+      "C42.2 50 V",
+      "C32.2 50 V",
+      "C33.2 50 V",
+      "C34.2 50 V",
+      "C35.2 50 V",
+      "C36.2 50 V"
+     ]
+    },
+    {
+     "net": "USB_GND_PRE",
+     "worst_v": 24.4,
+     "basis": "D2 clamp 24.4 V",
+     "rated_pins": [
+      "R15.1 30 V",
+      "R16.1 75 V",
+      "L4.1 80 V"
+     ]
+    },
+    {
+     "net": "USB_VBUS",
+     "worst_v": 24.4,
+     "basis": "D2 clamp 24.4 V",
+     "rated_pins": [
+      "L4.3 80 V",
+      "C42.1 50 V",
+      "C32.1 50 V",
+      "C33.1 50 V",
+      "C34.1 50 V",
+      "C35.1 50 V",
+      "C36.1 50 V"
+     ]
+    },
+    {
+     "net": "VBUS_FB",
+     "worst_v": 24.4,
+     "basis": "D2 clamp 24.4 V",
+     "rated_pins": [
+      "FB1.2 50 V",
+      "L4.2 80 V"
+     ]
+    },
+    {
+     "net": "VBUS_PRE",
+     "worst_v": 24.4,
+     "basis": "D2 clamp 24.4 V",
+     "rated_pins": [
+      "Q2.5 60 V",
+      "U3.11 28 V",
+      "FB1.1 50 V"
+     ]
+    },
+    {
+     "net": "VBUS_SW",
+     "worst_v": 24.4,
+     "basis": "D2 clamp 24.4 V",
+     "rated_pins": [
+      "U2.1 25 V",
+      "L3.2 42 V",
+      "C17.1 25 V",
+      "C18.1 25 V",
+      "C19.1 50 V",
+      "C20.1 50 V",
+      "R12.1 75 V",
+      "C21.1 50 V",
+      "C22.1 25 V",
+      "Q2.1 60 V",
+      "Q2.2 60 V",
+      "Q2.3 60 V",
+      "R14.1 75 V",
+      "C37.1 50 V",
+      "U3.18 28 V",
+      "C28.1 50 V",
+      "R18.1 75 V"
+     ]
+    },
+    {
+     "net": "VIN_CM",
+     "worst_v": 29.2,
+     "basis": "D1 clamp 29.2 V",
+     "rated_pins": [
+      "L1.4 80 V",
+      "Q1.1 60 V",
+      "Q1.2 60 V",
+      "Q1.3 60 V",
+      "Q3.2 60 V",
+      "U1.5 67 V"
+     ]
+    },
+    {
+     "net": "VIN_IN",
+     "worst_v": 29.2,
+     "basis": "D1 clamp 29.2 V",
+     "rated_pins": [
+      "Q1.5 60 V",
+      "U1.1 67 V",
+      "U1.2 67 V",
+      "R2.1 75 V"
+     ]
+    }
+   ],
+   "current": [
+    {
+     "netclass": "PWR_IN",
+     "track_mm": 1.2,
+     "current_a": 3.0,
+     "nets": [
+      "+14V_IN",
+      "GND_IN",
+      "VIN_CM",
+      "VIN_IN",
+      "VIN_EFUSE",
+      "VIN_FILT",
+      "VIN_DAMP"
+     ],
+     "required_a": 3.75,
+     "rise_c": 20.0,
+     "k": 0.048,
+     "copper_oz": 2.0,
+     "layer": "external",
+     "min_width_mm": 0.6105324542017896,
+     "via_a_each": 1.0357355069675327,
+     "vias_needed": 4
+    },
+    {
+     "netclass": "PWR_VBUS",
+     "track_mm": 1.2,
+     "current_a": 3.0,
+     "nets": [
+      "BUCK_SW",
+      "VBUS_SW",
+      "VBUS_PRE",
+      "VBUS_FB",
+      "USB_VBUS",
+      "USB_GND_PRE",
+      "USB_GND"
+     ],
+     "required_a": 3.75,
+     "rise_c": 20.0,
+     "k": 0.048,
+     "copper_oz": 2.0,
+     "layer": "external",
+     "min_width_mm": 0.6105324542017896,
+     "via_a_each": 1.0357355069675327,
+     "vias_needed": 4
+    },
+    {
+     "netclass": "GND_CL",
+     "track_mm": 0.25,
+     "current_a": null,
+     "nets": [
+      "GND"
+     ]
+    },
+    {
+     "netclass": "FINE_SIG",
+     "track_mm": 0.15,
+     "current_a": 0.05,
+     "nets": [
+      "PD_DP",
+      "PD_DM",
+      "USB_DP",
+      "USB_DN",
+      "PD_CC1",
+      "PD_CC2",
+      "USB_CC1",
+      "USB_CC2",
+      "EFUSE_BGATE",
+      "EFUSE_DRV",
+      "EFUSE_UVLO",
+      "EFUSE_OVP",
+      "EFUSE_ILIM",
+      "EFUSE_DVDT",
+      "EFUSE_PGTH",
+      "EFUSE_FLT",
+      "EFUSE_SHDN",
+      "SW_SHDN",
+      "BUCK_EN",
+      "BUCK_RT",
+      "BUCK_SS",
+      "BUCK_PG",
+      "BUCK_BST",
+      "BUCK_INTVCC",
+      "BUCK_FB",
+      "FB_MID",
+      "VBUS_P_CTRL",
+      "Q2_GATE",
+      "PD_CSP",
+      "PD_VDDD",
+      "PD_VCCD"
+     ],
+     "required_a": 0.0625,
+     "rise_c": 20.0,
+     "k": 0.024,
+     "copper_oz": 1.0,
+     "layer": "internal",
+     "min_width_mm": 0.011202891329519796,
+     "via_a_each": 1.0357355069675327,
+     "vias_needed": 1
+    }
+   ],
+   "problems": []
+  },
+  "circuit": {
+   "scenarios": 10,
+   "passed": 10,
+   "sweeps": 0,
+   "rules": {
+    "STRESS-01": "pass",
+    "STRESS-02": "pass",
+    "STRESS-03": "pass",
+    "STRESS-04": "pass",
+    "STRESS-05": "pass",
+    "STRESS-06": "not_evaluated",
+    "STRESS-07": "not_evaluated",
+    "STRESS-08": "pass"
+   },
+   "seconds": 2.0,
+   "report": "aircraft_usb_charger_circuit_report.json",
+   "netlist": "aircraft_usb_charger_netlist.json",
+   "netlist_sha256": "158339b0728123a6f4063a8b885ffaab5f84c7b287e726618b50e6c86b4e77b2"
+  },
+  "schematic": {
+   "symbols": 85,
+   "power_flags": 5,
+   "nets": 48
+  },
+  "erc": {
+   "errors": 0,
+   "warnings": 0,
+   "detail": []
+  },
+  "board": {
+   "footprints": 85,
+   "holes": 4,
+   "stitching_vias": 83,
+   "silk_texts": 0
+  },
+  "placement_drc": {
+   "errors": 0,
+   "warnings": 0,
+   "unconnected": 275,
+   "parity": 0,
+   "types": {},
+   "detail": [
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND_IN] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ]
+   ],
+   "parity_detail": [],
+   "expected_before_pours": {
+    "via_dangling": 83
+   },
+   "expected_before_labels": {
+    "warning/silk_edge_clearance": 3,
+    "warning/silk_over_copper": 73,
+    "warning/silk_overlap": 2
+   },
+   "bodies_off_board": {
+    "limit_mm": 1.5,
+    "max_mm": 0.0,
+    "worst": "",
+    "over": []
+   }
+  },
+  "route": {
+   "router": "negotiated",
+   "passes": [
+    {
+     "pass": 1,
+     "jobs": 107,
+     "tracks": 1313,
+     "vias": 108,
+     "conflicts": 0,
+     "unrouted": 0,
+     "widened_mm": {
+      "/VIN_FILT": [
+       13.7,
+       45.1
+      ],
+      "/VBUS_SW": [
+       9.5,
+       48.0
+      ],
+      "/USB_VBUS": [
+       14.7,
+       16.0
+      ],
+      "/+14V_IN": [
+       2.9,
+       7.8
+      ],
+      "/VIN_EFUSE": [
+       8.8,
+       16.4
+      ]
+     }
+    },
+    {
+     "pass": 2,
+     "jobs": 4,
+     "tracks": 67,
+     "vias": 4,
+     "conflicts": 0,
+     "unrouted": 0,
+     "widened_mm": {
+      "/BUCK_SW": [
+       0.2,
+       13.2
+      ],
+      "/USB_GND_PRE": [
+       0.2,
+       3.0
+      ],
+      "/VBUS_PRE": [
+       0.0,
+       0.9
+      ],
+      "/VIN_IN": [
+       0.0,
+       0.0
+      ]
+     }
+    }
+   ],
+   "seconds": 25.0,
+   "route": "aircraft_usb_charger_route.json",
+   "route_sha256": "171bcb9cc1ecbcae297c1078a34b4f74995b22650343b27b41ba7b7247b55a01"
+  },
+  "cleanup": {
+   "removed_remnants": 2,
+   "pours": 32
+  },
+  "circuit_post_route": {
+   "scenarios": 10,
+   "passed": 10,
+   "sweeps": 0,
+   "rules": {
+    "STRESS-01": "pass",
+    "STRESS-02": "pass",
+    "STRESS-03": "pass",
+    "STRESS-04": "pass",
+    "STRESS-05": "pass",
+    "STRESS-06": "not_evaluated",
+    "STRESS-07": "not_evaluated",
+    "STRESS-08": "pass"
+   },
+   "seconds": 3.1,
+   "report": "aircraft_usb_charger_circuit_post_route_report.json",
+   "netlist": "aircraft_usb_charger_netlist.json",
+   "netlist_sha256": "01c4727521ce60fb27b4b775b817fa83a4de8f62abb6edcd4a749d7ae04ba3ac",
+   "copper": {
+    "pads": 272,
+    "tracks": 1364,
+    "vias": 195,
+    "zones": 32,
+    "zone_polygons": 44,
+    "nets": 48,
+    "netlist_sha256": "01c4727521ce60fb27b4b775b817fa83a4de8f62abb6edcd4a749d7ae04ba3ac"
+   }
+  },
+  "labels": {
+   "exit": 0,
+   "summary": "place_labels: aircraft_usb_charger.kicad_pcb labels 1.0 x 0.7 mm, stroke 0.17 mm; overlaps 0 {'label_label': 0, 'label_pad': 0, 'label_body': 0, 'label_edge': 0, 'total': 0}; no slot []"
+  },
+  "stages": {
+   "exit": 0
+  },
+  "final_drc": {
+   "errors": 0,
+   "warnings": 0,
+   "unconnected": 0,
+   "parity": 0,
+   "types": {},
+   "detail": [],
+   "parity_detail": [],
+   "routed_pct": 100.0
+  },
+  "distributor": {
+   "verified": 45,
+   "mismatch": 0,
+   "failed": 0,
+   "unverified": 0,
+   "warnings": [],
+   "pass": true,
+   "date": "2026-12-08T14:01:02-08:00",
+   "lines": [
+    {
+     "refs": "R16",
+     "mpn": "0603WAF1000T5E",
+     "code": "C22775",
+     "status": "verified",
+     "distributor_mpn": "0603WAF1000T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 4317600,
+     "assembly_stock": 12861363,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R4,R11,R21",
+     "mpn": "0603WAF1002T5E",
+     "code": "C25804",
+     "status": "verified",
+     "distributor_mpn": "0603WAF1002T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 6453500,
+     "assembly_stock": 45978533,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R9,R14",
+     "mpn": "0603WAF1003T5E",
+     "code": "C25803",
+     "status": "verified",
+     "distributor_mpn": "0603WAF1003T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 10314200,
+     "assembly_stock": 19084830,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R2",
+     "mpn": "0603WAF1153T5E",
+     "code": "C22783",
+     "status": "verified",
+     "distributor_mpn": "0603WAF1153T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 57700,
+     "assembly_stock": 74808,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R6",
+     "mpn": "0603WAF1502T5E",
+     "code": "C22809",
+     "status": "verified",
+     "distributor_mpn": "0603WAF1502T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 549400,
+     "assembly_stock": 2163820,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R12",
+     "mpn": "0603WAF1503T5E",
+     "code": "C22807",
+     "status": "verified",
+     "distributor_mpn": "0603WAF1503T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 463000,
+     "assembly_stock": 906221,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R8",
+     "mpn": "0603WAF1822T5E",
+     "code": "C22892",
+     "status": "verified",
+     "distributor_mpn": "0603WAF1822T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 96600,
+     "assembly_stock": 108758,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R3",
+     "mpn": "0603WAF2492T5E",
+     "code": "C25962",
+     "status": "verified",
+     "distributor_mpn": "0603WAF2492T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 501900,
+     "assembly_stock": 578397,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R18",
+     "mpn": "0603WAF3301T5E",
+     "code": "C22978",
+     "status": "verified",
+     "distributor_mpn": "0603WAF3301T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 969700,
+     "assembly_stock": 3193288,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R1",
+     "mpn": "0603WAF4021T5E",
+     "code": "C23040",
+     "status": "verified",
+     "distributor_mpn": "0603WAF4021T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 178900,
+     "assembly_stock": 197808,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R7",
+     "mpn": "0603WAF4701T5E",
+     "code": "C23162",
+     "status": "verified",
+     "distributor_mpn": "0603WAF4701T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 7272700,
+     "assembly_stock": 19836383,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R5,R10",
+     "mpn": "0603WAF4702T5E",
+     "code": "C25819",
+     "status": "verified",
+     "distributor_mpn": "0603WAF4702T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 1700900,
+     "assembly_stock": 4207437,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R13",
+     "mpn": "0603WAF4752T5E",
+     "code": "C23061",
+     "status": "verified",
+     "distributor_mpn": "0603WAF4752T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 58000,
+     "assembly_stock": 78759,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R20",
+     "mpn": "0603WAF4992T5E",
+     "code": "C23184",
+     "status": "verified",
+     "distributor_mpn": "0603WAF4992T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 759800,
+     "assembly_stock": 1043541,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R23",
+     "mpn": "0805W8F330LT5E",
+     "code": "C52548",
+     "status": "verified",
+     "distributor_mpn": "0805W8F330LT5E",
+     "brand": "UNI-ROYAL",
+     "package": "0805",
+     "stock": 258100,
+     "assembly_stock": 264883,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "J2",
+     "mpn": "124019772112A",
+     "code": "C5430474",
+     "status": "verified",
+     "distributor_mpn": "124019772112A",
+     "brand": "Amphenol",
+     "package": "SMD",
+     "stock": 96,
+     "assembly_stock": 96,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "J1",
+     "mpn": "18AWG-M22759-16",
+     "code": "",
+     "status": "not_purchased_here"
+    },
+    {
+     "refs": "Q3",
+     "mpn": "2N7002",
+     "code": "C8545",
+     "status": "verified",
+     "distributor_mpn": "2N7002",
+     "brand": "JSCJ",
+     "package": "SOT-23",
+     "stock": 4577500,
+     "assembly_stock": 5175070,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "L5",
+     "mpn": "ACM2012H-900-2P-T03",
+     "code": "C448605",
+     "status": "verified",
+     "distributor_mpn": "ACM2012H-900-2P-T03",
+     "brand": "TDK",
+     "package": "SMD",
+     "stock": 2805,
+     "assembly_stock": 3254,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "L1,L4",
+     "mpn": "ACM70V-701-2PL-TL00",
+     "code": "C76582",
+     "status": "verified",
+     "distributor_mpn": "ACM70V-701-2PL-TL00",
+     "brand": "TDK",
+     "package": "SMD-4P,7x6mm",
+     "stock": 20982,
+     "assembly_stock": 21493,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "FB4,FB2,FB3",
+     "mpn": "BLM15HG102SN1D",
+     "code": "C76889",
+     "status": "verified",
+     "distributor_mpn": "BLM15HG102SN1D",
+     "brand": "muRata",
+     "package": "0402",
+     "stock": 204450,
+     "assembly_stock": 208733,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "FB1",
+     "mpn": "BLM31KN121SN1L",
+     "code": "C337884",
+     "status": "verified",
+     "distributor_mpn": "BLM31KN121SN1L",
+     "brand": "muRata",
+     "package": "1206",
+     "stock": 17114,
+     "assembly_stock": 20590,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "SH1",
+     "mpn": "BMI-S-202-F",
+     "code": "",
+     "status": "not_purchased_here"
+    },
+    {
+     "refs": "Q1",
+     "mpn": "BSC028N06LS3 G",
+     "code": "C534316",
+     "status": "verified",
+     "distributor_mpn": "BSC028N06LS3 G",
+     "brand": "Infineon",
+     "package": "TDSON-8(5x6)",
+     "stock": 5071,
+     "assembly_stock": 5071,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D5",
+     "mpn": "BZT52C6V8",
+     "code": "C2120",
+     "status": "verified",
+     "distributor_mpn": "BZT52C6V8",
+     "brand": "JSCJ",
+     "package": "SOD-123",
+     "stock": 44950,
+     "assembly_stock": 44996,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C1,C5,C11,C13,C15,C19,C28,C24",
+     "mpn": "C0603C104K5RACAUTO",
+     "code": "C129621",
+     "status": "verified",
+     "distributor_mpn": "C0603C104K5RACAUTO",
+     "brand": "KEMET",
+     "package": "0603",
+     "stock": 1008540,
+     "assembly_stock": 1026206,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C2,C38,C3,C16,C37,C35",
+     "mpn": "CL10B103KB8NNNC",
+     "code": "C1589",
+     "status": "verified",
+     "distributor_mpn": "CL10B103KB8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "0603",
+     "stock": 1468900,
+     "assembly_stock": 1706769,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C41,C21,C42",
+     "mpn": "CL10C100CB8NNNC",
+     "code": "C318677",
+     "status": "verified",
+     "distributor_mpn": "CL10C100CB8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "0603",
+     "stock": 31450,
+     "assembly_stock": 31492,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C9,C26,C33",
+     "mpn": "CL10C101JB8NNNC",
+     "code": "C14858",
+     "status": "verified",
+     "distributor_mpn": "CL10C101JB8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "0603",
+     "stock": 916800,
+     "assembly_stock": 4155673,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C8,C20,C34",
+     "mpn": "CL10C102JB8NNNC",
+     "code": "C163508",
+     "status": "verified",
+     "distributor_mpn": "CL10C102JB8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "0603",
+     "stock": 302700,
+     "assembly_stock": 338366,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C30,C31",
+     "mpn": "CL10C221JB8NNNC",
+     "code": "C27675",
+     "status": "verified",
+     "distributor_mpn": "CL10C221JB8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "0603",
+     "stock": 82720,
+     "assembly_stock": 105989,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C32",
+     "mpn": "CL10C330JB8NNNC",
+     "code": "C1663",
+     "status": "verified",
+     "distributor_mpn": "CL10C330JB8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "0603",
+     "stock": 353650,
+     "assembly_stock": 1292202,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "U3",
+     "mpn": "CYPD3175-24LQXQT",
+     "code": "C2952419",
+     "status": "verified",
+     "distributor_mpn": "CYPD3175-24LQXQT",
+     "brand": "Infineon/CYPRESS",
+     "package": "QFN-24-EP(4x4)",
+     "stock": 288,
+     "assembly_stock": 322,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C14,C23,C25",
+     "mpn": "GCM21BR71H105KA03L",
+     "code": "C126592",
+     "status": "verified",
+     "distributor_mpn": "GCM21BR71H105KA03L",
+     "brand": "muRata",
+     "package": "0805",
+     "stock": 75425,
+     "assembly_stock": 85580,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C17,C18,C22",
+     "mpn": "GRM32ER71E226KE15L",
+     "code": "C21397",
+     "status": "verified",
+     "distributor_mpn": "GRM32ER71E226KE15L",
+     "brand": "muRata",
+     "package": "1210",
+     "stock": 59880,
+     "assembly_stock": 88954,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C4,C6,C39,C40,C7,C10,C12,C36",
+     "mpn": "GRM32ER71H106KA12L",
+     "code": "C77102",
+     "status": "verified",
+     "distributor_mpn": "GRM32ER71H106KA12L",
+     "brand": "muRata",
+     "package": "1210",
+     "stock": 81620,
+     "assembly_stock": 122785,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D4",
+     "mpn": "KT-0603G",
+     "code": "C12624",
+     "status": "verified",
+     "distributor_mpn": "KT-0603G",
+     "brand": "Hubei KENTO Elec",
+     "package": "0603",
+     "stock": 41950,
+     "assembly_stock": 53454,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D3",
+     "mpn": "KT-0603R",
+     "code": "C2286",
+     "status": "verified",
+     "distributor_mpn": "KT-0603R",
+     "brand": "Hubei KENTO Elec",
+     "package": "0603",
+     "stock": 7492200,
+     "assembly_stock": 10082032,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "U2",
+     "mpn": "LT8640SIV#PBF",
+     "code": "C674126",
+     "status": "verified",
+     "distributor_mpn": "LT8640SIV#PBF",
+     "brand": "ADI",
+     "package": "QFN-24-EP(4x4)",
+     "stock": 507,
+     "assembly_stock": 507,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "J3",
+     "mpn": "PHD-2*4A",
+     "code": "C20701",
+     "status": "verified",
+     "distributor_mpn": "PHD-2*4A",
+     "brand": "BOOMELE(Boom Precision Elec)",
+     "package": "Through Hole,P=2mm",
+     "stock": 7330,
+     "assembly_stock": 7660,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "J4",
+     "mpn": "PZ200-1-02-Z",
+     "code": "C2905948",
+     "status": "verified",
+     "distributor_mpn": "PZ200-1-02-Z",
+     "brand": "HCTL",
+     "package": "Through Hole,P=2mm",
+     "stock": 3140,
+     "assembly_stock": 3248,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D2",
+     "mpn": "SMBJ15A",
+     "code": "C83846",
+     "status": "verified",
+     "distributor_mpn": "SMBJ15A",
+     "brand": "Littelfuse",
+     "package": "DO-214AA",
+     "stock": 18350,
+     "assembly_stock": 19180,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D1",
+     "mpn": "SMBJ18CA",
+     "code": "C83327",
+     "status": "verified",
+     "distributor_mpn": "SMBJ18CA",
+     "brand": "Littelfuse",
+     "package": "DO-214AA",
+     "stock": 24960,
+     "assembly_stock": 25505,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "Q2",
+     "mpn": "SQJ459EP-T1_GE3",
+     "code": "C3289501",
+     "status": "verified",
+     "distributor_mpn": "SQJ459EP-T1_GE3",
+     "brand": "VISHAY",
+     "package": "PowerPAKSO-8L",
+     "stock": 5415,
+     "assembly_stock": 5415,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "U1",
+     "mpn": "TPS26630RGER",
+     "code": "C1850276",
+     "status": "verified",
+     "distributor_mpn": "TPS26630RGER",
+     "brand": "TI",
+     "package": "VQFN-24(4x4)",
+     "stock": 438,
+     "assembly_stock": 455,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R15",
+     "mpn": "WSL12065L000FEA",
+     "code": "C844482",
+     "status": "verified",
+     "distributor_mpn": "WSL12065L000FEA",
+     "brand": "VISHAY",
+     "package": "1206",
+     "stock": 11509,
+     "assembly_stock": 11509,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "L2,L3",
+     "mpn": "XAL4020-222MEC",
+     "code": "C3151182",
+     "status": "verified",
+     "distributor_mpn": "XAL4020-222MEC",
+     "brand": "Coilcraft",
+     "package": "SMD,4x4mm",
+     "stock": 11201,
+     "assembly_stock": 11201,
+     "assembly_stock_at": "JLCPCB"
+    }
+   ]
+  },
+  "fab_paper": {
+   "note": "FAB_ORDER_NOTE.txt",
+   "job": "aircraft_usb_charger-job.gbrjob",
+   "board_class": "rigid",
+   "copper_layers": 4,
+   "thickness_mm": 1.6,
+   "finish": "ENIG",
+   "span_drill_files": {},
+   "not_shipped": [],
+   "stiffener_file": ""
+  },
+  "fab_content_sha256": {
+   "BOM_aircraft_usb_charger.csv": "aebcb4b9f38e68ab036b390d85a0e21feeb4b2ca02124461f0505058ff35829f",
+   "CPL_aircraft_usb_charger.csv": "05173fdc8dc1b3b3fa25937c947d2cb41f450931b6977e3de98ead5cfd4c36a0",
+   "FAB_ORDER_NOTE.txt": "35573507e1f7cf7e32f6e7f93de041d720c7c39e32727932a0808324fd6392d4",
+   "aircraft_usb_charger-B_Cu.gbl": "7e7f42ebbb5555c4d62100c53a20328207ceaf111889abb51b51a664150b3e43",
+   "aircraft_usb_charger-B_Mask.gbs": "9d0ed4ce3b4e5b651652c06946b82fcbd3ce9779700f65c7796d26bdf111de60",
+   "aircraft_usb_charger-B_Paste.gbp": "f3105fbe2e2082c508227aca870f7da182dd4d156e6ff3666b32fffdc83bd4b8",
+   "aircraft_usb_charger-B_Silkscreen.gbo": "374b55e7eec4fb5f6324f85b35b68d6efddc9130ea7c6550af3021df6c2b8af7",
+   "aircraft_usb_charger-Edge_Cuts.gm1": "26973676b597fae4ed86ac339291d3745ab52771ebb67cd11eb284f6c0abd23e",
+   "aircraft_usb_charger-F_Cu.gtl": "bdbcaa895b945c888b78a47e4f180ef02a264bf752f995aafffcf513ebf7291b",
+   "aircraft_usb_charger-F_Mask.gts": "3b1c8b7f66e5f10df0b1042e75f89a185bd74103899f8232b84bd7c24362709f",
+   "aircraft_usb_charger-F_Paste.gtp": "6acbfe652a0f5530807e295d81fc18b07d53c494a2fb8c94d2ec00daab00717f",
+   "aircraft_usb_charger-F_Silkscreen.gto": "0af9ec49a52aec09771add667764ad1cabbe0cae452c4a101ae5285ffaab5301",
+   "aircraft_usb_charger-In1_Cu.g1": "2d261390313f12339077cc0e7e10c2e941b924605645c6da4cc3659dc92bbe60",
+   "aircraft_usb_charger-In2_Cu.g2": "97a49f5f32c69d0d9a24edc817c298cb1e74b8adc8ce863b10bfbd543dd0022c",
+   "aircraft_usb_charger-job.gbrjob": "b32663f6548c1e444ae4c87c907e9db0ec8f21d85b87f93b05711369733bfdfa",
+   "aircraft_usb_charger.drl": "5ec704b068d79694079037ba77ee515a461ca26d83059f768f0a5cca4460dd2d",
+   "aircraft_usb_charger_pos.csv": "6c4d919bf66d6d114fb46ae8baf9feaed1c74f0b714b7a10da60a7fbfd064164"
+  },
+  "fab": {
+   "files": {
+    "BOM_aircraft_usb_charger.csv": "aebcb4b9f38e68ab036b390d85a0e21feeb4b2ca02124461f0505058ff35829f",
+    "CPL_aircraft_usb_charger.csv": "05173fdc8dc1b3b3fa25937c947d2cb41f450931b6977e3de98ead5cfd4c36a0",
+    "FAB_ORDER_NOTE.txt": "35573507e1f7cf7e32f6e7f93de041d720c7c39e32727932a0808324fd6392d4",
+    "aircraft_usb_charger-B_Cu.gbl": "4794700de60b2b14377dd492ba15874165ec971445b02cbfbf32e3864a6e5f4e",
+    "aircraft_usb_charger-B_Mask.gbs": "4449beb35ec22182a808160141b2e1f3bc58e39c76c48a163b60028ca40675db",
+    "aircraft_usb_charger-B_Paste.gbp": "7dde7de005f565e55c37beb33fdee2aa3b16b92b006110fa750cf96137a7ef21",
+    "aircraft_usb_charger-B_Silkscreen.gbo": "b6e57ea3509d722d1c35ecf8c63011dd46897ffeddfba7b2aa9d6588ff15cd54",
+    "aircraft_usb_charger-Edge_Cuts.gm1": "8ccac121cec512e425c18e07a60d6048df912475eab0ff1cce9cd898ef168e9d",
+    "aircraft_usb_charger-F_Cu.gtl": "317a9ce920c35fcab845ed18a9f8a5afaf55c3358a30a5ab9519b431bbe9aa3c",
+    "aircraft_usb_charger-F_Mask.gts": "1764ebd8d58511c52d8b8d1f714a1a988db379ecdf2847e2d8f05af56b9ecf89",
+    "aircraft_usb_charger-F_Paste.gtp": "034463823609d534075311e88e9a39a3cd5ad3b6921c3d256edd50be39e5ade1",
+    "aircraft_usb_charger-F_Silkscreen.gto": "d619ddd66825e50b2cfcda3a8f66d421e21df9d6357a486cda6193dc32fc8428",
+    "aircraft_usb_charger-In1_Cu.g1": "4d70323d93b27f970813b1e8d24edca489981f044ac5d01455134cca8dfbafb9",
+    "aircraft_usb_charger-In2_Cu.g2": "0a600be44736f0ad0a95a3c3118fa22c802605625b3361a27015052cf8860bf5",
+    "aircraft_usb_charger-job.gbrjob": "70576f1b7985f7850bc61ce4615a6eb6ade7313fd4d1658e5616c08269dbf4c1",
+    "aircraft_usb_charger.drl": "1d94a4c84772c2bb95d113470f85ab38a07957db3f4d1b9692e7adb1a21d9274",
+    "aircraft_usb_charger_gerbers.zip": "41c0f518ff5a5883207d06bacb0f577c25019dfdf909fb8d46dc394426b05f4b",
+    "aircraft_usb_charger_pos.csv": "6c4d919bf66d6d114fb46ae8baf9feaed1c74f0b714b7a10da60a7fbfd064164"
+   },
+   "count": 18
+  },
+  "step": {
+   "file": "aircraft_usb_charger.step",
+   "sha256": "7d260b52d8b28be62d020a212cc19bc5e31fabdd1c0e9417f34427ec335b81f8",
+   "bytes": 2043272
+  }
+ },
+ "seconds": 166.0,
+ "verdict": "green",
+ "kicad": "10.0.6",
+ "generated": "2026-12-08T14:01:59-08:00"
+}

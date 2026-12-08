@@ -1,0 +1,36 @@
+# ipad_9v_charging.cscn: Realistic iPad Pro / EFB tablet USB-PD 9 V / ~2.8 A (~25 W) charging from 14 V aircraft rail.
+name = ipad_9v_charging
+duration_s = 0.040
+start = uic
+
+at 0.001 set AIRCRAFT_14V.plugged 1
+at 0.001 set BGATE_PUMP.plugged 1
+at 0.010 set PD_VBUS_EN.plugged 1
+# Attach 3.15 ohm iPad Pro / EFB tablet sink (~2.82 A @ 8.88 V = ~25 W)
+at 0.012 set USB_LOAD_IPAD.plugged 1
+
+# Smooth USB-PD / QC 3.0 200 mV/0.5ms ramp from 5.05 V (0 uA) -> 9.05 V (20 uA, v = -3.030 V)
+at 0.0145 set PD_FB_IDAC.v 0.770
+at 0.0150 set PD_FB_IDAC.v 0.570
+at 0.0155 set PD_FB_IDAC.v 0.370
+at 0.0160 set PD_FB_IDAC.v 0.170
+at 0.0165 set PD_FB_IDAC.v -0.030
+at 0.0170 set PD_FB_IDAC.v -0.230
+at 0.0175 set PD_FB_IDAC.v -0.430
+at 0.0180 set PD_FB_IDAC.v -0.630
+at 0.0185 set PD_FB_IDAC.v -0.830
+at 0.0190 set PD_FB_IDAC.v -1.030
+at 0.0195 set PD_FB_IDAC.v -1.230
+at 0.0200 set PD_FB_IDAC.v -1.430
+at 0.0205 set PD_FB_IDAC.v -1.630
+at 0.0210 set PD_FB_IDAC.v -1.830
+at 0.0215 set PD_FB_IDAC.v -2.030
+at 0.0220 set PD_FB_IDAC.v -2.230
+at 0.0225 set PD_FB_IDAC.v -2.430
+at 0.0230 set PD_FB_IDAC.v -2.630
+at 0.0235 set PD_FB_IDAC.v -2.830
+at 0.0240 set PD_FB_IDAC.v -3.030
+
+accept min(USB_VBUS) >= 8.55 after 0.028
+accept max(USB_VBUS) <= 9.45 after 0.028
+accept trips(U1) == 0

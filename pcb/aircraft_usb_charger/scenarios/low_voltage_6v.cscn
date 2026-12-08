@@ -1,0 +1,15 @@
+# low_voltage_6v.cscn: Super-low-voltage engine cranking test (6.0 V input rail -> rock-solid 5 V / 2.8 A USB-C output).
+name = low_voltage_6v
+duration_s = 0.030
+start = uic
+
+at 0.000 set AIRCRAFT_14V.v 6.0
+at 0.001 set AIRCRAFT_14V.plugged 1
+at 0.001 set BGATE_PUMP.plugged 1
+at 0.012 set PD_VBUS_EN.plugged 1
+at 0.015 set USB_LOAD_5V.plugged 1
+
+# Even at 6.0 V bus voltage (12.0 V primary bus cranking), USB-C stays strictly inside valid 5 V +/-5% (4.75..5.25 V)
+accept min(USB_VBUS) >= 4.75 after 0.018
+accept max(USB_VBUS) <= 5.25 after 0.018
+accept trips(U1) == 0

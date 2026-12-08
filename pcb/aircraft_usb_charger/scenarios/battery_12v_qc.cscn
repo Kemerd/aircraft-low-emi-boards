@@ -1,0 +1,57 @@
+# battery_12v_qc.cscn: Ground 24 V battery operation (11.73 V LTC7820 output -> 9 V regulated & 12 V QC pass-through).
+# Realistic Qualcomm QC 3.0 / CYPD3175 IDAC ramp: 200 mV QC 3.0 steps (1.0 uA = -0.200 V per 0.5 ms on 200k Norton IDAC).
+name = battery_12v_qc
+duration_s = 0.055
+start = uic
+
+at 0.000 set AIRCRAFT_14V.v 11.73
+at 0.001 set AIRCRAFT_14V.plugged 1
+at 0.001 set BGATE_PUMP.plugged 1
+at 0.010 set PD_VBUS_EN.plugged 1
+at 0.012 set USB_LOAD_QC.plugged 1
+
+# QC 3.0 200 mV stepping: 5.03 V (0 uA) -> 9.01 V (20 uA, v = -3.030 V) in 20 x 1.0 uA steps (0.4 V/ms slew)
+at 0.0145 set PD_FB_IDAC.v 0.770
+at 0.0150 set PD_FB_IDAC.v 0.570
+at 0.0155 set PD_FB_IDAC.v 0.370
+at 0.0160 set PD_FB_IDAC.v 0.170
+at 0.0165 set PD_FB_IDAC.v -0.030
+at 0.0170 set PD_FB_IDAC.v -0.230
+at 0.0175 set PD_FB_IDAC.v -0.430
+at 0.0180 set PD_FB_IDAC.v -0.630
+at 0.0185 set PD_FB_IDAC.v -0.830
+at 0.0190 set PD_FB_IDAC.v -1.030
+at 0.0195 set PD_FB_IDAC.v -1.230
+at 0.0200 set PD_FB_IDAC.v -1.430
+at 0.0205 set PD_FB_IDAC.v -1.630
+at 0.0210 set PD_FB_IDAC.v -1.830
+at 0.0215 set PD_FB_IDAC.v -2.030
+at 0.0220 set PD_FB_IDAC.v -2.230
+at 0.0225 set PD_FB_IDAC.v -2.430
+at 0.0230 set PD_FB_IDAC.v -2.630
+at 0.0235 set PD_FB_IDAC.v -2.830
+at 0.0240 set PD_FB_IDAC.v -3.030
+
+# Hold 9 V (25..31 ms), then QC 3.0 200 mV stepping: 9.01 V (20 uA) -> 12 V low-dropout pass-through (35 uA, v = -6.030 V)
+at 0.0325 set PD_FB_IDAC.v -3.230
+at 0.0330 set PD_FB_IDAC.v -3.430
+at 0.0335 set PD_FB_IDAC.v -3.630
+at 0.0340 set PD_FB_IDAC.v -3.830
+at 0.0345 set PD_FB_IDAC.v -4.030
+at 0.0350 set PD_FB_IDAC.v -4.230
+at 0.0355 set PD_FB_IDAC.v -4.430
+at 0.0360 set PD_FB_IDAC.v -4.630
+at 0.0365 set PD_FB_IDAC.v -4.830
+at 0.0370 set PD_FB_IDAC.v -5.030
+at 0.0375 set PD_FB_IDAC.v -5.230
+at 0.0380 set PD_FB_IDAC.v -5.430
+at 0.0385 set PD_FB_IDAC.v -5.630
+at 0.0390 set PD_FB_IDAC.v -5.830
+at 0.0395 set PD_FB_IDAC.v -6.030
+
+# Confirm 9 V QC/PD regulated and 12 V QC seamless pass-through (>= 11.40 V inside QC +/-5% on 11.73 V battery!)
+accept min(USB_VBUS) >= 8.55 in 0.025 0.031
+accept max(USB_VBUS) <= 9.45 in 0.025 0.031
+accept min(USB_VBUS) >= 11.40 after 0.042
+accept max(USB_VBUS) <= 12.20 after 0.042
+accept trips(U1) == 0

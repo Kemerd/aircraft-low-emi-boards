@@ -1,0 +1,1059 @@
+{
+ "schema": "hil-stress/1",
+ "board": "aircraft_usb_charger",
+ "pass": true,
+ "scenarios": [
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.5,
+     "line": 12,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 2.998340014059636e-287,
+     "window": [
+      0.0,
+      0.011
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 4.85,
+     "line": 13,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "VBUS_SW",
+     "resolved": "VBUS_SW",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 5.052167822638953,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 5.25,
+     "line": 14,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "VBUS_SW",
+     "resolved": "VBUS_SW",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 5.052168801204508,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 4.75,
+     "line": 15,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 4.903119478547601,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 5.25,
+     "line": 16,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 4.903135955667396,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 17,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.03
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.03,
+   "name": "phone_5v_3a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "uic",
+   "steps": 1617.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.5,
+     "line": 12,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 2.998340014059636e-287,
+     "window": [
+      0.0,
+      0.011
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 4.85,
+     "line": 13,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "VBUS_SW",
+     "resolved": "VBUS_SW",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 5.052167822638953,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 5.25,
+     "line": 14,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "VBUS_SW",
+     "resolved": "VBUS_SW",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 5.052168801204508,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 4.75,
+     "line": 15,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 4.903119478547601,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 5.25,
+     "line": 16,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 4.903135955667396,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 17,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.03
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.03,
+   "name": "phone_5v_3a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "uic",
+   "steps": 1617.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 8.55,
+     "line": 34,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.929420980450931,
+     "window": [
+      0.028,
+      0.04
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.45,
+     "line": 35,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.929430835574422,
+     "window": [
+      0.028,
+      0.04
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 36,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.04
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.04,
+   "name": "ipad_9v_charging",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "uic",
+   "steps": 5236.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 8.55,
+     "line": 34,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.929420980450931,
+     "window": [
+      0.028,
+      0.04
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.45,
+     "line": 35,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.929430835574422,
+     "window": [
+      0.028,
+      0.04
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 36,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.04
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.04,
+   "name": "ipad_9v_charging",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "uic",
+   "steps": 5236.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 8.55,
+     "line": 50,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.979167678317054,
+     "window": [
+      0.025,
+      0.031
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.45,
+     "line": 51,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.979168772385643,
+     "window": [
+      0.025,
+      0.031
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.4,
+     "line": 52,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 11.958781893764277,
+     "window": [
+      0.042,
+      0.055
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.6,
+     "line": 53,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 11.958787009302123,
+     "window": [
+      0.042,
+      0.055
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 54,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.055
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.055,
+   "name": "qc3_12v_fast_charge",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "uic",
+   "steps": 8221.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 8.55,
+     "line": 50,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.979167678317054,
+     "window": [
+      0.025,
+      0.031
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.45,
+     "line": 51,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.979168772385643,
+     "window": [
+      0.025,
+      0.031
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.4,
+     "line": 52,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 11.958781893764277,
+     "window": [
+      0.042,
+      0.055
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.6,
+     "line": 53,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 11.958787009302123,
+     "window": [
+      0.042,
+      0.055
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 54,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.055
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.055,
+   "name": "qc3_12v_fast_charge",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "uic",
+   "steps": 8221.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 4.75,
+     "line": 13,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 4.9031191381354615,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 5.25,
+     "line": 14,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 4.90313598946008,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 15,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.03
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.03,
+   "name": "low_voltage_6v",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "uic",
+   "steps": 1472.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 4.75,
+     "line": 13,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 4.9031191381354615,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 5.25,
+     "line": 14,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 4.90313598946008,
+     "window": [
+      0.018,
+      0.03
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 15,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.03
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.03,
+   "name": "low_voltage_6v",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "uic",
+   "steps": 1472.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 8.55,
+     "line": 53,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.979167695165893,
+     "window": [
+      0.025,
+      0.031
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.45,
+     "line": 54,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.979168789295935,
+     "window": [
+      0.025,
+      0.031
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.4,
+     "line": 55,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 11.654253951804932,
+     "window": [
+      0.042,
+      0.055
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.2,
+     "line": 56,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 11.654257143212348,
+     "window": [
+      0.042,
+      0.055
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 57,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.055
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.055,
+   "name": "battery_12v_qc",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "uic",
+   "steps": 7786.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 8.55,
+     "line": 53,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.979167695165893,
+     "window": [
+      0.025,
+      0.031
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.45,
+     "line": 54,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 8.979168789295935,
+     "window": [
+      0.025,
+      0.031
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.4,
+     "line": 55,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 11.654253951804932,
+     "window": [
+      0.042,
+      0.055
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.2,
+     "line": 56,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "USB_VBUS",
+     "resolved": "USB_VBUS",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 11.654257143212348,
+     "window": [
+      0.042,
+      0.055
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.0,
+     "line": 57,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "U1",
+     "resolved": "U1.trips",
+     "step_max_s": 5.000000000000143e-05,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.055
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.055,
+   "name": "battery_12v_qc",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "uic",
+   "steps": 7786.0,
+   "tick_overruns": 0.0
+  }
+ ],
+ "rules": [
+  {
+   "id": "STRESS-01",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-02",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-03",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-04",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-05",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-06",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-07",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-08",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  }
+ ],
+ "sweeps": [],
+ "fidelity_notes": [],
+ "gate": {
+  "mode": "full",
+  "runs": [
+   {
+    "scenario": "phone_5v_3a",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "phone_5v_3a",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "ipad_9v_charging",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "ipad_9v_charging",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "qc3_12v_fast_charge",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "qc3_12v_fast_charge",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "low_voltage_6v",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "low_voltage_6v",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "battery_12v_qc",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "battery_12v_qc",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   }
+  ],
+  "failures": [],
+  "simulator": "hil_circuit_run.exe",
+  "first_failure": ""
+ }
+}

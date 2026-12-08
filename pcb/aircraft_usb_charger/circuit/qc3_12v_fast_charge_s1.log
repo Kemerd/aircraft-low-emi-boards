@@ -1,0 +1,10 @@
+### C:\Users\Donny\AppData\Local\Programs\Nihil-Dev\.tmp\build\engine-clang\circuit\hil_circuit_run.exe L:\Dev\emf_volt\pcb\aircraft_usb_charger\aircraft_usb_charger_netlist.json L:\Dev\emf_volt\pcb\aircraft_usb_charger\scenarios\qc3_12v_fast_charge.cscn --seed 1 --out L:\Dev\emf_volt\pcb\aircraft_usb_charger\circuit --no-trace --snapshot-dir L:\Dev\emf_volt\pcb\aircraft_usb_charger\scenarios --module C:\Users\Donny\AppData\Roaming\Nihil\modules\4f8bddd336a18726\03c6458e594e26a5\nihil_module.dll
+[circuit] module C:\Users\Donny\AppData\Roaming\Nihil\modules\4f8bddd336a18726\03c6458e594e26a5\nihil_module.dll: 2 registered
+[circuit] U2: model key 'r_pg_ohm' absent, using 100 (design value, BENCH B-RF-47 (PG open-drain on resistance))
+[circuit] U2: model key 'fidelity' absent, using "averaged" (the averaged model)
+[circuit] U2: model key 'slope_comp_a_per_s' absent: slope compensation equal to the measured inductor down-slope (design value, BENCH B-RF-68)
+[circuit] qc3_12v_fast_charge netlist fnv1a64=45bb3c661328e051 tick_s=0.001
+[circuit] qc3_12v_fast_charge seed 1: PASS min(USB_VBUS)=8.97917 max(USB_VBUS)=8.97917 min(USB_VBUS)=11.9588 max(USB_VBUS)=11.9588 trips(U1)=0
+[circuit] qc3_12v_fast_charge seed 1 trace fnv1a64=feb1ce399c8b680d steps=8221
+
+### exit 0

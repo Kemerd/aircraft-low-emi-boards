@@ -1,0 +1,255 @@
+{
+  "checks": [
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 8.55,
+      "line": 53,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "USB_VBUS",
+      "value": 8.967479976856369,
+      "window": [
+        0.025,
+        0.031
+      ]
+    },
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 9.45,
+      "line": 54,
+      "metric": "max",
+      "op": "<=",
+      "pass": true,
+      "probe": "USB_VBUS",
+      "value": 8.967485891623914,
+      "window": [
+        0.025,
+        0.031
+      ]
+    },
+    {
+      "after_s": 0.042,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 11.4,
+      "line": 55,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "USB_VBUS",
+      "value": 11.630027948561104,
+      "window": [
+        0.042,
+        0.055
+      ]
+    },
+    {
+      "after_s": 0.042,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 12.2,
+      "line": 56,
+      "metric": "max",
+      "op": "<=",
+      "pass": true,
+      "probe": "USB_VBUS",
+      "value": 11.630044100971986,
+      "window": [
+        0.042,
+        0.055
+      ]
+    },
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 0.0,
+      "line": 57,
+      "metric": "trips",
+      "op": "==",
+      "pass": true,
+      "probe": "U1",
+      "value": 0.0,
+      "window": [
+        0.0,
+        0.055
+      ]
+    }
+  ],
+  "fidelity_notes": [
+    "the GND copper is lumped (copper.ground: lumped, the default): the return current's trace and plane heat is not simulated; \"split\" models it"
+  ],
+  "heat": {
+    "bench_j": 0.7570480625669547,
+    "boards": [
+      {
+        "board": "board",
+        "coupled_j": 0.04458623805131119,
+        "deposited_j": 0.044586238051311164,
+        "in_j": 0.044586238051311164,
+        "out_j": 1.0272346408538423e-05,
+        "stored_j": 0.04457596570490384,
+        "t_max_c": 25.147975746961514
+      }
+    ],
+    "by_kind": {
+      "C": {
+        "dissipated_j": 6.113084373890733e-06,
+        "n": 40,
+        "to_grid_j": 6.113084373890733e-06,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "L": {
+        "dissipated_j": 0.009506575314748363,
+        "n": 2,
+        "to_grid_j": 0.009506575314748363,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "R": {
+        "dissipated_j": 0.0017742706186487456,
+        "n": 20,
+        "to_grid_j": 0.0017742706186487456,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "buck": {
+        "dissipated_j": 0.010443782240795453,
+        "n": 1,
+        "to_grid_j": 0.010443782240795453,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "cm_choke": {
+        "dissipated_j": 0.008016526793036341,
+        "n": 3,
+        "to_grid_j": 0.008016526793036341,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "connector": {
+        "dissipated_j": 0.0,
+        "n": 2,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "copper": {
+        "dissipated_j": 0.0,
+        "n": 1,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "dc_source": {
+        "dissipated_j": 0.7570480625669547,
+        "n": 9,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.7570480625669547,
+        "to_own_node_j": 0.0
+      },
+      "efuse": {
+        "dissipated_j": 0.008601393430919075,
+        "n": 1,
+        "to_grid_j": 0.008601393430919075,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "ferrite": {
+        "dissipated_j": 0.0012548026840444298,
+        "n": 4,
+        "to_grid_j": 0.0012548026840444298,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "led": {
+        "dissipated_j": 0.00026147313573709585,
+        "n": 2,
+        "to_grid_j": 0.00026147313573709585,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "mosfet": {
+        "dissipated_j": 0.002993475140719671,
+        "n": 3,
+        "to_grid_j": 0.002993475140719671,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "plane": {
+        "dissipated_j": 0.000722667428363295,
+        "n": 211,
+        "to_grid_j": 0.000722667428363295,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "trace": {
+        "dissipated_j": 0.0003842178977752047,
+        "n": 589,
+        "to_grid_j": 0.0003842178977752047,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "tvs": {
+        "dissipated_j": 7.339411984758377e-12,
+        "n": 2,
+        "to_grid_j": 7.339411984758377e-12,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "usb_source": {
+        "dissipated_j": 0.0,
+        "n": 1,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "via": {
+        "dissipated_j": 0.0006209402748086942,
+        "n": 157,
+        "to_grid_j": 0.0006209402748086942,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "zener": {
+        "dissipated_j": 1.520955924609513e-15,
+        "n": 1,
+        "to_grid_j": 1.520955924609513e-15,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      }
+    },
+    "harness_own_node_j": 0.0,
+    "notes": [
+      "the GND copper is lumped (copper.ground: lumped, the default): the return current's trace and plane heat is not simulated; \"split\" models it"
+    ],
+    "schema": "hil-heat/1",
+    "unlocated": [],
+    "unlocated_j": 0.0
+  },
+  "metrics": {
+    "duration_s": 0.055,
+    "steps": 9452,
+    "tick_overruns": 0
+  },
+  "name": "battery_12v_qc",
+  "pass": true,
+  "schema": "hil-circuit-result/1",
+  "seed": 2,
+  "solver": {
+    "ringing_rate_abstol": true,
+    "vetted_growth": true
+  },
+  "trace_fnv1a64": "414342d7e88a80f5"
+}

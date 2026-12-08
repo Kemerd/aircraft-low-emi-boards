@@ -1,0 +1,17 @@
+# phone_5v_3a.cscn: Realistic smartphone 5 V / ~2.85 A USB-C charging from 14 V aircraft rail (cold-socket -> 5 V fast charge).
+name = phone_5v_3a
+duration_s = 0.030
+start = uic
+
+at 0.001 set AIRCRAFT_14V.plugged 1
+at 0.001 set BGATE_PUMP.plugged 1
+# Verify cold-socket USB-C port remains 0 V before phone attaches
+at 0.012 set PD_VBUS_EN.plugged 1
+at 0.015 set USB_LOAD_5V.plugged 1
+
+accept max(USB_VBUS) <= 0.50 in 0.000 0.011
+accept min(VBUS_SW) >= 4.85 after 0.018
+accept max(VBUS_SW) <= 5.25 after 0.018
+accept min(USB_VBUS) >= 4.75 after 0.018
+accept max(USB_VBUS) <= 5.25 after 0.018
+accept trips(U1) == 0
