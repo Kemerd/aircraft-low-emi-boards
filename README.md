@@ -5,48 +5,68 @@
 [![Hardware License: CERN-OHL-P v2](https://img.shields.io/badge/Hardware-CERN--OHL--P--2.0-30D158?style=for-the-badge)](LICENSE-HARDWARE)
 [![Software License: MIT](https://img.shields.io/badge/Code_%26_Sim-MIT-5E5CE6?style=for-the-badge)](LICENSE)
 
-**Zero radio hash. Zero ground bounce. Maximum efficiency.**
+**Zero radio hash. Zero ground bounce. Maximum efficiency. Zero custom CNC metalwork.**
 
-Cheap off-the-shelf DC/DC converters turn an aircraft VHF COM into a chainsaw and a 1-meter USB charging cable into a 121.5 MHz jammer. **`aircraft-low-emi-boards`** is an open-source, generator-first suite of **five ultra-low-EMI avionics PCBs** and **five slim, zero-CNC `PA612-CF15` 3D-printed housings** standardized on **US Imperial `#4-40/#6-32/#8-32/#10-32` shop hardware** — engineered for composite **and** aluminum airframes, verified against **RTCA/DO-160G Section 21 Category M** across all **10 modern aviation & cockpit wireless bands (`108 MHz – 5.85 GHz`)**, and built for turnkey **JLCPCB / LCSC** ordering.
+Cheap automotive DC/DC converters turn an aircraft VHF COM into a chainsaw and a 1-meter USB charging cable into a 121.5 MHz jammer. **`aircraft-low-emi-boards`** is an open-source, generator-first avionics power & RF suite — **five ultra-low-EMI PCBs** and **five featherweight, zero-CNC `PA612-CF15` 3D-printed housings** standardized on **US Imperial `#4-40 / #6-32 / #8-32 / #10-32` Phillips & nut-driver shop hardware**. Engineered from first principles for **composite and aluminum airframes**, verified against **RTCA/DO-160G Section 21 Category M** across all **10 modern aviation & cockpit wireless bands (`108 MHz – 5.85 GHz`)**, and built for **95–100% turnkey JLCPCB / LCSC** ordering.
 
 > [!WARNING]
 > **🚧 WORK IN PROGRESS — PUSHING LIVE ON `dev` AS WE BUILD:**
-> This repository is under active engineering right now. We are publishing in the open as we route copper, run RTX 5090 3-D Yee FDTD electromagnetic field solves, tune enclosures, and fix DRC/thermal findings. **`dev` is intentionally the default branch** so you can watch the full engineering loop unfold — **do not order any board until its row in the Live Status Dashboard below flips to `LOCKED / FAB-READY`.**
+> This repository is under active engineering right now. We are publishing in the open as we route copper, run RTX 5090 3-D Yee FDTD electromagnetic field solves, audit against primary datasheets, and lock enclosures. **`dev` is intentionally the default branch** so you can inspect every commit live — **do not order any PCB until its row in the Lineup Dashboard below shows `LOCKED / FAB-READY`.**
 
 > [!CAUTION]
 > **EXPERIMENTAL AVIATION DISCLAIMER (NON-TSO'd / NON-PMA'd):**
 > Nothing in this repository is FAA TSO'd, PMA'd, or certified for type-certificated aircraft. These designs are strictly for **Experimental / Amateur-Built (E-AB)** aircraft, bench testing, and educational use. You — the builder — own fabrication inspection, bench qualification, ground/flight RF interference checks across every COM/NAV/GPS/ADS-B frequency in your ship, and airworthiness sign-off.
 
+**Quick Jump:** [The RF Problem](#1-the-experimental-aircraft-rf-problem--our-architecture) · [5-Board Lineup](#2-complete-5-board--5-enclosure-lineup-dashboard) · [Renders & EMI/FDTD Plots](#3-visual-showcase--verified-renders--native-physics-plots) · [Batch COGS (`Qty 5/25/100`)](#4-zero-choke-compromise-production-cogs--jlcpcb-turnkey-coverage) · [Verified Metrics](#5-key-verified-engineering-metrics) · [Engineering Deep-Dives](#6-hard-engineering-deep-dives--why-every-design-choice-matters) · [Repo Map](#7-repository-map--dual-license)
+
 ---
 
-## Live Status Dashboard (5 Boards + 5 Zero-CNC `PA612-CF15` Housings)
+## 1. The Experimental Aircraft RF Problem & Our Architecture
 
-| # | Target | Role & Key Specs | Current Status (`dev`) | Verified Artifacts |
+Why does a `$12` buck converter or USB charger that passes FCC Class B on a wooden desk completely nuke an experimental cockpit? **Physics:**
+
+- **Less than 1 microamp destroys VHF COM:** RTCA/DO-160G Section 21 Category M caps radiated emissions at **`34 dBµV/m` (`50.1 µV/m`) @ 1 m** across VOR/ILS (`108–118 MHz`) and VHF COM (`118–137 MHz`). A 1-meter power wire or USB cord is a near-resonant half-wave dipole right in the airband — driving just **`0.835 µA` (`-1.6 dBµA`)** of common-mode RF current onto that cable blows straight past the `34 dBµV/m` limit.
+- **GPS L1 (`1575.42 MHz`) hears `-130 dBm`:** A sloppy buck switch-node edge (`2–3 ns` rise time) sprays harmonics past `1.6 GHz`, raising the noise floor under cockpit WAAS GPS pucks, ADS-B UAT (`978 MHz`), Mode-S/1090ES (`1090 MHz`), and cockpit iPad/Sentry/Stratux Wi-Fi (`2.4 / 5.8 GHz`).
+- **Composite airframes have no sheet-metal ground plane:** In a fiberglass or carbon airplane, power return wiring carries pulsed load currents back to the battery/bus. Without bidirectional common-mode choking and isolated RF referencing, a fast downstream switching load bounces the ground reference (`ΔV_GND`) and turns every harness in the panel into a transmitting antenna.
+
+Every board in `aircraft-low-emi-boards` attacks the problem at the root with **five defense-in-depth layers**:
+
+1. **Quiet Silicon & Half the `dv/dt` at the Source:** Fixed-ratio 2:1 switched-capacitor conversion (`LTC7820`) cuts internal switch-node swing from `28 V` to `14 V` (**`-6 dB` intrinsic CM reduction**) with controlled `~30 ns` gate slew (`-20 dB` inherent VHF reduction over raw `3 ns` edges), while the tiny USB-C charger runs a Silent Switcher 2 (`LT8640S`) at `2.0 MHz` with integrated hot-loop cancellation.
+2. **6-Sided Soldered Steel Faraday Cages + `≤ 2.4 mm` Via Fences:** Every switching core sits inside a soldered 2-piece **Laird** tin-plated cold-rolled-steel shield can (`BMI-S-206`, `BMI-S-207`, `BMI-S-202`, `BMI-S-230`) backed by continuous unbroken internal `GND` planes and stitched at **`≤ 2.4 mm` pitch** (`≤ λ₀/20` all the way to **`5.85 GHz`**!).
+3. **Full-Spec Bidirectional NiZn CM + DM + 3-Terminal Feedthrough Firewalls:** Zero cost-cutting on magnetics — we keep **100% full-spec Murata `PLT10HH`**, **Vishay `ICMS2321`**, **Coilcraft `XAL`**, and **Murata `NFM31` 3-terminal bulkhead feedthroughs** on BOTH input and output ports, paired with staggered 4-/5-decade C0G/U2J Y-shunts (`2.2 nF // 1 nF // 100 pF // 22 pF // 10 pF`) tuned dead-on VOR, VHF COM, ILS GS, ADS-B, GPS L5/L2/L1, and 2.4/5 GHz Wi-Fi.
+4. **Zero-Ground-Loop `CHASSIS_RF` Architecture:** Internal power ground (`PGND`), external bus return, and the `CHASSIS_RF` Y-cap shield plane never short across a CM choke — eliminating ground-potential bounce (`59.5 dB` time-domain / `65.2 dB` VHF suppression proven under direct `10 A / 5 ns` switching loads!).
+5. **100% Self-Resetting Protection (`PROT-01`):** Zero glass fuses to blow in IMC — coordinated auto-retry surge stoppers, eFuses, and 60 V PTCs recover cleanly on their own once a fault clears.
+
+---
+
+## 2. Complete 5-Board + 5-Enclosure Lineup Dashboard
+
+| # | Target | Specs, Voltage Range & Flight-Ready Mass | Current Status (`dev`) | Verified Artifacts |
 |---|---|---|---|---|
-| **1** | **`aircraft_28v_14v_sc`** | **10 A / 140 W Ultra-Compact 28V→14V Converter** — `118 × 56 mm`, 6L `[2,1,1,1,1,2]` oz ENIG, `LTC7820` 2:1 SC @ `202.2 kHz`, `Laird BMI-S-206` shield can + `2.4 mm` via fence, `LT4363-2` + `TPS259827O` auto-retry eFuses (zero one-time fuses), bolted ring-terminal studs (Rev B Imperial: **Keystone `8199` `#6-32` 30 A**), dual-stage `PLT10HH` SMD CM + `XAL7070`/`XAL1010` DM filters | 🟡 **WIP — Post-Route Gate & FDTD** *(0 ERC / 0 DRC routed; 10-band pre-layout EMI/ground-bounce/thermal ALL PASS)* | [Architecture](docs/architecture/ARCHITECTURE.md) · [BOM](docs/architecture/BOM_SPEC.json) · [EMI Report](docs/data/emi_sim/README.md) |
-| **1B** | **`aircraft_28v_14v_enclosure`** | **Featherweight Vented Housing (10 A)** — `124.0 × 62.0 × 28.5 mm` core, 2 support-free **`PA612-CF15`** parts (**`63.01 g`** polymer / **`196.50 g`** flight-ready w/ PCBA), **zero Allen keys / zero inserts / zero loose standoffs**, US SAE Phillips pan (`#4-40` PCB + copper `CHASSIS_RF` lug, `#6-32` self-tap lid, `#8-32` captive studs), open-top `11/32"`/`7 mm` socket bays, `1,823 mm²` IP2X vents | 🟢 **LOCKED & VERIFIED (Phillips-Only `PA612-CF15`)** *(`0/990` clashes, `0.00 mm²` overhang, `20`-step guide PASS)* | [Build Guide](docs/cad/BUILD_GUIDE.md) · [CAD Spec](docs/cad/MATERIAL_AND_MECHANICAL_SPEC.md) · [STEP / STL](cad/aircraft_28v_14v_enclosure/out/) · [Renders](#10-a-featherweight-pa612-cf15-enclosure-renders-locked--verified) |
-| **2** | **`aircraft_40a_bus`** | **40 A / 560 W High-Amperage "12V Bus" Converter** — `212 × 86 mm`, 6L all-2 oz ENIG, single `LTC7820` + 8× `BSC027N06LS5` (zero beat-frequency EMI!), `LT4363-2` + `LM5069-2` auto-retry eFuses, bolted male `#10-32` studs (updating from Rev A M5 REDCUBEs), **45.5 A** DER-01 / **48.5 A** untouched / **58.5 A** bench headroom | 🟡 **WIP — Routing & 14-Step Gate** *(WIP PCB committed; 0 ERC / 0 placement DRC, 8/8 pre-route & 10-band EMI PASS)* | [WIP PCB](pcb/aircraft_40a_bus/) · [40 A Arch](docs/architecture/ARCHITECTURE_40A_BUS.md) · [Max-Amp Ladder](docs/architecture/MAX_AMP_HEADROOM_40A.md) · [BOM](docs/architecture/BOM_40A_BUS.json) |
-| **2B** | **`aircraft_40a_bus_enclosure`** | **Zero-Custom-Metal Commodity-Heatsink Housing (40 A Rev B)** — Drop-in `$6–$9` **`120 × 69 × 36 mm`** aluminum extrusion (`298 g`, **0 drilled/tapped holes!**) + `$2–$3` `1.5 mm` `6 W/m·K` pad + **`~191 g` sliced `PA612-CF15`** cradle/shroud (`8 mm` open fin plenum, `25.7×` SF @ `20 G`, **`$0` custom metal!**) + captive male `#10-32 × 3/4"` C36000 brass studs pointing UP + Phillips-only SAE HW (**`~910 g` (`2.01 lb`)** flight-ready — `−700 g` vs `SK 49`!) | 🟢 **LOCKED & VERIFIED (Zero-Custom-Metal `PA612-CF15`)** *(`0/4,095` clashes, `0.00 mm²` overhang, `31`-step guide PASS)* | [Build Guide](docs/cad_40a/BUILD_GUIDE.md) · [40 A CAD Spec](docs/cad_40a/MATERIAL_AND_MECHANICAL_SPEC.md) · [STEP / STL](cad/aircraft_40a_bus_enclosure/out/) · [Renders](#40-a-zero-custom-metal-commodity-heatsink--enclosure-renders-locked--verified) |
-| **3** | **`aircraft_usb_charger`** *(Rev B.1)* | **Ultra-Compact Universal `6–33 V` (14 V & 28 V) Avionics QC 3.0 + USB-PD 3.0 Charger** — `58.0 × 26.0 × 1.6 mm`, 4L `[2,1,1,2]` oz ENIG double-sided SMT, `LT8640S` Silent Switcher 2 @ `2.0 MHz` + `CYPD3175` + `BMI-S-202` shield + IPX8 USB-C + panel breakout `J3` + `ON/OFF` header (`45/45` LCSC live in-stock; bare-copper FDTD passes DO-160G Cat M!) | 🟡 **WIP — Rev B.1 (`6–33 V` + 3 Audit Fixes)** *(Upgrading to `6–33 V` universal 14V/28V + `>=0.17 mm` 2 oz tracks, `VIN_IN` moat trim & `D3` `/FLT` feed — hold ordering until Rev B.1!)* | [Design](docs/usb_charger/USB_CHARGER_DESIGN.md) · [WIP PCB / Fab](pcb/aircraft_usb_charger/) · [PCB Renders](#board-3--aircraft_usb_charger-rev-b-58--26-mm-wip--rev-b1-audit-fixes) · [Copper Chains](docs/usb_charger/chains/aircraft_usb_charger_copper_chains.json) |
-| **3B** | **`aircraft_usb_charger_enclosure`** | **Featherweight Wing / Overhead / Panel Sleeve (USB-C)** — `63.6 × 31.6 × 17.2 mm` core, 2 support-free **`PA612-CF15`** parts (**`16.79 g`** polymer / **`41.33 g` (`1.46 oz`)** flight-ready w/ PCBA), **zero Allen keys / zero inserts** (`#2-56` & `#6-32` Phillips pan only!), split flush USB-C bay + `J3`/`J4` plug clearances (`11.4 mm` mated), `442.8 mm²` IP2X vents | 🟢 **LOCKED & VERIFIED (Phillips-Only `PA612-CF15`)** *(`0/378` clashes, `0.00 mm²` overhang, `15`-step guide PASS)* | [Build Guide](docs/cad_usb/BUILD_GUIDE.md) · [USB CAD Spec](docs/cad_usb/MATERIAL_AND_MECHANICAL_SPEC.md) · [STEP / STL](cad/aircraft_usb_charger_enclosure/out/) · [Renders](#usb-c-featherweight-pa612-cf15-enclosure-renders-locked--verified) |
-| **4** | **`aircraft_radio_filter`** + **`_enclosure`** | **Universal 14V / 28V (`11–33 VDC`) 6-Ch Passive Avionics RF Firewall + Embossed `PA612-CF15` Box** — `120 × 168 mm`, 4L 2 oz, **100% passive**, zero ground loops, **25× Keystone `8191` `#6-32` bolted ring studs (`LCSC C238175`)**: **CH1** GTN 650 COM1 (`10 A`), **CH2** GTR 205 COM2 (`10 A`), **CH3** GTN Main/GPS (`8 A`), **CH4** GTN VLOC (`8 A`), **CH5** ADS-B/XPDR (`8 A`), **CH6** Dedicated GPS/Audio/Aux (`8 A`); `5.0SMDJ33CA` default (`18CA` 14V-only drop-in) | 🟡 **WIP — Spec, Imperial BOM & Native S21/Crosstalk Verified PASS; PCB & CAD Queued** | [RF Firewall Spec](docs/radio_filter/ARCHITECTURE_RADIO_FILTER.md) · [LCSC BOM](docs/radio_filter/BOM_RADIO_FILTER.json) · [S21 Plot](#board-4--universal-14v--28v-6-channel-avionics-rf-firewall-verified-native-s21--crosstalk) |
-| **5** | **`pwm_amp_anti_emf`** + **`_enclosure`** | **Anti-EMF / Ultra-Low-EMI PWM Motor & Load Amplifier + Slim `PA612-CF15` Box** — `140 × 64 mm`, 4L 2 oz ENIG, soldered `BMI-S-230` RF shield can + `≤ 2.4 mm` via fence, **Keystone `8191` `#6-32` bolted power/motor studs**, 4× self-resetting PTCs (control + bidirectional motor outputs), tuned gate slew-rate + RC snubber, bidirectional NiZn CM/DM + output wire antenna choking across `108 MHz – 5.85 GHz` | 🟡 **WIP — Closing 14-Step Gate, 4× PTC Upgrade & Box CAD** *(WIP PCB committed; `4/4` sim & `4/4` copper chains PASS, `44/44` LCSC in-stock)* | [WIP PCB](pcb/pwm_amp_anti_emf/) · [Cost & Stud Spec](docs/architecture/COST_AND_BUILD_SUMMARY.md) |
+| **1** | **`aircraft_28v_14v_sc`** | **10 A / 140 W Compact 28V→14V Converter** — `118 × 56 mm`, 6L `[2,1,1,1,1,2]` oz ENIG, `18–32.2 V` cont. (`80 V` surge clamped), `LTC7820` @ `202.2 kHz`, `BMI-S-206` shield + `2.4 mm` fence, `LT4363-2` + `TPS259827O` auto-retry eFuses, **Keystone `8199` `#6-32` 30 A** bolted studs (`98.46%` core / `96.50%` lug eff) | 🟡 **WIP — Closing Step 12 & FDTD** *(0 ERC / 0 DRC, `4/4` `CUR-02` copper chains `<= 15.4 °C`, 10-band EMI/ground-bounce/thermal ALL PASS)* | [Architecture](docs/architecture/ARCHITECTURE.md) · [BOM](docs/architecture/BOM_SPEC.json) · [EMI Report](docs/data/emi_sim/README.md) |
+| **1B** | **`aircraft_28v_14v_enclosure`** | **Featherweight Vented Housing (10 A)** — `124.0 × 62.0 × 28.5 mm` core, 2 support-free **`PA612-CF15`** parts (**`~54 g`** sliced / `63.0 g` solid; **`196.5 g`** flight-ready w/ PCBA), **zero Allen keys / zero inserts / zero loose standoffs**, Phillips pan `#4-40` PCB + `#6-32` self-tap lid + `#8-32` captive studs + copper `CHASSIS_RF` lug | 🟢 **LOCKED & VERIFIED** *(`0/990` clashes, `0.00 mm²` overhang, `20`-step guide PASS)* | [Build Guide](docs/cad/BUILD_GUIDE.md) · [CAD Spec](docs/cad/MATERIAL_AND_MECHANICAL_SPEC.md) · [STEP / STL](cad/aircraft_28v_14v_enclosure/out/) · [Renders](#10-a-featherweight-pa612-cf15-enclosure-renders-locked--verified) |
+| **2** | **`aircraft_40a_bus`** | **40 A / 560 W High-Amperage "12V Bus" Converter** — `212 × 86 mm`, 6L all-2 oz ENIG, `18–32.2 V` cont., single `LTC7820` + 8× `BSC027N06LS5` (zero beat notes!), `LT4363-2` + `LM5069-2` auto-retry eFuses, **male `#10-32` C36000 brass studs** pointing UP (`>120 A`), **`45.5 A`** DER-01 / **`48.5 A`** untouched / **`58.5 A`** bench | 🟡 **WIP — Reroute & 14-Step Gate** *(WIP PCB committed; 0 ERC / 0 placement DRC, 8/8 pre-route & 10-band EMI PASS)* | [WIP PCB](pcb/aircraft_40a_bus/) · [40 A Arch](docs/architecture/ARCHITECTURE_40A_BUS.md) · [Max-Amp Ladder](docs/architecture/MAX_AMP_HEADROOM_40A.md) · [BOM](docs/architecture/BOM_40A_BUS.json) |
+| **2B** | **`aircraft_40a_bus_enclosure`** | **Zero-Custom-Metal Commodity-Heatsink Housing (40 A Rev B)** — Drop-in `$6–$9` **`120 × 69 × 36 mm`** aluminum extrusion (`298 g`, **0 drilled/tapped holes!**) + `$2–$3` `1.5 mm` `6 W/m·K` pad + **`~191 g` sliced `PA612-CF15`** cradle/shroud (`8 mm` open plenum, `25.7×` SF @ `20 G`) + captive male `#10-32` brass studs + Phillips-only SAE HW (**`~910 g` / `2.01 lb`** flight-ready!) | 🟢 **LOCKED & VERIFIED** *(`0/4,095` clashes, `0.00 mm²` overhang, `31`-step guide PASS)* | [Build Guide](docs/cad_40a/BUILD_GUIDE.md) · [40 A CAD Spec](docs/cad_40a/MATERIAL_AND_MECHANICAL_SPEC.md) · [STEP / STL](cad/aircraft_40a_bus_enclosure/out/) · [Renders](#40-a-zero-custom-metal-commodity-heatsink--enclosure-renders-locked--verified) |
+| **3** | **`aircraft_usb_charger`** *(Rev B.1)* | **Ultra-Compact Universal `6–33 V` (14 V & 28 V) QC 3.0 + USB-PD 3.0 Charger** — `58.0 × 26.0 × 1.6 mm`, 4L `[2,1,1,2]` oz ENIG double-sided SMT, `LT8640S` Silent Switcher 2 @ `2.0 MHz` + `CYPD3175` + `BMI-S-202` shield + IPX8 USB-C + panel breakout `J3` + `ON/OFF` header (`45/45` LCSC in-stock; bare-copper FDTD already passes DO-160G Cat M!) | 🟡 **WIP — Rev B.1 (`6–33 V` + 3 Audit Fixes)** *(Upgrading to universal `6–33 V` + `>=0.17 mm` 2 oz tracks, trimmed `VIN_IN` moat & `D3` `/FLT` feed — hold ordering until Rev B.1!)* | [Design](docs/usb_charger/USB_CHARGER_DESIGN.md) · [WIP PCB / Fab](pcb/aircraft_usb_charger/) · [PCB Renders](#board-3--aircraft_usb_charger-rev-b-58--26-mm-wip--rev-b1-633-v--audit-fixes) · [Copper Chains](docs/usb_charger/chains/aircraft_usb_charger_copper_chains.json) |
+| **3B** | **`aircraft_usb_charger_enclosure`** | **Featherweight Wing / Overhead / Panel Sleeve (USB-C)** — `63.6 × 31.6 × 17.2 mm` core, 2 support-free **`PA612-CF15`** parts (**`~14.9 g`** sliced / `16.8 g` solid; **`41.3 g` / `1.46 oz`** flight-ready w/ PCBA), **zero Allen keys / zero inserts** (`#2-56` & `#6-32` Phillips pan only!), split flush USB-C bay + `J3`/`J4` plug clearances (`11.4 mm` mated) | 🟢 **LOCKED & VERIFIED** *(`0/378` clashes, `0.00 mm²` overhang, `15`-step guide PASS)* | [Build Guide](docs/cad_usb/BUILD_GUIDE.md) · [USB CAD Spec](docs/cad_usb/MATERIAL_AND_MECHANICAL_SPEC.md) · [STEP / STL](cad/aircraft_usb_charger_enclosure/out/) · [Renders](#usb-c-featherweight-pa612-cf15-enclosure-renders-locked--verified) |
+| **4** | **`aircraft_radio_filter`** + **`_enclosure`** | **Universal `11–33 VDC` (14 V & 28 V) 6-Ch Passive Avionics RF Firewall + Embossed `PA612-CF15` Box** — `120 × 168 mm`, 4L 2 oz HASL, **100% passive**, zero ground loops, **25× Keystone `8191` `#6-32` bolted ring studs (`LCSC C238175`)**: **CH1** GTN 650 COM1 (`10 A`), **CH2** GTR 205 COM2 (`10 A`), **CH3** GTN Main/GPS (`8 A`), **CH4** GTN VLOC (`8 A`), **CH5** ADS-B/XPDR (`8 A`), **CH6** Dedicated GPS/Audio/Aux (`8 A`); `5.0SMDJ33CA` default (`18CA` 14V-only drop-in) | 🟡 **WIP — Spec, Full-Spec LCSC BOM & Native S21/Crosstalk Verified PASS; PCB & Box Queued** | [RF Firewall Spec](docs/radio_filter/ARCHITECTURE_RADIO_FILTER.md) · [LCSC BOM](docs/radio_filter/BOM_RADIO_FILTER.json) · [S21 Plot](#board-4--universal-14v--28v-6-channel-avionics-rf-firewall-verified-native-s21--crosstalk) |
+| **5** | **`pwm_amp_anti_emf`** + **`_enclosure`** | **Anti-EMF Bidirectional PWM Motor/Load Amplifier + Slim `PA612-CF15` Box** — `150 × 64 mm`, 4L 2 oz, `12–30 V / 5 A`, soldered `BMI-S-230` shield + `≤ 2.4 mm` fence, **Keystone `8191` `#6-32` studs**, **4× 60 V resettable PTCs** (`2×` `≤400 mA` opto input + `2×` `5 A/10 A` motor outputs), `< 0.75 W` FET loss (zero heatsink!), bidirectional NiZn CM/DM output wire firewall | 🟡 **WIP — Closing 14-Step Gate (`4×` PTCs) & Box CAD** *(WIP PCB committed; `4/4` sim & `4/4` copper chains PASS, `44/44` LCSC in-stock)* | [WIP PCB](pcb/pwm_amp_anti_emf/) · [Cost & Stud Spec](docs/architecture/COST_AND_BUILD_SUMMARY.md) |
 
 ---
 
-## Visual Preview (Committed Verified Renders & Native Physics Plots)
+## 3. Visual Showcase — Verified Renders & Native Physics Plots
 
-### Board #3 — `aircraft_usb_charger` Rev B (`58 × 26 mm`, WIP — Rev B.1 Audit Fixes)
+### Board #3 — `aircraft_usb_charger` Rev B (`58 × 26 mm`, WIP — Rev B.1 `6–33 V` & Audit Fixes)
 
 | 3D Isometric Assembly (`58.0 × 26.0 mm`, `BMI-S-202` Shield, IPX8 USB-C, `45/45` LCSC In-Stock) | Top Copper & Silkscreen (`2 oz` ENIG, `<= 2.5 mm` Via Fence, `2.0 mm` Quarantine Moat) | Bottom Copper (`B.Cu`, `3/3` Copper Chains PASS `6.4–16.9 °C` @ `3.75 A`) |
 |---|---|---|
 | ![USB Charger Rev B 3D Iso](docs/usb_charger/aircraft_usb_charger_3d_iso.png) | ![USB Charger Rev B Top](docs/usb_charger/aircraft_usb_charger_top.png) | ![USB Charger Rev B Bottom](docs/usb_charger/aircraft_usb_charger_bottom.png) |
 
-*(WIP Rev B fab preview in [`pcb/aircraft_usb_charger/fab/`](pcb/aircraft_usb_charger/fab/) — **hold ordering until Rev B.1** lands the 3 independent audit fixes: `>= 0.17 mm` 2 oz outer tracks, trimmed `VIN_IN` input moat, and `D3` `/FLT` LED feed!)*
+*(WIP Rev B fab preview in [`pcb/aircraft_usb_charger/fab/`](pcb/aircraft_usb_charger/fab/) — **hold ordering until Rev B.1** lands the universal `6–33 V` upgrade + 3 independent audit fixes: `>= 0.17 mm` 2 oz outer tracks, trimmed `VIN_IN` input moat, and `D3` `/FLT` LED feed!)*
 
 ### USB-C Featherweight `PA612-CF15` Enclosure Renders (Locked & Verified)
 
-| Isometric Assembly (`16.8 g` `PA612-CF15` / `41.3 g` Flight-Ready, `0/378` Clashes) | Dimensioned Exploded Engineering Sheet (`15`-Step [Build Guide](docs/cad_usb/BUILD_GUIDE.md) PASS) |
+| Isometric Assembly (`~14.9 g` Sliced `PA612-CF15` / `41.3 g` Flight-Ready, `0/378` Clashes) | Dimensioned Exploded Engineering Sheet (`15`-Step [Build Guide](docs/cad_usb/BUILD_GUIDE.md) PASS) |
 |---|---|
 | ![USB PA612-CF15 Enclosure Isometric Hero](docs/cad_usb/usb_enclosure_iso_hero.png) | ![USB PA612-CF15 Engineering Sheet](docs/cad_usb/usb_enclosure_engineering_sheet.png) |
 | **Top IP2X Vents, `J3`/`J4` Breakout Clearances & `#6-32` Self-Tap Lid** | **Bottom View: Zero Allen Keys (Phillips Pan Only) & `#6-32` Wing/Panel Ears** |
@@ -54,7 +74,7 @@ Cheap off-the-shelf DC/DC converters turn an aircraft VHF COM into a chainsaw an
 
 ### 10 A Featherweight `PA612-CF15` Enclosure Renders (Locked & Verified)
 
-| Isometric Assembly (`63.0 g` `PA612-CF15` / `196.5 g` Flight-Ready, `0/990` Clashes) | Dimensioned Exploded Engineering Sheet (`20`-Step [Build Guide](docs/cad/BUILD_GUIDE.md) PASS) |
+| Isometric Assembly (`~54 g` Sliced `PA612-CF15` / `196.5 g` Flight-Ready, `0/990` Clashes) | Dimensioned Exploded Engineering Sheet (`20`-Step [Build Guide](docs/cad/BUILD_GUIDE.md) PASS) |
 |---|---|
 | ![10A PA612-CF15 Enclosure Isometric Hero](docs/cad/enclosure_iso_hero.png) | ![10A PA612-CF15 Engineering Sheet](docs/cad/enclosure_engineering_sheet.png) |
 | **Top IP2X Exhaust Vents, `#6-32` Self-Tap Lid & Open-Top Socket Bays** | **Captive `#8-32` Mounting Studs, Integral PCB Bosses & Copper `CHASSIS_RF` Lug** |
@@ -62,7 +82,7 @@ Cheap off-the-shelf DC/DC converters turn an aircraft VHF COM into a chainsaw an
 
 ### 40 A Zero-Custom-Metal Commodity-Heatsink & Enclosure Renders (Locked & Verified)
 
-| Isometric Assembly (`$7` `120×69×36 mm` HS + `PA612-CF15`, `~910 g` Sliced, `0/4,095` Clashes) | Bottom Drop-In Commodity Heatsink, `8 mm` Air-Gap Cradle & `H5` Copper RF Lug |
+| Isometric Assembly (`$7` `120×69×36 mm` HS + `PA612-CF15`, `~910 g` Sliced, `0/4,095` Clashes) | Bottom Drop-In Commodity Heatsink (`0` Holes!), `8 mm` Air-Gap Cradle & `H5` Copper RF Lug |
 |---|---|
 | ![40A Rev B Zero-Custom-Metal Isometric Hero](docs/cad_40a/enclosure_40a_iso_hero.png) | ![40A Rev B Bottom Commodity Heatsink](docs/cad_40a/enclosure_40a_bottom_heatsink.png) |
 | **Dimensioned Exploded Engineering Sheet (`91` Parts, `31`-Step [Build Guide](docs/cad_40a/BUILD_GUIDE.md))** | **Top IP2X Vents, `D16/D17` LED Ports & Male `#10-32` Brass Studs (`3/8"` Socket Bays)** |
@@ -70,9 +90,9 @@ Cheap off-the-shelf DC/DC converters turn an aircraft VHF COM into a chainsaw an
 
 ---
 
-### Verified Native EMI, Ground-Bounce & Thermal Plots
+### Verified Native EMI, Ground-Bounce & Full-Wave GPU FDTD Plots
 
-Every plot below is produced from real physics — native circuit/transient/AC solvers with compiled C++17 `cm_choke` and `ltc7820` device models ([`sim/circuit/devices/`](sim/circuit/devices/)) and RTX 5090 CUDA full-wave 3-D Yee FDTD / TLM solvers. Zero hand-drawn curves, zero fake pass numbers.
+Every curve below comes from real physics — native circuit/transient/AC solvers running our compiled C++17 `cm_choke` and `ltc7820` device models ([`sim/circuit/devices/`](sim/circuit/devices/)) and RTX 5090 CUDA 3-D Yee FDTD / TLM solvers. Zero hand-drawn plots, zero fake margins.
 
 | 10 A Radiated E-Field @ 1 m Across All 10 Modern RF Bands (`108 MHz – 5.85 GHz`) | Direct `10 A / 5 ns @ 400 kHz` Switching-Load Ground-Bounce Proof (`65.2 dB` VHF Suppression) |
 |---|---|
@@ -92,13 +112,32 @@ Every plot below is produced from real physics — native circuit/transient/AC s
 |---|---|
 | ![USB Post-Route FDTD RE](docs/data/emi_sim/09_usb_qc_postroute_fdtd_re.png) | ![USB TLM PDN Impedance](docs/data/emi_sim/09_usb_qc_tlm_pdn_impedance.png) |
 
-*(Additional committed spectra & audits: [28 V Input Conducted LISN](docs/data/emi_sim/02_conducted_emi_input_28v.png) · [14 V Output Conducted LISN](docs/data/emi_sim/03_conducted_emi_output_14v.png) · [Middlebrook Stability & Bidirectional Filter IL](docs/data/emi_sim/06_middlebrook_and_filter_il.png) · [10 A Enclosure Clash Audit](docs/cad/enclosure_clash_check.png) · [40 A Enclosure Clash Audit](docs/cad_40a/enclosure_40a_clash_check.png). Post-route PCB 3D renders and GPU FDTD plots for 10 A v2, 40 A bus, Rev B USB, 6-ch RF Firewall, and Anti-EMF PWM Amp will drop right here as each board closes its 14-step gate!)*
+*(Additional committed spectra & audits: [28 V Input Conducted LISN](docs/data/emi_sim/02_conducted_emi_input_28v.png) · [14 V Output Conducted LISN](docs/data/emi_sim/03_conducted_emi_output_14v.png) · [Middlebrook Stability & Bidirectional Filter IL](docs/data/emi_sim/06_middlebrook_and_filter_il.png) · [10 A Clash Audit](docs/cad/enclosure_clash_check.png) · [40 A Clash Audit](docs/cad_40a/enclosure_40a_clash_check.png) · [USB Clash Audit](docs/cad_usb/usb_enclosure_clash_check.png). Post-route PCB 3D renders and GPU FDTD plots for 10 A v2, 40 A bus, Rev B.1 USB, 6-ch RF Firewall, and Anti-EMF PWM Amp will drop right here as each board closes its 14-step gate!)*
 
 ---
 
-## Key Verified Engineering Metrics
+## 4. Zero-Choke-Compromise Production COGS & JLCPCB Turnkey Coverage
 
-### 1. Priority #1 — 10 A / 140 W Converter (`aircraft_28v_14v_sc` v2, `118 × 56 mm`)
+**Zero compromise on EMI magnetics:** 100% of all full-spec **Murata `PLT10HH`**, **Vishay `ICMS2321`**, and **Coilcraft `XAL`** chokes stay completely untouched. Batch savings come strictly from **95–100% JLCPCB / LCSC live in-stock turnkey SMT coverage**, true `X7R` LCSC capacitors (strictly rejecting `85 °C` `X5R`!), JLCPCB Basic passives (`$0` feeder fees), Coilcraft Direct & Mouser full-reel pricing, Lead-Free HASL on non-QFN boards (`#4`/`#5`), captive male `#10-32` brass studs on 40 A, and the `$6–$9` commodity `120 × 69 × 36 mm` aluminum heatsink (**`$0` custom metal, `$0` CNC, zero hex/Allen keys, zero brass inserts**).
+
+Full per-line sourcing playbook, verified live part availability, and US Imperial hardware matrix: **[`docs/architecture/COST_AND_BUILD_SUMMARY.md`](docs/architecture/COST_AND_BUILD_SUMMARY.md)**
+
+| # | Board + Zero-Custom-Metal `PA612-CF15` Enclosure | JLCPCB Turnkey PCB + SMT + LCSC (`5 / 25 / 100` ea) | Full-Spec Magnetics, Shield & Reel ICs (`5 / 25 / 100` ea) | `PA612-CF15` + Thermal + SAE HW (`5 / 25 / 100` ea) | **Unit COGS `Qty 5`** | **Unit COGS `Qty 25`** | **Unit COGS `Qty 100`** | Flight-Ready Mass |
+|---:|---|---:|---:|---:|---:|---:|---:|---:|
+| **1** | **10 A Compact 28V→14V Converter** (`aircraft_28v_14v_sc`) | `$46 / $31 / $24` | `$56 / $47 / $41` | `$7 / $5 / $5` | **`~$109`** | **`~$83`** | **`~$70`** | **`196.5 g`** (`6.93 oz`) |
+| **2** | **40 A / 560 W Bus Converter** (`aircraft_40a_bus`, `$7` `120×69×36` HS) | `$118 / $84 / $66` | `$107 / $91 / $80` | `$24 / $21 / $18` | **`~$249`** *(`$261` 0 m/s)* | **`~$196`** *(`$206` 0 m/s)* | **`~$164`** *(`$172` 0 m/s)* | **`~910 g`** sliced (`2.01 lb`) |
+| **3** | **Tiny Universal `6–33 V` QC/PD USB-C Charger** (`aircraft_usb_charger`) | `$39 / $30 / $25` | `$2 / $2 / $1` *(shield + wire)* | `$2 / $2 / $2` | **`~$44`** | **`~$34`** | **`~$28`** | **`41.3 g`** (`1.46 oz`) |
+| **4** | **6-Ch Universal `11–33 V` Radio/GPS/ADS-B RF Firewall** (`aircraft_radio_filter`) | `$42 / $29 / $22` | `$87 / $74 / $63` | `$8 / $7 / $6` | **`~$137`** | **`~$110`** | **`~$90`** | `~255 g` (`9.0 oz`) |
+| **5** | **Anti-EMF Bidirectional PWM Power Amp** (`pwm_amp_anti_emf`, + `4×` PTCs) | `$35 / $25 / $20` | `$20 / $16 / $14` | `$6 / $5 / $4` | **`~$60`** | **`~$46`** | **`~$37`** | `~165 g` (`5.8 oz`) |
+
+- **JLCPCB Turnkey Assembly Policy (`95–100%` SMT Populated):** Every component live in stock on LCSC — including `PLT10HH` (`C668492`/`C907935`), `XAL1010` (`C3911537`), `XAL7070` (`C3911470`), `Keystone 8191` (`C238175`), `LT8640S` (`C674126`), `LT4363IMS-2`, `TPS25982`, `EEH-ZA`, and `5.0SMDJ33CA` — stays inside each board's ready-to-upload `fab/BOM_*.csv` & `fab/CPL_*.csv`! Only specialized mechanical/off-LCSC items (Laird steel shield cans, Vishay `ICMS2321`, `#10-32` brass bolts, Tefzel pigtails, and the `$7` Amazon heatsink) go on the short hand-fit list in `FAB_ORDER_NOTE.txt`.
+- *Prototype Footnote:* Excludes inbound freight/tariffs & labor; building a single standalone prototype (`Qty 1`) absorbs JLCPCB's 5-pc minimum bare-PCB lot (`+$20–$28` on Board #3, `+$50–$65` on Boards #1/#4/#5, `+$110–$130` on Board #2).
+
+---
+
+## 5. Key Verified Engineering Metrics
+
+### Priority #1 — 10 A / 140 W Converter (`aircraft_28v_14v_sc` v2, `118 × 56 mm`)
 
 Source: [`docs/data/emi_sim/README.md`](docs/data/emi_sim/README.md) · [`metrics_10a_prelayout.json`](docs/data/emi_sim/metrics_10a_prelayout.json)
 
@@ -110,88 +149,101 @@ Source: [`docs/data/emi_sim/README.md`](docs/data/emi_sim/README.md) · [`metric
 | **Conducted EMI (Dual 5 µH LISN)** | DO-160G Sec 21 Cat M (`150 kHz – 152 MHz`, IN / OUT) | **35.6 / 42.1 dBµA** | `50.3 dBµA` | **+14.7 / +8.2 dB** |
 | **VHF COM Conducted Notch** | `118 – 137 MHz` (`28 V IN` / `14 V OUT`) | **-77.6 / -81.2 dBµA** | `20.0 dBµA` | **+97.6 / +101.2 dB** |
 | **VHF NAV & COM Radiated @ 1 m** | `108 – 117.95` & `118 – 137 MHz` (DO-160G Cat M) | **-9.7 / -8.4 dBµV/m** | `34.0 dBµV/m` | **+43.7 / +42.4 dB** |
-| **GPS L1 / ADS-B / Wi-Fi @ 1 m** | All 10 modern bands (`108 MHz – 5.85 GHz`) | **+13.1 dBµV/m** *(GPS L1)* | `48.0 dBµV/m` *(GPS L1)* | **+34.9 to +45.5 dB** |
+| **All 10 Modern RF Bands @ 1 m** | VOR, VHF COM, GS, ADS-B 978/1090, GPS L5/L2/L1, 2.4G/5G | **+13.1 dBµV/m** *(GPS L1)* | `48.0 dBµV/m` *(GPS L1)* | **+34.9 to +45.5 dB** |
 | **Direct-Load Ground Bounce** | `10 A / 5 ns @ 400 kHz` (NO output LISN, `14.3 A pp` surge) | **60.3 µVpp** (`-36.7 dBµV` VHF) | vs. `56.8 mVpp` Naive | **59.5 dB** *(65.2 dB VHF)* |
 | **Middlebrook Stability** | Worst-case `18 V` cranking (`ac` + native `loop`) | `Z_pk = 0.273 Ω`, `dist = 1.006` | `R_neg = 2.40 Ω`, `dist ≥ 0.5` | **+18.86 dB** |
 
-### 2. Priority #2 — 40 A / 560 W Bus Converter + Composite-Airframe Standalone Heatsink (`SK 49 100 SA`)
+### Priority #2 — 40 A / 560 W Bus Converter (`aircraft_40a_bus`) Exact Max-Amp Headroom Ladder
 
-Zero aluminum aircraft shelf needed: designed from the ground up for **composite / fiberglass / carbon / wood airframes** using a standalone black-anodized **Fischer Elektronik `SK 49 100 SA`** finned heatsink (`0.85 K/W` natural convection / `0.35 K/W` @ `1.5 m/s`) + **Bergquist `GP5000S35`** (`5.0 W/m·K`, `>5,000 VAC`). Source: [`docs/architecture/MAX_AMP_HEADROOM_40A.md`](docs/architecture/MAX_AMP_HEADROOM_40A.md) · [`metrics_40a_and_usb.json`](docs/data/emi_sim/metrics_40a_and_usb.json)
+Source: [`docs/architecture/MAX_AMP_HEADROOM_40A.md`](docs/architecture/MAX_AMP_HEADROOM_40A.md) · [`metrics_40a_and_usb.json`](docs/data/emi_sim/metrics_40a_and_usb.json)
 
 | Operating Regime (Zero Added Parts) | As-Built Untouched (`LM5069` `1.00 mΩ`) | Hardware Ceiling (Shunt-Resized Only) | First Limiting Element |
 |---|---:|---:|---|
-| **+70 °C Bay Continuous (`DER-01` Full Derating, Fanless)** | **45.5 A** (`~605 W`) | **45.5 A** (`~605 W`) | `L1` / `L11//L12` `ICMS2321` CM chokes (`125 °C`) |
-| **+70 °C Bay Continuous (Hard Limit, Fanless `0.85 K/W`)** | **48.5 A** (`55 A` typ) | **49.5 A** (`~655 W`) | `U3` `LM5069` eFuse trip / `EEH-ZA` `105 °C` caps |
-| **+70 °C Bay Continuous (Light `1.5 m/s` Air, `0.35 K/W`)** | **48.5 A** (`55 A` typ) | **53.5 A** (`~705 W`) | `L1` `ICMS2321` (`150 °C`) & `PLT10HH` (`53.8 A`) |
-| **+25 °C Bench / Cool Cabin (Fanless `0.85 K/W`)** | **48.5 A** (`55 A` typ) | **58.5 A** (`~768 W`) | `L2//L3` `PLT10HH` (`59.0 A`) & `ICMS2321` |
+| **+70 °C Bay Continuous (`DER-01` Full Derating)** | **45.5 A** (`~605 W`) | **45.5 A** (`~605 W`) | `L1` / `L11//L12` `ICMS2321` CM chokes (`125 °C`) |
+| **+70 °C Bay Continuous (Hard Limit, `0.85 K/W`)** | **48.5 A** (`55 A` typ) | **49.5 A** (`~655 W`) | `U3` `LM5069` eFuse trip / `EEH-ZA` `105 °C` caps |
+| **+70 °C Bay Continuous (Light `1.5 m/s` Airflow)** | **48.5 A** (`55 A` typ) | **53.5 A** (`~705 W`) | `L1` `ICMS2321` (`150 °C`) & `PLT10HH` (`53.8 A`) |
+| **+25 °C Bench / Cool Cabin** | **48.5 A** (`55 A` typ) | **58.5 A** (`~768 W`) | `L2//L3` `PLT10HH` (`59.0 A`) & `ICMS2321` |
 | **Short-Term Burst (`60 s` / `10 s` from 40 A @ +70 °C)** | Clamps at `48.5–55 A` | **60 A (60 s) / 75 A (10 s)** | `L1` (`146.6 °C` @ 60 s) / `BSC027` FETs (`134.7 °C` @ 10 s) |
 
-- **40 A Thermal @ +70 °C Standalone Fanless:** `SK 49` base `90.1–91.7 °C`, 8× `BSC027N06LS5` FETs **`101.5–103.5 °C`** (`+46.5 °C` margin to `150 °C`!), `LTC7820` `97.2 °C`.
 - **40 A Radiated EMI (All 10 Modern Bands `108 MHz – 5.85 GHz`):** **PASS by `+41.2 to +96.1 dB`** (`VHF COM = -27.5 dBµV/m`, `+61.5 dB` margin!).
+- **Thermal Options (Zero Custom Metal):** Drop-in `$7` `120 × 69 × 36 mm` (`298 g`) extrusion handles full **40 A @ `+70 °C` with `≥ 1.0 m/s` avionics airflow** (`T_hs = 79–82 °C`) or `40 A` fanless `≤ +45 °C` (`30–32 A` stagnant `+70 °C`); drop in a commodity `250 × 100 × 25 mm` extrusion (`~$18`) + single `5.5 mm` pad for `0.0 m/s` dead-still `+70 °C` 40 A continuous!
 
-### 3. Board #4 — Universal 14V / 28V 6-Channel Avionics RF Firewall (`aircraft_radio_filter`)
+### Board #4 — Universal `11–33 V` 6-Channel Avionics RF Firewall (`aircraft_radio_filter`)
 
-100% passive, zero switching ICs, zero inter-channel ground loops — drop-in protection for a full Garmin stack or any six `11–33 VDC` avionics loads. Source: [`docs/radio_filter/ARCHITECTURE_RADIO_FILTER.md`](docs/radio_filter/ARCHITECTURE_RADIO_FILTER.md) · [`metrics_radio_filter.json`](docs/data/emi_sim/metrics_radio_filter.json)
+Source: [`docs/radio_filter/ARCHITECTURE_RADIO_FILTER.md`](docs/radio_filter/ARCHITECTURE_RADIO_FILTER.md) · [`metrics_radio_filter.json`](docs/data/emi_sim/metrics_radio_filter.json)
 
 | Channel | Target Garmin Stack Load (or Any 14V/28V LRU) | Rating (Cont / Pk) | Drop @ Garmin 16 W TX (`14 V`) | Verified Native 50 Ω CM Attenuation (`S21`) |
 |---|---|---:|---:|---|
-| **`CH1`** | GTN 650 / 650Xi **COM1** (`P1003`) | `10 A` / `12 A` | **`0.075 V`** PCB (`0.105 V` w/ conn) | **`109.3 dB`** VHF COM · **`84.2 dB`** GPS L1 · **`80.1 dB`** 2.4G |
-| **`CH2`** | GTR 205 / 205X / GNC 215 **COM2** (`P2051`) | `10 A` / `12 A` | **`0.066 V`** PCB (`0.092 V` w/ conn) | **`109.3 dB`** VHF COM · **`84.2 dB`** GPS L1 · **`80.1 dB`** 2.4G |
+| **`CH1`** | GTN 650 / 650Xi **COM1** (`P1003`) | `10 A` / `12 A` | **`0.075 V`** PCB (`0.087 V` w/ `8191`) | **`109.3 dB`** VHF COM · **`84.2 dB`** GPS L1 · **`80.1 dB`** 2.4G |
+| **`CH2`** | GTR 205 / 205X / GNC 215 **COM2** (`P2051`) | `10 A` / `12 A` | **`0.066 V`** PCB (`0.076 V` w/ `8191`) | **`109.3 dB`** VHF COM · **`84.2 dB`** GPS L1 · **`80.1 dB`** 2.4G |
 | **`CH3`** | GTN 650 / 650Xi **MAIN / WAAS GPS** (`P1001`) | `8 A` / `10 A` | `0.076 V` (`2.80 A` max) | **`109.3 dB`** VHF COM · **`71.3 dB`** GPS L1 · **`69.1 dB`** 2.4G |
 | **`CH4`** | GTN 650 / 650Xi **VLOC / NAV** (`P1004`) | `8 A` / `10 A` | `0.032 V` (`1.16 A` max) | **`154.2 dB`** VOR/ILS · **`110.6 dB`** GS · **`+8.46 dB`** 11 V MB |
-| **`CH5`** | **ADS-B In/Out Transponder** (GTX 345 / GNX 375) | `8 A` / `10 A` pulse | `0.049 V` (`1.80 A` avg + 250 W TX isolation) | **`88.8 / 56.9 dB`** ADS-B `978/1090` · **`105.3 dB`** CH5→CH3 VHF iso |
+| **`CH5`** | **ADS-B In/Out Transponder** (GTX 345 / GNX 375) | `8 A` / `10 A` pulse | `0.049 V` (`1.80 A` avg + 250 W TX iso) | **`88.8 / 56.9 dB`** ADS-B `978/1090` · **`105.3 dB`** CH5→CH3 VHF iso |
 | **`CH6`** | **Dedicated GPS / Audio Panel / Aux** (GPS 175 / GMA 245) | `8 A` / `10 A` | `0.063 V` (`2.31 A` max) | **`81.9 dB`** CH5→CH3 GND bounce isolation (`-39.3 dBµV` VHF) |
 
 ---
 
-## Per-Unit Production COGS & Flight-Weight Rollup (`Qty 5` / `Qty 25` / `Qty 100`)
+## 6. Hard Engineering Deep-Dives — Why Every Design Choice Matters
 
-**Zero compromise on EMI magnetics:** 100% of all full-spec **Murata `PLT10HH`**, **Vishay `ICMS2321`**, and **Coilcraft `XAL`** chokes stay completely untouched. Savings come strictly from LCSC/JLCPCB Basic & X7R equivalents, Coilcraft Direct & Mouser full-reel pricing, Lead-Free HASL on non-QFN boards (`#4`/`#5`), captive male `#10-32` brass studs on 40 A, and a `$6–$9` commodity `120 × 69 × 36 mm` aluminum heatsink (**`$0` custom metal, `$0` CNC, zero hex/Allen keys, zero heat-set brass inserts**).
+### 6.1 `LTC7820` vs. `LTC7825` & Beat-Frequency-Free 40 A Scaling
+- **Why `LTC7825` is dead on arrival on a 28 V aircraft:** Per official ADI datasheets ([`LTC7820_VS_LTC7825.md`](docs/architecture/LTC7820_VS_LTC7825.md)), `LTC7825` caps steady-state `V_HIGH` at **`24 V`** (`40 V` transient only with an external disconnect). A running 28 V alternator sits at **`28.0–28.8 V`** (`32.2 V` DO-160G Sec 16 continuous abnormal). **`LTC7820`** operates continuously up to **`72 V`** (`80 V` abs max) — over `2.5×` steady-state margin!
+- **External gate slew control (`-20 dB` VHF before filtering):** Unlike monolithic `LTC7825`, `LTC7820`'s discrete gate pins (`G1–G4`) let us place explicit asymmetric gate resistors (`4.7 Ω` on / `2.2 Ω` off) driving external `60 V` `3.9 mΩ` `BSC027N06LS5` FETs, setting `t_r ≈ 30 ns` (`f₂ = 10.6 MHz`, `-40 dB/dec` above `10.6 MHz`) for only `~0.07 W` switching loss.
+- **Why 40 A uses ONE `LTC7820` + 8× FETs (never two unsynchronized modules):** `LTC7820` has **no `SYNC` or `CLKOUT` pin**. Running two free-running `LTC7820` converters in parallel produces a `±5%` oscillator drift beat note (`100 Hz – 20 kHz`) right inside aircraft intercom headsets plus `+6 dB` constructive RF bursts. Driving `2×` parallel `BSC027N06LS5` per leg from ONE `LTC7820` at `178.2 kHz` uses only `26%` of `INTVCC`'s `150 mA` peak gate-drive rating, runs at **`97.6–98.5%` core efficiency**, guarantees **zero beat notes**, and delivers `45.5 A` full `DER-01` continuous / `58.5 A` bench / `75 A` 10 s burst headroom!
 
-Full per-line sourcing playbook, supplier arbitrage table, and US Imperial hardware matrix: **[`docs/architecture/COST_AND_BUILD_SUMMARY.md`](docs/architecture/COST_AND_BUILD_SUMMARY.md)**
+### 6.2 Solving `LTC7820`'s `93 mA` Pre-Balance Startup & Real Surge Stopping
+- **The hidden `LTC7820` gotcha:** Before switching starts, `LTC7820` pre-balances `VLOW` to `VHIGH/2` using only an internal **`+93 mA`** current source while holding open-drain `/FAULT` LOW (`DC2543B`). If an avionics bus is already connected at startup, `93 mA` can never charge it and the converter refuses to start.
+- **Clean eFuse coordination (`TPS259827O` on 10 A / `LM5069-2` on 40 A):** On the 10 A board, `LTC7820 /FAULT` pulls up to **`INTVCC` (`5.6 V`)** through a `10 kΩ / 39.2 kΩ` divider into `TPS259827O.EN/UVLO` (`4.46 V` typ `< 6.0 V` Rec Max — never pulled up to `14 V`!). That keeps the load 100% disconnected during `< 3 ms` pre-balance, then smoothly ramps the avionics bus at **`4.6 V/ms`** (`C_DVDT = 1.0 nF C0G`) with an `SS34` Schottky + `10 µF` clamp absorbing inductive kickback during `< 400 ns` short-circuit trips.
+- **Why `LT4363HMS-2` + Spirito-immune Linear FETs beat discrete analog hacks:** `LT4363HMS-2` actively clamps aircraft surges at **`33.8 V`** (so `14V_OUT` never exceeds `16.6 V`), rides **100% uninterrupted** through MIL-STD-704F `50 V / 12.5 ms` transients (`t_REG = 17.3 ms`, `4.4×` FBSOA margin), safely disconnects at `8.95 ms` (`1.56×` FBSOA margin @ `70 °C`) during brutal DO-160G Sec 16 `80 V / 100 ms` surges, blocks reversed `-60 V` batteries via back-to-back `BSC040N10NS5` (`4363fb` Fig. 6 with `160 V` `MMBT5551` for full `TVS-02` compliance), and **auto-retries automatically**. We explicitly rejected standard trench MOSFETs (`IPB020N08N5`) in favor of consolidated **Infineon `IPB020N10N5LF`** Linear FETs across all `5×` 40 A D²PAK protection stages to eliminate Spirito thermal runaway during `10 ms` linear faults.
 
-| # | Board + Zero-Custom-Metal `PA612-CF15` Enclosure | JLCPCB PCB + SMT + LCSC (`5 / 25 / 100` ea) | Full-Spec Magnetics, Shield & Reel ICs (`5 / 25 / 100` ea) | `PA612-CF15` + Thermal + SAE HW (`5 / 25 / 100` ea) | **Unit COGS `Qty 5`** | **Unit COGS `Qty 25`** | **Unit COGS `Qty 100`** | Flight-Ready Mass |
-|---:|---|---:|---:|---:|---:|---:|---:|---:|
-| **1** | **10 A Compact 28V→14V Converter** (`aircraft_28v_14v_sc`) | `$46 / $31 / $24` | `$56 / $47 / $41` | `$7 / $5 / $5` | **`~$109`** | **`~$83`** | **`~$70`** | **`196.5 g`** (`6.93 oz`) |
-| **2** | **40 A / 560 W Bus Converter** (`aircraft_40a_bus`, `$7` `120×69×36` HS) | `$118 / $84 / $66` | `$107 / $91 / $80` | `$24 / $21 / $18` | **`~$249`** *(`$261` 0 m/s)* | **`~$196`** *(`$206` 0 m/s)* | **`~$164`** *(`$172` 0 m/s)* | **`~960 g`** (`2.12 lb`) |
-| **3** | **Tiny QC 3.0 / PD 3.0 USB-C Charger** (`aircraft_usb_charger`) | `$39 / $30 / $25` | `$2 / $2 / $1` *(shield + wire)* | `$2 / $2 / $2` | **`~$44`** | **`~$34`** | **`~$28`** | **`41.3 g`** (`1.46 oz`) |
-| **4** | **6-Ch Universal 14/28V Radio/GPS/ADS-B RF Firewall** (`aircraft_radio_filter`) | `$42 / $29 / $22` | `$87 / $74 / $63` | `$8 / $7 / $6` | **`~$137`** | **`~$110`** | **`~$90`** | `~255 g` (`9.0 oz`) |
-| **5** | **Anti-EMF Bidirectional PWM Power Amp** (`pwm_amp_anti_emf`, + `4×` PTCs) | `$35 / $25 / $20` | `$20 / $16 / $14` | `$6 / $5 / $4` | **`~$60`** | **`~$46`** | **`~$37`** | `~165 g` (`5.8 oz`) |
+### 6.3 DO-160G Section 22 Indirect Lightning Resilience
+- Every external `28 V` / universal `11–33 V` input port opens directly into a **`5.0SMDJ33CA`** bidirectional `5,000 W` (`10/1000 µs`) SMC TVS (dual parallel `10 kW` bank on 40 A) ahead of all chokes and semiconductors.
+- On the much shorter **DO-160G Section 22 Waveform 4 (`6.4/69 µs`)** indirect lightning pulse, a `5.0SMDJ33CA` scales to **`~20–25 kW` / `~350–400 A`** peak pulse absorption — delivering solid **DO-160G Sec 22 Levels 1–3** indirect-lightning transient resilience while passing DO-160G Sec 17 `±600 V / 10 µs` spikes at `< 10%` of its rating.
+- Bidirectional `CA` standoff (`±33.0 V`, max clamp `±53.3 V`) survives `32.2 V` continuous abnormal OV AND reversed `-28.8 V` battery hookup without forward-shorting (`TVS-02` verified against `80–100 V` downstream caps/chokes/MOSFETs). Under a catastrophic direct/near-strike overstress exceeding its energy limit, silicon TVS diodes **fail-short safe**, clamping the rail dead and tripping the upstream aircraft circuit breaker to protect a `$20,000` Garmin stack behind it.
 
-*(Excludes inbound freight/tariffs & labor; single-unit one-off prototypes absorbing JLCPCB's 5-pc bare-PCB minimum add `~$20–$28` on Board #3, `~$50–$65` on Boards #1/#4/#5, and `~$110–$130` on Board #2 — see [`COST_AND_BUILD_SUMMARY.md`](docs/architecture/COST_AND_BUILD_SUMMARY.md). Hangar step-by-step build guides live now: **[10 A `BUILD_GUIDE.md`](docs/cad/BUILD_GUIDE.md)** · **[40 A `BUILD_GUIDE.md`](docs/cad_40a/BUILD_GUIDE.md)** · **[USB-C `BUILD_GUIDE.md`](docs/cad_usb/BUILD_GUIDE.md)**!)*
+### 6.4 Bidirectional H-Bridge Flyback Physics & 4× PTC Avionics Protection (`pwm_amp_anti_emf`)
+- **Zero-loss flyback energy recycling:** An H-bridge driving an inductive DC gearmotor (`Pololu #4682` or aircraft trim/flap actuator) naturally provides **four built-in body-diode / synchronous catch paths** that clamp inductive kickback straight back into the local low-ESR **`EEH-ZA1K330P` (`33 µF 80 V` hybrid polymer) + `14 µF` MLCC** rail — reinforced by `10 Ω + 1.0 nF C0G` switch-node RC snubbers, internal pre-CM `SMBJ30A` clamps, and an external `SMBJ30CA` bidirectional output TVS.
+- **Zero heatsink required (`< 0.75 W` total FET loss):** Replacing standing `19 mm` TO-220 legs (`117 mΩ`) with flat avionics SMD **`SQD50P08-25L`** (`-80 V, 25 mΩ`) + **`BSC040N10NS5`** (`100 V, 4.0 mΩ`) inside a `Laird BMI-S-230` Faraday cage drops total conduction loss at `5 A` to **`0.725 W`** (`< 0.75 W`) — cutting stall heat by `> 5×` and eliminating standing lead-inductance VHF antennas!
+- **4× 60 V Self-Resetting PTC Avionics Firewalls (`#137`):**
+  - `F1 / F2` (**`Bourns MF-MSMF020/60-2`**, `60 V`, `200 mA` hold / **`400 mA` trip `< 0.5 A`**) on BOTH galvanically opto-isolated PWM control inputs (`LTV-827S`) — guarantees an EFIS or avionics output can NEVER be pulled above `400 mA` even under a dead short!
+  - `F3 / F4` (**`Littelfuse RKEF500`**, `60 V`, `5.0 A` hold / `10.0 A` trip) on BOTH `OUT1` and `OUT2` motor legs — protects against motor stall or airframe short in either drive polarity without ever bridging the output `ACM90V` CM choke!
+
+### 6.5 Composite-Aircraft Grounding & Install Playbook (The 4-Inch Rule)
+In a fiberglass, carbon, or wood airplane, **how you land `CHASSIS_RF` decides whether your VHF/GPS stays dead silent:**
+- **The 4-Inch Rule:** Keep the flat tinned-copper RF ground braid (`1/4"`–`3/8"` wide) from each board's dedicated `CHASSIS_RF` copper lug to your **metal Garmin radio rack / avionics ground plane / Forest-of-Tabs** as short as possible — target **`≤ 4 inches` (`≤ 100 mm`, hard ceiling `6 inches` / `150 mm`)**. As our native Nihil `aircraft_radio_filter` simulation (`859d200`) proved directly, hanging `CHASSIS_RF` off a long, high-inductance (`3+ nH`) wire to a remote ground point creates common-impedance bounce at VHF/UHF; landing it tightly onto the metal radio rack delivers **`109.3 dB` VHF COM and `84.2 dB` GPS L1** isolation!
+- **Twist every `+V` / `RTN` power pair tightly:** Twist `MIL-W-22759/16` (Tefzel) red/black pairs all the way into the open-top ring-lug bays (`1–2 twists/inch`) and lace them firmly through the lid strain-relief slots so differential magnetic fields cancel inside the harness.
+- **Zero inter-channel DC ground loops:** Never tie `CHASSIS_RF` back to `RTN` at the board — `CHASSIS_RF` is strictly an AC/RF shunt plane for the 4-/5-decade Y-caps and `NFM31` feedthroughs (single-point DC reference happens back at your aircraft's main ground bus / Forest-of-Tabs).
+- **40 A Heatsink RF Counterpoise:** On `aircraft_40a_bus`, the bottom `120 × 69 × 36 mm` black-anodized aluminum heatsink sits `1.2 mm` beneath the solid `2 oz` bottom ground plane across the entire switching core (`X=[45..166.5]`). Jumping a short `#18` crimp lug from the `H5` `CHASSIS_RF` braid to a tiny bare-aluminum spot on one outer fin turns the heatsink into an integrated bottom Faraday counterpoise!
+
+### 6.6 Zero-CNC `PA612-CF15` Print & Hangar Assembly Guide
+- **One filament prints all 5 boxes:** **Polymaker Fiberon `PA612-CF15`** (`1.03 g/cm³`, HDT **`175 °C` @ 0.45 MPa / `114 °C` @ 1.8 MPa**, `> 10¹² Ω` ESD-safe for composite airframes, `$34.99 / 0.5 kg`!). Never use PLA or PETG (HDT `< 70 °C` creeps in an avionics bay).
+- **Verified Hangar Slicer Profile (`#141`):** `0.4 mm` hardened steel nozzle (`270–290 °C`), `0.20 mm` layers, `0%` cooling fan, dry spool at **`70–80 °C`** (`8–12 h`), **`4–5` solid walls** (`1.6–2.0 mm` so every vented lid & self-tap boss prints 100% solid!), **`25–35%` Gyroid infill** in thick bases/ears/cradle legs (`-20–30%` weight & print time with zero strength loss!), **supports OFF (`0.00 mm²` overhang on every STL!)**, plus optional **`100 °C / 16 h` anneal**.
+- **Zero Allen Keys, Zero Brass Inserts, Zero Custom Metalwork:** Every enclosure assembles with just a **Phillips #1/#2 screwdriver** and a **`5/16"` / `11/32"` / `3/8"` SAE nut driver** (`#4-40 / #6-32 / #8-32 / #10-32` US hardware, `#6-32` self-tapping lids, integral printed PCB bosses, `$6–$9` Amazon `120 × 69 × 36 mm` heatsink, and captive male `#10-32 × 3/4"` C36000 brass studs + silicon-bronze Belleville anti-creep washers on 40 A!).
+- **Live Step-by-Step Hangar Manuals:** **[10 A `BUILD_GUIDE.md`](docs/cad/BUILD_GUIDE.md)** · **[40 A `BUILD_GUIDE.md`](docs/cad_40a/BUILD_GUIDE.md)** · **[USB-C `BUILD_GUIDE.md`](docs/cad_usb/BUILD_GUIDE.md)** *(Enclosures #4 & #5 landing as their PCBs freeze!)*
+
+### 6.7 Interactive Nihil Sandbox Test Loads (All 5 Boards)
+Every generator script declares interactive **`b.sim_param` / `b.sim_ui`** controls and realistic named scenarios so you can open any board in **Nihil's Circuit lens / Sandbox**, sweep sliders live, and watch **3-D IR thermal + oscilloscope waveforms** respond in real time:
+- **`aircraft_28v_14v_sc`:** Bus Voltage (`18–32 V`), Steady Load (`0–10 A`), Fast Switching Load (`0–10 A` step), Ambient Temp (`25–70 °C`).
+- **`aircraft_40a_bus`:** Bus Voltage (`18–32 V`), Slow Avionics Load (`0–25 A`), Fast TX Pulse Load (`0–15 A`), eFuse Overload Test, Ambient Temp (`25–70 °C`).
+- **`aircraft_usb_charger`:** Input Rail (`6–33 V`), QC 3.0 / PD Mode (`5 V` phone / `9 V` iPad / `12 V` fast QC), Charge Current (`0–3 A`), External `ON/OFF` Switch (`J4`).
+- **`aircraft_radio_filter`:** Universal Bus (`11–33 V`), COM1/COM2 `10 A` Key-TX Burst, ADS-B Transponder TX Pulse, Injected Dirty Bus/Ground RF Noise toggle.
+- **`pwm_amp_anti_emf`:** Supply Voltage (`12–30 V`), Forward/Reverse PWM Duty (`0–100%`), Switching Freq (`100 Hz – 10 kHz`) driving a live inductive DC gearmotor + 4× PTC fault trips!
 
 ---
 
-## JLCPCB Turnkey Ordering & 3D-Printing Standard
-
-Every board in this repository is engineered around a **JLCPCB / LCSC in-stock-first** BOM rule so you don't spend a weekend hand-soldering 140 tiny passives:
-
-1. **Ready-to-upload `fab/` packs** *(published per board as each one clears its 14-step gate & audit)*:
-   - **Gerbers ZIP** (`KiCad 10` manufacturing export, 0 ERC / 0 DRC at default severities)
-   - **JLCPCB BOM CSV** (with live-verified LCSC `Cxxxxx` codes)
-   - **JLCPCB CPL Pick-and-Place CSV** (rotation/polarity checked)
-   - **`FAB_ORDER_NOTE.txt`** (exact JLCPCB layer count, FR-4 Tg155/170, 2 oz copper weight, ENIG on QFN boards `#1–#3` / Lead-Free HASL on `#4–#5`, and the short hand-fit list)
-2. **Unified US Imperial Shop Hardware — Zero Allen Keys, Zero Custom Metal (`#4-40 / #6-32 / #8-32 / #10-32`):** Bolted solder-in **Keystone** brass matte-tin ring-terminal studs (`8191` `#6-32` 15 A / LCSC `C238175`, `8199` `#6-32` 30 A) plus captive male `#10-32` C36000 brass bolts on 40 A (`>120 A`), Phillips pan-head screws everywhere, `#6-32` self-tapping lids (zero heat-set inserts!), and integral printed `PA612-CF15` PCB bosses with dedicated `CHASSIS_RF` ground-strap lugs for composite airframes. Assemble every board with just a **Phillips #1/#2 screwdriver** and a **`5/16"` / `11/32"` / `3/8"` SAE nut driver**.
-3. **Standardized `PA612-CF15` Enclosures:** Slice the committed `.stl` / `.step` files in `cad/*/out/` using **Polymaker Fiberon `PA612-CF15`** (`1.03 g/cm³`, HDT **`175 °C` @ 0.45 MPa / `114 °C` @ 1.8 MPa**, `> 10¹² Ω` static-dissipative — `4–5` perimeters + `25–35%` gyroid infill, `0.20 mm` layers; one `$34.99` `0.5 kg` spool prints all 5 boxes! Never PLA or PETG, whose HDT creeps below a `70 °C` avionics bay!).
-
----
-
-## Repository Map
+## 7. Repository Map & Dual License
 
 | Path | Contents |
 |---|---|
-| [`docs/architecture/`](docs/architecture/) | [Cost Rollup & US Imperial Hardware Summary](docs/architecture/COST_AND_BUILD_SUMMARY.md), converter trade studies ([LTC7820 vs LTC7825](docs/architecture/LTC7820_VS_LTC7825.md)), [DO-160G EMI budget](docs/architecture/EMI_BUDGET_DO160G.md), [10 A Architecture](docs/architecture/ARCHITECTURE.md), [40 A Bus Architecture](docs/architecture/ARCHITECTURE_40A_BUS.md), [40 A Max-Amp Bottleneck Ladder](docs/architecture/MAX_AMP_HEADROOM_40A.md), verified JSON BOMs, and [Citations](docs/architecture/CITATION.md) |
-| [`docs/radio_filter/`](docs/radio_filter/) | Universal 14V/28V 6-channel [Garmin GTN 650 / GTR 205 / ADS-B / GPS RF Firewall spec](docs/radio_filter/ARCHITECTURE_RADIO_FILTER.md) and turnkey LCSC BOM |
+| [`docs/architecture/`](docs/architecture/) | [Production COGS & Sourcing Playbook](docs/architecture/COST_AND_BUILD_SUMMARY.md), [`LTC7820` vs `LTC7825`](docs/architecture/LTC7820_VS_LTC7825.md), [DO-160G EMI Budget](docs/architecture/EMI_BUDGET_DO160G.md), [10 A Architecture](docs/architecture/ARCHITECTURE.md), [40 A Bus Architecture](docs/architecture/ARCHITECTURE_40A_BUS.md), [40 A Max-Amp Bottleneck Ladder](docs/architecture/MAX_AMP_HEADROOM_40A.md), verified JSON BOMs, and [Citations](docs/architecture/CITATION.md) |
+| [`docs/radio_filter/`](docs/radio_filter/) | Universal `11–33 V` 6-channel [Garmin GTN 650 / GTR 205 / ADS-B / GPS RF Firewall Spec](docs/radio_filter/ARCHITECTURE_RADIO_FILTER.md) and full-spec LCSC BOM |
 | [`docs/data/emi_sim/`](docs/data/emi_sim/) | Full [Simulation & Compliance Report](docs/data/emi_sim/README.md), 300-DPI plots, CSV sweeps, JSON digests, and RTX 5090 FDTD / TLM PDN outputs |
-| [`docs/cad/`](docs/cad/), [`docs/cad_40a/`](docs/cad_40a/) & [`docs/cad_usb/`](docs/cad_usb/) | **[10 A `BUILD_GUIDE.md`](docs/cad/BUILD_GUIDE.md)**, **[40 A `BUILD_GUIDE.md`](docs/cad_40a/BUILD_GUIDE.md)**, **[USB-C `BUILD_GUIDE.md`](docs/cad_usb/BUILD_GUIDE.md)**, material/mechanical specs, multi-angle CAD renders, clash audits, and engineering sheets |
+| [`docs/cad/`](docs/cad/), [`docs/cad_40a/`](docs/cad_40a/) & [`docs/cad_usb/`](docs/cad_usb/) | **[10 A `BUILD_GUIDE.md`](docs/cad/BUILD_GUIDE.md)**, **[40 A `BUILD_GUIDE.md`](docs/cad_40a/BUILD_GUIDE.md)**, **[USB-C `BUILD_GUIDE.md`](docs/cad_usb/BUILD_GUIDE.md)**, mechanical specs, multi-angle CAD renders, clash audits, and engineering sheets |
 | [`pcb/`](pcb/) & [`docs/usb_charger/`](docs/usb_charger/) | Generator-first KiCad 10 boards (`aircraft_usb_charger`, WIP `aircraft_40a_bus`, WIP `pwm_amp_anti_emf`), renders, copper-chain reports, and [`pcb/DESIGN_STANDARDS.md`](pcb/DESIGN_STANDARDS.md) |
 | [`cad/`](cad/) | Parametric CadQuery 3D enclosure builders (`aircraft_28v_14v_enclosure`, `aircraft_40a_bus_enclosure`, `aircraft_usb_charger_enclosure`), printability specs, and exported `.step` / `.stl` meshes |
 | [`sim/`](sim/) | Custom C++17 native device models ([`cm_choke.cpp`](sim/circuit/devices/cm_choke.cpp), [`ltc7820.cpp`](sim/circuit/devices/ltc7820.cpp)), DO-160G / CISPR 25 limit masks, circuit/EMI/ground-bounce/thermal benches, and post-route GPU FDTD runners |
 | [`REQUIREMENTS.md`](REQUIREMENTS.md) & [`DECISIONS.md`](DECISIONS.md) | Program priority ladder, hard gate constraints, and append-only engineering decision log (`D-001` .. `D-009`) |
 
----
-
-## Dual License
+### Dual License
 
 - **Software, generator scripts, simulation suites, C++17 device models & docs:** [MIT License](LICENSE)
 - **Hardware designs (schematics, PCB layouts, Gerbers, BOMs, 3D CAD / STEP / STL):** [CERN Open Hardware Licence Version 2 — Permissive (`CERN-OHL-P-2.0`)](LICENSE-HARDWARE)
