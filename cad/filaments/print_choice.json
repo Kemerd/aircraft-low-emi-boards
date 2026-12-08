@@ -78,6 +78,48 @@
           "basis": "printed inverted on flat roof face; top IP2X exhaust slots, D3/D4 status LED ports, upper J2 USB-C plug bay U-notch, optional J3/J4 wire-exit U-notches, 42-deg diamond side louvers, and internal 36-deg alignment lip ramps print 100% support-free"
         }
       }
+    },
+    "aircraft_radio_filter_enclosure": {
+      "materials": {
+        "PA612-CF15": "polymaker-fiberon-pa612-cf15"
+      },
+      "print": {
+        "nozzle_mm": 0.4,
+        "layer_mm": 0.2,
+        "line_mm": 0.45,
+        "basis": "stated, not measured (0.4 mm hardened nozzle, 0.20 mm layers, 4-5 perimeters + 25-35% Gyroid infill in Polymaker Fiberon PA612-CF15: HDT 114/175 C, optional 100 C / 16 h anneal)"
+      },
+      "orientation": {
+        "base_tray": {
+          "up": "+z",
+          "basis": "flat bottom sits on build plate; 6 integral #6-32 PCB bosses, 4 corner #6-32 self-tap lid pilasters, 4 top-open captive #8-32 airframe hex pockets on +/-Y ends, +/-X 6-channel strain-relief lacing ledges, and lower intake U-notches print 100% support-free"
+        },
+        "vented_lid": {
+          "up": "-z",
+          "basis": "printed inverted on flat 2.4 mm roof face; 24 isolated open-top #6-32 barrier-strip terminal cells, dedicated J100 -Y CHASSIS_RF bay, crisp 0.40 mm bed-face engraved CH1..CH6 / BUS IN / RADIO OUT / +/- / RF GND legends (<=0.9 mm micro-bridge), IP2X exhaust slots, and 36-deg alignment guide rails print 100% support-free"
+        }
+      }
+    },
+    "pwm_amp_anti_emf_enclosure": {
+      "materials": {
+        "PA612-CF15": "polymaker-fiberon-pa612-cf15"
+      },
+      "print": {
+        "nozzle_mm": 0.4,
+        "layer_mm": 0.2,
+        "line_mm": 0.45,
+        "basis": "stated, not measured (0.4 mm hardened nozzle, 0.20 mm layers, 4-5 perimeters + 25-35% Gyroid infill in Polymaker Fiberon PA612-CF15: HDT 114/175 C, optional 100 C / 16 h anneal)"
+      },
+      "orientation": {
+        "base_tray": {
+          "up": "+z",
+          "basis": "flat bottom sits on build plate; 4 integral #6-32 PCB bosses, H1 +Y copper CHASSIS_RF lug notch, J2 SIG IN -X wire exit notch, 4 corner #6-32 self-tap lid pilasters, +/-Y captive #8-32 mounting ears, and end strain-relief lacing lips print 100% support-free"
+        },
+        "vented_lid": {
+          "up": "-z",
+          "basis": "printed inverted on flat 2.4 mm roof face clearing 29.0 mm F3/F4 RKEF500 PTC fuses with >=2.4 mm free expansion gap; open-top shrouded -X (24V+/24V-/SIG IN) & +X (OUT1/OUT2) terminal bays, 0.40 mm bed-face engraved roof legends, IP2X roof slots, 40-deg diamond side louvers, and 36-deg alignment rails print 100% support-free"
+        }
+      }
     }
   }
 }

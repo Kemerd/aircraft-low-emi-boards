@@ -1,0 +1,1060 @@
+{
+ "frame": "X left-to-right (-X = 24V IN J4/J5 + SIG IN J2, +X = Motor OUT1/OUT2 J1/J3), Y front-to-back (+Y = H1 CHASSIS_RF copper lug exit), Z up (Z = 0 aircraft shelf plane; captive #8-32 studs project below Z = 0), mm",
+ "assembly": {
+  "title": "Avionics Anti-EMF PWM Motor Amp Enclosure (PA612-CF15 + 29 mm PTC Free-Expansion + Zero Allen Keys)",
+  "summary": "Zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) vented housing for the 24V/5A bidirectional Anti-EMF PWM Motor Amplifier (`pwm_amp_anti_emf` Rev A, 150x64 mm, 4x 60 V PTC fuses). Provides 2.8 mm vertical & >6 mm radial free-expansion air clearance around both 29.0 mm RKEF500 radial PTCs, shrouded open-top -X (J4 24V+, J5 24V-, J2 SIG IN) & +X (J1 OUT1, J3 OUT2) bays with straight-down Phillips #2 access w/ lid ON, H1 +Y copper CHASSIS_RF ground-strap lug notch, engraved 0.40 mm roof legend, +/-X lacing lips, 4x #6-32x1-1/2 self-tap lid screws, and 4x captive #8-32x3/4 airframe studs on +/-Y ears.",
+  "system": "pwm_amp_anti_emf",
+  "contains": [],
+  "build_base": "base_tray",
+  "history": [
+   "cad/pwm_amp_anti_emf_enclosure/",
+   "cad/fastening.py",
+   "cad/filaments/filament_catalog.json",
+   "cad/filaments/print_choice.json"
+  ]
+ },
+ "parts": {
+  "base_tray": {
+   "mass_g": 53.102,
+   "material": "PA612-CF15",
+   "com_mm": [
+    0.291,
+    -0.017,
+    3.799
+   ],
+   "volume_mm3": 51555.4,
+   "color": [
+    0.14,
+    0.15,
+    0.18
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Polymaker PA612-CF15 base tray w/ 4x #6-32 PCB bosses, H1 +Y RF notch, J2 -X notch & +/-Y captive #8-32 ears"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "integral PCB boss #6-32 self-tap pilot",
+      "kind": "self_tap",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "finish": "as_made",
+      "model_d_mm": 2.9794,
+      "finished_d_mm": 2.9794,
+      "depth_mm": 7.0,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "2.979 mm drill",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "lid corner pilaster #6-32 self-tap pilot",
+      "kind": "self_tap",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "finish": "as_made",
+      "model_d_mm": 2.9794,
+      "finished_d_mm": 2.9794,
+      "depth_mm": 10.8,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "2.979 mm drill",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "captive airframe #8-32 stud bore",
+      "kind": "clearance",
+      "fastener": "#8-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "fit": "normal",
+      "finish": "as_made",
+      "model_d_mm": 4.9784,
+      "finished_d_mm": 4.9784,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "#9 drill (4.978 mm)",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [],
+      "up": "+z",
+      "chosen": {
+       "up": "+z",
+       "reason": "as printed (cad/filaments/print_choice.json): flat bottom sits on build plate; 4 integral #6-32 PCB bosses, H1 +Y copper CHASSIS_RF lug notch, J2 SIG IN -X wire exit notch, 4 corner #6-32 self-tap lid pilasters, +/-Y captive #8-32 mounting ears, and end strain-relief lacing lips print 100% support-free"
+      }
+     },
+     "walls": {
+      "perimeters_min": {
+       "min": 2,
+       "reason": [
+        "integral PCB boss #6-32 self-tap pilot (#6-32): 0.263 mm of thread and 0.4 mm more in perimeters (0.45 mm lines)",
+        "lid corner pilaster #6-32 self-tap pilot (#6-32): 0.263 mm of thread and 0.4 mm more in perimeters (0.45 mm lines)"
+       ]
+      }
+     },
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "vented_lid": {
+   "mass_g": 53.076,
+   "material": "PA612-CF15",
+   "com_mm": [
+    0.746,
+    0.107,
+    34.986
+   ],
+   "volume_mm3": 51530.3,
+   "color": [
+    0.21,
+    0.23,
+    0.27
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Polymaker PA612-CF15 inverted-print vented lid w/ 2.8 mm RKEF500 PTC expansion clearance, shrouded bays & engraved roof"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "lid closure #6-32 self-tap screw",
+      "kind": "clearance",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "fit": "close",
+      "finish": "drill_out",
+      "model_d_mm": 3.7116,
+      "finished_d_mm": 3.9116,
+      "face": "-z",
+      "axis": "vertical",
+      "tool": "#23 drill (3.912 mm)"
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [],
+      "up": "-z",
+      "chosen": {
+       "up": "-z",
+       "reason": "as printed (cad/filaments/print_choice.json): printed inverted on flat 2.4 mm roof face clearing 29.0 mm F3/F4 RKEF500 PTC fuses with >=2.4 mm free expansion gap; open-top shrouded -X (24V+/24V-/SIG IN) & +X (OUT1/OUT2) terminal bays, 0.40 mm bed-face engraved roof legends, IP2X roof slots, 40-deg diamond side louvers, and 36-deg alignment rails print 100% support-free"
+      }
+     },
+     "walls": {},
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "pwm_amp_pcba": {
+   "mass_g": 32.054,
+   "material": "FR4",
+   "com_mm": [
+    0.0,
+    0.0,
+    9.8
+   ],
+   "volume_mm3": 14908.9,
+   "color": [
+    0.09,
+    0.34,
+    0.16
+   ],
+   "part": {
+    "kind": "pcb",
+    "spec": "4-layer [2,1,1,2] oz Anti-EMF Bidirectional PWM Amp PCB (150.0 x 64.0 x 1.6 mm)"
+   }
+  },
+  "rf_shield_can": {
+   "mass_g": 7.255,
+   "material": "nickel-silver",
+   "com_mm": [
+    -1.0,
+    -0.0,
+    14.779
+   ],
+   "volume_mm3": 833.9,
+   "color": [
+    0.74,
+    0.76,
+    0.8
+   ],
+   "part": {
+    "kind": "shield",
+    "spec": "Laird BMI-S-230-F/C"
+   }
+  },
+  "comp_f3": {
+   "mass_g": 5.773,
+   "material": "ptc_poly",
+   "com_mm": [
+    38.5,
+    14.5,
+    25.12
+   ],
+   "volume_mm3": 2960.6,
+   "color": [
+    0.86,
+    0.62,
+    0.16
+   ],
+   "part": {
+    "kind": "ptc",
+    "spec": "F3 Littelfuse RKEF500 (29.0 mm H)"
+   }
+  },
+  "comp_f4": {
+   "mass_g": 5.773,
+   "material": "ptc_poly",
+   "com_mm": [
+    38.5,
+    -14.5,
+    25.12
+   ],
+   "volume_mm3": 2960.6,
+   "color": [
+    0.86,
+    0.62,
+    0.16
+   ],
+   "part": {
+    "kind": "ptc",
+    "spec": "F4 Littelfuse RKEF500 (29.0 mm H)"
+   }
+  },
+  "comp_c1": {
+   "mass_g": 1.743,
+   "material": "steel",
+   "com_mm": [
+    -34.5,
+    2.5,
+    15.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "part": {
+    "kind": "cap",
+    "spec": "C1 EEHZA1K330P (10.2 mm H)"
+   }
+  },
+  "comp_l1": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    -52.8,
+    10.5,
+    15.32
+   ],
+   "volume_mm3": 1191.4,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L1 PLT10HH9016R0PNL (9.4 mm H)"
+   }
+  },
+  "comp_l3": {
+   "mass_g": 2.052,
+   "material": "copper",
+   "com_mm": [
+    -31.8,
+    17.0,
+    13.67
+   ],
+   "volume_mm3": 320.6,
+   "color": [
+    0.24,
+    0.25,
+    0.28
+   ],
+   "part": {
+    "kind": "inductor",
+    "spec": "L3 XAL6060-472MEC (6.1 mm H)"
+   }
+  },
+  "comp_l2": {
+   "mass_g": 2.707,
+   "material": "copper",
+   "com_mm": [
+    -42.5,
+    13.5,
+    12.87
+   ],
+   "volume_mm3": 423.0,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L2 ACM90V-701-2PL-TL00 (4.5 mm H)"
+   }
+  },
+  "comp_l6": {
+   "mass_g": 2.707,
+   "material": "copper",
+   "com_mm": [
+    51.2,
+    0.0,
+    12.87
+   ],
+   "volume_mm3": 423.0,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L6 ACM90V-701-2PL-TL00 (4.5 mm H)"
+   }
+  },
+  "stud_j4": {
+   "mass_g": 5.367,
+   "material": "brass",
+   "com_mm": [
+    -69.0,
+    16.0,
+    16.098
+   ],
+   "volume_mm3": 632.2,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J4 Keystone 8191 (#6-32) (24V+)"
+   }
+  },
+  "stud_j5": {
+   "mass_g": 5.367,
+   "material": "brass",
+   "com_mm": [
+    -69.0,
+    -4.0,
+    16.098
+   ],
+   "volume_mm3": 632.2,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J5 Keystone 8191 (#6-32) (24V-)"
+   }
+  },
+  "stud_j1": {
+   "mass_g": 5.367,
+   "material": "brass",
+   "com_mm": [
+    69.0,
+    13.0,
+    16.098
+   ],
+   "volume_mm3": 632.2,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J1 Keystone 8191 (#6-32) (OUT1)"
+   }
+  },
+  "stud_j3": {
+   "mass_g": 5.367,
+   "material": "brass",
+   "com_mm": [
+    69.0,
+    -13.0,
+    16.098
+   ],
+   "volume_mm3": 632.2,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J3 Keystone 8191 (#6-32) (OUT2)"
+   }
+  },
+  "tb_j2_sig_in": {
+   "mass_g": 1.126,
+   "material": "Nylon 6.6",
+   "com_mm": [
+    -70.4,
+    -16.0,
+    16.37
+   ],
+   "volume_mm3": 987.4,
+   "color": [
+    0.14,
+    0.56,
+    0.3
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J2 Wurth 691137710002 (2-pos 5.0 mm TB, -X wire entry) (SIG1/SIG2)"
+   }
+  },
+  "rf_ground_lug": {
+   "mass_g": 0.787,
+   "material": "copper_solid",
+   "com_mm": [
+    -69.5,
+    33.398,
+    11.382
+   ],
+   "volume_mm3": 87.8,
+   "color": [
+    0.88,
+    0.46,
+    0.22
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "Tinned copper #6 CHASSIS_RF composite-airframe RF ground-strap ring lug (exits +Y at H1)"
+   }
+  },
+  "washer_pcb_h1": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    -69.5,
+    26.5,
+    12.062
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h1": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    -69.5,
+    26.5,
+    11.475
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "washer_pcb_h2": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    -69.5,
+    -26.5,
+    11.242
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h2": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    -69.5,
+    -26.5,
+    10.655
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "washer_pcb_h3": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    69.5,
+    26.5,
+    11.242
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h3": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    69.5,
+    26.5,
+    10.655
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "washer_pcb_h4": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    69.5,
+    -26.5,
+    11.242
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h4": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    69.5,
+    -26.5,
+    10.655
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "screw_lid_fl": {
+   "mass_g": 3.303,
+   "material": "A2",
+   "com_mm": [
+    -80.2,
+    -30.5,
+    31.014
+   ],
+   "volume_mm3": 416.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 1-1/2 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-1-2-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 self-tap lid screw torque in PA612-CF15 pilaster (0.60 N*m / 5.3 in-lbf)"
+   }
+  },
+  "screw_lid_fr": {
+   "mass_g": 3.303,
+   "material": "A2",
+   "com_mm": [
+    80.2,
+    -30.5,
+    31.014
+   ],
+   "volume_mm3": 416.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 1-1/2 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-1-2-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 self-tap lid screw torque in PA612-CF15 pilaster (0.60 N*m / 5.3 in-lbf)"
+   }
+  },
+  "screw_lid_rl": {
+   "mass_g": 3.303,
+   "material": "A2",
+   "com_mm": [
+    -80.2,
+    30.5,
+    31.014
+   ],
+   "volume_mm3": 416.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 1-1/2 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-1-2-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 self-tap lid screw torque in PA612-CF15 pilaster (0.60 N*m / 5.3 in-lbf)"
+   }
+  },
+  "screw_lid_rr": {
+   "mass_g": 3.303,
+   "material": "A2",
+   "com_mm": [
+    80.2,
+    30.5,
+    31.014
+   ],
+   "volume_mm3": 416.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 1-1/2 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-1-2-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 self-tap lid screw torque in PA612-CF15 pilaster (0.60 N*m / 5.3 in-lbf)"
+   }
+  },
+  "mount_stud_fl": {
+   "mass_g": 3.542,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    -43.0,
+    -2.099
+   ],
+   "volume_mm3": 446.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ASME B18.6.3 #8-32 x 3/4 hex-head stainless captive airframe stud (11/32 in AF)"
+   }
+  },
+  "mount_washer_fl": {
+   "mass_g": 0.814,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    -43.0,
+    -3.662
+   ],
+   "volume_mm3": 102.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
+   }
+  },
+  "mount_nyloc_fl": {
+   "mass_g": 2.055,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    -43.0,
+    -6.868
+   ],
+   "volume_mm3": 259.1,
+   "color": [
+    0.2,
+    0.44,
+    0.82
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "ASME B18.16.6 #8-32 Nyloc airframe locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Airframe shelf #8-32 Nyloc torque (1.8 N*m / 16 in-lbf)"
+   }
+  },
+  "mount_stud_fr": {
+   "mass_g": 3.542,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    -43.0,
+    -2.099
+   ],
+   "volume_mm3": 446.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ASME B18.6.3 #8-32 x 3/4 hex-head stainless captive airframe stud (11/32 in AF)"
+   }
+  },
+  "mount_washer_fr": {
+   "mass_g": 0.814,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    -43.0,
+    -3.662
+   ],
+   "volume_mm3": 102.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
+   }
+  },
+  "mount_nyloc_fr": {
+   "mass_g": 2.055,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    -43.0,
+    -6.868
+   ],
+   "volume_mm3": 259.1,
+   "color": [
+    0.2,
+    0.44,
+    0.82
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "ASME B18.16.6 #8-32 Nyloc airframe locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Airframe shelf #8-32 Nyloc torque (1.8 N*m / 16 in-lbf)"
+   }
+  },
+  "mount_stud_rl": {
+   "mass_g": 3.542,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    43.0,
+    -2.099
+   ],
+   "volume_mm3": 446.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ASME B18.6.3 #8-32 x 3/4 hex-head stainless captive airframe stud (11/32 in AF)"
+   }
+  },
+  "mount_washer_rl": {
+   "mass_g": 0.814,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    43.0,
+    -3.662
+   ],
+   "volume_mm3": 102.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
+   }
+  },
+  "mount_nyloc_rl": {
+   "mass_g": 2.055,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    43.0,
+    -6.868
+   ],
+   "volume_mm3": 259.1,
+   "color": [
+    0.2,
+    0.44,
+    0.82
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "ASME B18.16.6 #8-32 Nyloc airframe locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Airframe shelf #8-32 Nyloc torque (1.8 N*m / 16 in-lbf)"
+   }
+  },
+  "mount_stud_rr": {
+   "mass_g": 3.542,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    43.0,
+    -2.099
+   ],
+   "volume_mm3": 446.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ASME B18.6.3 #8-32 x 3/4 hex-head stainless captive airframe stud (11/32 in AF)"
+   }
+  },
+  "mount_washer_rr": {
+   "mass_g": 0.814,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    43.0,
+    -3.662
+   ],
+   "volume_mm3": 102.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
+   }
+  },
+  "mount_nyloc_rr": {
+   "mass_g": 2.055,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    43.0,
+    -6.868
+   ],
+   "volume_mm3": 259.1,
+   "color": [
+    0.2,
+    0.44,
+    0.82
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "ASME B18.16.6 #8-32 Nyloc airframe locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Airframe shelf #8-32 Nyloc torque (1.8 N*m / 16 in-lbf)"
+   }
+  },
+  "term_scr_j4": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -69.0,
+    16.0,
+    22.508
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J4 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (24V+)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j5": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -69.0,
+    -4.0,
+    22.508
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J5 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (24V-)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j1": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    69.0,
+    13.0,
+    22.508
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J1 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (OUT1)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j3": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    69.0,
+    -13.0,
+    22.508
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J3 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (OUT2)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  }
+ },
+ "totals": {
+  "mass_g": 247.204,
+  "cg_mm": [
+   -0.591,
+   0.993,
+   15.638
+  ]
+ }
+}

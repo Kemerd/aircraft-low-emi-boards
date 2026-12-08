@@ -1,0 +1,62 @@
+{
+  "schema": "emf-volt-pcb-interface/1",
+  "status": "locked_to_pwm_emi_166",
+  "source_board": "pcb/pwm_amp_anti_emf/kicad/pwm_amp_anti_emf.kicad_pcb",
+  "source_ref": "Board #5 pwm_amp_anti_emf Rev A committed at 9161105 (#166, 14/14 GREEN, 4/4 copper chains PASS, 4x 60 V PTC fuses). STEP SHA-256: e041ff7447f57118.",
+  "notes": "CAD origin = PCB geometric center (KiCad 75.0, 32.0) -> CAD (0, 0). X_cad = X_kicad - 75.0, Y_cad = 32.0 - Y_kicad = y_up + 32.0. -X = 24V IN (J4/J5) + SIG IN (J2), +X = Motor OUT1/OUT2 (J1/J3). F3/F4 RKEF500 PTCs require >= 2.0 mm free vertical & radial expansion clearance.",
+  "board": {
+    "width_x_mm": 150.0,
+    "height_y_mm": 64.0,
+    "thickness_z_mm": 1.6,
+    "corner_radius_mm": 0.0,
+    "layers": 4,
+    "copper_oz": [2.0, 1.0, 1.0, 2.0]
+  },
+  "mounting_holes_mm": [
+    { "id": "H1", "x": -69.5, "y":  26.5, "drill_mm": 3.7, "pad_od_mm": 8.0, "net": "CHASSIS_RF" },
+    { "id": "H2", "x": -69.5, "y": -26.5, "drill_mm": 3.7, "pad_od_mm": 8.0, "net": "CHASSIS_RF" },
+    { "id": "H3", "x":  69.5, "y":  26.5, "drill_mm": 3.7, "pad_od_mm": 8.0, "net": "CHASSIS_RF" },
+    { "id": "H4", "x":  69.5, "y": -26.5, "drill_mm": 3.7, "pad_od_mm": 8.0, "net": "CHASSIS_RF" }
+  ],
+  "shield_can": {
+    "mpn": "Laird BMI-S-230-F/C",
+    "x_mm": -1.0,
+    "y_mm": 0.0,
+    "width_x_mm": 50.8,
+    "height_y_mm": 38.1,
+    "height_z_mm": 5.08
+  },
+  "terminals_power_studs": [
+    { "id": "J4", "net": "24V+", "side": "in",  "x_mm": -69.0, "y_mm":  16.0, "body_xy_mm": 7.87, "height_z_mm": 11.2, "mpn": "Keystone 8191 (#6-32)" },
+    { "id": "J5", "net": "24V-", "side": "in",  "x_mm": -69.0, "y_mm":  -4.0, "body_xy_mm": 7.87, "height_z_mm": 11.2, "mpn": "Keystone 8191 (#6-32)" },
+    { "id": "J1", "net": "OUT1", "side": "out", "x_mm":  69.0, "y_mm":  13.0, "body_xy_mm": 7.87, "height_z_mm": 11.2, "mpn": "Keystone 8191 (#6-32)" },
+    { "id": "J3", "net": "OUT2", "side": "out", "x_mm":  69.0, "y_mm": -13.0, "body_xy_mm": 7.87, "height_z_mm": 11.2, "mpn": "Keystone 8191 (#6-32)" }
+  ],
+  "signal_terminal_block": {
+    "id": "J2",
+    "net": "SIG1/SIG2",
+    "mpn": "Wurth 691137710002 (2-pos 5.0 mm TB, -X wire entry)",
+    "x_mm": -70.4,
+    "y_mm": -16.0,
+    "width_x_mm": 8.1,
+    "height_y_mm": 10.6,
+    "height_z_mm": 11.5,
+    "pin1_y_mm": -18.5,
+    "pin2_y_mm": -13.5
+  },
+  "component_envelope": {
+    "max_top_ptc_z_mm": 29.0,
+    "max_top_other_z_mm": 11.5,
+    "max_bot_smd_z_mm": 1.1,
+    "max_bot_tht_pin_z_mm": 2.0,
+    "tall_components": [
+      { "ref": "F3", "mpn": "Littelfuse RKEF500",   "x_mm":  38.5, "y_mm":  14.5, "w_mm":  4.1, "d_mm": 24.9, "h_mm": 29.0, "shape": "box", "kind": "ptc" },
+      { "ref": "F4", "mpn": "Littelfuse RKEF500",   "x_mm":  38.5, "y_mm": -14.5, "w_mm":  4.1, "d_mm": 24.9, "h_mm": 29.0, "shape": "box", "kind": "ptc" },
+      { "ref": "C1", "mpn": "EEHZA1K330P",          "x_mm": -34.5, "y_mm":   2.5, "od_mm": 8.0, "h_mm": 10.2, "shape": "cyl", "kind": "cap" },
+      { "ref": "L1", "mpn": "PLT10HH9016R0PNL",     "x_mm": -52.8, "y_mm":  10.5, "w_mm":  7.5, "d_mm": 16.9, "h_mm":  9.4, "shape": "box", "kind": "choke" },
+      { "ref": "L3", "mpn": "XAL6060-472MEC",       "x_mm": -31.8, "y_mm":  17.0, "w_mm":  7.15, "d_mm": 7.35, "h_mm":  6.1, "shape": "box", "kind": "inductor" },
+      { "ref": "L2", "mpn": "ACM90V-701-2PL-TL00",  "x_mm": -42.5, "y_mm":  13.5, "w_mm": 11.9, "d_mm":  7.9, "h_mm":  4.5, "shape": "box", "kind": "choke" },
+      { "ref": "L6", "mpn": "ACM90V-701-2PL-TL00",  "x_mm":  51.2, "y_mm":   0.0, "w_mm": 11.9, "d_mm":  7.9, "h_mm":  4.5, "shape": "box", "kind": "choke" }
+    ]
+  }
+}

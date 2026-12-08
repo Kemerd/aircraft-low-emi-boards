@@ -1,0 +1,29 @@
+{
+  "schema": "nihil-printability/1",
+  "assembly": "pwm_amp_anti_emf_enclosure",
+  "filament_catalog_id": "polymaker-fiberon-pa612-cf15",
+  "slicer": {
+    "nozzle_mm": 0.4,
+    "layer_mm": 0.2,
+    "line_mm": 0.45,
+    "walls": "4-5 solid perimeters (1.6-2.0 mm)",
+    "infill": "25-35% Gyroid in thick base floor & mounting ears",
+    "supports": "none"
+  },
+  "parts": {
+    "base_tray": {
+      "orientation": "+z",
+      "min_wall_mm": 1.8,
+      "max_overhang_deg": 45.0,
+      "max_unsupported_mm2": 0.05
+    },
+    "vented_lid": {
+      "orientation": "-z",
+      "min_wall_mm": 1.8,
+      "max_overhang_deg": 45.0,
+      "max_structural_unsupported_mm2": 0.05,
+      "bed_face_engraving_depth_mm": 0.40,
+      "bed_face_engraving_notes": "0.40 mm (2-layer) planar vector roof legends (24V+/24V-/SIG IN/OUT1/OUT2/RF GND) print flat on build plate with zero supports"
+    }
+  }
+}

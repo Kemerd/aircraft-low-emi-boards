@@ -13,13 +13,15 @@
   ],
   "look_defaults": true,
   "coat_prefix": "coat_",
-  "board_name_regex": "^(converter_pcba|bus_40a_pcba|usb_charger_pcba)$",
+  "board_name_regex": "^(converter_pcba|bus_40a_pcba|usb_charger_pcba|radio_filter_pcba|pwm_amp_pcba)$",
   "wire_name_regex": "^harness_|wire|cable|awg|pigtail|coax|(^|_)leads?(_|$)",
   "wire_not_regex": "screw|insert|clamp|bolt|nut|stud|washer|standoff|spacer|lug|bracket",
   "boards": {
     "converter_pcba": "pcb/aircraft_28v_14v_sc/kicad/aircraft_28v_14v_sc.kicad_pcb",
     "bus_40a_pcba": "pcb/aircraft_40a_bus/kicad/aircraft_40a_bus.kicad_pcb",
-    "usb_charger_pcba": "pcb/aircraft_usb_charger/kicad/aircraft_usb_charger.kicad_pcb"
+    "usb_charger_pcba": "pcb/aircraft_usb_charger/kicad/aircraft_usb_charger.kicad_pcb",
+    "radio_filter_pcba": "pcb/aircraft_radio_filter/kicad/aircraft_radio_filter.kicad_pcb",
+    "pwm_amp_pcba": "pcb/pwm_amp_anti_emf/kicad/pwm_amp_anti_emf.kicad_pcb"
   },
   "board_no_file": [],
   "board_frames": {
@@ -37,6 +39,16 @@
       "u": [1, 0, 0],
       "n": [0, 0, 1],
       "source": "builder rule: KiCad +X = enclosure +X (14V IN J1 at -X, USB-C J2 at +X), top face = +Z"
+    },
+    "radio_filter_pcba": {
+      "u": [1, 0, 0],
+      "n": [0, 0, 1],
+      "source": "builder rule: KiCad +X = enclosure +X (Bus IN J*01/02 at -X, Avionics OUT J*03/04 at +X, J100 CHASSIS_RF at -Y), top face = +Z"
+    },
+    "pwm_amp_pcba": {
+      "u": [1, 0, 0],
+      "n": [0, 0, 1],
+      "source": "builder rule: KiCad +X = enclosure +X (24V IN J4/J5 & SIG IN J2 at -X, Motor OUT1/OUT2 J1/J3 at +X), top face = +Z"
     }
   },
   "board_gate": {

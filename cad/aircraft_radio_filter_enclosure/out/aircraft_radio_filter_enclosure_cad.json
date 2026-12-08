@@ -1,0 +1,144 @@
+{
+ "assembly": {
+  "title": "Aircraft 6-Channel Avionics RF Firewall Enclosure (PA612-CF15 + 24 Barrier Bays + Engraved Lid)",
+  "summary": "Zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) barrier-strip enclosure for the universal 11-33 VDC 6-channel aircraft_radio_filter Rev A PCB (120x168 mm). Features 24 isolated open-top #6-32 Keystone 8191 terminal cells (2.0-2.2 mm dielectric fins, Phillips #2 access w/ lid ON), dedicated -Y J100 CHASSIS_RF copper braid bay, crisp 0.40 mm engraved CH1 COM1..CH6 AUX / BUS IN / RADIO OUT / +/- roof legends, +/-X per-channel cable-lacing ledges, 6x integral #6-32 PCB bosses, 4x #6-32x1 self-tap lid screws, and 4x captive #8-32x3/4 airframe mounting studs on +/-Y ears.",
+  "system": "aircraft_radio_filter",
+  "contains": [],
+  "build_base": "base_tray",
+  "history": [
+   "cad/aircraft_radio_filter_enclosure/",
+   "cad/fastening.py",
+   "cad/filaments/filament_catalog.json",
+   "cad/filaments/print_choice.json"
+  ]
+ },
+ "pcb_interface_status": "locked_to_usb_designer_164_and_verifier_165",
+ "material_primary": {
+  "material": "PA612-CF15",
+  "catalog_id": "polymaker-fiberon-pa612-cf15",
+  "ul94": "HB (@ 1.5 mm, maker TDS)",
+  "hdt_1p8_mpa_c": 114.0,
+  "hdt_0p45_mpa_c": 175.0,
+  "density_g_cm3": 1.03,
+  "approved_alternates": [
+   "bambu-lab-bambu-filament-pc-fr",
+   "polymaker-fiberon-pps-gf20"
+  ]
+ },
+ "fastener_standard": "US SAE Phillips #2 + 11/32 in Nut Driver ONLY (6x #6-32x3/8 PCB, 4x #6-32x1 lid, 4x #8-32x3/4 captive studs, 25x #6-32 Keystone 8191 \u2014 ZERO Allen keys, ZERO inserts!)",
+ "mass_breakdown_g": {
+  "printed_pa612_cf15_base_tray_g": 93.53,
+  "printed_pa612_cf15_vented_lid_g": 62.83,
+  "printed_pa612_cf15_total_g": 156.36,
+  "sae_fasteners_and_terminal_screws_g": 70.69,
+  "housing_and_hardware_subtotal_g": 227.05,
+  "populated_radio_filter_pcba_g": 337.2,
+  "total_flight_ready_unit_g": 564.257
+ },
+ "outline_mm": {
+  "core_shroud_x_mm": 126.0,
+  "core_shroud_y_mm": 174.0,
+  "overall_x_with_pilasters_and_ledges_mm": 139.4,
+  "overall_y_with_mounting_ears_mm": 204.0,
+  "height_above_shelf_z_mm": 28.6,
+  "mounting_stud_protrusion_below_z0_mm": 16.45,
+  "total_z_with_studs_mm": 45.05,
+  "mounting_stud_pattern_x_mm": 92.0,
+  "mounting_stud_pattern_y_mm": 190.0
+ },
+ "checks": {
+  "pass": true,
+  "problems": [],
+  "plugins": {
+   "interference": {
+    "pass": true,
+    "pairs_checked": 5671,
+    "clashes": []
+   },
+   "pcb_and_terminal_clearance": {
+    "pass": true,
+    "pcb_edge_clr_mm": 1.0,
+    "under_board_keystone_pin_clr_mm": 4.88,
+    "under_board_0603_ycap_clr_mm": 5.5,
+    "tall_cap_roof_headroom_mm": 5.4,
+    "terminal_screw_recess_below_lid_mm": 3.33,
+    "intra_channel_cell_width_mm": 10.0,
+    "inter_channel_cell_width_mm": 10.3
+   },
+   "tool_access": {
+    "pass": true,
+    "tools_verified": [
+     "Phillips #2 screwdriver (7.5 mm OD) straight down onto ALL 24 channel studs + J100 CHASSIS_RF WITH vented_lid ON",
+     "Phillips #2 screwdriver on 4x #6-32x1 lid screws & 6x #6-32x3/8 PCB screws (ZERO Allen keys!)",
+     "11/32 in nut driver/socket (13.0 mm OD) on all 4x #8-32 airframe Nylocs on +/-Y ears"
+    ],
+    "hits": []
+   },
+   "thermal_vent_area": {
+    "pass": true,
+    "top_exhaust_mm2": 1399.7,
+    "lower_intake_mm2": 156.0,
+    "total_open_mm2": 1555.7,
+    "max_slot_width_mm": 2.6,
+    "ip2x_finger_safe": true
+   },
+   "wall_and_thread_strength": {
+    "pass": true,
+    "perimeter_wall_mm": 2.0,
+    "roof_thickness_mm": 2.4,
+    "engraving_depth_mm": 0.4,
+    "roof_solid_floor_under_engraving_mm": 2.0,
+    "terminal_barrier_fin_mm": 2.0,
+    "s6_32_pcb_self_tap_bite_mm": 6.75,
+    "s6_32_lid_self_tap_bite_mm": 13.18
+   },
+   "printability_mesh": {
+    "pass": true,
+    "filament": "polymaker-fiberon-pa612-cf15",
+    "shrinkage_max_pct": 0.6,
+    "parts": {
+     "base_tray": {
+      "pass": true,
+      "orientation": "+z",
+      "watertight": true,
+      "unsupported_mm2": 0.0,
+      "bed_engraving_microbridge_mm2": 0.0,
+      "worst_overhang_deg": 0.0,
+      "min_wall_required_mm": 1.8,
+      "min_wall_measured_mm": 1.977,
+      "thin_samples": 0,
+      "wall_samples": 1400
+     },
+     "vented_lid": {
+      "pass": true,
+      "orientation": "-z",
+      "watertight": true,
+      "unsupported_mm2": 0.0,
+      "bed_engraving_microbridge_mm2": 769.64,
+      "worst_overhang_deg": 0.0,
+      "min_wall_required_mm": 1.8,
+      "min_wall_measured_mm": 1.999,
+      "thin_samples": 0,
+      "wall_samples": 1356
+     }
+    },
+    "fits": [
+     {
+      "pair": "vented_lid/base_tray",
+      "nominal_mm": 170.0,
+      "designed_mm": 1.3,
+      "required_mm": 1.22,
+      "pass": true
+     },
+     {
+      "pair": "base_tray/radio_filter_pcba",
+      "nominal_mm": 168.0,
+      "designed_mm": 2.0,
+      "required_mm": 1.208,
+      "pass": true
+     }
+    ]
+   }
+  }
+ }
+}

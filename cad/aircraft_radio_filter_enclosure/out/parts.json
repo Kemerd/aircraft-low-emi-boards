@@ -1,0 +1,2309 @@
+{
+ "frame": "X left-to-right (-X = Bus IN J*01/J*02, +X = Avionics OUT J*03/J*04), Y front-to-back (-Y = J100 CHASSIS_RF braid exit, +Y = CH1 COM1 end), Z up (Z = 0 aircraft shelf plane; captive #8-32 studs project below Z = 0), mm",
+ "assembly": {
+  "title": "Aircraft 6-Channel Avionics RF Firewall Enclosure (PA612-CF15 + 24 Barrier Bays + Engraved Lid)",
+  "summary": "Zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) barrier-strip enclosure for the universal 11-33 VDC 6-channel aircraft_radio_filter Rev A PCB (120x168 mm). Features 24 isolated open-top #6-32 Keystone 8191 terminal cells (2.0-2.2 mm dielectric fins, Phillips #2 access w/ lid ON), dedicated -Y J100 CHASSIS_RF copper braid bay, crisp 0.40 mm engraved CH1 COM1..CH6 AUX / BUS IN / RADIO OUT / +/- roof legends, +/-X per-channel cable-lacing ledges, 6x integral #6-32 PCB bosses, 4x #6-32x1 self-tap lid screws, and 4x captive #8-32x3/4 airframe mounting studs on +/-Y ears.",
+  "system": "aircraft_radio_filter",
+  "contains": [],
+  "build_base": "base_tray",
+  "history": [
+   "cad/aircraft_radio_filter_enclosure/",
+   "cad/fastening.py",
+   "cad/filaments/filament_catalog.json",
+   "cad/filaments/print_choice.json"
+  ]
+ },
+ "parts": {
+  "base_tray": {
+   "mass_g": 93.526,
+   "material": "PA612-CF15",
+   "com_mm": [
+    -0.03,
+    -0.099,
+    3.27
+   ],
+   "volume_mm3": 90801.8,
+   "color": [
+    0.14,
+    0.15,
+    0.18
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Polymaker PA612-CF15 base tray w/ 6x #6-32 PCB bosses, +/-Y captive #8-32 ears & +/-X 6-ch cable-lacing ledges"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "integral PCB boss #6-32 self-tap pilot",
+      "kind": "self_tap",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 6,
+      "finish": "as_made",
+      "model_d_mm": 2.9794,
+      "finished_d_mm": 2.9794,
+      "depth_mm": 7.0,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "2.979 mm drill",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "lid corner pilaster #6-32 self-tap pilot",
+      "kind": "self_tap",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "finish": "as_made",
+      "model_d_mm": 2.9794,
+      "finished_d_mm": 2.9794,
+      "depth_mm": 13.8,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "2.979 mm drill",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "captive airframe #8-32 stud bore",
+      "kind": "clearance",
+      "fastener": "#8-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "fit": "normal",
+      "finish": "as_made",
+      "model_d_mm": 4.9784,
+      "finished_d_mm": 4.9784,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "#9 drill (4.978 mm)",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [],
+      "up": "+z",
+      "chosen": {
+       "up": "+z",
+       "reason": "as printed (cad/filaments/print_choice.json): flat bottom sits on build plate; 6 integral #6-32 PCB bosses, 4 corner #6-32 self-tap lid pilasters, 4 top-open captive #8-32 airframe hex pockets on +/-Y ends, +/-X 6-channel strain-relief lacing ledges, and lower intake U-notches print 100% support-free"
+      }
+     },
+     "walls": {
+      "perimeters_min": {
+       "min": 2,
+       "reason": [
+        "integral PCB boss #6-32 self-tap pilot (#6-32): 0.263 mm of thread and 0.4 mm more in perimeters (0.45 mm lines)",
+        "lid corner pilaster #6-32 self-tap pilot (#6-32): 0.263 mm of thread and 0.4 mm more in perimeters (0.45 mm lines)"
+       ]
+      }
+     },
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "vented_lid": {
+   "mass_g": 62.833,
+   "material": "PA612-CF15",
+   "com_mm": [
+    0.097,
+    0.401,
+    25.063
+   ],
+   "volume_mm3": 61002.8,
+   "color": [
+    0.21,
+    0.23,
+    0.27
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Polymaker PA612-CF15 inverted-print barrier-strip vented lid w/ 24 #6-32 cells, J100 RF bay & engraved CH1..CH6 legends"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "lid closure #6-32 self-tap screw",
+      "kind": "clearance",
+      "fastener": "#6-32",
+      "material": "PA612-CF15",
+      "process": "fdm",
+      "count": 4,
+      "fit": "close",
+      "finish": "drill_out",
+      "model_d_mm": 3.7116,
+      "finished_d_mm": 3.9116,
+      "face": "-z",
+      "axis": "vertical",
+      "tool": "#23 drill (3.912 mm)"
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [],
+      "up": "-z",
+      "chosen": {
+       "up": "-z",
+       "reason": "as printed (cad/filaments/print_choice.json): printed inverted on flat 2.4 mm roof face; 24 isolated open-top #6-32 barrier-strip terminal cells, dedicated J100 -Y CHASSIS_RF bay, crisp 0.40 mm bed-face engraved CH1..CH6 / BUS IN / RADIO OUT / +/- / RF GND legends (<=0.9 mm micro-bridge), IP2X exhaust slots, and 36-deg alignment guide rails print 100% support-free"
+      }
+     },
+     "walls": {},
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "radio_filter_pcba": {
+   "mass_g": 67.4,
+   "material": "FR4",
+   "com_mm": [
+    -0.0,
+    0.0,
+    9.8
+   ],
+   "volume_mm3": 31349.0,
+   "color": [
+    0.09,
+    0.34,
+    0.16
+   ],
+   "part": {
+    "kind": "pcb",
+    "spec": "4-layer [2,1,1,2] oz Lead-Free HASL 6-Ch Avionics RF Firewall PCB (120.0 x 168.0 x 1.6 mm)"
+   }
+  },
+  "comp_l101": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    -30.5,
+    61.25,
+    15.32
+   ],
+   "volume_mm3": 1191.5,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L101 PLT10HH101150PNL (9.4 mm H)"
+   }
+  },
+  "comp_l102": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    30.5,
+    61.25,
+    15.32
+   ],
+   "volume_mm3": 1191.5,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L102 PLT10HH101150PNL (9.4 mm H)"
+   }
+  },
+  "comp_l103": {
+   "mass_g": 8.809,
+   "material": "copper",
+   "com_mm": [
+    -4.0,
+    65.75,
+    15.62
+   ],
+   "volume_mm3": 1376.4,
+   "color": [
+    0.24,
+    0.25,
+    0.28
+   ],
+   "part": {
+    "kind": "inductor",
+    "spec": "L103 XAL1010-102MED (10.0 mm H)"
+   }
+  },
+  "comp_c128": {
+   "mass_g": 1.743,
+   "material": "steel",
+   "com_mm": [
+    6.5,
+    65.25,
+    15.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "part": {
+    "kind": "cap",
+    "spec": "C128 EEHZA1K330P (10.2 mm H)"
+   }
+  },
+  "comp_c129": {
+   "mass_g": 1.743,
+   "material": "steel",
+   "com_mm": [
+    16.0,
+    65.25,
+    15.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "part": {
+    "kind": "cap",
+    "spec": "C129 EEHZA1K330P (10.2 mm H)"
+   }
+  },
+  "comp_l201": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    -30.5,
+    36.75,
+    15.32
+   ],
+   "volume_mm3": 1191.5,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L201 PLT10HH101150PNL (9.4 mm H)"
+   }
+  },
+  "comp_l202": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    30.5,
+    36.75,
+    15.32
+   ],
+   "volume_mm3": 1191.5,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L202 PLT10HH101150PNL (9.4 mm H)"
+   }
+  },
+  "comp_l203": {
+   "mass_g": 8.809,
+   "material": "copper",
+   "com_mm": [
+    -4.0,
+    41.25,
+    15.62
+   ],
+   "volume_mm3": 1376.4,
+   "color": [
+    0.24,
+    0.25,
+    0.28
+   ],
+   "part": {
+    "kind": "inductor",
+    "spec": "L203 XAL1010-102MED (10.0 mm H)"
+   }
+  },
+  "comp_c228": {
+   "mass_g": 1.743,
+   "material": "steel",
+   "com_mm": [
+    6.5,
+    40.75,
+    15.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "part": {
+    "kind": "cap",
+    "spec": "C228 EEHZA1K330P (10.2 mm H)"
+   }
+  },
+  "comp_c229": {
+   "mass_g": 1.743,
+   "material": "steel",
+   "com_mm": [
+    16.0,
+    40.75,
+    15.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "part": {
+    "kind": "cap",
+    "spec": "C229 EEHZA1K330P (10.2 mm H)"
+   }
+  },
+  "comp_l301": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    -30.5,
+    12.25,
+    15.32
+   ],
+   "volume_mm3": 1191.4,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L301 PLT10HH401100PNL (9.4 mm H)"
+   }
+  },
+  "comp_l302": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    30.5,
+    12.25,
+    15.32
+   ],
+   "volume_mm3": 1191.4,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L302 PLT10HH401100PNL (9.4 mm H)"
+   }
+  },
+  "comp_l303": {
+   "mass_g": 3.198,
+   "material": "copper",
+   "com_mm": [
+    -4.0,
+    16.75,
+    14.12
+   ],
+   "volume_mm3": 499.7,
+   "color": [
+    0.24,
+    0.25,
+    0.28
+   ],
+   "part": {
+    "kind": "inductor",
+    "spec": "L303 XAL7070-222MEC (7.0 mm H)"
+   }
+  },
+  "comp_c328": {
+   "mass_g": 1.743,
+   "material": "steel",
+   "com_mm": [
+    7.5,
+    16.25,
+    15.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "part": {
+    "kind": "cap",
+    "spec": "C328 EEHZA1K330P (10.2 mm H)"
+   }
+  },
+  "comp_l401": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    -30.5,
+    -12.25,
+    15.32
+   ],
+   "volume_mm3": 1191.4,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L401 PLT10HH401100PNL (9.4 mm H)"
+   }
+  },
+  "comp_l402": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    30.5,
+    -12.25,
+    15.32
+   ],
+   "volume_mm3": 1191.4,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L402 PLT10HH401100PNL (9.4 mm H)"
+   }
+  },
+  "comp_l403": {
+   "mass_g": 3.198,
+   "material": "copper",
+   "com_mm": [
+    -4.0,
+    -7.75,
+    14.12
+   ],
+   "volume_mm3": 499.7,
+   "color": [
+    0.24,
+    0.25,
+    0.28
+   ],
+   "part": {
+    "kind": "inductor",
+    "spec": "L403 XAL7070-222MEC (7.0 mm H)"
+   }
+  },
+  "comp_c428": {
+   "mass_g": 1.743,
+   "material": "steel",
+   "com_mm": [
+    7.5,
+    -8.25,
+    15.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "part": {
+    "kind": "cap",
+    "spec": "C428 EEHZA1K330P (10.2 mm H)"
+   }
+  },
+  "comp_l501": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    -30.5,
+    -36.75,
+    15.32
+   ],
+   "volume_mm3": 1191.5,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L501 PLT10HH401100PNL (9.4 mm H)"
+   }
+  },
+  "comp_l502": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    30.5,
+    -36.75,
+    15.32
+   ],
+   "volume_mm3": 1191.5,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L502 PLT10HH401100PNL (9.4 mm H)"
+   }
+  },
+  "comp_l503": {
+   "mass_g": 3.198,
+   "material": "copper",
+   "com_mm": [
+    -4.0,
+    -32.25,
+    14.12
+   ],
+   "volume_mm3": 499.7,
+   "color": [
+    0.24,
+    0.25,
+    0.28
+   ],
+   "part": {
+    "kind": "inductor",
+    "spec": "L503 XAL7070-222MEC (7.0 mm H)"
+   }
+  },
+  "comp_c528": {
+   "mass_g": 1.743,
+   "material": "steel",
+   "com_mm": [
+    7.5,
+    -32.75,
+    15.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "part": {
+    "kind": "cap",
+    "spec": "C528 EEHZA1K330P (10.2 mm H)"
+   }
+  },
+  "comp_l601": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    -30.5,
+    -61.25,
+    15.32
+   ],
+   "volume_mm3": 1191.5,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L601 PLT10HH401100PNL (9.4 mm H)"
+   }
+  },
+  "comp_l602": {
+   "mass_g": 7.625,
+   "material": "copper",
+   "com_mm": [
+    30.5,
+    -61.25,
+    15.32
+   ],
+   "volume_mm3": 1191.5,
+   "color": [
+    0.18,
+    0.34,
+    0.56
+   ],
+   "part": {
+    "kind": "choke",
+    "spec": "L602 PLT10HH401100PNL (9.4 mm H)"
+   }
+  },
+  "comp_l603": {
+   "mass_g": 3.198,
+   "material": "copper",
+   "com_mm": [
+    -4.0,
+    -56.75,
+    14.12
+   ],
+   "volume_mm3": 499.7,
+   "color": [
+    0.24,
+    0.25,
+    0.28
+   ],
+   "part": {
+    "kind": "inductor",
+    "spec": "L603 XAL7070-222MEC (7.0 mm H)"
+   }
+  },
+  "comp_c628": {
+   "mass_g": 1.743,
+   "material": "steel",
+   "com_mm": [
+    7.5,
+    -57.25,
+    15.72
+   ],
+   "volume_mm3": 512.7,
+   "color": [
+    0.76,
+    0.78,
+    0.82
+   ],
+   "part": {
+    "kind": "cap",
+    "spec": "C628 EEHZA1K330P (10.2 mm H)"
+   }
+  },
+  "stud_j100": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -27.0,
+    -78.8,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J100 Keystone 8191 #6-32 15 A Brass Screw Terminal (CHASSIS_RF)"
+   }
+  },
+  "stud_j101": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    67.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J101 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH1 COM1 IN+)"
+   }
+  },
+  "stud_j102": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    55.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J102 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH1 COM1 IN-)"
+   }
+  },
+  "stud_j103": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    67.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J103 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH1 COM1 OUT+)"
+   }
+  },
+  "stud_j104": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    55.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J104 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH1 COM1 OUT-)"
+   }
+  },
+  "stud_j201": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    42.75,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J201 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH2 COM2 IN+)"
+   }
+  },
+  "stud_j202": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    30.75,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J202 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH2 COM2 IN-)"
+   }
+  },
+  "stud_j203": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    42.75,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J203 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH2 COM2 OUT+)"
+   }
+  },
+  "stud_j204": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    30.75,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J204 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH2 COM2 OUT-)"
+   }
+  },
+  "stud_j301": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    18.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J301 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH3 GPS IN+)"
+   }
+  },
+  "stud_j302": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    6.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J302 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH3 GPS IN-)"
+   }
+  },
+  "stud_j303": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    18.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J303 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH3 GPS OUT+)"
+   }
+  },
+  "stud_j304": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    6.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J304 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH3 GPS OUT-)"
+   }
+  },
+  "stud_j401": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    -6.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J401 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH4 VLOC IN+)"
+   }
+  },
+  "stud_j402": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    -18.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J402 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH4 VLOC IN-)"
+   }
+  },
+  "stud_j403": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    -6.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J403 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH4 VLOC OUT+)"
+   }
+  },
+  "stud_j404": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    -18.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J404 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH4 VLOC OUT-)"
+   }
+  },
+  "stud_j501": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    -30.75,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J501 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH5 ADSB IN+)"
+   }
+  },
+  "stud_j502": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    -42.75,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J502 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH5 ADSB IN-)"
+   }
+  },
+  "stud_j503": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    -30.75,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J503 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH5 ADSB OUT+)"
+   }
+  },
+  "stud_j504": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    -42.75,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J504 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH5 ADSB OUT-)"
+   }
+  },
+  "stud_j601": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    -55.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J601 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH6 AUX IN+)"
+   }
+  },
+  "stud_j602": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    -52.4,
+    -67.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J602 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH6 AUX IN-)"
+   }
+  },
+  "stud_j603": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    -55.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J603 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH6 AUX OUT+)"
+   }
+  },
+  "stud_j604": {
+   "mass_g": 5.358,
+   "material": "brass",
+   "com_mm": [
+    52.4,
+    -67.25,
+    16.088
+   ],
+   "volume_mm3": 631.1,
+   "color": [
+    0.86,
+    0.69,
+    0.24
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "J604 Keystone 8191 #6-32 15 A Brass Screw Terminal (CH6 AUX OUT-)"
+   }
+  },
+  "washer_pcb_h1": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    -54.5,
+    79.0,
+    11.242
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h1": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    -54.5,
+    79.0,
+    10.655
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "washer_pcb_h2": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    0.0,
+    79.0,
+    11.242
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h2": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    -0.0,
+    79.0,
+    10.655
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "washer_pcb_h3": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    54.5,
+    79.0,
+    11.242
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h3": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    54.5,
+    79.0,
+    10.655
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "washer_pcb_h4": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    -54.5,
+    -79.0,
+    11.242
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h4": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    -54.5,
+    -79.0,
+    10.655
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "washer_pcb_h5": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    0.0,
+    -79.0,
+    11.242
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h5": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    -0.0,
+    -79.0,
+    10.655
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "washer_pcb_h6": {
+   "mass_g": 0.581,
+   "material": "A2",
+   "com_mm": [
+    54.5,
+    -79.0,
+    11.242
+   ],
+   "volume_mm3": 73.3,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #6 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-6-a2"
+   }
+  },
+  "screw_pcb_h6": {
+   "mass_g": 1.178,
+   "material": "A2",
+   "com_mm": [
+    54.5,
+    -79.0,
+    10.655
+   ],
+   "volume_mm3": 148.5,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 3/8 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x3-8-a2",
+    "torque_n_m": 0.55,
+    "torque_src": "Conservative #6-32 self-tap PCB boss torque in PA612-CF15 (0.55 N*m / 4.9 in-lbf)"
+   }
+  },
+  "screw_lid_fl": {
+   "mass_g": 2.274,
+   "material": "A2",
+   "com_mm": [
+    -65.2,
+    -82.5,
+    21.005
+   ],
+   "volume_mm3": 286.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 self-tap lid screw torque in PA612-CF15 pilaster (0.60 N*m / 5.3 in-lbf)"
+   }
+  },
+  "screw_lid_fr": {
+   "mass_g": 2.274,
+   "material": "A2",
+   "com_mm": [
+    65.2,
+    -82.5,
+    21.005
+   ],
+   "volume_mm3": 286.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 self-tap lid screw torque in PA612-CF15 pilaster (0.60 N*m / 5.3 in-lbf)"
+   }
+  },
+  "screw_lid_rl": {
+   "mass_g": 2.274,
+   "material": "A2",
+   "com_mm": [
+    -65.2,
+    82.5,
+    21.005
+   ],
+   "volume_mm3": 286.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 self-tap lid screw torque in PA612-CF15 pilaster (0.60 N*m / 5.3 in-lbf)"
+   }
+  },
+  "screw_lid_rr": {
+   "mass_g": 2.274,
+   "material": "A2",
+   "com_mm": [
+    65.2,
+    82.5,
+    21.005
+   ],
+   "volume_mm3": 286.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ASME B18.6.3 #6-32 x 1 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+    "lib": "scr-asme-b18-6-3-6-32x1-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "Conservative #6-32 self-tap lid screw torque in PA612-CF15 pilaster (0.60 N*m / 5.3 in-lbf)"
+   }
+  },
+  "mount_stud_fl": {
+   "mass_g": 3.542,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    -95.0,
+    -2.099
+   ],
+   "volume_mm3": 446.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ASME B18.6.3 #8-32 x 3/4 hex-head stainless captive airframe stud (11/32 in AF)"
+   }
+  },
+  "mount_washer_fl": {
+   "mass_g": 0.814,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    -95.0,
+    -3.662
+   ],
+   "volume_mm3": 102.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
+   }
+  },
+  "mount_nyloc_fl": {
+   "mass_g": 2.055,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    -95.0,
+    -6.868
+   ],
+   "volume_mm3": 259.1,
+   "color": [
+    0.2,
+    0.44,
+    0.82
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "ASME B18.16.6 #8-32 Nyloc airframe locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Airframe shelf #8-32 Nyloc torque (1.8 N*m / 16 in-lbf)"
+   }
+  },
+  "mount_stud_fr": {
+   "mass_g": 3.542,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    -95.0,
+    -2.099
+   ],
+   "volume_mm3": 446.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ASME B18.6.3 #8-32 x 3/4 hex-head stainless captive airframe stud (11/32 in AF)"
+   }
+  },
+  "mount_washer_fr": {
+   "mass_g": 0.814,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    -95.0,
+    -3.662
+   ],
+   "volume_mm3": 102.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
+   }
+  },
+  "mount_nyloc_fr": {
+   "mass_g": 2.055,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    -95.0,
+    -6.868
+   ],
+   "volume_mm3": 259.1,
+   "color": [
+    0.2,
+    0.44,
+    0.82
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "ASME B18.16.6 #8-32 Nyloc airframe locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Airframe shelf #8-32 Nyloc torque (1.8 N*m / 16 in-lbf)"
+   }
+  },
+  "mount_stud_rl": {
+   "mass_g": 3.542,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    95.0,
+    -2.099
+   ],
+   "volume_mm3": 446.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ASME B18.6.3 #8-32 x 3/4 hex-head stainless captive airframe stud (11/32 in AF)"
+   }
+  },
+  "mount_washer_rl": {
+   "mass_g": 0.814,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    95.0,
+    -3.662
+   ],
+   "volume_mm3": 102.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
+   }
+  },
+  "mount_nyloc_rl": {
+   "mass_g": 2.055,
+   "material": "A2",
+   "com_mm": [
+    -46.0,
+    95.0,
+    -6.868
+   ],
+   "volume_mm3": 259.1,
+   "color": [
+    0.2,
+    0.44,
+    0.82
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "ASME B18.16.6 #8-32 Nyloc airframe locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Airframe shelf #8-32 Nyloc torque (1.8 N*m / 16 in-lbf)"
+   }
+  },
+  "mount_stud_rr": {
+   "mass_g": 3.542,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    95.0,
+    -2.099
+   ],
+   "volume_mm3": 446.7,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ASME B18.6.3 #8-32 x 3/4 hex-head stainless captive airframe stud (11/32 in AF)"
+   }
+  },
+  "mount_washer_rr": {
+   "mass_g": 0.814,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    95.0,
+    -3.662
+   ],
+   "volume_mm3": 102.6,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ANSI B18.22.1 #8 narrow plain washer, 18-8 stainless",
+    "lib": "wsh-ansi-b18-22-1-narrow-8-a2"
+   }
+  },
+  "mount_nyloc_rr": {
+   "mass_g": 2.055,
+   "material": "A2",
+   "com_mm": [
+    46.0,
+    95.0,
+    -6.868
+   ],
+   "volume_mm3": 259.1,
+   "color": [
+    0.2,
+    0.44,
+    0.82
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "ASME B18.16.6 #8-32 Nyloc airframe locknut (11/32 in), 18-8 stainless",
+    "lib": "nut-asme-b18-16-6-nylon-insert-locknut-8-32-a2",
+    "torque_n_m": 1.8,
+    "torque_src": "Airframe shelf #8-32 Nyloc torque (1.8 N*m / 16 in-lbf)"
+   }
+  },
+  "term_scr_j100": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -27.0,
+    -78.8,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J100 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j101": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    67.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J101 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j102": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    55.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J102 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j103": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    67.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J103 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j104": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    55.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J104 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j201": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    42.75,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J201 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j202": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    30.75,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J202 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j203": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    42.75,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J203 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j204": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    30.75,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J204 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j301": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    18.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J301 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j302": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    6.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J302 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j303": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    18.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J303 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j304": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    6.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J304 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j401": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    -6.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J401 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j402": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    -18.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J402 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j403": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    -6.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J403 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j404": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    -18.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J404 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j501": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    -30.75,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J501 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j502": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    -42.75,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J502 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j503": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    -30.75,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J503 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j504": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    -42.75,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J504 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j601": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    -55.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J601 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j602": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    -52.4,
+    -67.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J602 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j603": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    -55.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J603 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  },
+  "term_scr_j604": {
+   "mass_g": 1.016,
+   "material": "A2",
+   "com_mm": [
+    52.4,
+    -67.25,
+    22.488
+   ],
+   "volume_mm3": 128.1,
+   "color": [
+    0.78,
+    0.8,
+    0.84
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "J604 Keystone 8191 #6-32 x 1/4 Phillips #2 binding screw (clamps #6 PIDG ring lug)",
+    "lib": "scr-asme-b18-6-3-6-32x1-4-a2",
+    "torque_n_m": 0.9,
+    "torque_src": "Keystone 8191 #6-32 ring-lug terminal torque (0.90 N*m / 8.0 in-lbf)"
+   }
+  }
+ },
+ "totals": {
+  "mass_g": 564.257,
+  "cg_mm": [
+   -0.283,
+   0.757,
+   13.383
+  ]
+ }
+}
