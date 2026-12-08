@@ -1,0 +1,767 @@
+{
+ "schema": "hil-stress/1",
+ "board": "aircraft_40a_bus",
+ "pass": true,
+ "scenarios": [
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 36.0,
+     "line": 13,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 29.24678763458017,
+     "window": [
+      0.0,
+      0.0024
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.6,
+     "line": 14,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 13.328641419390882,
+     "window": [
+      0.0014,
+      0.0024
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.5,
+     "line": 15,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 13.333228927256618,
+     "window": [
+      0.0014,
+      0.0024
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.0,
+     "line": 16,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 13.33035184617072,
+     "window": [
+      0.0014,
+      0.0024
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.0024,
+   "name": "nominal_28v_40a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 186851.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 36.0,
+     "line": 13,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 29.24678763458017,
+     "window": [
+      0.0,
+      0.0024
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.6,
+     "line": 14,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 13.328641419390882,
+     "window": [
+      0.0014,
+      0.0024
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.5,
+     "line": 15,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 13.333228927256618,
+     "window": [
+      0.0014,
+      0.0024
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.0,
+     "line": 16,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 13.33035184617072,
+     "window": [
+      0.0014,
+      0.0024
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.0024,
+   "name": "nominal_28v_40a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 186851.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 30.0,
+     "line": 21,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 29.246787634277723,
+     "window": [
+      0.0,
+      0.0028
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 10.6,
+     "line": 22,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 11.381023075734587,
+     "window": [
+      0.0016,
+      0.0028
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.5,
+     "line": 23,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 11.407870864994479,
+     "window": [
+      0.0016,
+      0.0028
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.0,
+     "line": 24,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 11.389942920812558,
+     "window": [
+      0.0016,
+      0.0028
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.0028,
+   "name": "nominal_24v_40a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 312447.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 30.0,
+     "line": 21,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 29.246787634277723,
+     "window": [
+      0.0,
+      0.0028
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 10.6,
+     "line": 22,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 11.381023075734587,
+     "window": [
+      0.0016,
+      0.0028
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.5,
+     "line": 23,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 11.407870864994479,
+     "window": [
+      0.0016,
+      0.0028
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.0,
+     "line": 24,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000002e-05,
+     "value": 11.389942920812558,
+     "window": [
+      0.0016,
+      0.0028
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.0028,
+   "name": "nominal_24v_40a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 312447.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 22.0,
+     "line": 9,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 17.67019007914064,
+     "window": [
+      0.001,
+      0.003
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 7.8,
+     "line": 10,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 8.448457003792214,
+     "window": [
+      0.0015,
+      0.003
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.3,
+     "line": 11,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 8.44848664838755,
+     "window": [
+      0.0015,
+      0.003
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.003,
+   "name": "crank_18v_40a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 6592.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 22.0,
+     "line": 9,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 17.67019007914064,
+     "window": [
+      0.001,
+      0.003
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 7.8,
+     "line": 10,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 8.448457003792214,
+     "window": [
+      0.0015,
+      0.003
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.3,
+     "line": 11,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 8.44848664838755,
+     "window": [
+      0.0015,
+      0.003
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.003,
+   "name": "crank_18v_40a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 6592.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 36.0,
+     "line": 63,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 3.6940114180845614e-05,
+     "value": 28.76308053282106,
+     "window": [
+      0.0,
+      0.0026
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.2,
+     "line": 64,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 3.6940114180845614e-05,
+     "value": 12.546284452256359,
+     "window": [
+      0.0012,
+      0.0026
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.5,
+     "line": 65,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 3.6940114180845614e-05,
+     "value": 14.363065874807795,
+     "window": [
+      0.0012,
+      0.0026
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.0,
+     "line": 66,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 3.6940114180845614e-05,
+     "value": 13.382586968140764,
+     "window": [
+      0.0012,
+      0.0026
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.0026,
+   "name": "mixed_slow_fast_40a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 214394.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 36.0,
+     "line": 63,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 3.6940114180845614e-05,
+     "value": 28.76308053282106,
+     "window": [
+      0.0,
+      0.0026
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.2,
+     "line": 64,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 3.6940114180845614e-05,
+     "value": 12.546284452256359,
+     "window": [
+      0.0012,
+      0.0026
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.5,
+     "line": 65,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 3.6940114180845614e-05,
+     "value": 14.363065874807795,
+     "window": [
+      0.0012,
+      0.0026
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.0,
+     "line": 66,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT,RTN_14V",
+     "resolved": "V14_OUT,RTN_14V",
+     "step_max_s": 3.6940114180845614e-05,
+     "value": 13.382586968140764,
+     "window": [
+      0.0012,
+      0.0026
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.0026,
+   "name": "mixed_slow_fast_40a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 214394.0,
+   "tick_overruns": 0.0
+  }
+ ],
+ "rules": [
+  {
+   "id": "STRESS-01",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-02",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-03",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-04",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-05",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-06",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-07",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-08",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  }
+ ],
+ "sweeps": [],
+ "fidelity_notes": [],
+ "gate": {
+  "mode": "full",
+  "runs": [
+   {
+    "scenario": "nominal_28v_40a",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "nominal_28v_40a",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "nominal_24v_40a",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "nominal_24v_40a",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "crank_18v_40a",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "crank_18v_40a",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "mixed_slow_fast_40a",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "mixed_slow_fast_40a",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   }
+  ],
+  "failures": [],
+  "simulator": "hil_circuit_run.exe",
+  "first_failure": ""
+ }
+}

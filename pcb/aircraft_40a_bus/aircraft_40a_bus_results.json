@@ -1,0 +1,983 @@
+{
+ "schema": "hil-board-results/2",
+ "board": "aircraft_40a_bus",
+ "rev": "A",
+ "layers": 6,
+ "steps": {
+  "library": {
+   "footprints": 26,
+   "pretty": "aircraft_40a_bus_lib.pretty",
+   "polarity_marks": {
+    "items": 10,
+    "footprints": {
+     "CP_Elec_10x10.5": 2,
+     "CP_Elec_8x10.5": 2,
+     "MSOP-10_3x3mm_P0.5mm": 1,
+     "MSOP-12_3x4.039mm_P0.65mm": 1,
+     "QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm": 1,
+     "SOT-23": 1,
+     "TDSON-8-1": 1,
+     "TO-263-2": 1
+    }
+   },
+   "models_3d": {
+    "parts_with_model": 214,
+    "parts_found": 212,
+    "hidden_lines": 0,
+    "missing": [
+     {
+      "ref": "SH1",
+      "footprint": "RF_Shielding:Laird_Technologies_BMI-S-207-F_44.37x44.37mm",
+      "model": "${KICAD10_3DMODEL_DIR}/RF_Shielding.3dshapes/Laird_Technologies_BMI-S-207-F_44.37x44.37mm.step",
+      "why": "the file is not in KiCad's 3-D model library (3dmodels/RF_Shielding.3dshapes/Laird_Technologies_BMI-S-207-F_44.37x44.37mm.step)"
+     },
+     {
+      "ref": "U2",
+      "footprint": "Package_DFN_QFN:QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm",
+      "model": "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm.step",
+      "why": "the file is not in KiCad's 3-D model library (3dmodels/Package_DFN_QFN.3dshapes/QFN-28-1EP_4x5mm_P0.5mm_EP2.65x3.65mm.step)"
+     }
+    ],
+    "without_model": [
+     {
+      "ref": "H1",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+     },
+     {
+      "ref": "H2",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+     },
+     {
+      "ref": "H3",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+     },
+     {
+      "ref": "H4",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+     },
+     {
+      "ref": "H5",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+     },
+     {
+      "ref": "H6",
+      "footprint": "MountingHole:MountingHole_3.2mm_M3_Pad_Via"
+     },
+     {
+      "ref": "L1",
+      "footprint": "@Vishay_ICMS2321_THT_700N10"
+     },
+     {
+      "ref": "L2",
+      "footprint": "@Murata_PLT10HH_CMChoke"
+     },
+     {
+      "ref": "L3",
+      "footprint": "@Murata_PLT10HH_CMChoke"
+     },
+     {
+      "ref": "FL1",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL2",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL3",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL4",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL5",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL6",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL7",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL8",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL9",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL10",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "FL11",
+      "footprint": "@Murata_NFM31HK_1206_3Term"
+     },
+     {
+      "ref": "L7",
+      "footprint": "@Murata_PLT10HH_CMChoke"
+     },
+     {
+      "ref": "L8",
+      "footprint": "@Murata_PLT10HH_CMChoke"
+     },
+     {
+      "ref": "L9",
+      "footprint": "@Murata_PLT10HH_CMChoke"
+     },
+     {
+      "ref": "L10",
+      "footprint": "@Murata_PLT10HH_CMChoke"
+     },
+     {
+      "ref": "L11",
+      "footprint": "@Vishay_ICMS2321_THT_700N10"
+     },
+     {
+      "ref": "L12",
+      "footprint": "@Vishay_ICMS2321_THT_700N10"
+     }
+    ]
+   }
+  },
+  "design": {
+   "parts": 241,
+   "nets": 79,
+   "protection": [
+    {
+     "net": "RTN_14V",
+     "worst_v": 27.6,
+     "basis": "D3 clamp 27.6 V",
+     "rated_pins": [
+      "J4.1 250 V",
+      "L11.4 300 V",
+      "L12.4 300 V",
+      "CY6.1 500 V",
+      "CY8.1 500 V",
+      "CY16.1 100 V",
+      "CY18.1 100 V",
+      "CY20.1 100 V",
+      "R99.2 50 V"
+     ]
+    },
+    {
+     "net": "RTN_14_CM2",
+     "worst_v": 27.6,
+     "basis": "D3 clamp 27.6 V",
+     "rated_pins": [
+      "L7.3 300 V",
+      "L8.3 300 V",
+      "L9.3 300 V",
+      "L10.3 300 V",
+      "L11.1 300 V",
+      "L12.1 300 V"
+     ]
+    },
+    {
+     "net": "RTN_28V",
+     "worst_v": 53.3,
+     "basis": "D1 clamp 53.3 V",
+     "rated_pins": [
+      "J2.1 250 V",
+      "CY2.1 500 V",
+      "CY4.1 500 V",
+      "CY10.1 100 V",
+      "CY12.1 100 V",
+      "CY14.1 100 V",
+      "L1.1 300 V"
+     ]
+    },
+    {
+     "net": "RTN_CM1",
+     "worst_v": 53.3,
+     "basis": "D1 clamp 53.3 V",
+     "rated_pins": [
+      "L1.4 300 V",
+      "L2.4 300 V",
+      "L3.4 300 V"
+     ]
+    },
+    {
+     "net": "SC_FAULT",
+     "worst_v": 5.9,
+     "basis": "R17 pull-up to 5.9V max SC_INTVCC (< 80V LTC7820 & 100V LM5069 UVLO)",
+     "rated_pins": [
+      "U2.9 80 V",
+      "R24.2 75 V",
+      "U3.3 100 V"
+     ]
+    },
+    {
+     "net": "SC_INTVCC",
+     "worst_v": 5.9,
+     "basis": "LTC7820 internal 5.6V LDO (5.9V max)",
+     "rated_pins": [
+      "U2.8 6 V",
+      "U2.12 6 V",
+      "C26.1 25 V",
+      "C27.1 50 V",
+      "R23.1 75 V",
+      "R24.1 75 V",
+      "R26.1 75 V",
+      "R47.1 75 V"
+     ]
+    },
+    {
+     "net": "SC_RUN",
+     "worst_v": 2.816666666666667,
+     "basis": "R13/R14 110k:10k divider of 33.8V VIN_SC (2.82V < 6V)",
+     "rated_pins": [
+      "U2.6 6 V",
+      "R20.2 75 V",
+      "R21.1 75 V"
+     ]
+    },
+    {
+     "net": "SC_VCC",
+     "worst_v": 33.8,
+     "basis": "10R RC-filtered from VIN_SC (33.8V max)",
+     "rated_pins": [
+      "U2.14 80 V",
+      "R22.2 75 V",
+      "C25.1 100 V"
+     ]
+    },
+    {
+     "net": "SURGE_FB",
+     "worst_v": 1.2754716981132075,
+     "basis": "R3/R4 255k:10k divider of 33.8V clamped bus (1.28V)",
+     "rated_pins": [
+      "U1.1 10 V",
+      "R4.2 75 V",
+      "R5.1 75 V"
+     ]
+    },
+    {
+     "net": "SURGE_UV",
+     "worst_v": 4.441666666666666,
+     "basis": "R5/R6 110k:10k divider of 53.3V D1/D2 clamp (4.44V)",
+     "rated_pins": [
+      "U1.8 100 V",
+      "R6.2 75 V",
+      "R7.1 75 V"
+     ]
+    },
+    {
+     "net": "V14_CM2",
+     "worst_v": 27.6,
+     "basis": "D3 clamp 27.6 V",
+     "rated_pins": [
+      "L7.2 300 V",
+      "L8.2 300 V",
+      "L9.2 300 V",
+      "L10.2 300 V",
+      "L11.2 300 V",
+      "L12.2 300 V"
+     ]
+    },
+    {
+     "net": "V14_DM",
+     "worst_v": 27.6,
+     "basis": "D3 clamp 27.6 V",
+     "rated_pins": [
+      "L5.2 100 V",
+      "L6.2 100 V",
+      "CD5.1 50 V",
+      "CD6.1 50 V",
+      "CD7.1 50 V",
+      "CD8.1 50 V",
+      "CO7.1 50 V",
+      "CO8.1 50 V",
+      "CO9.1 50 V",
+      "CO10.1 50 V",
+      "CO11.1 50 V",
+      "CO12.1 50 V",
+      "CO13.1 50 V",
+      "CO14.1 50 V",
+      "CO15.1 50 V",
+      "CO16.1 50 V",
+      "CO17.1 100 V",
+      "CO18.1 100 V",
+      "L7.1 300 V",
+      "L8.1 300 V",
+      "L9.1 300 V",
+      "L10.1 300 V"
+     ]
+    },
+    {
+     "net": "V14_EFUSE",
+     "worst_v": 27.6,
+     "basis": "D3 clamp 27.6 V",
+     "rated_pins": [
+      "R46.1 75 V",
+      "U3.9 100 V",
+      "R52.1 75 V",
+      "Q14.3 100 V",
+      "Q15.3 100 V",
+      "Q16.3 100 V",
+      "D14.1 40 V",
+      "D15.1 40 V",
+      "CO5.1 50 V",
+      "CO6.1 50 V",
+      "L5.1 100 V",
+      "L6.1 100 V"
+     ]
+    },
+    {
+     "net": "V14_EF_SNS",
+     "worst_v": 27.6,
+     "basis": "Clamped by D3/D4 SMDJ17A 27.6V < 100V LM5069 SENSE",
+     "rated_pins": [
+      "R48.2 80 V",
+      "R49.2 80 V",
+      "R50.2 80 V",
+      "U3.1 100 V",
+      "Q14.2 100 V",
+      "Q15.2 100 V",
+      "Q16.2 100 V"
+     ]
+    },
+    {
+     "net": "V14_OUT",
+     "worst_v": 27.6,
+     "basis": "D3 clamp 27.6 V",
+     "rated_pins": [
+      "J3.1 250 V",
+      "L11.3 300 V",
+      "L12.3 300 V",
+      "CY5.1 500 V",
+      "CY7.1 500 V",
+      "CY15.1 100 V",
+      "CY17.1 100 V",
+      "CY19.1 100 V",
+      "R99.1 50 V"
+     ]
+    },
+    {
+     "net": "V14_SC_EXT",
+     "worst_v": 27.6,
+     "basis": "Clamped by D3/D4 SMDJ17A 27.6V < 100V LM5069 VIN",
+     "rated_pins": [
+      "FL4.3 50 V",
+      "FL5.3 50 V",
+      "FL6.3 50 V",
+      "FL7.3 50 V",
+      "FL8.3 50 V",
+      "FL9.3 50 V",
+      "FL10.3 50 V",
+      "FL11.3 50 V",
+      "R48.1 80 V",
+      "R49.1 80 V",
+      "R50.1 80 V",
+      "U3.2 100 V",
+      "C33.1 50 V"
+     ]
+    },
+    {
+     "net": "V28_CM1",
+     "worst_v": 53.3,
+     "basis": "D1 clamp 53.3 V",
+     "rated_pins": [
+      "L1.3 300 V",
+      "L2.1 300 V",
+      "L3.1 300 V"
+     ]
+    },
+    {
+     "net": "V28_CM2",
+     "worst_v": 53.3,
+     "basis": "D1 clamp 53.3 V",
+     "rated_pins": [
+      "L2.2 300 V",
+      "L3.2 300 V",
+      "C1.1 100 V",
+      "C2.1 100 V",
+      "C3.1 100 V",
+      "C4.1 100 V",
+      "C5.1 100 V",
+      "C6.1 100 V",
+      "C7.1 100 V",
+      "C8.1 100 V",
+      "U1.5 100 V",
+      "Q9.1 100 V",
+      "Q9.2 100 V",
+      "Q9.3 100 V",
+      "Q10.1 100 V",
+      "Q10.2 100 V",
+      "Q10.3 100 V",
+      "Q13.2 160 V",
+      "D12.2 85 V",
+      "R6.1 75 V",
+      "R8.1 75 V"
+     ]
+    },
+    {
+     "net": "V28_IN",
+     "worst_v": 53.3,
+     "basis": "D1 clamp 53.3 V",
+     "rated_pins": [
+      "J1.1 250 V",
+      "CY1.1 500 V",
+      "CY3.1 500 V",
+      "CY9.1 100 V",
+      "CY11.1 100 V",
+      "CY13.1 100 V",
+      "L1.2 300 V"
+     ]
+    },
+    {
+     "net": "VIN_CLAMP",
+     "worst_v": 33.8,
+     "basis": "LT4363HMS-2 active clamp 1.275*(1+255k/10k)=33.79V",
+     "rated_pins": [
+      "U1.2 100 V",
+      "R2.2 100 V",
+      "R3.2 100 V",
+      "R4.1 75 V",
+      "R9.1 75 V",
+      "L4.1 100 V"
+     ]
+    },
+    {
+     "net": "VIN_DM",
+     "worst_v": 33.8,
+     "basis": "Downstream of LT4363 33.79V active surge clamp",
+     "rated_pins": [
+      "L4.2 100 V",
+      "CD1.1 80 V",
+      "CD2.1 80 V",
+      "CD3.1 80 V",
+      "CD4.1 80 V",
+      "C9.1 100 V",
+      "C10.1 100 V",
+      "C11.1 100 V",
+      "C12.1 100 V",
+      "C13.1 100 V",
+      "C14.1 100 V",
+      "C15.1 100 V",
+      "C16.1 100 V",
+      "C17.1 100 V",
+      "C18.1 100 V",
+      "FL1.1 100 V",
+      "FL2.1 100 V",
+      "FL3.1 100 V"
+     ]
+    },
+    {
+     "net": "VIN_SC",
+     "worst_v": 33.8,
+     "basis": "Downstream of LT4363 33.79V active surge clamp",
+     "rated_pins": [
+      "R16.2 80 V",
+      "R17.2 80 V",
+      "C19.1 100 V",
+      "C20.1 100 V",
+      "C21.1 100 V",
+      "C22.1 100 V",
+      "U2.1 80 V",
+      "R20.1 75 V",
+      "R22.1 75 V",
+      "R25.1 75 V",
+      "Q1.5 60 V",
+      "Q2.5 60 V"
+     ]
+    },
+    {
+     "net": "VIN_SC_PRE",
+     "worst_v": 33.8,
+     "basis": "Downstream of LT4363 33.79V active surge clamp",
+     "rated_pins": [
+      "FL1.3 100 V",
+      "FL2.3 100 V",
+      "FL3.3 100 V",
+      "R16.1 80 V",
+      "R17.1 80 V",
+      "U2.27 80 V",
+      "C28.1 50 V"
+     ]
+    },
+    {
+     "net": "VLOW_SC",
+     "worst_v": 27.6,
+     "basis": "Clamped by D3/D4 SMDJ17A 27.6V < 45V LTC7820 VLOW",
+     "rated_pins": [
+      "U2.11 45 V",
+      "U2.19 45 V",
+      "U2.20 45 V",
+      "C30.2 50 V",
+      "Q3.1 60 V",
+      "Q3.2 60 V",
+      "Q3.3 60 V",
+      "Q4.1 60 V",
+      "Q4.2 60 V",
+      "Q4.3 60 V",
+      "Q5.5 60 V",
+      "Q6.5 60 V",
+      "CO1.1 50 V",
+      "CO2.1 50 V",
+      "CO3.1 50 V",
+      "CO4.1 50 V",
+      "FL4.1 50 V",
+      "FL5.1 50 V",
+      "FL6.1 50 V",
+      "FL7.1 50 V",
+      "FL8.1 50 V",
+      "FL9.1 50 V",
+      "FL10.1 50 V",
+      "FL11.1 50 V"
+     ]
+    }
+   ],
+   "current": [
+    {
+     "netclass": "PWR_28V",
+     "track_mm": 8.5,
+     "current_a": 20.0,
+     "nets": [
+      "V28_IN",
+      "RTN_28V",
+      "V28_CM1",
+      "RTN_CM1",
+      "V28_CM2",
+      "VIN_B2B",
+      "VIN_SNS_IN",
+      "VIN_CLAMP",
+      "VIN_DM",
+      "VIN_SC_PRE",
+      "VIN_SC"
+     ],
+     "required_a": 25.0,
+     "rise_c": 20.0,
+     "k": 0.048,
+     "copper_oz": 2.0,
+     "layer": "external",
+     "min_width_mm": 8.358620434842072,
+     "via_a_each": 1.2759376391831496,
+     "vias_needed": 20
+    },
+    {
+     "netclass": "PWR_14V",
+     "track_mm": 22.0,
+     "current_a": 40.0,
+     "nets": [
+      "VLOW_SC",
+      "V14_SC_EXT",
+      "V14_EF_SNS",
+      "V14_EFUSE",
+      "V14_DM",
+      "V14_CM2",
+      "RTN_14_CM2",
+      "V14_OUT",
+      "RTN_14V"
+     ],
+     "required_a": 50.0,
+     "rise_c": 20.0,
+     "k": 0.048,
+     "copper_oz": 2.0,
+     "layer": "external",
+     "min_width_mm": 21.74444821258772,
+     "via_a_each": 1.2759376391831496,
+     "vias_needed": 40
+    },
+    {
+     "netclass": "SW_CORE",
+     "track_mm": 14.0,
+     "current_a": 28.3,
+     "nets": [
+      "SW1",
+      "SW3"
+     ],
+     "required_a": 35.375,
+     "rise_c": 20.0,
+     "k": 0.048,
+     "copper_oz": 2.0,
+     "layer": "external",
+     "min_width_mm": 13.491943735225416,
+     "via_a_each": 1.2759376391831496,
+     "vias_needed": 28
+    },
+    {
+     "netclass": "GND_PLANE",
+     "track_mm": 0.18,
+     "current_a": null,
+     "nets": [
+      "GND"
+     ]
+    },
+    {
+     "netclass": "CHASSIS",
+     "track_mm": 1.0,
+     "current_a": null,
+     "nets": [
+      "CHASSIS_RF"
+     ]
+    },
+    {
+     "netclass": "GATE_DRV",
+     "track_mm": 0.18,
+     "current_a": 0.15,
+     "nets": [
+      "SC_G1",
+      "SC_G2",
+      "SC_G3",
+      "SC_G4",
+      "GATE_Q1A",
+      "GATE_Q1B",
+      "GATE_Q2A",
+      "GATE_Q2B",
+      "GATE_Q3A",
+      "GATE_Q3B",
+      "GATE_Q4A",
+      "GATE_Q4B",
+      "GOFF_1",
+      "GOFF_2",
+      "GOFF_3",
+      "GOFF_4",
+      "SC_BST1",
+      "SC_BST2",
+      "SC_BST3",
+      "BST1_A",
+      "BST2_A",
+      "BST3_A",
+      "LT4363_GATE",
+      "Q_IN1A_G",
+      "Q_IN1B_G",
+      "Q_IN2_GDRV",
+      "Q_IN2A_G",
+      "Q_IN2B_G",
+      "LM5069_GATE",
+      "Q_OUT1A_G",
+      "Q_OUT1B_G",
+      "Q_OUT1C_G"
+     ],
+     "required_a": 0.1875,
+     "rise_c": 20.0,
+     "k": 0.024,
+     "copper_oz": 2.0,
+     "layer": "internal",
+     "min_width_mm": 0.02549167717413427,
+     "via_a_each": 1.0357355069675327,
+     "vias_needed": 1
+    },
+    {
+     "netclass": "SIGNAL_FINE",
+     "track_mm": 0.18,
+     "current_a": 0.15,
+     "nets": [
+      "SC_HYS",
+      "SC_TIMER",
+      "SC_FREQ",
+      "SC_RUN",
+      "SC_PGOOD",
+      "SC_FAULT",
+      "SC_INTVCC",
+      "SC_VCC",
+      "SC_ISNS_N",
+      "EF_TIMER",
+      "EF_PWR",
+      "EF_PGD",
+      "SURGE_FB",
+      "SURGE_UV",
+      "SURGE_SHDN",
+      "SURGE_FLT",
+      "SURGE_TMR",
+      "REV_BASE",
+      "REV_R7_BOT",
+      "DAMP_IN_MID",
+      "DAMP_OUT_MID",
+      "LED_OK_A",
+      "LED_FLT_A"
+     ],
+     "required_a": 0.1875,
+     "rise_c": 20.0,
+     "k": 0.024,
+     "copper_oz": 2.0,
+     "layer": "internal",
+     "min_width_mm": 0.02549167717413427,
+     "via_a_each": 1.0357355069675327,
+     "vias_needed": 1
+    }
+   ],
+   "problems": []
+  },
+  "circuit": {
+   "scenarios": 8,
+   "passed": 8,
+   "sweeps": 0,
+   "rules": {
+    "STRESS-01": "pass",
+    "STRESS-02": "pass",
+    "STRESS-03": "pass",
+    "STRESS-04": "pass",
+    "STRESS-05": "pass",
+    "STRESS-06": "not_evaluated",
+    "STRESS-07": "not_evaluated",
+    "STRESS-08": "pass"
+   },
+   "seconds": 74.1,
+   "report": "aircraft_40a_bus_circuit_report.json",
+   "netlist": "aircraft_40a_bus_netlist.json",
+   "netlist_sha256": "89a62158c6eee659eb0019fa5c5a5d355e3a20571242847e5a03eab10b42e89c"
+  },
+  "schematic": {
+   "symbols": 241,
+   "power_flags": 4,
+   "nets": 79
+  },
+  "erc": {
+   "errors": 0,
+   "warnings": 0,
+   "detail": []
+  },
+  "board": {
+   "footprints": 241,
+   "holes": 0,
+   "stitching_vias": 1479,
+   "silk_texts": 5
+  },
+  "placement_drc": {
+   "errors": 0,
+   "warnings": 0,
+   "unconnected": 499,
+   "parity": 0,
+   "types": {},
+   "detail": [
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V28_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_CM1] on F.Cu - B.Cu"
+     ]
+    ]
+   ],
+   "parity_detail": [],
+   "expected_before_pours": {
+    "via_dangling": 199
+   },
+   "expected_before_labels": {
+    "warning/silk_overlap": 7,
+    "warning/silk_over_copper": 193
+   },
+   "bodies_off_board": {
+    "limit_mm": 1.5,
+    "max_mm": 0.0,
+    "worst": "",
+    "over": []
+   }
+  }
+ },
+ "error": "aircraft_40a_bus: negotiated router exit 1, 1 open nets: ['/V28_CM2']; see L:\\Dev\\emf_volt\\pcb\\aircraft_40a_bus\\.router\\negotiated.log",
+ "seconds": 233.5,
+ "verdict": "red",
+ "kicad": "10.0.6",
+ "generated": "2026-12-08T14:15:27-08:00"
+}

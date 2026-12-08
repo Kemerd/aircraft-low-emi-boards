@@ -1,0 +1,196 @@
+{
+  "checks": [
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 36.0,
+      "line": 13,
+      "metric": "max",
+      "op": "<=",
+      "pass": true,
+      "probe": "U2.VHIGH_SENSE",
+      "value": 29.24678763458017,
+      "window": [
+        0.0,
+        0.0024
+      ]
+    },
+    {
+      "after_s": 0.0014,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 12.6,
+      "line": 14,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "V14_OUT,RTN_14V",
+      "value": 13.328641419390882,
+      "window": [
+        0.0014,
+        0.0024
+      ]
+    },
+    {
+      "after_s": 0.0014,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 14.5,
+      "line": 15,
+      "metric": "max",
+      "op": "<=",
+      "pass": true,
+      "probe": "V14_OUT,RTN_14V",
+      "value": 13.333228927256618,
+      "window": [
+        0.0014,
+        0.0024
+      ]
+    },
+    {
+      "after_s": 0.0014,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 13.0,
+      "line": 16,
+      "metric": "mean",
+      "op": ">=",
+      "pass": true,
+      "probe": "V14_OUT,RTN_14V",
+      "value": 13.33035184617072,
+      "window": [
+        0.0014,
+        0.0024
+      ]
+    }
+  ],
+  "fidelity_notes": [
+    "no copper network in this run (copper fidelity 0 or no copper section): trace heat is not modelled, only the pours' conduction is in the grid"
+  ],
+  "heat": {
+    "bench_j": 0.009058307200229938,
+    "boards": [
+      {
+        "board": "board",
+        "coupled_j": 0.8161105812198528,
+        "deposited_j": 0.8161105812198435,
+        "in_j": 0.6800288206610718,
+        "out_j": 0.6327198688995039,
+        "stored_j": 0.04730895176156718,
+        "t_max_c": 25.15300026405104
+      }
+    ],
+    "by_kind": {
+      "C": {
+        "dissipated_j": 0.0020205430826931697,
+        "n": 112,
+        "to_grid_j": 0.0020205430826931697,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "L": {
+        "dissipated_j": 0.0029819113558430506,
+        "n": 3,
+        "to_grid_j": 0.0029819113558430506,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "R": {
+        "dissipated_j": 0.7667790470453119,
+        "n": 58,
+        "to_grid_j": 0.7667790470453119,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "bjt": {
+        "dissipated_j": 2.6219554982255273e-13,
+        "n": 1,
+        "to_grid_j": 2.6219554982255273e-13,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "cm_choke": {
+        "dissipated_j": 0.013278582146330879,
+        "n": 9,
+        "to_grid_j": 0.013278582146330879,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "connector": {
+        "dissipated_j": 0.0014441137548915797,
+        "n": 15,
+        "to_grid_j": 0.0014441137548915797,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "dc_source": {
+        "dissipated_j": 0.009058307200229938,
+        "n": 7,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.009058307200229938,
+        "to_own_node_j": 0.0
+      },
+      "diode": {
+        "dissipated_j": 6.987288962448993e-06,
+        "n": 12,
+        "to_grid_j": 6.987288962448993e-06,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "led": {
+        "dissipated_j": 7.12248563400777e-06,
+        "n": 2,
+        "to_grid_j": 7.12248563400777e-06,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "ltc7820": {
+        "dissipated_j": 0.013453915743996755,
+        "n": 1,
+        "to_grid_j": 0.013453915743996755,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "mosfet": {
+        "dissipated_j": 0.016138358315919643,
+        "n": 15,
+        "to_grid_j": 0.016138358315919643,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "tvs": {
+        "dissipated_j": 7.390448783939196e-15,
+        "n": 4,
+        "to_grid_j": 7.390448783939196e-15,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      }
+    },
+    "harness_own_node_j": 0.0,
+    "notes": [
+      "no copper network in this run (copper fidelity 0 or no copper section): trace heat is not modelled, only the pours' conduction is in the grid"
+    ],
+    "schema": "hil-heat/1",
+    "unlocated": [],
+    "unlocated_j": 0.0
+  },
+  "metrics": {
+    "duration_s": 0.0024,
+    "steps": 186851,
+    "tick_overruns": 0
+  },
+  "name": "nominal_28v_40a",
+  "pass": true,
+  "schema": "hil-circuit-result/1",
+  "seed": 2,
+  "solver": {
+    "ringing_rate_abstol": true,
+    "vetted_growth": true
+  },
+  "trace_fnv1a64": "f11dc97b9384cd5b"
+}

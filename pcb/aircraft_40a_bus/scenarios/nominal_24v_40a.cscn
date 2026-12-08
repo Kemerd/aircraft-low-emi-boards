@@ -1,0 +1,24 @@
+# nominal_24v_40a: 28V alternator-offline -> 24.0V battery-only aircraft bus -> 12V 40A (~450W) in 178.2 kHz switching mode
+# Starts switching cleanly at deadtime while C_FLY is pre-balanced, smoothly transitions 28V -> 24V (alternator drop)
+# so C_FLY dynamically tracks VIN/2 on every 5.6 us cycle, then proves steady-state 24V -> 12V full-load regulation!
+name = nominal_24v_40a
+duration_s = 0.0028
+start = dc_op
+
+at 0.0 set BUS_28V.v 28.0
+# Start switching cleanly at center of 50 ns deadtime right before Cycle 90 Phase A (89.9955 * T @ 178.2 kHz)
+at 0.000505025 set fidelity.U2 1
+at 0.00060 set BUS_28V.v 27.5
+at 0.00070 set BUS_28V.v 27.0
+at 0.00080 set BUS_28V.v 26.5
+at 0.00090 set BUS_28V.v 26.0
+at 0.00100 set BUS_28V.v 25.5
+at 0.00110 set BUS_28V.v 25.0
+at 0.00120 set BUS_28V.v 24.5
+at 0.00130 set BUS_28V.v 24.0
+
+# Verify clean 2:1 battery bus output under full load across all 8x switching MOSFETs and 40A eFuse
+accept max(U2.VHIGH_SENSE) <= 30.0
+accept min(V14_OUT,RTN_14V) >= 10.6 after 0.0016
+accept max(V14_OUT,RTN_14V) <= 12.5 after 0.0016
+accept mean(V14_OUT,RTN_14V) >= 11.0 after 0.0016

@@ -1,0 +1,11 @@
+# crank_18v_40a: 18.0V aircraft engine-cranking bus dip ride-through (zero nuisance UVLO or eFuse trip)
+name = crank_18v_40a
+duration_s = 0.0030
+start = dc_op
+
+at 0.0 set BUS_28V.v 18.0
+at 0.0 set fidelity.U2 0
+
+accept max(U2.VHIGH_SENSE) <= 22.0 after 0.001
+accept min(V14_OUT,RTN_14V) >= 7.8 after 0.0015
+accept max(V14_OUT,RTN_14V) <= 9.3 after 0.0015

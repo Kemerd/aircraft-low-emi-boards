@@ -1,0 +1,72 @@
+{
+  "schema": "nihil-copper-chains/1",
+  "note": "aircraft_40a_bus 6-layer 2oz/2oz heavy-copper 20A input / 40A output IPC-2221B (1.25x @ 20C rise) current chains",
+  "design_factor": 1.25,
+  "rise_c": 20.0,
+  "model": "ipc2221b",
+  "copper_oz": {
+    "F.Cu": 2.0,
+    "In1.Cu": 2.0,
+    "In2.Cu": 2.0,
+    "In3.Cu": 2.0,
+    "In4.Cu": 2.0,
+    "B.Cu": 2.0
+  },
+  "chains": [
+    {
+      "id": "IN_28V_20A_MAIN",
+      "note": "28V input 20A continuous path (25A @ 1.25x): J1 -> L1 -> L2//L3 -> Q_IN2A/B -> Q_IN1A/B -> R_SI1/2 -> L_DM_IN -> FL_IN1..3 -> R_SC1/2 -> Q1A/B",
+      "current_a": 20.0,
+      "legs": [
+        {"net": "V28_IN",     "from": ["J1.1"],                             "to": ["L1.2"]},
+        {"net": "V28_CM1",    "from": ["L1.3"],                             "to": ["L2.1", "L3.1"]},
+        {"net": "V28_CM2",    "from": ["L2.2", "L3.2"],                     "to": ["Q9.1", "Q9.2", "Q9.3", "Q10.1", "Q10.2", "Q10.3"]},
+        {"net": "VIN_B2B",    "from": ["Q9.5", "Q10.5"],             "to": ["Q11.2", "Q12.2"]},
+        {"net": "VIN_SNS_IN", "from": ["Q11.3", "Q12.3"],             "to": ["R2.1", "R3.1"]},
+        {"net": "VIN_CLAMP",  "from": ["R2.2", "R3.2"],               "to": ["L4.1"]},
+        {"net": "VIN_DM",     "from": ["L4.2"],                        "to": ["FL1.1", "FL2.1", "FL3.1"]},
+        {"net": "VIN_SC_PRE", "from": ["FL1.3", "FL2.3", "FL3.3"], "to": ["R16.1", "R17.1"]},
+        {"net": "VIN_SC",     "from": ["R16.2", "R17.2"],               "to": ["Q1.5", "Q2.5"]}
+      ]
+    },
+    {
+      "id": "IN_28V_20A_RETURN",
+      "note": "28V input 20A return path (25A @ 1.25x): internal GND -> L2//L3 -> L1 -> J2",
+      "current_a": 20.0,
+      "legs": [
+        {"net": "RTN_CM1", "from": ["L2.4", "L3.4"], "to": ["L1.4"]},
+        {"net": "RTN_28V", "from": ["L1.1"],         "to": ["J2.1"]}
+      ]
+    },
+    {
+      "id": "OUT_14V_40A_MAIN",
+      "note": "14V output 40A continuous path (50A @ 1.25x): Q2/Q3 -> FL_OUT1..8 -> R_SO1..3 -> Q_OUT1A..C -> L_DM_OUT1/2 -> L_CO2A..D -> L_CO1A/B -> J3",
+      "current_a": 40.0,
+      "legs": [
+        {"net": "VLOW_SC",    "from": ["Q3.1", "Q3.2", "Q3.3", "Q4.1", "Q4.2", "Q4.3", "Q5.5", "Q6.5"],
+                              "to":   ["FL4.1", "FL5.1", "FL6.1", "FL7.1", "FL8.1", "FL9.1", "FL10.1", "FL11.1"]},
+        {"net": "V14_SC_EXT", "from": ["FL4.3", "FL5.3", "FL6.3", "FL7.3", "FL8.3", "FL9.3", "FL10.3", "FL11.3"],
+                              "to":   ["R48.1", "R49.1", "R50.1"]},
+        {"net": "V14_EF_SNS", "from": ["R48.2", "R49.2", "R50.2"],
+                              "to":   ["Q14.2", "Q15.2", "Q16.2"]},
+        {"net": "V14_EFUSE",  "from": ["Q14.3", "Q15.3", "Q16.3"],
+                              "to":   ["L5.1", "L6.1"]},
+        {"net": "V14_DM",     "from": ["L5.2", "L6.2"],
+                              "to":   ["L7.1", "L8.1", "L9.1", "L10.1"]},
+        {"net": "V14_CM2",    "from": ["L7.2", "L8.2", "L9.2", "L10.2"],
+                              "to":   ["L11.2", "L12.2"]},
+        {"net": "V14_OUT",    "from": ["L11.3", "L12.3"],
+                              "to":   ["J3.1"]}
+      ]
+    },
+    {
+      "id": "OUT_14V_40A_RETURN",
+      "note": "14V output 40A return path (50A @ 1.25x): J4 -> L_CO1A/B -> L_CO2A..D -> internal GND plane",
+      "current_a": 40.0,
+      "legs": [
+        {"net": "RTN_14V",    "from": ["J4.1"],                 "to": ["L11.4", "L12.4"]},
+        {"net": "RTN_14_CM2", "from": ["L11.1", "L12.1"], "to": ["L7.3", "L8.3", "L9.3", "L10.3"]}
+      ]
+    }
+  ]
+}

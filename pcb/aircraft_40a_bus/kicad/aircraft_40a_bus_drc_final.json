@@ -1,0 +1,421 @@
+{
+    "$schema": "https://schemas.kicad.org/drc.v1.json",
+    "coordinate_units": "mm",
+    "date": "2026-12-08T13:30:33",
+    "ignored_checks": [
+        {
+            "description": "Footprint has no courtyard defined",
+            "key": "missing_courtyard"
+        },
+        {
+            "description": "Track endpoint not centered on via",
+            "key": "track_not_centered_on_via"
+        },
+        {
+            "description": "Tuning profile track geometries",
+            "key": "tuning_profile_track_geometries"
+        },
+        {
+            "description": "Footprint doesn't match symbol's footprint filters",
+            "key": "footprint_filters_mismatch"
+        },
+        {
+            "description": "Footprint component type doesn't match footprint pads",
+            "key": "footprint_type_mismatch"
+        }
+    ],
+    "included_severities": [
+        "error",
+        "warning",
+        "exclusion"
+    ],
+    "kicad_version": "10.0.6",
+    "schematic_parity": [],
+    "source": "aircraft_40a_bus.kicad_pcb",
+    "unconnected_items": [],
+    "violations": [
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 195.0,
+                        "y": 1.0
+                    },
+                    "uuid": "023dc697-4ae8-4787-b248-1ca681860395"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 209.3,
+                        "y": 1.0
+                    },
+                    "uuid": "9087b195-8451-4bf3-9c6b-661de2668291"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 195.0,
+                        "y": 1.0
+                    },
+                    "uuid": "023dc697-4ae8-4787-b248-1ca681860395"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "d09ac587-ee8f-4c79-b02b-61088be71b82"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 209.3,
+                        "y": 1.0
+                    },
+                    "uuid": "9087b195-8451-4bf3-9c6b-661de2668291"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "d09ac587-ee8f-4c79-b02b-61088be71b82"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "607ea7db-2ca3-4e67-932f-309f7fb4110b"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 67.5
+                    },
+                    "uuid": "e20b8863-1d70-43f8-a256-caf3985dec7e"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "607ea7db-2ca3-4e67-932f-309f7fb4110b"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "e65f15ef-1dca-4c0b-99f5-33503314273b"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 195.0,
+                        "y": 67.5
+                    },
+                    "uuid": "c525c2c7-ad9d-4437-b482-b76a7cc803e7"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 76.5
+                    },
+                    "uuid": "e905878f-6331-4589-be45-1693c00ec496"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 209.3,
+                        "y": 1.0
+                    },
+                    "uuid": "9087b195-8451-4bf3-9c6b-661de2668291"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 76.5
+                    },
+                    "uuid": "e905878f-6331-4589-be45-1693c00ec496"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 209.3,
+                        "y": 1.0
+                    },
+                    "uuid": "9087b195-8451-4bf3-9c6b-661de2668291"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 195.0,
+                        "y": 67.5
+                    },
+                    "uuid": "c525c2c7-ad9d-4437-b482-b76a7cc803e7"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "d09ac587-ee8f-4c79-b02b-61088be71b82"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "e65f15ef-1dca-4c0b-99f5-33503314273b"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "607ea7db-2ca3-4e67-932f-309f7fb4110b"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 76.5
+                    },
+                    "uuid": "e905878f-6331-4589-be45-1693c00ec496"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 67.5
+                    },
+                    "uuid": "e20b8863-1d70-43f8-a256-caf3985dec7e"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 76.5
+                    },
+                    "uuid": "e905878f-6331-4589-be45-1693c00ec496"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Copper zones intersect (intersecting zones must have distinct priorities)",
+            "items": [
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "607ea7db-2ca3-4e67-932f-309f7fb4110b"
+                },
+                {
+                    "description": "Zone 'CHASSIS_RF_B.Cu' [/CHASSIS_RF] on B.Cu, priority 3",
+                    "pos": {
+                        "x": 1.0,
+                        "y": 1.0
+                    },
+                    "uuid": "d09ac587-ee8f-4c79-b02b-61088be71b82"
+                }
+            ],
+            "severity": "error",
+            "type": "zones_intersect"
+        },
+        {
+            "description": "Via is not connected or connected on only one layer",
+            "items": [
+                {
+                    "description": "Via [/Q_OUT1A_G] on F.Cu - B.Cu",
+                    "pos": {
+                        "x": 156.5,
+                        "y": 12.3
+                    },
+                    "uuid": "1bb6e0e2-0e88-47a8-acb6-2e2518ed29b1"
+                }
+            ],
+            "severity": "warning",
+            "type": "via_dangling"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R33",
+                    "pos": {
+                        "x": 95.4,
+                        "y": 51.17
+                    },
+                    "uuid": "dbc1508b-6fa7-4088-bafe-b1898c9fd0b2"
+                },
+                {
+                    "description": "Pad 1 [/SC_G2] of D9 on F.Cu",
+                    "pos": {
+                        "x": 95.4,
+                        "y": 50.85
+                    },
+                    "uuid": "f307b5f9-290e-490a-88a8-b26044e7cb6f"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R31",
+                    "pos": {
+                        "x": 95.4,
+                        "y": 40.17
+                    },
+                    "uuid": "e7a0271d-1ff7-4903-b478-bf5f43988a0e"
+                },
+                {
+                    "description": "Pad 1 [/SC_G1] of D8 on F.Cu",
+                    "pos": {
+                        "x": 95.4,
+                        "y": 39.85
+                    },
+                    "uuid": "145eb95a-2500-4918-bf2d-41531c682181"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of Q7",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 52.7
+                    },
+                    "uuid": "bbce19d6-4690-4ddb-ae0e-30f9f1e09ecd"
+                },
+                {
+                    "description": "Pad 2 [/GATE_Q3A] of R33 on F.Cu",
+                    "pos": {
+                        "x": 96.225,
+                        "y": 52.6
+                    },
+                    "uuid": "25d1d1e9-51b8-4fc2-8db2-2bc77e9fab1b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of Q5",
+                    "pos": {
+                        "x": 96.5,
+                        "y": 45.3
+                    },
+                    "uuid": "d91722f9-bece-4eb6-a5b7-57593af465b0"
+                },
+                {
+                    "description": "Pad 2 [/GOFF_2] of R39 on F.Cu",
+                    "pos": {
+                        "x": 96.225,
+                        "y": 45.2
+                    },
+                    "uuid": "e40ec45b-3dc8-420e-b13b-1ad02ff86b44"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        }
+    ]
+}
