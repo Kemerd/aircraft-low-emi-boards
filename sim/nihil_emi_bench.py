@@ -175,6 +175,7 @@ def run_nihil_fields_re(
     currents_bin_path: Path,
     report_json_path: Path,
     use_gpu: bool = True,
+    f_rep_hz: Optional[float] = None,
     timeout_s: int = 1200,
 ) -> Dict[str, Any]:
     """Execute Nihil's native 3-D Yee FDTD radiated-emissions field solver (`--re`)."""
@@ -190,6 +191,8 @@ def run_nihil_fields_re(
     else:
         cmd.append("--cpu")
     cmd.extend(["--re", str(netlist_path), str(currents_bin_path), str(report_json_path)])
+    if f_rep_hz is not None and f_rep_hz > 0.0:
+        cmd.extend(["--f-rep", f"{f_rep_hz:.6g}"])
     proc = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout_s, check=False)
     report_data = json.loads(report_json_path.read_text(encoding="utf-8")) if report_json_path.is_file() else {}
     return {"returncode": proc.returncode, "stdout": proc.stdout, "stderr": proc.stderr, "report_path": report_json_path, "report": report_data}

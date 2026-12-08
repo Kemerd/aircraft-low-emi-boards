@@ -55,6 +55,8 @@ def run_postroute_em_and_pdn(
     pdn_ports: Optional[List[str]] = None,
     use_gpu: bool = True,
     base_scenario_path: Optional[Path] = None,
+    f_rep_hz: Optional[float] = None,
+    shield_label: str = "Laird Shield Can (4 mm via pitch, 32 slots)",
 ) -> Dict[str, Any]:
     """
     Execute full post-route native Nihil 3-D Yee FDTD (--re) and TLM PDN
@@ -124,16 +126,21 @@ def run_postroute_em_and_pdn(
             if s.startswith("record "):
                 continue
             base_lines.append(raw_line)
+        has_explicit_fid = any("set fidelity." in l for l in base_lines)
         t_sw_warm = max(0.0, record_t0_s - 5.0e-5)
         scn_lines = [
             f"name = {out_prefix}_re_record",
             f"duration_s = {duration_s}",
             "copper = 2",
         ]
-        if t_sw_warm > 1.0e-4:
-            scn_lines.append(f"window 0 {t_sw_warm:.9g} averaged behavioral dt_max 5e-5")
+        if not has_explicit_fid:
+            if t_sw_warm > 1.0e-4:
+                scn_lines.append(f"window 0 {t_sw_warm:.9g} averaged behavioral dt_max 5e-5")
+            scn_lines.append(f"window {t_sw_warm:.9g} {duration_s:.9g} switching behavioral dt_max 1e-8")
+        else:
+            # Base scenario already schedules `at <t> set fidelity.<ref> 1` — only tighten dt_max around record!
+            scn_lines.append(f"window {record_t0_s - 1.0e-5:.9g} {duration_s:.9g} switching behavioral dt_max 1e-8")
         scn_lines.extend([
-            f"window {t_sw_warm:.9g} {duration_s:.9g} switching behavioral dt_max 1e-8",
             f"record {record_t0_s:.9g} {record_t1_s:.9g} {cur_bin.name}",
             *base_lines,
         ])
@@ -171,7 +178,8 @@ def run_postroute_em_and_pdn(
     if actual_cur.is_file():
         print(f"[{board_name}] Running native Nihil 3-D Yee FDTD Radiated Emissions (`--re`, GPU={use_gpu})...")
         re_run = run_nihil_fields_re(
-            run_netlist_path, scn_path, actual_cur, re_report_path, use_gpu=use_gpu, timeout_s=1200
+            run_netlist_path, scn_path, actual_cur, re_report_path,
+            use_gpu=use_gpu, f_rep_hz=f_rep_hz, timeout_s=1200,
         )
         print(re_run["stdout"].strip())
         if re_run["stderr"].strip():
@@ -187,8 +195,8 @@ def run_postroute_em_and_pdn(
                 re_band_audit = audit_band_margins(f_re, e_re_1m_dbuv_m, lim_re)
                 fdtd_plot_audit = plot_postroute_fdtd_re(
                     OUT_DATA_DIR / f"{out_prefix}_postroute_fdtd_re.png",
-                    f"Post-Route 3-D Yee FDTD Radiated Emissions @ 1 m (Native Nihil GPU) — {board_name}",
-                    f_re, e_re_1m_dbuv_m,
+                    f"Post-Route 3-D Yee FDTD Radiated Emissions @ 1 m (RTX 5090 CUDA) — {board_name}",
+                    f_re, e_re_1m_dbuv_m, shield_label=shield_label,
                 )
                 re_summary = {
                     "evaluated": True,
@@ -248,6 +256,8 @@ def main() -> None:
     parser.add_argument("--t1", type=float, default=0.00092, help="Record window stop (s)")
     parser.add_argument("--dur", type=float, default=0.00093, help="Scenario duration (s)")
     parser.add_argument("--scenario", default=None, help="Optional base .cscn scenario to extend with copper=2 & record")
+    parser.add_argument("--f-rep", type=float, default=None, help="Switching repetition rate Hz for --re --f-rep")
+    parser.add_argument("--shield-label", default="Laird BMI-S-230 Shield Can (4 mm via pitch, 32 slots)", help="Shield label for overlay")
     parser.add_argument("--cpu", action="store_true", help="Force CPU backend instead of GPU")
     args = parser.parse_args()
 
@@ -260,6 +270,8 @@ def main() -> None:
         duration_s=args.dur,
         use_gpu=not args.cpu,
         base_scenario_path=Path(args.scenario) if args.scenario else None,
+        f_rep_hz=args.f_rep,
+        shield_label=args.shield_label,
     )
     print(json.dumps(digest, indent=2))
 
