@@ -1,0 +1,1447 @@
+{
+ "frame": "X left-to-right (-X = 28V IN, +X = 14V OUT), Y front-to-back, Z up (bottom of base tray at Z = 0; captive M5 mounting studs project below Z = 0), mm",
+ "assembly": {
+  "title": "Aircraft 28V->14V 10A Converter Enclosure",
+  "summary": "Compact, support-free UL 94 V-0 vented FDM housing for the 10A LTC7820 ultra-low-EMI aircraft converter PCB, featuring 4x captive M5 stainless screw-on airframe mounting studs with Nyloc locknuts, shrouded M4 REDCUBE power terminal access bays with central dielectric barriers, brass heat-set inserts, and bolted strain relief.",
+  "system": "aircraft_28v_14v_converter",
+  "contains": [],
+  "build_base": "base_tray",
+  "history": [
+   "cad/aircraft_28v_14v_enclosure/",
+   "cad/fastening.py",
+   "cad/filaments/filament_catalog.json",
+   "cad/filaments/print_choice.json"
+  ]
+ },
+ "parts": {
+  "base_tray": {
+   "mass_g": 82.073,
+   "material": "ABS-FR",
+   "com_mm": [
+    0.0,
+    -0.0,
+    4.407
+   ],
+   "volume_mm3": 78165.2,
+   "color": [
+    0.17,
+    0.19,
+    0.22
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Sunlu ABS-FR (UL 94 V-0, HDT 98 C) base tray w/ captive M5 stud ears"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "PCB standoff brass insert",
+      "kind": "heat_insert",
+      "fastener": "M3",
+      "material": "ABS-FR",
+      "process": "fdm",
+      "count": 4,
+      "finish": "as_made",
+      "model_d_mm": 4.0,
+      "finished_d_mm": 4.0,
+      "depth_mm": 6.7,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "soldering iron with an insert tip",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "lid corner pilaster brass insert",
+      "kind": "heat_insert",
+      "fastener": "M3",
+      "material": "ABS-FR",
+      "process": "fdm",
+      "count": 4,
+      "finish": "as_made",
+      "model_d_mm": 4.0,
+      "finished_d_mm": 4.0,
+      "depth_mm": 6.7,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "soldering iron with an insert tip",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "strain-relief clamp brass insert",
+      "kind": "heat_insert",
+      "fastener": "M3",
+      "material": "ABS-FR",
+      "process": "fdm",
+      "count": 4,
+      "finish": "as_made",
+      "model_d_mm": 4.0,
+      "finished_d_mm": 4.0,
+      "depth_mm": 6.7,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "soldering iron with an insert tip",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     },
+     {
+      "feature": "captive M5 aircraft mounting stud",
+      "kind": "clearance",
+      "fastener": "M5",
+      "material": "ABS-FR",
+      "process": "fdm",
+      "count": 4,
+      "fit": "normal",
+      "finish": "as_made",
+      "model_d_mm": 5.5,
+      "finished_d_mm": 5.5,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "5.5 mm drill",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [
+       "PCB standoff brass insert (M3): the insert goes in from +z, pressed down onto the bed",
+       "lid corner pilaster brass insert (M3): the insert goes in from +z, pressed down onto the bed",
+       "strain-relief clamp brass insert (M3): the insert goes in from +z, pressed down onto the bed"
+      ],
+      "up": "+z",
+      "chosen": {
+       "up": "+z",
+       "reason": "as printed (cad/filaments/print_choice.json): flat bottom sits on build plate; top-open mounting hex pockets and vertical brass insert bores print support-free"
+      }
+     },
+     "walls": {
+      "perimeters_min": {
+       "min": 4,
+       "reason": [
+        "PCB standoff brass insert (M3): the insert maker's 1.6 mm wall in perimeters (0.45 mm lines)",
+        "lid corner pilaster brass insert (M3): the insert maker's 1.6 mm wall in perimeters (0.45 mm lines)",
+        "strain-relief clamp brass insert (M3): the insert maker's 1.6 mm wall in perimeters (0.45 mm lines)"
+       ]
+      },
+      "top_layers_min": {
+       "min": 3,
+       "reason": [
+        "PCB standoff brass insert (M3): 3 solid layers floor the insert's pocket",
+        "lid corner pilaster brass insert (M3): 3 solid layers floor the insert's pocket",
+        "strain-relief clamp brass insert (M3): 3 solid layers floor the insert's pocket"
+       ]
+      }
+     },
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "vented_lid": {
+   "mass_g": 50.299,
+   "material": "ABS-FR",
+   "com_mm": [
+    0.0,
+    0.0,
+    27.151
+   ],
+   "volume_mm3": 47903.5,
+   "color": [
+    0.24,
+    0.27,
+    0.31
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Sunlu ABS-FR (UL 94 V-0, HDT 98 C) inverted-print vented shroud w/ terminal bays"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "lid closure M3 screw",
+      "kind": "clearance",
+      "fastener": "M3",
+      "material": "ABS-FR",
+      "process": "fdm",
+      "count": 4,
+      "fit": "normal",
+      "finish": "as_made",
+      "model_d_mm": 3.4,
+      "finished_d_mm": 3.4,
+      "face": "-z",
+      "axis": "vertical",
+      "tool": "3.4 mm drill",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [],
+      "up": "-z",
+      "chosen": {
+       "up": "-z",
+       "reason": "as printed (cad/filaments/print_choice.json): printed inverted on flat roof face; top vent slots vertical, side diamond-arch louvers <= 45 deg, zero supports"
+      }
+     },
+     "walls": {},
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "clamp_in": {
+   "mass_g": 4.765,
+   "material": "ABS-FR",
+   "com_mm": [
+    -69.6,
+    0.0,
+    17.523
+   ],
+   "volume_mm3": 4538.2,
+   "color": [
+    0.76,
+    0.25,
+    0.14
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Sunlu ABS-FR bolted 28V IN cable strain-relief saddle clamp"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "strain-relief clamp M3 screw",
+      "kind": "clearance",
+      "fastener": "M3",
+      "material": "ABS-FR",
+      "process": "fdm",
+      "count": 2,
+      "fit": "normal",
+      "finish": "as_made",
+      "model_d_mm": 3.4,
+      "finished_d_mm": 3.4,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "3.4 mm drill",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [],
+      "up": "+z",
+      "chosen": {
+       "up": "+z",
+       "reason": "as printed (cad/filaments/print_choice.json): flat underside on build plate; twin wire saddle arches face downward or open upward cleanly with <= 45 deg bevels"
+      }
+     },
+     "walls": {},
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "clamp_out": {
+   "mass_g": 4.765,
+   "material": "ABS-FR",
+   "com_mm": [
+    69.6,
+    0.0,
+    17.523
+   ],
+   "volume_mm3": 4538.2,
+   "color": [
+    0.76,
+    0.25,
+    0.14
+   ],
+   "part": {
+    "kind": "printed",
+    "spec": "Sunlu ABS-FR bolted 14V OUT cable strain-relief saddle clamp"
+   },
+   "fastening": {
+    "schema": "nihil-part-fastening/1",
+    "holes": [
+     {
+      "feature": "strain-relief clamp M3 screw",
+      "kind": "clearance",
+      "fastener": "M3",
+      "material": "ABS-FR",
+      "process": "fdm",
+      "count": 2,
+      "fit": "normal",
+      "finish": "as_made",
+      "model_d_mm": 3.4,
+      "finished_d_mm": 3.4,
+      "face": "+z",
+      "axis": "vertical",
+      "tool": "3.4 mm drill",
+      "gaps": [
+       "printer-specific vertical hole undersize not yet measured on first article: the hole is modelled at its finished size and may come out small"
+      ]
+     }
+    ],
+    "print": {
+     "orientation": {
+      "reason": [],
+      "up": "+z",
+      "chosen": {
+       "up": "+z",
+       "reason": "as printed (cad/filaments/print_choice.json): flat underside on build plate; twin wire saddle arches match clamp_in symmetrically"
+      }
+     },
+     "walls": {},
+     "supports": {
+      "needed": false,
+      "where": [],
+      "reason": []
+     },
+     "notes": [],
+     "gaps": []
+    }
+   }
+  },
+  "converter_pcba": {
+   "mass_g": 22.456,
+   "material": "FR4",
+   "com_mm": [
+    0.0,
+    0.0,
+    10.0
+   ],
+   "volume_mm3": 11818.7,
+   "color": [
+    0.06,
+    0.32,
+    0.14
+   ],
+   "part": {
+    "kind": "pcba",
+    "spec": "aircraft_28v_14v_sc 4-layer 2 oz FR-4 converter PCB (112.0x68.0x1.6 mm)"
+   }
+  },
+  "rf_shield_can": {
+   "mass_g": 7.952,
+   "material": "nickel-silver",
+   "com_mm": [
+    0.0,
+    0.0,
+    18.592
+   ],
+   "volume_mm3": 914.0,
+   "color": [
+    0.76,
+    0.78,
+    0.8
+   ],
+   "part": {
+    "kind": "shield",
+    "spec": "Laird BMI-S-210-F (44.0 x 30.5 mm)"
+   }
+  },
+  "term_j_in_pos": {
+   "mass_g": 4.956,
+   "material": "brass",
+   "com_mm": [
+    -47.0,
+    11.0,
+    15.86
+   ],
+   "volume_mm3": 583.8,
+   "color": [
+    0.78,
+    0.2,
+    0.16
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "Wurth 74650174 REDCUBE THR M4 (+28V_IN)"
+   }
+  },
+  "term_j_in_gnd": {
+   "mass_g": 4.956,
+   "material": "brass",
+   "com_mm": [
+    -47.0,
+    -11.0,
+    15.86
+   ],
+   "volume_mm3": 583.8,
+   "color": [
+    0.28,
+    0.3,
+    0.34
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "Wurth 74650174 REDCUBE THR M4 (GND_IN)"
+   }
+  },
+  "term_j_out_pos": {
+   "mass_g": 4.956,
+   "material": "brass",
+   "com_mm": [
+    47.0,
+    11.0,
+    15.86
+   ],
+   "volume_mm3": 583.8,
+   "color": [
+    0.78,
+    0.2,
+    0.16
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "Wurth 74650174 REDCUBE THR M4 (+14V_OUT)"
+   }
+  },
+  "term_j_out_gnd": {
+   "mass_g": 4.956,
+   "material": "brass",
+   "com_mm": [
+    47.0,
+    -11.0,
+    15.86
+   ],
+   "volume_mm3": 583.8,
+   "color": [
+    0.28,
+    0.3,
+    0.34
+   ],
+   "part": {
+    "kind": "terminal",
+    "spec": "Wurth 74650174 REDCUBE THR M4 (GND_OUT)"
+   }
+  },
+  "insert_pcb_fl": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    -50.5,
+    -28.5,
+    6.33
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_pcb_fl": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    -50.5,
+    -28.5,
+    11.095
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_pcb_fl": {
+   "mass_g": 0.842,
+   "material": "A2",
+   "com_mm": [
+    -50.5,
+    -28.5,
+    11.112
+   ],
+   "volume_mm3": 106.2,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x6 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x6-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_pcb_fr": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    50.5,
+    -28.5,
+    6.33
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_pcb_fr": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    50.5,
+    -28.5,
+    11.095
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_pcb_fr": {
+   "mass_g": 0.842,
+   "material": "A2",
+   "com_mm": [
+    50.5,
+    -28.5,
+    11.112
+   ],
+   "volume_mm3": 106.2,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x6 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x6-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_pcb_rl": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    -50.5,
+    28.5,
+    6.33
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_pcb_rl": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    -50.5,
+    28.5,
+    11.095
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_pcb_rl": {
+   "mass_g": 0.842,
+   "material": "A2",
+   "com_mm": [
+    -50.5,
+    28.5,
+    11.112
+   ],
+   "volume_mm3": 106.2,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x6 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x6-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_pcb_rr": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    50.5,
+    28.5,
+    6.33
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_pcb_rr": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    50.5,
+    28.5,
+    11.095
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_pcb_rr": {
+   "mass_g": 0.842,
+   "material": "A2",
+   "com_mm": [
+    50.5,
+    28.5,
+    11.112
+   ],
+   "volume_mm3": 106.2,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x6 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x6-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_lid_fl": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    -60.4,
+    -38.4,
+    11.33
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_lid_fl": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    -60.4,
+    -38.4,
+    35.295
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_lid_fl": {
+   "mass_g": 1.865,
+   "material": "A2",
+   "com_mm": [
+    -60.4,
+    -38.4,
+    26.963
+   ],
+   "volume_mm3": 235.2,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x25 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x25-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_lid_fr": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    60.4,
+    -38.4,
+    11.33
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_lid_fr": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    60.4,
+    -38.4,
+    35.295
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_lid_fr": {
+   "mass_g": 1.865,
+   "material": "A2",
+   "com_mm": [
+    60.4,
+    -38.4,
+    26.963
+   ],
+   "volume_mm3": 235.2,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x25 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x25-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_lid_rl": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    -60.4,
+    38.4,
+    11.33
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_lid_rl": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    -60.4,
+    38.4,
+    35.295
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_lid_rl": {
+   "mass_g": 1.865,
+   "material": "A2",
+   "com_mm": [
+    -60.4,
+    38.4,
+    26.963
+   ],
+   "volume_mm3": 235.2,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x25 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x25-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_lid_rr": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    60.4,
+    38.4,
+    11.33
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_lid_rr": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    60.4,
+    38.4,
+    35.295
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_lid_rr": {
+   "mass_g": 1.865,
+   "material": "A2",
+   "com_mm": [
+    60.4,
+    38.4,
+    26.963
+   ],
+   "volume_mm3": 235.2,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x25 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x25-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_clamp_in_f": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    -69.6,
+    -20.5,
+    8.53
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_clamp_in_f": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    -69.6,
+    -20.5,
+    21.095
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_clamp_in_f": {
+   "mass_g": 1.38,
+   "material": "A2",
+   "com_mm": [
+    -69.6,
+    -20.5,
+    16.931
+   ],
+   "volume_mm3": 174.1,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x16 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x16-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_clamp_in_r": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    -69.6,
+    20.5,
+    8.53
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_clamp_in_r": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    -69.6,
+    20.5,
+    21.095
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_clamp_in_r": {
+   "mass_g": 1.38,
+   "material": "A2",
+   "com_mm": [
+    -69.6,
+    20.5,
+    16.931
+   ],
+   "volume_mm3": 174.1,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x16 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x16-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_clamp_out_f": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    69.6,
+    -20.5,
+    8.53
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_clamp_out_f": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    69.6,
+    -20.5,
+    21.095
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_clamp_out_f": {
+   "mass_g": 1.38,
+   "material": "A2",
+   "com_mm": [
+    69.6,
+    -20.5,
+    16.931
+   ],
+   "volume_mm3": 174.1,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x16 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x16-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "insert_clamp_out_r": {
+   "mass_g": 0.239,
+   "material": "brass",
+   "com_mm": [
+    69.6,
+    20.5,
+    8.53
+   ],
+   "volume_mm3": 28.1,
+   "color": [
+    0.82,
+    0.66,
+    0.24
+   ],
+   "part": {
+    "kind": "insert",
+    "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert",
+    "lib": "ins-cnck-m3"
+   }
+  },
+  "washer_clamp_out_r": {
+   "mass_g": 0.133,
+   "material": "A2",
+   "com_mm": [
+    69.6,
+    20.5,
+    21.095
+   ],
+   "volume_mm3": 16.7,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M3 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m3-a2"
+   }
+  },
+  "screw_clamp_out_r": {
+   "mass_g": 1.38,
+   "material": "A2",
+   "com_mm": [
+    69.6,
+    20.5,
+    16.931
+   ],
+   "volume_mm3": 174.1,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "screw",
+    "spec": "ISO 4762 M3x16 socket head cap screw, A2 stainless",
+    "lib": "scr-iso-4762-m3x16-a2",
+    "torque_n_m": 0.6,
+    "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)"
+   }
+  },
+  "mount_stud_fl": {
+   "mass_g": 4.578,
+   "material": "A2",
+   "com_mm": [
+    -37.0,
+    -49.1,
+    -2.332
+   ],
+   "volume_mm3": 577.3,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ISO 4017 M5x20 fully threaded hex bolt (captive mounting stud), A2 stainless",
+    "lib": "blt-iso-4017-m5x20-a2"
+   }
+  },
+  "mount_washer_fl": {
+   "mass_g": 0.493,
+   "material": "A2",
+   "com_mm": [
+    -37.0,
+    -49.1,
+    -3.6
+   ],
+   "volume_mm3": 62.1,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M5 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m5-a2"
+   }
+  },
+  "mount_nyloc_fl": {
+   "mass_g": 1.609,
+   "material": "A2",
+   "com_mm": [
+    -37.0,
+    -49.1,
+    -7.111
+   ],
+   "volume_mm3": 202.9,
+   "color": [
+    0.14,
+    0.36,
+    0.68
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "DIN 982 M5 prevailing-torque nylon-insert locknut, A2 stainless",
+    "lib": "nut-din982-m5-a2",
+    "torque_n_m": 2.5,
+    "torque_src": "Conservative M5 A2 stainless locknut preload on 3.7 mm ABS-FR ear flange (2.5 N*m; avoids polymer creep)"
+   }
+  },
+  "mount_stud_fr": {
+   "mass_g": 4.578,
+   "material": "A2",
+   "com_mm": [
+    37.0,
+    -49.1,
+    -2.332
+   ],
+   "volume_mm3": 577.3,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ISO 4017 M5x20 fully threaded hex bolt (captive mounting stud), A2 stainless",
+    "lib": "blt-iso-4017-m5x20-a2"
+   }
+  },
+  "mount_washer_fr": {
+   "mass_g": 0.493,
+   "material": "A2",
+   "com_mm": [
+    37.0,
+    -49.1,
+    -3.6
+   ],
+   "volume_mm3": 62.1,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M5 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m5-a2"
+   }
+  },
+  "mount_nyloc_fr": {
+   "mass_g": 1.609,
+   "material": "A2",
+   "com_mm": [
+    37.0,
+    -49.1,
+    -7.111
+   ],
+   "volume_mm3": 202.9,
+   "color": [
+    0.14,
+    0.36,
+    0.68
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "DIN 982 M5 prevailing-torque nylon-insert locknut, A2 stainless",
+    "lib": "nut-din982-m5-a2",
+    "torque_n_m": 2.5,
+    "torque_src": "Conservative M5 A2 stainless locknut preload on 3.7 mm ABS-FR ear flange (2.5 N*m; avoids polymer creep)"
+   }
+  },
+  "mount_stud_rl": {
+   "mass_g": 4.578,
+   "material": "A2",
+   "com_mm": [
+    -37.0,
+    49.1,
+    -2.332
+   ],
+   "volume_mm3": 577.3,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ISO 4017 M5x20 fully threaded hex bolt (captive mounting stud), A2 stainless",
+    "lib": "blt-iso-4017-m5x20-a2"
+   }
+  },
+  "mount_washer_rl": {
+   "mass_g": 0.493,
+   "material": "A2",
+   "com_mm": [
+    -37.0,
+    49.1,
+    -3.6
+   ],
+   "volume_mm3": 62.1,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M5 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m5-a2"
+   }
+  },
+  "mount_nyloc_rl": {
+   "mass_g": 1.609,
+   "material": "A2",
+   "com_mm": [
+    -37.0,
+    49.1,
+    -7.111
+   ],
+   "volume_mm3": 202.9,
+   "color": [
+    0.14,
+    0.36,
+    0.68
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "DIN 982 M5 prevailing-torque nylon-insert locknut, A2 stainless",
+    "lib": "nut-din982-m5-a2",
+    "torque_n_m": 2.5,
+    "torque_src": "Conservative M5 A2 stainless locknut preload on 3.7 mm ABS-FR ear flange (2.5 N*m; avoids polymer creep)"
+   }
+  },
+  "mount_stud_rr": {
+   "mass_g": 4.578,
+   "material": "A2",
+   "com_mm": [
+    37.0,
+    49.1,
+    -2.332
+   ],
+   "volume_mm3": 577.3,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "bolt",
+    "spec": "ISO 4017 M5x20 fully threaded hex bolt (captive mounting stud), A2 stainless",
+    "lib": "blt-iso-4017-m5x20-a2"
+   }
+  },
+  "mount_washer_rr": {
+   "mass_g": 0.493,
+   "material": "A2",
+   "com_mm": [
+    37.0,
+    49.1,
+    -3.6
+   ],
+   "volume_mm3": 62.1,
+   "color": [
+    0.78,
+    0.8,
+    0.83
+   ],
+   "part": {
+    "kind": "washer",
+    "spec": "ISO 7089 M5 plain washer, A2 stainless",
+    "lib": "wsh-iso-7089-m5-a2"
+   }
+  },
+  "mount_nyloc_rr": {
+   "mass_g": 1.609,
+   "material": "A2",
+   "com_mm": [
+    37.0,
+    49.1,
+    -7.111
+   ],
+   "volume_mm3": 202.9,
+   "color": [
+    0.14,
+    0.36,
+    0.68
+   ],
+   "part": {
+    "kind": "nut",
+    "spec": "DIN 982 M5 prevailing-torque nylon-insert locknut, A2 stainless",
+    "lib": "nut-din982-m5-a2",
+    "torque_n_m": 2.5,
+    "torque_src": "Conservative M5 A2 stainless locknut preload on 3.7 mm ABS-FR ear flange (2.5 N*m; avoids polymer creep)"
+   }
+  }
+ },
+ "totals": {
+  "mass_g": 239.666,
+  "cg_mm": [
+   -0.0,
+   -0.0,
+   12.011
+  ]
+ }
+}

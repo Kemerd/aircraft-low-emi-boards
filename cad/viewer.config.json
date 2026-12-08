@@ -1,0 +1,35 @@
+{
+  "title": "emf_volt Avionics 28V->14V 10A Converter Enclosure",
+  "skip_parts": [],
+  "look": [
+    { "class": "print", "material": "ABS-FR|PC-FR|PPS-GF20|ASA" },
+    { "class": "cf", "material": "PA612-CF15" },
+    { "class": "steel", "material": "A2|stainless|nickel_silver|steel" },
+    { "class": "copper", "material": "brass|copper" },
+    { "class": "fr4", "material": "FR4" }
+  ],
+  "look_defaults": true,
+  "coat_prefix": "coat_",
+  "board_name_regex": "^converter_pcba$",
+  "wire_name_regex": "^harness_|wire|cable|awg|pigtail|coax|(^|_)leads?(_|$)",
+  "wire_not_regex": "screw|insert|clamp|bolt|nut|stud|washer|standoff",
+  "boards": {
+    "converter_pcba": "pcb/aircraft_28v_14v_sc/kicad/aircraft_28v_14v_sc.kicad_pcb"
+  },
+  "board_no_file": [],
+  "board_frames": {
+    "converter_pcba": {
+      "u": [1, 0, 0],
+      "n": [0, 0, 1],
+      "source": "builder rule: KiCad +X = enclosure +X (28V IN at -X, 14V OUT at +X), top face = +Z"
+    }
+  },
+  "board_gate": {
+    "size_abs_mm": 0.8,
+    "size_rel": 0.025,
+    "min_iou": 0.90,
+    "tie": 0.004
+  },
+  "clash_accept": [],
+  "mass_only": []
+}

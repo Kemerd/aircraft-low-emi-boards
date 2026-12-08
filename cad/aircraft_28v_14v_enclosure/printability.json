@@ -1,0 +1,68 @@
+{
+  "schema": "nihil-printability/1",
+  "rules": {
+    "overhang_deg": 45.0,
+    "min_wall_mm": 1.6,
+    "unsupported_area_mm2_max": 2.0,
+    "bed_tolerance_mm": 0.05,
+    "wall_samples": 6000,
+    "wall_samples_min": 3
+  },
+  "fit_classes_mm": {
+    "close": 0.1,
+    "normal": 0.2,
+    "free": 0.4
+  },
+  "table_nominals_mm": [10, 25, 50, 75, 100],
+  "parts": {
+    "base_tray": {
+      "filament": "sunlu-abs-fr",
+      "orientation": "+z",
+      "min_wall_mm": 1.8
+    },
+    "vented_lid": {
+      "filament": "sunlu-abs-fr",
+      "orientation": "-z",
+      "min_wall_mm": 1.8
+    },
+    "clamp_in": {
+      "filament": "sunlu-abs-fr",
+      "orientation": "+z",
+      "min_wall_mm": 1.8
+    },
+    "clamp_out": {
+      "filament": "sunlu-abs-fr",
+      "orientation": "+z",
+      "min_wall_mm": 1.8
+    },
+    "converter_pcba": { "print": false, "why": "fabricated 4-layer 2 oz FR-4 converter PCB" },
+    "rf_shield_can": { "print": false, "why": "stamped nickel-silver RF shield can soldered to PCB" },
+    "term_j_in_pos": { "print": false, "why": "Wurth REDCUBE THR M4 tin-plated brass power terminal stud" },
+    "term_j_in_gnd": { "print": false, "why": "Wurth REDCUBE THR M4 tin-plated brass power terminal stud" },
+    "term_j_out_pos": { "print": false, "why": "Wurth REDCUBE THR M4 tin-plated brass power terminal stud" },
+    "term_j_out_gnd": { "print": false, "why": "Wurth REDCUBE THR M4 tin-plated brass power terminal stud" }
+  },
+  "fits": [
+    {
+      "a": "vented_lid",
+      "b": "base_tray",
+      "nominal_mm": 70.8,
+      "class": "normal",
+      "designed_mm": 1.30
+    },
+    {
+      "a": "clamp_in",
+      "b": "base_tray",
+      "nominal_mm": 54.0,
+      "class": "normal",
+      "designed_mm": 2.00
+    },
+    {
+      "a": "clamp_out",
+      "b": "base_tray",
+      "nominal_mm": 54.0,
+      "class": "normal",
+      "designed_mm": 2.00
+    }
+  ]
+}

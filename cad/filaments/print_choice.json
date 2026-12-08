@@ -1,0 +1,41 @@
+{
+  "schema": "nihil-print-choice/1",
+  "materials": {
+    "ABS-FR": "sunlu-abs-fr",
+    "PC-FR": "bambu-lab-bambu-filament-pc-fr",
+    "PPS-GF20": "polymaker-fiberon-pps-gf20",
+    "PA612-CF15": "polymaker-fiberon-pa612-cf15",
+    "ASA": "extrudr-durapro-asa"
+  },
+  "assemblies": {
+    "aircraft_28v_14v_enclosure": {
+      "materials": {
+        "ABS-FR": "sunlu-abs-fr"
+      },
+      "print": {
+        "nozzle_mm": 0.4,
+        "layer_mm": 0.2,
+        "line_mm": 0.45,
+        "basis": "stated, not measured (standard 0.4 mm hardened nozzle, 0.20 mm structural layers, 4-5 perimeters)"
+      },
+      "orientation": {
+        "base_tray": {
+          "up": "+z",
+          "basis": "flat bottom sits on build plate; top-open mounting hex pockets and vertical brass insert bores print support-free"
+        },
+        "vented_lid": {
+          "up": "-z",
+          "basis": "printed inverted on flat roof face; top vent slots vertical, side diamond-arch louvers <= 45 deg, zero supports"
+        },
+        "clamp_in": {
+          "up": "+z",
+          "basis": "flat underside on build plate; twin wire saddle arches face downward or open upward cleanly with <= 45 deg bevels"
+        },
+        "clamp_out": {
+          "up": "+z",
+          "basis": "flat underside on build plate; twin wire saddle arches match clamp_in symmetrically"
+        }
+      }
+    }
+  }
+}
