@@ -11,10 +11,10 @@ Zero radio hash. Zero ground bounce. Maximum efficiency.
    - **Self-resetting overcurrent & surge protection** (auto-retry eFuse / surge stopper coordinated with LTC7820 fault recovery — no blown one-time glass fuses).
    - **Ultra-low EMI compliance target:** RTCA DO-160G Section 21 Category M radiated (34 dBμV/m @ 1 m in VHF COM 118–137 MHz and VHF NAV 108–118 MHz) and conducted limits + CISPR 25 Class 5, verified with quantitative circuit, LISN, radiated field, PDN resonance, and downstream switching-load ground-bounce simulations (`sim/`, `docs/data/emi_sim/`).
    - **Rugged vented 3D-printed housing** (`cad/`) with sturdy screw-on mounting studs and strain-relieved terminal access.
-2. **Priority #2 — 40A 6-Channel "12V Bus" Architecture (`docs/architecture/`):**
-   - Feasibility and complete electrical architecture for a **40A @ 14V (20A @ 28V, ~560W)** multiphase LTC7820 whole-aircraft 12V bus converter featuring **6 individually switched output channels with active-HIGH turn-off (disable) control** and per-channel self-resetting protection.
-3. **Priority #3 — Companion Ultra-Low-EMI USB Charger (`pcb/aircraft_usb_charger/`):**
-   - Low-voltage-capable, aviation-quiet USB-C charging board powered off the 12V/14V rail with cable-antenna CM suppression for VHF COM immunity.
+2. **Priority #2 — 40A High-Amperage "12V Bus" Architecture (`docs/architecture/`):**
+   - Feasibility and complete electrical architecture for a **40A @ 14V (20A @ 28V, ~560W)** multiphase/high-current LTC7820 ultra-low-EMI bus converter (strictly after Priority #1 10A is locked).
+3. **Priority #3 — Companion Ultra-Low-EMI QC 2.0/3.0 USB Charger (`pcb/aircraft_usb_charger/`):**
+   - Aviation-quiet Qualcomm Quick Charge (QC 2.0 / QC 3.0, 5V–12V) USB charger powered from the 2:1 LTC7820's 12V/14V rail (halving upstream switch-node dv/dt), with low-capacitance D+/D- CM choke + VBUS CM/DM filtering + RF shielding for VHF COM immunity.
 
 ## Repository Layout
 

@@ -20,12 +20,11 @@ Status: living specification aligned with owner priorities (2026-12-08).
   - **Shielding & stackup:** Multi-layer 2 oz copper PCB (4- or 6-layer) with continuous unbroken GND reference planes, buried/shielded switch nodes, soldered board-level RF shield can + `≤ λ/20` stitched via fence around the switching core, and physically segregated input/output filter bays.
 - **Enclosure:** Small, rugged, vented FDM 3D-printed housing (`cad/`) tailored tightly to the 10A PCB outline, with sturdy screw-on mounting studs, tool-accessible fasteners, airflow vents, and secure power terminal access.
 
-### Priority #2 — 40A 6-Channel "12V Bus" Converter Architecture
-- Feasibility study, thermal/interleaving analysis, and complete electrical architecture (`docs/architecture/ARCHITECTURE_40A_BUS.md` + `BOM_40A_BUS.json`) for a **40 A @ 14V (20 A @ 28V, ~560 W)** multiphase LTC7820 bus converter.
-- **6 individually switched 14V output channels** with **active-HIGH turn-off (disable) control signals** (HIGH = channel OFF, fail-safe pull-down default documented) and per-channel self-resetting eFuse / smart high-side switch protection.
+### Priority #2 — 40A High-Amperage "12V Bus" Converter Architecture
+- Feasibility study, thermal/interleaving analysis, and complete electrical architecture (`docs/architecture/ARCHITECTURE_40A_BUS.md` + `BOM_40A_BUS.json`) for a clean **40 A @ 14V (20 A @ 28V, ~560 W)** multiphase/high-current ultra-low-EMI LTC7820 bus converter with self-resetting protection (strictly after Priority #1 10 A is complete; no multi-channel active-HIGH switching required).
 
-### Priority #3 — Companion Ultra-Low-EMI USB Charger
-- Low-voltage-capable USB-C charging board (`pcb/aircraft_usb_charger/`) powered from the 12V/14V rail (surviving down to cranking voltages ~6V–9V) with Silent Switcher + CM choke cable-antenna suppression so a 1 m USB cable does not radiate into VHF COM (118–137 MHz).
+### Priority #3 — Companion Ultra-Low-EMI QC 2.0/3.0 USB Charger
+- Aviation-quiet USB charger (`pcb/aircraft_usb_charger/`) powered from the 2:1 LTC7820 12V/14V rail, supporting **Qualcomm Quick Charge (QC 2.0 / QC 3.0, 3.6V–12V)** (plus BC1.2/USB-PD if supported by the chosen real IC), handling both 28V→14V→QC and 24V→12V→QC headroom cleanly, with low-C D+/D- CM choke + ESD + VBUS CM/DM filter + RF shielding so a 1 m USB cable does not radiate into VHF COM (118–137 MHz).
 
 ## 2. Hard Engineering & Gate Constraints
 
