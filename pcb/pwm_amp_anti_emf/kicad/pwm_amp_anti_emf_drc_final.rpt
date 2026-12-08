@@ -1,0 +1,42 @@
+** Drc report for pwm_amp_anti_emf.kicad_pcb **
+** Created on 2026-12-08T14:12:21 **
+** Report includes: Errors, Warnings, Exclusions **
+
+** Found 5 DRC violations **
+[clearance]: Clearance violation (netclass 'PWR_IN' clearance 0.2000 mm; actual 0.1000 mm)
+    Rule: netclass 'PWR_IN'; error
+    @(74.7000 mm, 29.6000 mm): Track [/GN1] on F.Cu, length 4.3000 mm
+    @(74.2250 mm, 30.3000 mm): Pad 1 [/VIN_CORE] of C24 on F.Cu
+[clearance]: Clearance violation (netclass 'PWR_IN' clearance 0.2000 mm; actual 0.1648 mm)
+    Rule: netclass 'PWR_IN'; error
+    @(74.8000 mm, 29.5000 mm): Track [/GN1] on F.Cu, length 0.1414 mm
+    @(74.2250 mm, 30.3000 mm): Pad 1 [/VIN_CORE] of C24 on F.Cu
+[clearance]: Clearance violation (netclass 'PWR_IN' clearance 0.2000 mm; actual 0.1321 mm)
+    Rule: netclass 'PWR_IN'; error
+    @(58.4000 mm, 20.1000 mm): Track [/DRV1] on F.Cu, length 0.1000 mm
+    @(57.7000 mm, 20.0000 mm): Via [/VIN_CORE] on F.Cu - B.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(75.0000 mm, 39.9000 mm): Reference field of C20
+    @(74.2250 mm, 39.2000 mm): Pad 1 [/VIN_CORE] of C21 on F.Cu
+[silk_over_copper]: Silkscreen clipped by solder mask
+    Local override; warning
+    @(75.0000 mm, 25.7500 mm): Reference field of C22
+    @(74.2250 mm, 25.0000 mm): Pad 1 [/VIN_CORE] of C2 on F.Cu
+
+** Found 1 unconnected pads **
+[unconnected_items]: Missing connection between items
+    Local override; error
+    @(76.1000 mm, 31.1000 mm): Via [/GND] on F.Cu - B.Cu
+    @(75.7750 mm, 30.3000 mm): Pad 2 [/GND] of C24 on F.Cu
+
+** Found 0 Footprint errors **
+
+** Ignored checks **
+    - Footprint has no courtyard defined
+    - Track endpoint not centered on via
+    - Tuning profile track geometries
+    - Footprint doesn't match symbol's footprint filters
+    - Footprint component type doesn't match footprint pads
+
+** End of Report **

@@ -1,0 +1,27 @@
+# clock_in: Nominal 24 V forward drive at 1 kHz, 50% duty on SIG1 (SIG2 held low).
+# Verifies zero cross-conduction shoot-through, clamped |VGS| <= 16 V, low ground bounce, and forward motor spin-up!
+name = clock_in
+duration_s = 0.16
+start = dc_op
+
+window 0 0.16 switching behavioral dt_max 1e-6
+trace 2e-5 SIG1_EXT ISO1 INV1 DRV1 GP1 GN1 SW_OUT1 OUT1_EXT OUT2_EXT VIN_CORE RTN_EXT M1.i M1.rpm Q7.I Q9.I
+
+at 0 set VIN_SRC.v 24.0
+at 0 set PWM1.f_hz 1000.0
+at 0 set PWM1.duty 0.5
+at 0 set PWM2.duty 0.0
+
+accept mean(M1.rpm) >= 3500 in 0.12 0.16
+accept mean(M1.rpm) <= 6500 in 0.12 0.16
+accept max_abs(Q7.I) <= 6.0
+accept max_abs(Q9.I) <= 6.0
+accept max_abs(Q8.I) <= 6.0
+accept max_abs(Q10.I) <= 6.0
+accept min(Q7.vgs) >= -16.0
+accept max(Q9.vgs) <= 16.0
+accept min(Q8.vgs) >= -16.0
+accept max(Q10.vgs) <= 16.0
+accept min(VIN_CORE) >= 12.0 after 0.010
+accept max(VIN_CORE) <= 30.0
+accept max_abs(RTN_EXT) <= 0.25 after 0.010

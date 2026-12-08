@@ -1,0 +1,1590 @@
+{
+ "schema": "hil-board-results/2",
+ "board": "pwm_amp_anti_emf",
+ "rev": "A",
+ "layers": 4,
+ "steps": {
+  "library": {
+   "footprints": 26,
+   "pretty": "pwm_amp_anti_emf_lib.pretty",
+   "polarity_marks": {
+    "items": 6,
+    "footprints": {
+     "CP_Elec_10x10.5": 2,
+     "L_CommonModeChoke_Coilank_ACM2520": 1,
+     "SOT-23": 1,
+     "TDSON-8-1": 1,
+     "TO-252-2": 1
+    }
+   },
+   "models_3d": {
+    "parts_with_model": 108,
+    "parts_found": 107,
+    "hidden_lines": 0,
+    "missing": [
+     {
+      "ref": "SH1",
+      "footprint": "RF_Shielding:Laird_Technologies_BMI-S-230-F_50.8x38.1mm",
+      "model": "${KICAD10_3DMODEL_DIR}/RF_Shielding.3dshapes/Laird_Technologies_BMI-S-230-F_50.8x38.1mm.step",
+      "why": "the file is not in KiCad's 3-D model library (3dmodels/RF_Shielding.3dshapes/Laird_Technologies_BMI-S-230-F_50.8x38.1mm.step)"
+     }
+    ],
+    "without_model": [
+     {
+      "ref": "H1",
+      "footprint": "MountingHole:MountingHole_3.7mm_Pad_Via"
+     },
+     {
+      "ref": "H2",
+      "footprint": "MountingHole:MountingHole_3.7mm_Pad_Via"
+     },
+     {
+      "ref": "H3",
+      "footprint": "MountingHole:MountingHole_3.7mm_Pad_Via"
+     },
+     {
+      "ref": "H4",
+      "footprint": "MountingHole:MountingHole_3.7mm_Pad_Via"
+     },
+     {
+      "ref": "J4",
+      "footprint": "@Keystone_8191_6-32_15A_ScrewStud"
+     },
+     {
+      "ref": "J5",
+      "footprint": "@Keystone_8191_6-32_15A_ScrewStud"
+     },
+     {
+      "ref": "J2",
+      "footprint": "@Wuerth_691137710002_1x02_P5.00mm_Horizontal"
+     },
+     {
+      "ref": "L1",
+      "footprint": "@Murata_PLT10HH_CMChoke"
+     },
+     {
+      "ref": "L2",
+      "footprint": "@TDK_ACM90V_CMChoke"
+     },
+     {
+      "ref": "FL1",
+      "footprint": "@Murata_NFM31KC_1206_3Term"
+     },
+     {
+      "ref": "FL2",
+      "footprint": "@Murata_NFM31KC_1206_3Term"
+     },
+     {
+      "ref": "FL3",
+      "footprint": "@Murata_NFM31KC_1206_3Term"
+     },
+     {
+      "ref": "L6",
+      "footprint": "@TDK_ACM90V_CMChoke"
+     },
+     {
+      "ref": "J1",
+      "footprint": "@Keystone_8191_6-32_15A_ScrewStud"
+     },
+     {
+      "ref": "J3",
+      "footprint": "@Keystone_8191_6-32_15A_ScrewStud"
+     }
+    ]
+   }
+  },
+  "design": {
+   "parts": 124,
+   "nets": 47,
+   "protection": [
+    {
+     "net": "OUT1_EXT",
+     "worst_v": 48.4,
+     "basis": "D14 clamp 48.4 V",
+     "rated_pins": [
+      "L6.4 80 V",
+      "CY15.1 100 V",
+      "CY17.1 100 V",
+      "CY19.1 100 V",
+      "J1.1 300 V",
+      "J1.2 300 V",
+      "J1.3 300 V",
+      "J1.4 300 V"
+     ]
+    },
+    {
+     "net": "OUT1_FT",
+     "worst_v": 48.4,
+     "basis": "D14 clamp 48.4 V",
+     "rated_pins": [
+      "FL2.3 100 V",
+      "C28.1 100 V",
+      "L4.1 100 V"
+     ]
+    },
+    {
+     "net": "OUT1_LC",
+     "worst_v": 48.4,
+     "basis": "D14 clamp 48.4 V",
+     "rated_pins": [
+      "L4.2 100 V",
+      "C31.1 100 V",
+      "L6.1 80 V"
+     ]
+    },
+    {
+     "net": "OUT2_EXT",
+     "worst_v": 48.4,
+     "basis": "D14 clamp 48.4 V",
+     "rated_pins": [
+      "L6.3 80 V",
+      "CY16.1 100 V",
+      "CY18.1 100 V",
+      "CY20.1 100 V",
+      "J3.1 300 V",
+      "J3.2 300 V",
+      "J3.3 300 V",
+      "J3.4 300 V"
+     ]
+    },
+    {
+     "net": "OUT2_FT",
+     "worst_v": 48.4,
+     "basis": "D14 clamp 48.4 V",
+     "rated_pins": [
+      "FL3.3 100 V",
+      "C29.1 100 V",
+      "L5.1 100 V"
+     ]
+    },
+    {
+     "net": "OUT2_LC",
+     "worst_v": 48.4,
+     "basis": "D14 clamp 48.4 V",
+     "rated_pins": [
+      "L5.2 100 V",
+      "R27.2 200 V",
+      "L6.2 80 V"
+     ]
+    },
+    {
+     "net": "RTN_CM1",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "L1.3 100 V",
+      "L2.2 80 V"
+     ]
+    },
+    {
+     "net": "RTN_EXT",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "J5.1 300 V",
+      "J5.2 300 V",
+      "J5.3 300 V",
+      "J5.4 300 V",
+      "CY2.1 500 V",
+      "CY4.1 500 V",
+      "CY6.1 100 V",
+      "CY8.1 100 V",
+      "CY10.1 100 V",
+      "L1.4 100 V",
+      "C13.2 100 V",
+      "C14.2 100 V"
+     ]
+    },
+    {
+     "net": "SIG1_EXT",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "J2.1 300 V",
+      "CY11.1 100 V",
+      "CY13.1 100 V",
+      "L7.2 50 V"
+     ]
+    },
+    {
+     "net": "SIG1_F",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "L7.3 50 V",
+      "C13.1 100 V",
+      "D1.2 75 V"
+     ]
+    },
+    {
+     "net": "SIG2_EXT",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "J2.2 300 V",
+      "CY12.1 100 V",
+      "CY14.1 100 V",
+      "L7.1 50 V"
+     ]
+    },
+    {
+     "net": "SIG2_F",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "L7.4 50 V",
+      "C14.1 100 V",
+      "D2.2 75 V"
+     ]
+    },
+    {
+     "net": "SW_OUT1",
+     "worst_v": 48.4,
+     "basis": "D14 clamp 48.4 V",
+     "rated_pins": [
+      "FL2.1 100 V",
+      "Q7.2 80 V",
+      "Q9.5 100 V",
+      "R24.1 200 V"
+     ]
+    },
+    {
+     "net": "SW_OUT2",
+     "worst_v": 48.4,
+     "basis": "D14 clamp 48.4 V",
+     "rated_pins": [
+      "FL3.1 100 V",
+      "Q8.2 80 V",
+      "Q10.5 100 V",
+      "R25.1 200 V"
+     ]
+    },
+    {
+     "net": "VIN_CM1",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "L1.2 100 V",
+      "L2.1 80 V"
+     ]
+    },
+    {
+     "net": "VIN_CM2",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "L2.4 80 V",
+      "C10.1 100 V",
+      "C11.1 100 V",
+      "C12.1 100 V",
+      "L3.1 100 V"
+     ]
+    },
+    {
+     "net": "VIN_CORE",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "FL1.3 100 V",
+      "C17.1 100 V",
+      "C18.1 100 V",
+      "C19.1 100 V",
+      "C20.1 100 V",
+      "C2.1 100 V",
+      "C21.1 100 V",
+      "C22.1 100 V",
+      "C23.1 100 V",
+      "C24.1 100 V",
+      "C25.1 100 V",
+      "R9.2 200 V",
+      "R10.2 200 V",
+      "Q7.3 80 V",
+      "Q8.3 80 V",
+      "R15.2 75 V",
+      "C3.2 100 V",
+      "R16.2 75 V",
+      "C4.2 100 V"
+     ]
+    },
+    {
+     "net": "VIN_DM",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "L3.2 100 V",
+      "C1.1 80 V",
+      "R3.2 200 V",
+      "R4.2 200 V",
+      "R7.2 200 V",
+      "R8.2 200 V",
+      "FL1.1 100 V"
+     ]
+    },
+    {
+     "net": "VIN_EXT",
+     "worst_v": 24.4,
+     "basis": "D4 clamp 24.4 V",
+     "rated_pins": [
+      "J4.1 300 V",
+      "J4.2 300 V",
+      "J4.3 300 V",
+      "J4.4 300 V",
+      "CY1.1 500 V",
+      "CY3.1 500 V",
+      "CY5.1 100 V",
+      "CY7.1 100 V",
+      "CY9.1 100 V",
+      "L1.1 100 V"
+     ]
+    }
+   ],
+   "current": [
+    {
+     "netclass": "PWR_IN",
+     "track_mm": 1.6,
+     "current_a": 3.75,
+     "nets": [
+      "VIN_EXT",
+      "RTN_EXT",
+      "VIN_CM1",
+      "RTN_CM1",
+      "VIN_CM2",
+      "VIN_DM",
+      "VIN_CORE",
+      "DAMP_MID"
+     ],
+     "required_a": 4.6875,
+     "rise_c": 20.0,
+     "k": 0.048,
+     "copper_oz": 2.0,
+     "layer": "external",
+     "min_width_mm": 0.8305728644805466,
+     "via_a_each": 1.0357355069675327,
+     "vias_needed": 5
+    },
+    {
+     "netclass": "PWR_OUT",
+     "track_mm": 1.6,
+     "current_a": 3.75,
+     "nets": [
+      "SW_OUT1",
+      "SW_OUT2",
+      "OUT1_FT",
+      "OUT2_FT",
+      "OUT1_LC",
+      "OUT2_LC",
+      "OUT1_EXT",
+      "OUT2_EXT"
+     ],
+     "required_a": 4.6875,
+     "rise_c": 20.0,
+     "k": 0.048,
+     "copper_oz": 2.0,
+     "layer": "external",
+     "min_width_mm": 0.8305728644805466,
+     "via_a_each": 1.0357355069675327,
+     "vias_needed": 5
+    },
+    {
+     "netclass": "GND_PLANE",
+     "track_mm": 0.2,
+     "current_a": null,
+     "nets": [
+      "GND"
+     ]
+    },
+    {
+     "netclass": "CHASSIS",
+     "track_mm": 1.0,
+     "current_a": null,
+     "nets": [
+      "CHASSIS_RF"
+     ]
+    },
+    {
+     "netclass": "GATE_DRV",
+     "track_mm": 0.25,
+     "current_a": 0.35,
+     "nets": [
+      "DRV1",
+      "DRV2",
+      "PP1_C",
+      "PP2_C",
+      "GP1",
+      "GP2",
+      "GN1",
+      "GN2",
+      "GOFF_P1",
+      "GOFF_P2",
+      "GOFF_N1",
+      "GOFF_N2",
+      "SNUB1",
+      "SNUB2",
+      "DM_OUT_MID"
+     ],
+     "required_a": 0.4375,
+     "rise_c": 20.0,
+     "k": 0.024,
+     "copper_oz": 1.0,
+     "layer": "internal",
+     "min_width_mm": 0.1640524014956912,
+     "via_a_each": 1.0357355069675327,
+     "vias_needed": 1
+    },
+    {
+     "netclass": "SIG_CTRL",
+     "track_mm": 0.25,
+     "current_a": 0.1,
+     "nets": [
+      "SIG1_EXT",
+      "SIG2_EXT",
+      "SIG1_F",
+      "SIG2_F",
+      "SIG1_D",
+      "SIG2_D",
+      "LED1_A",
+      "LED2_A",
+      "ISO1",
+      "ISO2",
+      "INV1_B",
+      "INV2_B",
+      "INV1",
+      "INV2"
+     ],
+     "required_a": 0.125,
+     "rise_c": 20.0,
+     "k": 0.024,
+     "copper_oz": 1.0,
+     "layer": "internal",
+     "min_width_mm": 0.029143647835779954,
+     "via_a_each": 1.0357355069675327,
+     "vias_needed": 1
+    }
+   ],
+   "problems": []
+  },
+  "circuit": {
+   "scenarios": 4,
+   "passed": 4,
+   "sweeps": 0,
+   "rules": {
+    "STRESS-01": "pass",
+    "STRESS-02": "pass",
+    "STRESS-03": "pass",
+    "STRESS-04": "pass",
+    "STRESS-05": "pass",
+    "STRESS-06": "not_evaluated",
+    "STRESS-07": "not_evaluated",
+    "STRESS-08": "pass"
+   },
+   "seconds": 165.1,
+   "report": "pwm_amp_anti_emf_circuit_report.json",
+   "netlist": "pwm_amp_anti_emf_netlist.json",
+   "netlist_sha256": "a7aefdf14f02966428cb2a75fe9ab4818a40059229012d1456b466fa61ebbb8f"
+  },
+  "schematic": {
+   "symbols": 124,
+   "power_flags": 0,
+   "nets": 47
+  },
+  "erc": {
+   "errors": 0,
+   "warnings": 0,
+   "detail": []
+  },
+  "board": {
+   "footprints": 124,
+   "holes": 0,
+   "stitching_vias": 164,
+   "silk_texts": 6
+  },
+  "placement_drc": {
+   "errors": 0,
+   "warnings": 0,
+   "unconnected": 410,
+   "parity": 0,
+   "types": {},
+   "detail": [
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/CHASSIS_RF] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/CHASSIS_RF] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/CHASSIS_RF] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/CHASSIS_RF] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/CHASSIS_RF] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/CHASSIS_RF] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/RTN_EXT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ]
+   ],
+   "parity_detail": [],
+   "expected_before_pours": {
+    "via_dangling": 164
+   },
+   "expected_before_labels": {
+    "warning/silk_edge_clearance": 1,
+    "warning/silk_overlap": 3,
+    "warning/silk_over_copper": 49
+   },
+   "bodies_off_board": {
+    "limit_mm": 1.5,
+    "max_mm": 0.0,
+    "worst": "",
+    "over": []
+   }
+  },
+  "route": {
+   "router": "negotiated",
+   "passes": [
+    {
+     "pass": 1,
+     "jobs": 111,
+     "tracks": 636,
+     "vias": 46,
+     "conflicts": 0,
+     "unrouted": 0,
+     "widened_mm": {
+      "/OUT2_LC": [
+       11.5,
+       7.1
+      ],
+      "/OUT1_LC": [
+       3.2,
+       18.0
+      ],
+      "/OUT1_FT": [
+       8.0,
+       6.4
+      ],
+      "/DAMP_MID": [
+       1.0,
+       3.5
+      ],
+      "/OUT2_FT": [
+       6.1,
+       8.3
+      ]
+     }
+    },
+    {
+     "pass": 2,
+     "jobs": 8,
+     "tracks": 164,
+     "vias": 34,
+     "conflicts": 0,
+     "unrouted": 0,
+     "widened_mm": {
+      "/RTN_EXT": [
+       27.0,
+       32.2
+      ],
+      "/VIN_DM": [
+       23.3,
+       14.3
+      ],
+      "/VIN_CORE": [
+       22.3,
+       11.5
+      ],
+      "/OUT2_EXT": [
+       0.0,
+       10.7
+      ],
+      "/OUT1_EXT": [
+       0.0,
+       10.7
+      ],
+      "/VIN_CM2": [
+       5.4,
+       11.6
+      ],
+      "/VIN_EXT": [
+       3.4,
+       7.7
+      ],
+      "/CHASSIS_RF": [
+       12.2,
+       0.2
+      ]
+     }
+    }
+   ],
+   "seconds": 16.0,
+   "route": "pwm_amp_anti_emf_route.json",
+   "route_sha256": "d5dab009659bac6f005948be7f0b78a1300795e9e2d6097ee9630348f6f41e08"
+  },
+  "cleanup": {
+   "removed_remnants": 0,
+   "pours": 23
+  },
+  "circuit_post_route": {
+   "scenarios": 4,
+   "passed": 4,
+   "sweeps": 0,
+   "rules": {
+    "STRESS-01": "pass",
+    "STRESS-02": "pass",
+    "STRESS-03": "pass",
+    "STRESS-04": "pass",
+    "STRESS-05": "pass",
+    "STRESS-06": "not_evaluated",
+    "STRESS-07": "not_evaluated",
+    "STRESS-08": "pass"
+   },
+   "seconds": 513.2,
+   "report": "pwm_amp_anti_emf_circuit_post_route_report.json",
+   "netlist": "pwm_amp_anti_emf_netlist.json",
+   "netlist_sha256": "6d49945703ea1517e4e99b47815202257173b813f150fe01d4aa4e79baf85e8d",
+   "copper": {
+    "pads": 350,
+    "tracks": 786,
+    "vias": 244,
+    "zones": 23,
+    "zone_polygons": 24,
+    "nets": 47,
+    "netlist_sha256": "6d49945703ea1517e4e99b47815202257173b813f150fe01d4aa4e79baf85e8d"
+   }
+  },
+  "labels": {
+   "exit": 1,
+   "summary": "place_labels: text under 0.8 mm may print soft; check the fab's preview"
+  },
+  "stages": {
+   "exit": 0
+  },
+  "final_drc": {
+   "errors": 0,
+   "warnings": 24,
+   "unconnected": 0,
+   "parity": 0,
+   "types": {
+    "warning/via_dangling": 21,
+    "warning/silk_over_copper": 3
+   },
+   "detail": [
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/GND] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_CORE] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_CORE] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/VIN_CORE] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "silk_over_copper",
+     "Silkscreen clipped by solder mask",
+     [
+      "PCB text 'SIG IN' on F.Silkscreen",
+      "PTH pad 1 [/CHASSIS_RF] of H2"
+     ]
+    ],
+    [
+     "silk_over_copper",
+     "Silkscreen clipped by solder mask",
+     [
+      "PCB text '24V+' on F.Silkscreen",
+      "PTH pad 1 [/CHASSIS_RF] of H1"
+     ]
+    ],
+    [
+     "silk_over_copper",
+     "Silkscreen clipped by solder mask",
+     [
+      "Reference field of C23",
+      "Pad 1 [/VIN_CORE] of C25 on F.Cu"
+     ]
+    ]
+   ],
+   "parity_detail": [],
+   "routed_pct": 100.0
+  },
+  "distributor": {
+   "verified": 44,
+   "mismatch": 0,
+   "failed": 0,
+   "unverified": 0,
+   "warnings": [],
+   "pass": true,
+   "date": "2026-12-08T14:02:16-08:00",
+   "lines": [
+    {
+     "refs": "R15,R17,R16,R18",
+     "mpn": "0603WAF1003T5E",
+     "code": "C25803",
+     "status": "verified",
+     "distributor_mpn": "0603WAF1003T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 10314200,
+     "assembly_stock": 19084830,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R19,R21,R20,R22",
+     "mpn": "0603WAF100JT5E",
+     "code": "C22859",
+     "status": "verified",
+     "distributor_mpn": "0603WAF100JT5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 250860,
+     "assembly_stock": 4666387,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R5,R6",
+     "mpn": "0603WAF4701T5E",
+     "code": "C23162",
+     "status": "verified",
+     "distributor_mpn": "0603WAF4701T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 7272700,
+     "assembly_stock": 19836383,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R3,R4,R13,R14",
+     "mpn": "1206W4F1002T5E",
+     "code": "C17902",
+     "status": "verified",
+     "distributor_mpn": "1206W4F1002T5E",
+     "brand": "UNI-ROYAL",
+     "package": "1206",
+     "stock": 706600,
+     "assembly_stock": 2003744,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R26",
+     "mpn": "1206W4F1004T5E",
+     "code": "C17927",
+     "status": "verified",
+     "distributor_mpn": "1206W4F1004T5E",
+     "brand": "UNI-ROYAL",
+     "package": "1206",
+     "stock": 924800,
+     "assembly_stock": 2057626,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R24,R25",
+     "mpn": "1206W4F100JT5E",
+     "code": "C17903",
+     "status": "verified",
+     "distributor_mpn": "1206W4F100JT5E",
+     "brand": "UNI-ROYAL",
+     "package": "1206",
+     "stock": 606200,
+     "assembly_stock": 1470569,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R27",
+     "mpn": "1206W4F220JT5E",
+     "code": "C17958",
+     "status": "verified",
+     "distributor_mpn": "1206W4F220JT5E",
+     "brand": "UNI-ROYAL",
+     "package": "1206",
+     "stock": 132200,
+     "assembly_stock": 444662,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R11,R12",
+     "mpn": "1206W4F4701T5E",
+     "code": "C17936",
+     "status": "verified",
+     "distributor_mpn": "1206W4F4701T5E",
+     "brand": "UNI-ROYAL",
+     "package": "1206",
+     "stock": 479200,
+     "assembly_stock": 1423747,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R9,R10",
+     "mpn": "1206W4F470JT5E",
+     "code": "C17969",
+     "status": "verified",
+     "distributor_mpn": "1206W4F470JT5E",
+     "brand": "UNI-ROYAL",
+     "package": "1206",
+     "stock": 175500,
+     "assembly_stock": 243315,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D1,D2",
+     "mpn": "1N4148WS-7-F",
+     "code": "C60580",
+     "status": "verified",
+     "distributor_mpn": "1N4148WS-7-F",
+     "brand": "DIODES",
+     "package": "SOD-323",
+     "stock": 573780,
+     "assembly_stock": 573789,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R1,R2",
+     "mpn": "25121WF1001T4E",
+     "code": "C54315",
+     "status": "verified",
+     "distributor_mpn": "25121WF1001T4E",
+     "brand": "UNI-ROYAL",
+     "package": "2512",
+     "stock": 26660,
+     "assembly_stock": 43280,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R7,R8",
+     "mpn": "25121WF2001T4E",
+     "code": "C150966",
+     "status": "verified",
+     "distributor_mpn": "25121WF2001T4E",
+     "brand": "UNI-ROYAL",
+     "package": "2512",
+     "stock": 9520,
+     "assembly_stock": 9521,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R23",
+     "mpn": "25121WF500LT4E",
+     "code": "C27777",
+     "status": "verified",
+     "distributor_mpn": "25121WF500LT4E",
+     "brand": "UNI-ROYAL",
+     "package": "2512",
+     "stock": 13240,
+     "assembly_stock": 24460,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D3",
+     "mpn": "5.0SMDJ30CA",
+     "code": "C720181",
+     "status": "verified",
+     "distributor_mpn": "5.0SMDJ30CA",
+     "brand": "Littelfuse",
+     "package": "DO-214AB",
+     "stock": 2035,
+     "assembly_stock": 2036,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "J2",
+     "mpn": "691137710002",
+     "code": "C5332011",
+     "status": "verified",
+     "distributor_mpn": "691137710002",
+     "brand": "Wurth",
+     "package": "Through Hole,P=5mm",
+     "stock": 612,
+     "assembly_stock": 821,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "J4,J5,J1,J3",
+     "mpn": "8191",
+     "code": "C238175",
+     "status": "verified",
+     "distributor_mpn": "8191",
+     "brand": "Keystone",
+     "package": "Through Hole",
+     "stock": 862,
+     "assembly_stock": 982,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "L7",
+     "mpn": "ACM2520T801W2",
+     "code": "C49073861",
+     "status": "verified",
+     "distributor_mpn": "ACM2520T801W2",
+     "brand": "Coilank",
+     "package": "SMD-4P,2.5x2mm",
+     "stock": 2680,
+     "assembly_stock": 2691,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "L2,L6",
+     "mpn": "ACM90V-701-2PL-TL00",
+     "code": "C87510",
+     "status": "verified",
+     "distributor_mpn": "ACM90V-701-2PL-TL00",
+     "brand": "TDK",
+     "package": "SMD-4P,9x7mm",
+     "stock": 3359,
+     "assembly_stock": 3404,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D10,D12,D11,D13",
+     "mpn": "BAT46W-7-F",
+     "code": "C83152",
+     "status": "verified",
+     "distributor_mpn": "BAT46W-7-F",
+     "brand": "DIODES",
+     "package": "SOD-123",
+     "stock": 22725,
+     "assembly_stock": 22756,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "SH1",
+     "mpn": "BMI-S-230-F",
+     "code": "",
+     "status": "not_purchased_here"
+    },
+    {
+     "refs": "Q9,Q10",
+     "mpn": "BSC040N10NS5",
+     "code": "C534334",
+     "status": "verified",
+     "distributor_mpn": "BSC040N10NS5",
+     "brand": "Infineon",
+     "package": "TDSON-8(5x6)",
+     "stock": 25336,
+     "assembly_stock": 25336,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D6,D8,D7,D9",
+     "mpn": "BZT52C10S-7-F",
+     "code": "C260895",
+     "status": "verified",
+     "distributor_mpn": "BZT52C10S-7-F",
+     "brand": "DIODES",
+     "package": "SOD-323",
+     "stock": 730,
+     "assembly_stock": 738,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C12,C22,C23,C32,C31",
+     "mpn": "C1206N103J101T",
+     "code": "C105968",
+     "status": "verified",
+     "distributor_mpn": "C1206N103J101T",
+     "brand": "IHHEC",
+     "package": "1206",
+     "stock": 857,
+     "assembly_stock": 857,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "CY9,CY10,CY19,CY20",
+     "mpn": "CC0603JRNPO0BN100",
+     "code": "C576799",
+     "status": "verified",
+     "distributor_mpn": "CC0603JRNPO0BN100",
+     "brand": "YAGEO",
+     "package": "0603",
+     "stock": 28300,
+     "assembly_stock": 28429,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C13,C14,C26,C27,C28,C29",
+     "mpn": "CC0603JRNPO0BN102",
+     "code": "C113793",
+     "status": "verified",
+     "distributor_mpn": "CC0603JRNPO0BN102",
+     "brand": "YAGEO",
+     "package": "0603",
+     "stock": 66450,
+     "assembly_stock": 66455,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "CY7,CY8,CY13,CY14,CY17,CY18",
+     "mpn": "CC0603JRNPO0BN220",
+     "code": "C513605",
+     "status": "verified",
+     "distributor_mpn": "CC0603JRNPO0BN220",
+     "brand": "YAGEO",
+     "package": "0603",
+     "stock": 15600,
+     "assembly_stock": 15673,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C11,C2,C21,C30",
+     "mpn": "CC0603KRX7R0BB104",
+     "code": "C113803",
+     "status": "verified",
+     "distributor_mpn": "CC0603KRX7R0BB104",
+     "brand": "YAGEO",
+     "package": "0603",
+     "stock": 75100,
+     "assembly_stock": 308780,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "CY1,CY2",
+     "mpn": "CC1206KKX7RBBB222",
+     "code": "C107188",
+     "status": "verified",
+     "distributor_mpn": "CC1206KKX7RBBB222",
+     "brand": "YAGEO",
+     "package": "1206",
+     "stock": 2960,
+     "assembly_stock": 2973,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C17,C18",
+     "mpn": "CGA6M3X7S2A475KT0Y0N",
+     "code": "C329955",
+     "status": "verified",
+     "distributor_mpn": "CGA6M3X7S2A475KT0Y0N",
+     "brand": "TDK",
+     "package": "1210",
+     "stock": 1015,
+     "assembly_stock": 1044,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "CY5,CY6,CY11,CY12,C15,C16,C24,C25,C3,C5,C4,C6,CY15,CY16",
+     "mpn": "CL10C101JC8NNNC",
+     "code": "C296717",
+     "status": "verified",
+     "distributor_mpn": "CL10C101JC8NNNC",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "0603",
+     "stock": 72300,
+     "assembly_stock": 80980,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "CY3,CY4",
+     "mpn": "CL31B102KGFNNNE",
+     "code": "C35216",
+     "status": "verified",
+     "distributor_mpn": "CL31B102KGFNNNE",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "1206",
+     "stock": 5260,
+     "assembly_stock": 17809,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C1",
+     "mpn": "EEHZA1K330P",
+     "code": "C128469",
+     "status": "verified",
+     "distributor_mpn": "EEHZA1K330P",
+     "brand": "PANASONIC",
+     "package": "SMD,D10xL10.2mm",
+     "stock": 673,
+     "assembly_stock": 673,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "C10,C19,C20",
+     "mpn": "GRM32ER72A225KA35L",
+     "code": "C86054",
+     "status": "verified",
+     "distributor_mpn": "GRM32ER72A225KA35L",
+     "brand": "muRata",
+     "package": "1210",
+     "stock": 66585,
+     "assembly_stock": 77117,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "U1",
+     "mpn": "LTV-827S-TA1",
+     "code": "C22112",
+     "status": "verified",
+     "distributor_mpn": "LTV-827S-TA1",
+     "brand": "LITEON",
+     "package": "SMD-8P",
+     "stock": 6300,
+     "assembly_stock": 5907,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "Q1,Q2",
+     "mpn": "MMBT2222ALT1G",
+     "code": "C82460",
+     "status": "verified",
+     "distributor_mpn": "MMBT2222ALT1G",
+     "brand": "onsemi",
+     "package": "SOT-23",
+     "stock": 1076150,
+     "assembly_stock": 1076175,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "Q4,Q6",
+     "mpn": "MMBT2907ALT1G",
+     "code": "C40752",
+     "status": "verified",
+     "distributor_mpn": "MMBT2907ALT1G",
+     "brand": "onsemi",
+     "package": "SOT-23",
+     "stock": 216180,
+     "assembly_stock": 216247,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "Q3,Q5",
+     "mpn": "MMBT5551LT1G",
+     "code": "C41095",
+     "status": "verified",
+     "distributor_mpn": "MMBT5551LT1G",
+     "brand": "onsemi",
+     "package": "SOT-23",
+     "stock": 931080,
+     "assembly_stock": 932186,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "FL1,FL2,FL3",
+     "mpn": "NFM31KC153R2A3L",
+     "code": "C2650927",
+     "status": "verified",
+     "distributor_mpn": "NFM31KC153R2A3L",
+     "brand": "muRata",
+     "package": "SMD-3P,1.6x3.2mm",
+     "stock": 2157,
+     "assembly_stock": 2157,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "L1",
+     "mpn": "PLT10HH9016R0PNL",
+     "code": "C2662173",
+     "status": "verified",
+     "distributor_mpn": "PLT10HH9016R0PNL",
+     "brand": "muRata",
+     "package": "SMD",
+     "stock": 251,
+     "assembly_stock": 251,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D14,D15",
+     "mpn": "SMBJ30A",
+     "code": "C83851",
+     "status": "verified",
+     "distributor_mpn": "SMBJ30A",
+     "brand": "Littelfuse",
+     "package": "DO-214AA",
+     "stock": 7310,
+     "assembly_stock": 7313,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D16",
+     "mpn": "SMBJ30CA",
+     "code": "C83847",
+     "status": "verified",
+     "distributor_mpn": "SMBJ30CA",
+     "brand": "Littelfuse",
+     "package": "DO-214AA",
+     "stock": 55035,
+     "assembly_stock": 56888,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "D4,D5",
+     "mpn": "SMF15A",
+     "code": "C151294",
+     "status": "verified",
+     "distributor_mpn": "SMF15A",
+     "brand": "Littelfuse",
+     "package": "SOD-123FL",
+     "stock": 20425,
+     "assembly_stock": 20868,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "Q7,Q8",
+     "mpn": "SQD50P08-25L_GE3",
+     "code": "C5334380",
+     "status": "verified",
+     "distributor_mpn": "SQD50P08-25L_GE3",
+     "brand": "VISHAY",
+     "package": "TO-252",
+     "stock": 1626,
+     "assembly_stock": 1677,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "L4,L5",
+     "mpn": "XAL5030-472MEC",
+     "code": "C7432409",
+     "status": "verified",
+     "distributor_mpn": "XAL5030-472MEC",
+     "brand": "Coilcraft",
+     "package": "SMD,5.4x5.2mm",
+     "stock": 2835,
+     "assembly_stock": 2890,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "L3",
+     "mpn": "XAL6060-103MEC",
+     "code": "C5329540",
+     "status": "verified",
+     "distributor_mpn": "XAL6060-103MEC",
+     "brand": "Coilcraft",
+     "package": "SMD,6.6x6.4mm",
+     "stock": 2629,
+     "assembly_stock": 2700,
+     "assembly_stock_at": "JLCPCB"
+    }
+   ]
+  }
+ },
+ "error": "pwm_amp_anti_emf: final DRC not clean: {'warning/via_dangling': 21, 'warning/silk_over_copper': 3} unconnected 0 parity []",
+ "seconds": 799.2,
+ "verdict": "red",
+ "kicad": "10.0.6",
+ "generated": "2026-12-08T14:03:09-08:00"
+}

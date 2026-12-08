@@ -1,0 +1,132 @@
+{
+  "grid": 0.1,
+  "margin": 0.2,
+  "title": 1.0,
+  "exceptions": {},
+  "stages": [
+    {
+      "name": "INPUT",
+      "job": "US #6-32 bolted 24V studs (J4/J5), PWM signal block (J2), 5 kW & signal surge TVS, 5-decade Y-caps, #6-32 RF standoffs",
+      "parts": [
+        "H1",
+        "H2",
+        "J4",
+        "J5",
+        "J2",
+        "D3",
+        "D4",
+        "D5",
+        "CY1-CY14"
+      ],
+      "kind": "real",
+      "in": [],
+      "out": [
+        "VIN_EXT",
+        "RTN_EXT",
+        "SIG1_EXT",
+        "SIG2_EXT"
+      ]
+    },
+    {
+      "name": "INPUT-EMI-OPTO",
+      "job": "Dual NiZn CM chokes (PLT10HH + ACM90V), 10 uH DM + Middlebrook polymer damper, signal CM choke, galvanic opto & inverter",
+      "parts": [
+        "L1",
+        "L2",
+        "L3",
+        "L7",
+        "C1",
+        "C10-C16",
+        "R1-R8",
+        "R23",
+        "D1",
+        "D2",
+        "U1",
+        "Q1",
+        "Q2"
+      ],
+      "kind": "real",
+      "in": [
+        "VIN_EXT",
+        "RTN_EXT",
+        "SIG1_EXT",
+        "SIG2_EXT"
+      ],
+      "out": [
+        "VIN_DM",
+        "INV1",
+        "INV2"
+      ]
+    },
+    {
+      "name": "SHIELDED-HBRIDGE",
+      "job": "Laird BMI-S-230-F Faraday cage: 3-term feedthroughs, push-pull, asymmetric R_G_ON/R_G_OFF, SMD H-bridge & RC snubbers",
+      "parts": [
+        "SH1",
+        "FL1",
+        "FL2",
+        "FL3",
+        "Q3-Q10",
+        "R9-R22",
+        "R24-R26",
+        "C2-C6",
+        "C17-C27",
+        "C30",
+        "C32",
+        "D6-D13"
+      ],
+      "kind": "real",
+      "in": [
+        "VIN_DM",
+        "INV1",
+        "INV2"
+      ],
+      "out": [
+        "OUT1_FT",
+        "OUT2_FT"
+      ]
+    },
+    {
+      "name": "OUTPUT-EMI",
+      "job": "Anti-antenna motor-lead LC slew filter (XAL5030 + damped 10nF/22R), internal kickback clamps & ACM90V CM choke",
+      "parts": [
+        "C28",
+        "C29",
+        "C31",
+        "R27",
+        "L4",
+        "L5",
+        "L6",
+        "D14",
+        "D15"
+      ],
+      "kind": "real",
+      "in": [
+        "OUT1_FT",
+        "OUT2_FT"
+      ],
+      "out": [
+        "OUT1_EXT",
+        "OUT2_EXT"
+      ]
+    },
+    {
+      "name": "OUTPUT",
+      "job": "External differential TVS, tri-decade C0G Y-caps to CHASSIS_RF, #6-32 RF standoffs & #6-32 bolted motor studs (J1/J3)",
+      "parts": [
+        "H3",
+        "H4",
+        "D16",
+        "CY15-CY20",
+        "J1",
+        "J3"
+      ],
+      "kind": "real",
+      "in": [
+        "OUT1_EXT",
+        "OUT2_EXT"
+      ],
+      "out": []
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+### C:\Users\Donny\AppData\Local\Programs\Nihil-Dev\.tmp\build\engine-clang\circuit\hil_circuit_run.exe L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\pwm_amp_anti_emf_netlist.json L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\scenarios\stall_24v.cscn --seed 1 --out L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\circuit --no-trace --snapshot-dir L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\scenarios --module C:\Users\Donny\AppData\Roaming\Nihil\modules\4f8bddd336a18726\03c6458e594e26a5\nihil_module.dll
+[circuit] module C:\Users\Donny\AppData\Roaming\Nihil\modules\4f8bddd336a18726\03c6458e594e26a5\nihil_module.dll: 2 registered
+[circuit] note: scenario statement 'copper = 2' asks for copper fidelity 2 but the netlist has no copper section; ignored
+[circuit] stall_24v: copper = 2 ignored: the netlist has no copper section (NETLIST_SCHEMA.md section 7)
+[circuit] stall_24v netlist fnv1a64=757f2a75b97d76cb tick_s=0.001
+[circuit] progress stall_24v seed 1: t=7.69259 of 10 wall=15 steps=164805
+[circuit] stall_24v seed 1: PASS max_abs(M1.rpm)=7.66832 max_abs(M1.i)=2.87975 max_tj(Q8)=26.6392 max_tj(Q9)=26.0268 max(M1.Tw)=40.7668 max(Q9.vgs)=9.91119 min(Q8.vgs)=-9.95487 min(VIN_CORE)=23.5231
+[circuit] stall_24v seed 1 trace fnv1a64=a2932f6d4ab77079 steps=210953
+
+### exit 0

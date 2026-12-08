@@ -1,0 +1,24 @@
+# stall_24v: Locked-rotor motor stall fault at full 24 V drive (LOAD = 0.08 N*m > 0.067 N*m stall torque) for 10 s.
+# Verifies SQD50P08 (25 mOhm) & BSC040N10NS5 (4 mOhm) thermal margin inside SH1, CM choke heating, and motor Tw <= 90 C!
+name = stall_24v
+duration_s = 10.0
+profile = fault
+start = dc_op
+copper = 2
+
+window 0 0.010 switching behavioral dt_max 1e-6
+trace 0.1 VIN_EXT VIN_CORE RTN_EXT M1.i M1.Tw Q8.Tj Q9.Tj L1.Tj L6.Tc board.Tmax
+
+at 0 set VIN_SRC.v 24.0
+at 0 set PWM1.duty 1.0
+at 0 set PWM2.duty 0.0
+at 0 set LOAD.t_load_nm 0.08
+
+accept max_abs(M1.rpm) <= 50 after 0.5
+accept max_abs(M1.i) <= 3.3
+accept max_tj(Q8) <= 145.0
+accept max_tj(Q9) <= 125.0
+accept max(M1.Tw) <= 90.0
+accept max(Q9.vgs) <= 16.0
+accept min(Q8.vgs) >= -16.0
+accept min(VIN_CORE) >= 12.0 after 0.010

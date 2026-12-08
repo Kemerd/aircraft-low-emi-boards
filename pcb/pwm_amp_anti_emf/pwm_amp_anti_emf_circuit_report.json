@@ -1,0 +1,870 @@
+{
+ "schema": "hil-stress/1",
+ "board": "pwm_amp_anti_emf",
+ "pass": true,
+ "scenarios": [
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 3500.0,
+     "line": 15,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "M1.rpm",
+     "resolved": "M1.rpm",
+     "step_max_s": 1.000000000001e-06,
+     "value": 3819.059919259069,
+     "window": [
+      0.12,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6500.0,
+     "line": 16,
+     "metric": "mean",
+     "op": "<=",
+     "pass": true,
+     "probe": "M1.rpm",
+     "resolved": "M1.rpm",
+     "step_max_s": 1.000000000001e-06,
+     "value": 3819.059919259069,
+     "window": [
+      0.12,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 17,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q7.I",
+     "resolved": "Q7.I",
+     "step_max_s": 1.000000000001e-06,
+     "value": 2.672221831638166,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 18,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q9.I",
+     "resolved": "Q9.I",
+     "step_max_s": 1.000000000001e-06,
+     "value": 2.540500282377659,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 19,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q8.I",
+     "resolved": "Q8.I",
+     "step_max_s": 1.000000000001e-06,
+     "value": 2.7528976461139245,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 20,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q10.I",
+     "resolved": "Q10.I",
+     "step_max_s": 1.000000000001e-06,
+     "value": 4.997180883540005e-16,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": -16.0,
+     "line": 21,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "Q7.vgs",
+     "resolved": "Q7.vgs",
+     "step_max_s": 1.000000000001e-06,
+     "value": -9.962007646353353,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 16.0,
+     "line": 22,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q9.vgs",
+     "resolved": "Q9.vgs",
+     "step_max_s": 1.000000000001e-06,
+     "value": 9.914619657898825,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": -16.0,
+     "line": 23,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "Q8.vgs",
+     "resolved": "Q8.vgs",
+     "step_max_s": 1.000000000001e-06,
+     "value": -9.954634550380252,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 16.0,
+     "line": 24,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q10.vgs",
+     "resolved": "Q10.vgs",
+     "step_max_s": 1.000000000001e-06,
+     "value": 0.7135867913659835,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 12.0,
+     "line": 25,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "VIN_CORE",
+     "resolved": "VIN_CORE",
+     "step_max_s": 1.000000000001e-06,
+     "value": 23.56000026810074,
+     "window": [
+      0.01,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 30.0,
+     "line": 26,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "VIN_CORE",
+     "resolved": "VIN_CORE",
+     "step_max_s": 1.000000000001e-06,
+     "value": 24.77044929286562,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 0.25,
+     "line": 27,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "RTN_EXT",
+     "resolved": "RTN_EXT",
+     "step_max_s": 1.000000000001e-06,
+     "value": 0.22830410668849277,
+     "window": [
+      0.01,
+      0.16
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.16,
+   "name": "clock_in",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 446970.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": -3500.0,
+     "line": 15,
+     "metric": "mean",
+     "op": "<=",
+     "pass": true,
+     "probe": "M1.rpm",
+     "resolved": "M1.rpm",
+     "step_max_s": 1.000000000001e-06,
+     "value": -3819.0943875594194,
+     "window": [
+      0.12,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": -6500.0,
+     "line": 16,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "M1.rpm",
+     "resolved": "M1.rpm",
+     "step_max_s": 1.000000000001e-06,
+     "value": -3819.0943875594194,
+     "window": [
+      0.12,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 17,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q8.I",
+     "resolved": "Q8.I",
+     "step_max_s": 1.000000000001e-06,
+     "value": 2.673528977968721,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 18,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q10.I",
+     "resolved": "Q10.I",
+     "step_max_s": 1.000000000001e-06,
+     "value": 2.540524555327827,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 19,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q7.I",
+     "resolved": "Q7.I",
+     "step_max_s": 1.000000000001e-06,
+     "value": 2.744015198463538,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 20,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q9.I",
+     "resolved": "Q9.I",
+     "step_max_s": 1.000000000001e-06,
+     "value": 4.997190886865925e-16,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": -16.0,
+     "line": 21,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "Q8.vgs",
+     "resolved": "Q8.vgs",
+     "step_max_s": 1.000000000001e-06,
+     "value": -9.961851102887465,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 16.0,
+     "line": 22,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q10.vgs",
+     "resolved": "Q10.vgs",
+     "step_max_s": 1.000000000001e-06,
+     "value": 9.915604647477712,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": -16.0,
+     "line": 23,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "Q7.vgs",
+     "resolved": "Q7.vgs",
+     "step_max_s": 1.000000000001e-06,
+     "value": -9.954634332936758,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 16.0,
+     "line": 24,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q9.vgs",
+     "resolved": "Q9.vgs",
+     "step_max_s": 1.000000000001e-06,
+     "value": 0.7135886670127024,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 12.0,
+     "line": 25,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "VIN_CORE",
+     "resolved": "VIN_CORE",
+     "step_max_s": 1.000000000001e-06,
+     "value": 23.555723671224495,
+     "window": [
+      0.01,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 30.0,
+     "line": 26,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "VIN_CORE",
+     "resolved": "VIN_CORE",
+     "step_max_s": 1.000000000001e-06,
+     "value": 24.77045395904742,
+     "window": [
+      0.0,
+      0.16
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.16,
+   "name": "reverse",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 451765.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 2500.0,
+     "line": 15,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "M1.rpm",
+     "resolved": "M1.rpm",
+     "step_max_s": 5.000000000005e-07,
+     "value": 3647.6842739025874,
+     "window": [
+      0.1,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 16,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q7.I",
+     "resolved": "Q7.I",
+     "step_max_s": 5.000000000005e-07,
+     "value": 1.8790030671252165,
+     "window": [
+      0.0,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 6.0,
+     "line": 17,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q9.I",
+     "resolved": "Q9.I",
+     "step_max_s": 5.000000000005e-07,
+     "value": 1.7385029618429932,
+     "window": [
+      0.0,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": -16.0,
+     "line": 18,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "Q7.vgs",
+     "resolved": "Q7.vgs",
+     "step_max_s": 5.000000000005e-07,
+     "value": -9.962627790254976,
+     "window": [
+      0.0,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 16.0,
+     "line": 19,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q9.vgs",
+     "resolved": "Q9.vgs",
+     "step_max_s": 5.000000000005e-07,
+     "value": 9.912944927266304,
+     "window": [
+      0.0,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 12.0,
+     "line": 20,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "VIN_CORE",
+     "resolved": "VIN_CORE",
+     "step_max_s": 5.000000000005e-07,
+     "value": 23.410457441962954,
+     "window": [
+      0.01,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 30.0,
+     "line": 21,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "VIN_CORE",
+     "resolved": "VIN_CORE",
+     "step_max_s": 5.000000000005e-07,
+     "value": 24.528649517514918,
+     "window": [
+      0.0,
+      0.15
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.15,
+   "name": "hf_pwm_5khz",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 1552756.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 50.0,
+     "line": 17,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "M1.rpm",
+     "resolved": "M1.rpm",
+     "step_max_s": 5.000000000077165e-05,
+     "value": 7.668322302405141,
+     "window": [
+      0.5,
+      10.0
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 3.3,
+     "line": 18,
+     "metric": "max_abs",
+     "op": "<=",
+     "pass": true,
+     "probe": "M1.i",
+     "resolved": "M1.i",
+     "step_max_s": 5.000000000077165e-05,
+     "value": 2.8797515655907278,
+     "window": [
+      0.0,
+      10.0
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 145.0,
+     "line": 19,
+     "metric": "max_tj",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q8",
+     "resolved": "board.Q8.Tj",
+     "step_max_s": 5.000000000077165e-05,
+     "value": 26.63917269805259,
+     "window": [
+      0.0,
+      10.0
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 125.0,
+     "line": 20,
+     "metric": "max_tj",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q9",
+     "resolved": "board.Q9.Tj",
+     "step_max_s": 5.000000000077165e-05,
+     "value": 26.026823793306274,
+     "window": [
+      0.0,
+      10.0
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 90.0,
+     "line": 21,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "M1.Tw",
+     "resolved": "M1.Tw",
+     "step_max_s": 5.000000000077165e-05,
+     "value": 40.76676434122797,
+     "window": [
+      0.0,
+      10.0
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 16.0,
+     "line": 22,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "Q9.vgs",
+     "resolved": "Q9.vgs",
+     "step_max_s": 5.000000000077165e-05,
+     "value": 9.91119276823937,
+     "window": [
+      0.0,
+      10.0
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": -16.0,
+     "line": 23,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "Q8.vgs",
+     "resolved": "Q8.vgs",
+     "step_max_s": 5.000000000077165e-05,
+     "value": -9.954871545114234,
+     "window": [
+      0.0,
+      10.0
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.0,
+     "line": 24,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "VIN_CORE",
+     "resolved": "VIN_CORE",
+     "step_max_s": 5.000000000077165e-05,
+     "value": 23.523091741982483,
+     "window": [
+      0.01,
+      10.0
+     ]
+    }
+   ],
+   "copper": 2,
+   "duration_s": 10.0,
+   "name": "stall_24v",
+   "pass": true,
+   "profile": "fault",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 210953.0,
+   "tick_overruns": 0.0
+  }
+ ],
+ "rules": [
+  {
+   "id": "STRESS-01",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-02",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-03",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-04",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-05",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-06",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-07",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-08",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  }
+ ],
+ "sweeps": [],
+ "fidelity_notes": [
+  "stall_24v is a fault profile: trips are allowed, STRESS-05 currents and STRESS-04 minimum / ripple are reported, not judged (the fault drives them on purpose); STRESS-04 maximum is judged",
+  "stall_24v: copper = 2 ignored: the netlist has no copper section (NETLIST_SCHEMA.md section 7)"
+ ],
+ "gate": {
+  "mode": "full",
+  "runs": [
+   {
+    "scenario": "clock_in",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "reverse",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "hf_pwm_5khz",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "stall_24v",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   }
+  ],
+  "failures": [],
+  "simulator": "hil_circuit_run.exe",
+  "first_failure": ""
+ }
+}
