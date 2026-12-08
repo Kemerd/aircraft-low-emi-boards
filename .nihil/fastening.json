@@ -1,0 +1,92 @@
+{
+  "schema": "nihil-fastening/1",
+  "about": "Metric fastener and hole standard for emf_volt (experimental aircraft 28V->14V converter enclosure and hardware). Builders size every hole via cad/fastening.py against Nihil's shipped fastener_systems.json table.",
+  "fasteners": "metric",
+  "drill_out_printed": true,
+  "sources": {
+    "nordlock_engagement": {
+      "kind": "article",
+      "title": "Nord-Lock Group, The Experts: Thread engagement in a tapped hole (Bolting tips): about 1 times the nominal diameter in steel, 2 times in aluminium",
+      "url": "https://www.nord-lock.com/insights/bolting-tips/2015/the-experts-thread-engagement-in-a-tapped-hole/",
+      "date": "2026-12-08"
+    }
+  },
+  "processes": {
+    "fdm": {
+      "printed": true,
+      "hole_undersize_mm": {
+        "vertical": { "gap": "printer-specific vertical hole undersize not yet measured on first article" },
+        "horizontal": { "gap": "printer-specific horizontal hole undersize not yet measured on first article" }
+      },
+      "drill_stock_mm": { "value": 0.2, "basis": "decision", "note": "drilled-out holes modelled 0.2 mm under drill diameter so drill cuts cleanly" },
+      "nozzle_mm": { "gap": "declared per assembly in cad/filaments/print_choice.json (print.nozzle_mm)" },
+      "layer_mm": { "gap": "declared per assembly in cad/filaments/print_choice.json (print.layer_mm)" },
+      "line_mm": { "gap": "declared per assembly in cad/filaments/print_choice.json (print.line_mm)" }
+    },
+    "sla": {
+      "printed": true,
+      "hole_undersize_mm": {
+        "vertical": { "gap": "SLA vertical hole undersize not measured" },
+        "horizontal": { "gap": "SLA horizontal hole undersize not measured" }
+      },
+      "drill_stock_mm": { "value": 0.2, "basis": "decision", "note": "drilled-out holes modelled 0.2 mm under drill diameter" }
+    },
+    "machined-metal": { "printed": false },
+    "sheet": { "printed": false },
+    "molded": { "printed": false },
+    "pcb": { "printed": false },
+    "bought": { "printed": false }
+  },
+  "materials": {
+    "ABS-FR": { "process": "fdm", "class": "plastic", "note": "UL94 V-0 flame-retardant ABS for avionics bay enclosure" },
+    "PC-FR": { "process": "fdm", "class": "plastic", "note": "UL94 V-0 flame-retardant polycarbonate for high-temp avionics enclosure" },
+    "PPS-GF20": { "process": "fdm", "class": "plastic", "note": "glass-filled polyphenylene sulfide for high-temp avionics housing" },
+    "ASA": { "process": "fdm", "class": "plastic", "note": "UV/thermal-resistant ASA enclosure filament" },
+    "PA612-CF15": { "process": "fdm", "class": "plastic", "note": "carbon-fiber reinforced nylon (Polymaker Fiberon PA612-CF15)" },
+    "PETG": { "process": "fdm", "class": "plastic", "note": "prototype-only FDM plastic" },
+    "6061": { "process": "machined-metal", "class": "aluminium", "note": "airframe mounting plate or bracket" },
+    "steel": { "process": "machined-metal", "class": "steel", "note": "structural steel fasteners and studs" },
+    "stainless steel": { "process": "bought", "class": "steel", "note": "A2/304/316 stainless screws, studs, locknuts, and washers" },
+    "A2": { "process": "bought", "class": "steel", "note": "ISO A2 stainless steel fasteners" },
+    "brass": { "process": "bought", "class": "brass", "note": "heat-set threaded inserts and power terminal posts" },
+    "copper": { "process": "bought", "class": "copper", "note": "tinned copper ring terminals and bus bars" },
+    "nickel-silver": { "process": "sheet", "class": "steel", "note": "soldered PCB RF shield can (Laird/Wurth)" },
+    "FR4": { "process": "pcb", "class": "laminate", "note": "1.6 mm FR-4 Tg155/Tg170 converter PCB" },
+    "EPDM": { "process": "molded", "class": "elastomer", "note": "vibration-isolation grommets or gasket" },
+    "Nylon 6.6": { "process": "bought", "class": "plastic", "note": "strain-relief cable ties and nylon insulating washers" }
+  },
+  "holes": {
+    "clearance": { "fit": "normal", "precision": ["close"], "finish": "auto" },
+    "tapped": { "finish": "auto", "model_at": "major", "note": "cosmetic major diameter in machined metal" },
+    "self_tap": {
+      "pilot_d": { "gap": "self-tapping screw series not used; use heat-set inserts in printed parts" },
+      "boss_d": { "gap": "self-tapping screw series not used; use heat-set inserts in printed parts" },
+      "finish": "auto"
+    },
+    "heat_insert": {
+      "series": "cnck",
+      "melt_pocket_mm": { "value": 1.0, "basis": "decision", "note": "1.0 mm melt pocket below brass heat-set insert" },
+      "finish": "auto"
+    },
+    "counterbore": { "recess_mm": { "value": 0, "basis": "decision", "note": "0 seats head flush" }, "finish": "auto" },
+    "countersink": { "recess_mm": { "value": 0, "basis": "decision", "note": "0 seats head flush" }, "after_print": true },
+    "spotface": { "depth_mm": { "gap": "declare depth per joint" } }
+  },
+  "engagement": {
+    "tapped_min_d": {
+      "steel": { "value": 1.0, "basis": "source", "src": "nordlock_engagement" },
+      "aluminium": { "value": 2.0, "basis": "source", "src": "nordlock_engagement" },
+      "brass": { "gap": "not tapped directly; bought inserts/nuts" },
+      "plastic": { "gap": "do not tap directly into FDM plastic; use heat-set inserts" },
+      "elastomer": { "gap": "never tapped" },
+      "laminate": { "gap": "never tapped" }
+    },
+    "self_tap_d": { "gap": "self-tapping screws not used" }
+  },
+  "print_rules": {
+    "seat_top_layers_margin": { "value": 2, "basis": "decision", "note": "solid layers beneath counterbore/countersink seats" },
+    "thread_perimeter_margin_mm": { "value": 0.4, "basis": "decision", "note": "wall beyond thread depth formed in perimeters" },
+    "insert_floor_layers": { "value": 3, "basis": "decision", "note": "solid floor layers below heat-set insert pocket" }
+  },
+  "exceptions": []
+}
