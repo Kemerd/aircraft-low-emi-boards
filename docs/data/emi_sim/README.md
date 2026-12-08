@@ -6,6 +6,7 @@
 - Priority #1 (10 A / 140 W Ultra-Compact v2 `118 × 56 mm`): [BOM_SPEC.json](file:///L:/Dev/emf_volt/docs/architecture/BOM_SPEC.json) (commit `4cde8ec`: `Laird BMI-S-206` w/ `2.4 mm` via fence, dual-stage SMD `2× PLT10HH401100PNL` IN + `2× PLT10HH101150PNL` OUT, `XAL7070-682MEC` `6.8 µH`, quad-decade `CY9..CY16` C0G shunts), [EMI_BUDGET_DO160G.md](file:///L:/Dev/emf_volt/docs/architecture/EMI_BUDGET_DO160G.md)
 - Priority #2 (40 A / 560 W Bus): [BOM_40A_BUS.json](file:///L:/Dev/emf_volt/docs/architecture/BOM_40A_BUS.json) (`6× NFM31HK103R2A3L` output feedthroughs)
 - Priority #3 (Ultra-Compact Rev B `58 × 26 mm` QC 2.0/3.0 + USB-PD 3.0 Charger): [USB_CHARGER_BOM.json](file:///L:/Dev/emf_volt/docs/usb_charger/USB_CHARGER_BOM.json)
+- Priority #4 (Universal 14 V / 28 V 6-Channel Avionics Radio, GPS & ADS-B RF Firewall): [BOM_RADIO_FILTER.json](file:///L:/Dev/emf_volt/docs/radio_filter/BOM_RADIO_FILTER.json) (commit `a0d72b0`)
 
 ---
 
@@ -122,6 +123,19 @@ Digest (all 10 modern bands @ 800 pts/dec): [metrics_40a_and_usb.json](file:///L
   - Stress-tested with realistic **5 nH** cockpit panel mount strap + **1.5 pF** SW-to-shield coupling + **3 A / 2.5 ns @ 2 MHz** input DM current pulses (20% SSFM):
   - **All 10 Modern RF Bands on 1 m USB-C Cable Antenna PASS DO-160G Cat M by `+11.4 to +61.6 dB`:** `VHF NAV` `+18.5 dBµV/m` (`+15.5 dB`), **`VHF COM` `+20.45 dBµV/m` vs `34.0 dBµV/m` (`+13.55 dB` PASS)**, `GS` `+26.5 dBµV/m` (`+13.5 dB`), `ADS-B 978` `+39.3 dBµV/m` (`+15.0 dB`), `ADS-B 1090` `+39.6 dBµV/m` (`+15.6 dB`), `GPS L5` `+39.4 dBµV/m` (`+16.3 dB`), `GPS L2` `+39.2 dBµV/m` (`+16.9 dB`), **`GPS L1` `+36.6 dBµV/m` (`+11.4 dB` PASS)**, `BT/WiFi 2.4G` `+24.1 dBµV/m` (`+38.0 dB`), `WiFi 5G` `+7.1 dBµV/m` (`+61.6 dB`).
   - **Back-Conducted EMI onto 14 V Aircraft Bus:** max **`33.59 dBµV`** (`-0.39 dBµA`, **`> +40 dB` PASS** vs DO-160G Cat M!).
+
+### 4.1 Priority #4 — Universal 14 V / 28 V 6-Channel Avionics RF Firewall (`aircraft_radio_filter`)
+![6-Channel Avionics RF Firewall S21 & Isolation](11_radio_filter_s21_and_isolation.png)  
+Script: [run_radio_filter_sim.py](file:///L:/Dev/emf_volt/sim/run_radio_filter_sim.py) | Digest: [metrics_radio_filter.json](file:///L:/Dev/emf_volt/docs/data/emi_sim/metrics_radio_filter.json) | Spectrum CSV: [radio_filter_s21_spectrum.csv](file:///L:/Dev/emf_volt/docs/data/emi_sim/radio_filter_s21_spectrum.csv)
+
+- **50 Ω Common-Mode Insertion Loss (`S21_CM`, with `50 fF` single-PCB barrier fringing + `3.0 nH` composite-airframe strap, avionics rack bonded to `CHASSIS_RF`):**
+  - **CH1–2 (10 A COM1/COM2 — `2× PLT10HH101` + `2× NFM31HK` + 5-decade C0G/X7R):** `VHF NAV` **`154.1 dB`**, **`VHF COM` `109.3 dB`**, `GS` `109.6 dB`, `ADS-B 978` `90.8 dB`, `ADS-B 1090` `66.1 dB`, `GPS L5` `105.9 dB`, `GPS L2` `124.0 dB`, **`GPS L1 (1575 MHz)` `84.2 dB`**, **`BT/Wi-Fi 2.4G` `80.1 dB`**, `WiFi 5G` `9.4 dB` *(narrow 5.2 GHz lumped ESL dip above 10 pF 0603 SRF)*.
+  - **CH3–6 (8 A GPS/VLOC/ADS-B/Aux — `2× PLT10HH401` + `NFM31HK` + 5-decade C0G/X7R):** `VHF NAV` **`154.2 dB`**, **`VHF COM` `109.3 dB`**, `GS` `110.6 dB`, `ADS-B 978` `88.8 dB`, `ADS-B 1090` `56.9 dB`, `GPS L5` `90.5 dB`, `GPS L2` `104.8 dB`, **`GPS L1 (1575 MHz)` `71.3 dB`**, **`BT/Wi-Fi 2.4G` `69.1 dB`**, `WiFi 5G` `25.9 dB`. *(Real single-PCB crosstalk floor typically saturates around 60–75 dB; bonding `J_RF_GND` directly to the Garmin radio rack with a short wide braid is mandatory on composite airframes to avoid remote-strap common-impedance bounce!)*
+- **11 V Cranking Middlebrook Stability:** `CH1/2` `|Z_out|_pk = 0.254 Ω` @ 50 kHz (**`+12.72 dB`** @ 10 A / **`+17.66 dB`** @ Garmin 16 W TX); `CH3–6` `|Z_out|_pk = 0.519 Ω` @ 39.7 kHz (**`+8.46 dB`** @ 8 A / **`+17.58 dB`** @ Garmin 2.8 A Main).
+- **Inter-Channel Transponder Isolation (`400 MS/s` Transient — `CH5` `10 A / 5 ns @ 400 kHz` ADS-B TX Pulse → `CH3` WAAS GPS on Shared Dirty 14 V Bus):**
+  - `CH3` Power Surge: **`61.3 mVpp`** Protected vs **`816.5 mVpp`** Naive Direct Bus (**`22.5 dB` / 13.3×** reduction).
+  - `CH3` Power VHF COM (`118–137 MHz`): **`-56.68 dBµV`** Protected vs **`+48.64 dBµV`** Naive → **`105.32 dB` VHF isolation**!
+  - `CH3` Ground-Bounce VHF COM (`CH3_OUT_N`): **`-39.31 dBµV`** Protected vs **`+42.62 dBµV`** Naive → **`81.93 dB` ground-bounce isolation**!
 
 ---
 
