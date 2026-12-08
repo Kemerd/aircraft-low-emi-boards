@@ -1,0 +1,11 @@
+# crank_18v_10a: 18V aircraft engine-cranking cold startup & steady-state ride-through (no nuisance UVLO or eFuse trip)
+name = crank_18v_10a
+duration_s = 0.006
+start = dc_op
+
+at 0.0 set BUS_28V.v 18.0
+at 0.0 set fidelity.U2 0
+
+accept max(U2.VHIGH_SENSE) <= 22.0 after 0.002
+accept min(V14_OUT) >= 8.2 after 0.004
+accept max(V14_OUT) <= 9.3 after 0.004

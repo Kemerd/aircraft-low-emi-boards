@@ -1,0 +1,15 @@
+# nominal_28v_10a: 28V aircraft bus -> 14V 10A continuous operation in full 202.2 kHz switching fidelity
+# Starts from pre-balanced DC OP (C_FLY = VIN/2), lets TPS259827O finish its 3.0 ms dV/dt soft-start cleanly
+# in averaged mode, then runs 80 full 202.2 kHz switching cycles across Q1..Q4 & C_FLY at 10A load!
+name = nominal_28v_10a
+duration_s = 0.0046
+start = dc_op
+
+at 0.0 set BUS_28V.v 28.0
+at 0.0042 set fidelity.U2 1
+
+# Verify LTC7820 input stays inside 36 V and 14 V output regulates cleanly at 10 A real switching load
+accept max(U2.VHIGH_SENSE) <= 36.0
+accept min(V14_OUT) >= 13.0 after 0.0043
+accept max(V14_OUT) <= 14.5 after 0.0043
+accept mean(V14_OUT) >= 13.3 after 0.0043

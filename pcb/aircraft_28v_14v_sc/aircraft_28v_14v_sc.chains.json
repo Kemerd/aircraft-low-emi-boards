@@ -1,0 +1,59 @@
+{
+  "schema": "nihil-copper-chains/1",
+  "design_factor": 1.25,
+  "rise_c": 20.0,
+  "model": "ipc2221b",
+  "copper_oz": {
+    "F.Cu": 2.0,
+    "In1.Cu": 1.0,
+    "In2.Cu": 1.0,
+    "In3.Cu": 1.0,
+    "In4.Cu": 1.0,
+    "B.Cu": 2.0
+  },
+  "chains": [
+    {
+      "id": "IN_28V_MAIN",
+      "current_a": 5.0,
+      "legs": [
+        {"net": "V28_IN",     "from": ["J1.1"],              "to": ["L1.1"]},
+        {"net": "V28_CM1",    "from": ["L1.2"],              "to": ["L2.1"]},
+        {"net": "V28_CM2",    "from": ["L2.2"],              "to": ["Q6.1", "Q6.2", "Q6.3"]},
+        {"net": "VIN_B2B",    "from": ["Q6.5"],              "to": ["Q5.2"]},
+        {"net": "VIN_SNS_IN", "from": ["Q5.3"],              "to": ["R2.1"]},
+        {"net": "VIN_CLAMP",  "from": ["R2.2"],              "to": ["L3.1"]},
+        {"net": "VIN_DM",     "from": ["L3.2"],              "to": ["FL1.1"]},
+        {"net": "VIN_SC_PRE", "from": ["FL1.3"],             "to": ["R10.1"]},
+        {"net": "VIN_SC",     "from": ["R10.2"],             "to": ["Q1.5"]}
+      ]
+    },
+    {
+      "id": "IN_28V_RETURN",
+      "current_a": 5.0,
+      "legs": [
+        {"net": "RTN_CM1", "from": ["L2.4"], "to": ["L1.3"]},
+        {"net": "RTN_28V", "from": ["L1.4"], "to": ["J2.1"]}
+      ]
+    },
+    {
+      "id": "OUT_14V_MAIN",
+      "current_a": 10.0,
+      "legs": [
+        {"net": "VLOW_SC",    "from": ["Q2.1", "Q2.2", "Q2.3", "Q3.5"], "to": ["FL2.1", "FL3.1"]},
+        {"net": "V14_SC_EXT", "from": ["FL2.3", "FL3.3"],               "to": ["U3.1", "U3.2", "U3.3", "U3.16", "U3.25"]},
+        {"net": "V14_EFUSE",  "from": ["U3.17", "U3.18", "U3.19", "U3.20", "U3.21", "U3.22", "U3.23", "U3.24"], "to": ["L4.1"]},
+        {"net": "V14_DM",     "from": ["L4.2"],                         "to": ["L5.1"]},
+        {"net": "V14_CM2",    "from": ["L5.2"],                         "to": ["L6.1"]},
+        {"net": "V14_OUT",    "from": ["L6.2"],                         "to": ["J3.1"]}
+      ]
+    },
+    {
+      "id": "OUT_14V_RETURN",
+      "current_a": 10.0,
+      "legs": [
+        {"net": "RTN_14V",    "from": ["J4.1"], "to": ["L6.3"]},
+        {"net": "RTN_14_CM2", "from": ["L6.4"], "to": ["L5.3"]}
+      ]
+    }
+  ]
+}

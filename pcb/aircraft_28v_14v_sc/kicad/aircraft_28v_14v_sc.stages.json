@@ -1,0 +1,78 @@
+{
+  "grid": 0.2,
+  "margin": 0.4,
+  "title": 1.0,
+  "exceptions": {
+    "H1": "M3 chassis mounting hole at top-left corner",
+    "H2": "M3 chassis mounting hole at bottom-left corner",
+    "H3": "M3 chassis mounting hole at top-right corner",
+    "H4": "M3 chassis mounting hole at bottom-right corner",
+    "SH1": "Faraday shield frame enclosing STAGE 3 CORE",
+    "C41": "Single-point GND-to-CHASSIS_RF RF bond below shield wall",
+    "R27": "Single-point 1M ESD bleed beside C41",
+    "D12": "Green 14V status LED outside shield top edge",
+    "R28": "Green LED series resistor beside D12",
+    "D13": "Red FAULT status LED outside shield top edge",
+    "R29": "Red LED series resistor beside D13"
+  },
+  "stages": [
+    {
+      "name": "28V IN",
+      "job": "M4 bolted input studs, 5 kW DO-160G TVS, outer Y-caps to CHASSIS_RF",
+      "parts": ["J1", "J2", "D1", "CY1", "CY2", "CY3", "CY4", "CY9", "CY10", "CY11", "CY12"],
+      "kind": "real",
+      "in": [],
+      "out": ["V28_IN", "RTN_28V"],
+      "title_out": true,
+      "title_edge": "N"
+    },
+    {
+      "name": "IN EMI + SURGE",
+      "job": "Dual-stage CM/DM EMI filter, LT4363 33.8V surge clamp, -60V rev-pol & 8.33A eFuse",
+      "parts": ["L1", "L2", "C1", "C2", "C55", "C56", "C3", "C4", "U1", "Q5", "Q6", "Q7", "D3", "D4", "R1", "R2", "R3", "R4", "R5", "R6", "R7", "R8", "R35", "R36", "R37", "C5", "L3", "C6", "C7", "R9"],
+      "kind": "real",
+      "in": ["V28_IN", "RTN_28V"],
+      "out": ["VIN_DM"],
+      "title_out": true,
+      "title_edge": "N"
+    },
+    {
+      "name": "LTC7820 CORE",
+      "job": "Shielded 2:1 202.2 kHz switched-capacitor stage (4x BSC027N06LS5, 12x C_FLY)",
+      "parts": [
+        "FL1", "R10", "C8", "C9", "C10", "C11", "C12", "C13", "C14", "C15",
+        "U2", "R11", "R12", "C16", "R13", "R14", "R15", "C17", "C18", "C19", "R16", "R17", "R18", "R34", "C53",
+        "R38", "R39", "R40", "D5", "D6", "D7", "C20", "C21", "C22",
+        "R19", "R20", "D8", "R21", "R22", "D9", "R23", "R24", "D10", "R25", "R26", "D11",
+        "Q1", "Q2", "Q3", "Q4",
+        "C23", "C24", "C25", "C26", "C27", "C28", "C29", "C30", "C31", "C32", "C33", "C34",
+        "C35", "C36", "C37", "C38", "C39", "C40", "FL2", "FL3"
+      ],
+      "kind": "real",
+      "in": ["VIN_DM"],
+      "out": ["V14_SC_EXT", "SC_FAULT"],
+      "title_out": true,
+      "title_edge": "N"
+    },
+    {
+      "name": "OUT EFUSE + EMI",
+      "job": "TPS259827O 12.36A auto-retry eFuse, DM filter + damper, dual-stage CM chokes",
+      "parts": ["U3", "R30", "R31", "R32", "C42", "C43", "C44", "D14", "C54", "L4", "C45", "C46", "R33", "C47", "C48", "C49", "C50", "C51", "C52", "L5", "L6"],
+      "kind": "real",
+      "in": ["V14_SC_EXT", "SC_FAULT"],
+      "out": ["V14_OUT", "RTN_14V"],
+      "title_out": true,
+      "title_edge": "N"
+    },
+    {
+      "name": "14V OUT",
+      "job": "3 kW output TVS, outer Y-caps to CHASSIS_RF, M4 bolted output studs",
+      "parts": ["D2", "CY5", "CY6", "CY7", "CY8", "CY13", "CY14", "CY15", "CY16", "J3", "J4"],
+      "kind": "real",
+      "in": ["V14_OUT", "RTN_14V"],
+      "out": [],
+      "title_out": true,
+      "title_edge": "N"
+    }
+  ]
+}

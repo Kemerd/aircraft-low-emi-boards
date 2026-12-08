@@ -1,0 +1,767 @@
+{
+ "schema": "hil-stress/1",
+ "board": "aircraft_28v_14v_sc",
+ "pass": true,
+ "scenarios": [
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 36.0,
+     "line": 12,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 28.37697918619929,
+     "window": [
+      0.0,
+      0.0046
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.0,
+     "line": 13,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.57506686271359,
+     "window": [
+      0.0043,
+      0.0046
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.5,
+     "line": 14,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.587732270049926,
+     "window": [
+      0.0043,
+      0.0046
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.3,
+     "line": 15,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.58480444638691,
+     "window": [
+      0.0043,
+      0.0046
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.0046,
+   "name": "nominal_28v_10a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 51592.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 36.0,
+     "line": 12,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 28.37697918619929,
+     "window": [
+      0.0,
+      0.0046
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.0,
+     "line": 13,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.57506686271359,
+     "window": [
+      0.0043,
+      0.0046
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.5,
+     "line": 14,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.587732270049926,
+     "window": [
+      0.0043,
+      0.0046
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.3,
+     "line": 15,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.58480444638691,
+     "window": [
+      0.0043,
+      0.0046
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.0046,
+   "name": "nominal_28v_10a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 51592.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 26.0,
+     "line": 13,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 23.830621057890447,
+     "window": [
+      0.002,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.2,
+     "line": 14,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 11.627408899992762,
+     "window": [
+      0.004,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.2,
+     "line": 15,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 11.627411049723102,
+     "window": [
+      0.004,
+      0.006
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.006,
+   "name": "battery_24v_10a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 884.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 26.0,
+     "line": 13,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 23.830621057890447,
+     "window": [
+      0.002,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.2,
+     "line": 14,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 11.627408899992762,
+     "window": [
+      0.004,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.2,
+     "line": 15,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 11.627411049723102,
+     "window": [
+      0.004,
+      0.006
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.006,
+   "name": "battery_24v_10a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 884.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 22.0,
+     "line": 9,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 17.88105383648441,
+     "window": [
+      0.002,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 8.2,
+     "line": 10,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 8.720349148348234,
+     "window": [
+      0.004,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.3,
+     "line": 11,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 8.720350326518346,
+     "window": [
+      0.004,
+      0.006
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.006,
+   "name": "crank_18v_10a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 789.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 22.0,
+     "line": 9,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "U2.VHIGH_SENSE",
+     "resolved": "U2.VHIGH_SENSE",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 17.88105383648441,
+     "window": [
+      0.002,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 8.2,
+     "line": 10,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 8.720349148348234,
+     "window": [
+      0.004,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 9.3,
+     "line": 11,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 8.720350326518346,
+     "window": [
+      0.004,
+      0.006
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.006,
+   "name": "crank_18v_10a",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 789.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 10.0,
+     "line": 18,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 10.282788979177765,
+     "window": [
+      0.0042,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 17.0,
+     "line": 19,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 16.490431945635226,
+     "window": [
+      0.0042,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.3,
+     "line": 20,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.686841313228957,
+     "window": [
+      0.0045,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.1,
+     "line": 21,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_DM",
+     "resolved": "V14_DM",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.344664248863305,
+     "window": [
+      0.0042,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.4,
+     "line": 22,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_DM",
+     "resolved": "V14_DM",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 14.072648725901686,
+     "window": [
+      0.0042,
+      0.006
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.006,
+   "name": "fast_load_step",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 1114.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 10.0,
+     "line": 18,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 10.282788979177765,
+     "window": [
+      0.0042,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 17.0,
+     "line": 19,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 16.490431945635226,
+     "window": [
+      0.0042,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.3,
+     "line": 20,
+     "metric": "mean",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_OUT",
+     "resolved": "V14_OUT",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.686841313228957,
+     "window": [
+      0.0045,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.1,
+     "line": 21,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "V14_DM",
+     "resolved": "V14_DM",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 13.344664248863305,
+     "window": [
+      0.0042,
+      0.006
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.4,
+     "line": 22,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "V14_DM",
+     "resolved": "V14_DM",
+     "step_max_s": 5.000000000000013e-05,
+     "value": 14.072648725901686,
+     "window": [
+      0.0042,
+      0.006
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.006,
+   "name": "fast_load_step",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 1114.0,
+   "tick_overruns": 0.0
+  }
+ ],
+ "rules": [
+  {
+   "id": "STRESS-01",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-02",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-03",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-04",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-05",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-06",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-07",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-08",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  }
+ ],
+ "sweeps": [],
+ "fidelity_notes": [],
+ "gate": {
+  "mode": "full",
+  "runs": [
+   {
+    "scenario": "nominal_28v_10a",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "nominal_28v_10a",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "battery_24v_10a",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "battery_24v_10a",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "crank_18v_10a",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "crank_18v_10a",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "fast_load_step",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "fast_load_step",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   }
+  ],
+  "failures": [],
+  "simulator": "hil_circuit_run.exe",
+  "first_failure": ""
+ }
+}

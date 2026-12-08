@@ -1,0 +1,22 @@
+# fast_load_step: 28V aircraft bus with 5 A steady avionics cruise -> instant +5 A VHF/ADS-B TX pulse step (10 A total!)
+name = fast_load_step
+duration_s = 0.006
+start = dc_op
+
+at 0.0 set BUS_28V.v 28.0
+at 0.0 set LOAD_STEADY.r_src 2.8
+at 0.0 set LOAD_STEADY.plugged 1
+at 0.0 set LOAD_TX_STEP.plugged 0
+at 0.0 set fidelity.U2 0
+
+# Key VHF COM / ADS-B transponder TX (+5 A instant load step at 4.4 ms, release at 5.2 ms)
+at 0.0044 set LOAD_TX_STEP.plugged 1
+at 0.0052 set LOAD_TX_STEP.plugged 0
+
+# Verify zero brownout (>= 10.0 V) and zero TVS-clamp overshoot (<= 17.0 V) even under an ideal 0 ns +5 A -> 10 A TX step,
+# while average output stays tightly regulated >= 13.3 V (with V14_DM reservoir staying inside 13.1..14.3 V)!
+accept min(V14_OUT) >= 10.0 after 0.0042
+accept max(V14_OUT) <= 17.0 after 0.0042
+accept mean(V14_OUT) >= 13.3 after 0.0045
+accept min(V14_DM) >= 13.1 after 0.0042
+accept max(V14_DM) <= 14.4 after 0.0042
