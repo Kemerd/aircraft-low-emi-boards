@@ -1,0 +1,133 @@
+{
+  "grid": 0.1,
+  "margin": 0.2,
+  "title": 1.0,
+  "marks": [
+    {
+      "text": "6-CH AVIONICS RF FIREWALL REV A",
+      "face": "B",
+      "x": 60.0,
+      "y": 84.0,
+      "h": 1.2
+    }
+  ],
+  "exceptions": {
+    "H1": "US #6-32 CHASSIS_RF mounting hole (top-left)",
+    "H2": "US #6-32 CHASSIS_RF mounting hole (top-center)",
+    "H3": "US #6-32 CHASSIS_RF mounting hole (top-right)",
+    "H4": "US #6-32 CHASSIS_RF mounting hole (bottom-left)",
+    "H5": "US #6-32 CHASSIS_RF mounting hole (bottom-center)",
+    "H6": "US #6-32 CHASSIS_RF mounting hole (bottom-right)",
+    "J100": "Dedicated #6-32 Keystone 8191 braided RF ground-strap stud on CHASSIS_RF"
+  },
+  "stages": [
+    {
+      "name": "CH1-COM1-10A",
+      "job": "GTN 650/650Xi COM1 10A/12A pk bidirectional 5th-order Pi-T-Pi CM + 1.0uH damped DM RF firewall",
+      "parts": [
+        "J101", "J102", "J103", "J104", "D1",
+        "C101", "C102", "C103", "C104", "C105", "C106", "C107", "C108", "C109", "C110",
+        "C111", "C112", "C113", "C114", "C115", "C116", "C117", "C118", "C119", "C120",
+        "L101", "FL101", "FL102", "FL103", "FL104",
+        "C121", "C122", "C123", "L103",
+        "C128", "C129", "R101", "R102",
+        "C124", "C125", "C126", "C127", "L102"
+      ],
+      "kind": "real",
+      "in": [],
+      "out": [],
+      "title_out": true,
+      "title_edge": "N"
+    },
+    {
+      "name": "CH2-COM2-10A",
+      "job": "GTR 205/205X COM2 10A/12A pk bidirectional 5th-order Pi-T-Pi CM + 1.0uH damped DM RF firewall",
+      "parts": [
+        "J201", "J202", "J203", "J204", "D2",
+        "C201", "C202", "C203", "C204", "C205", "C206", "C207", "C208", "C209", "C210",
+        "C211", "C212", "C213", "C214", "C215", "C216", "C217", "C218", "C219", "C220",
+        "L201", "FL201", "FL202", "FL203", "FL204",
+        "C221", "C222", "C223", "L203",
+        "C228", "C229", "R201", "R202",
+        "C224", "C225", "C226", "C227", "L202"
+      ],
+      "kind": "real",
+      "in": [],
+      "out": [],
+      "title_out": true,
+      "title_edge": "N"
+    },
+    {
+      "name": "CH3-GPS-8A",
+      "job": "GTN 650/650Xi MAIN/WAAS GPS 8A high-Z 950R CM + 2.2uH damped DM RF firewall",
+      "parts": [
+        "J301", "J302", "J303", "J304", "D3",
+        "C301", "C302", "C303", "C304", "C305", "C306", "C307", "C308", "C309", "C310",
+        "C311", "C312", "C313", "C314", "C315", "C316", "C317", "C318", "C319", "C320",
+        "L301", "FL301", "FL302",
+        "C321", "C322", "L303",
+        "C328", "R301",
+        "C324", "C325", "C327", "L302"
+      ],
+      "kind": "real",
+      "in": [],
+      "out": [],
+      "title_out": true,
+      "title_edge": "N"
+    },
+    {
+      "name": "CH4-VLOC-8A",
+      "job": "GTN 650/650Xi VLOC/NAV 8A high-Z 950R CM + 2.2uH damped DM RF firewall",
+      "parts": [
+        "J401", "J402", "J403", "J404", "D4",
+        "C401", "C402", "C403", "C404", "C405", "C406", "C407", "C408", "C409", "C410",
+        "C411", "C412", "C413", "C414", "C415", "C416", "C417", "C418", "C419", "C420",
+        "L401", "FL401", "FL402",
+        "C421", "C422", "L403",
+        "C428", "R401",
+        "C424", "C425", "C427", "L402"
+      ],
+      "kind": "real",
+      "in": [],
+      "out": [],
+      "title_out": true,
+      "title_edge": "N"
+    },
+    {
+      "name": "CH5-ADSB-8A",
+      "job": "ADS-B In/Out Transponder (GTX 345/GNX 375) 8A/10A TX-pulse high-Z RF firewall",
+      "parts": [
+        "J501", "J502", "J503", "J504", "D5",
+        "C501", "C502", "C503", "C504", "C505", "C506", "C507", "C508", "C509", "C510",
+        "C511", "C512", "C513", "C514", "C515", "C516", "C517", "C518", "C519", "C520",
+        "L501", "FL501", "FL502",
+        "C521", "C522", "L503",
+        "C528", "R501",
+        "C524", "C525", "C527", "L502"
+      ],
+      "kind": "real",
+      "in": [],
+      "out": [],
+      "title_out": true,
+      "title_edge": "N"
+    },
+    {
+      "name": "CH6-AUX-8A",
+      "job": "Dedicated GPS/Audio Panel/Aux (GPS 175/GMA 245/G3X) 8A high-Z RF firewall",
+      "parts": [
+        "J601", "J602", "J603", "J604", "D6",
+        "C601", "C602", "C603", "C604", "C605", "C606", "C607", "C608", "C609", "C610",
+        "C611", "C612", "C613", "C614", "C615", "C616", "C617", "C618", "C619", "C620",
+        "L601", "FL601", "FL602",
+        "C621", "C622", "L603",
+        "C628", "R601",
+        "C624", "C625", "C627", "L602"
+      ],
+      "kind": "real",
+      "in": [],
+      "out": [],
+      "title_out": true,
+      "title_edge": "N"
+    }
+  ]
+}

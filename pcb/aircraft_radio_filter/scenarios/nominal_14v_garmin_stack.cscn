@@ -1,0 +1,35 @@
+# nominal_14v_garmin_stack.cscn: Full 14.0 V Garmin stack (GTN 650 16W TX + GTR 205 16W TX + GPS + VLOC + GTX 345 + Aux)
+# Verifies < 0.25 V total drop on 10 A COM1/COM2 lanes and full 10 A bench continuous load step on CH1!
+name = nominal_14v_garmin_stack
+duration_s = 0.014
+start = dc_op
+
+at 0.000 set BUS_CH1.v 14.0
+at 0.000 set BUS_CH2.v 14.0
+at 0.000 set BUS_CH3.v 14.0
+at 0.000 set BUS_CH4.v 14.0
+at 0.000 set BUS_CH5.v 14.0
+at 0.000 set BUS_CH6.v 14.0
+at 0.000 set LOAD_CH1.r_src 2.47
+at 0.000 set LOAD_CH2.r_src 2.81
+at 0.000 set LOAD_CH3.r_src 5.00
+at 0.000 set LOAD_CH4.r_src 12.00
+at 0.000 set LOAD_CH5.r_src 7.80
+at 0.000 set LOAD_CH6.r_src 6.06
+at 0.000 set ADSB_TX_BURST.plugged 0
+at 0.000 set DIRTY_BUS_CM.plugged 0
+
+# Step COM1 up to full 10.0 A continuous bench rating at t = 0.006 s
+at 0.006 set LOAD_CH1.r_src 1.40
+
+# Verify Garmin 16W TX drop (< 0.25 V drop on CH1/CH2) & clean regulation across all 6 channels
+accept min(CH1_OUT_P) >= 13.70 in 0.002 0.005
+accept min(CH2_OUT_P) >= 13.75 in 0.002 0.005
+accept min(CH3_OUT_P) >= 13.75 after 0.002
+accept min(CH4_OUT_P) >= 13.80 after 0.002
+accept min(CH5_OUT_P) >= 13.80 after 0.002
+accept min(CH6_OUT_P) >= 13.75 after 0.002
+
+# Verify full 10 A continuous load on CH1 holds > 13.55 V (< 0.45 V total drop incl. 15 mOhm source!)
+accept min(CH1_OUT_P) >= 13.55 after 0.009
+accept max(CH1_OUT_P) <= 14.25 after 0.009

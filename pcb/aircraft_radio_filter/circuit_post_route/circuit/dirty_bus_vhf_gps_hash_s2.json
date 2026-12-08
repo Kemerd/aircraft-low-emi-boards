@@ -1,0 +1,243 @@
+{
+  "checks": [
+    {
+      "after_s": 0.007,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 1.8,
+      "line": 25,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH1_OUT_N",
+      "value": 1.9351734280771302,
+      "window": [
+        0.007,
+        0.012
+      ]
+    },
+    {
+      "after_s": 0.007,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 0.05,
+      "line": 26,
+      "metric": "max",
+      "op": "<=",
+      "pass": true,
+      "probe": "CH3_OUT_N",
+      "value": 0.035715735201188974,
+      "window": [
+        0.007,
+        0.012
+      ]
+    },
+    {
+      "after_s": 0.007,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": -0.05,
+      "line": 27,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH3_OUT_N",
+      "value": 0.03571556268259167,
+      "window": [
+        0.007,
+        0.012
+      ]
+    },
+    {
+      "after_s": 0.007,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 0.05,
+      "line": 28,
+      "metric": "max",
+      "op": "<=",
+      "pass": true,
+      "probe": "CH4_OUT_N",
+      "value": 0.01495939738920647,
+      "window": [
+        0.007,
+        0.012
+      ]
+    },
+    {
+      "after_s": 0.007,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 13.75,
+      "line": 29,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH3_OUT_P",
+      "value": 13.905419354598733,
+      "window": [
+        0.007,
+        0.012
+      ]
+    },
+    {
+      "after_s": 0.007,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 13.8,
+      "line": 30,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH4_OUT_P",
+      "value": 13.960341111356481,
+      "window": [
+        0.007,
+        0.012
+      ]
+    }
+  ],
+  "fidelity_notes": [
+    "the GND copper is lumped (copper.ground: lumped, the default): the return current's trace and plane heat is not simulated; \"split\" models it",
+    "E1 (R) dissipated 2.29e-21 J and has no thermal node: it reads the ambient",
+    "E2 (R) dissipated 2.29e-22 J and has no thermal node: it reads the ambient"
+  ],
+  "heat": {
+    "bench_j": 2.6649327237656033,
+    "boards": [
+      {
+        "board": "board",
+        "coupled_j": 0.013096257955127187,
+        "deposited_j": 0.013096257955127196,
+        "in_j": 0.013096257955127196,
+        "out_j": 1.0498574167159531e-06,
+        "stored_j": 0.013095208097704682,
+        "t_max_c": 25.003299729937986
+      }
+    ],
+    "by_kind": {
+      "C": {
+        "dissipated_j": 1.1931273906829008e-07,
+        "n": 162,
+        "to_grid_j": 1.1931273906829008e-07,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "L": {
+        "dissipated_j": 0.001742945040325796,
+        "n": 6,
+        "to_grid_j": 0.001742945040325796,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "R": {
+        "dissipated_j": 1.4058753050475612e-06,
+        "n": 10,
+        "to_grid_j": 1.4058753050475586e-06,
+        "to_nothing_j": 2.5177882230731163e-21,
+        "to_own_node_j": 0.0
+      },
+      "cm_choke": {
+        "dissipated_j": 0.006910352733757952,
+        "n": 12,
+        "to_grid_j": 0.006910352733757952,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "connector": {
+        "dissipated_j": 0.0011952806505929456,
+        "n": 41,
+        "to_grid_j": 0.0011952806505929456,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "copper": {
+        "dissipated_j": 0.0,
+        "n": 1,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "dc_source": {
+        "dissipated_j": 0.008834872366275925,
+        "n": 13,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.008834872366275925,
+        "to_own_node_j": 0.0
+      },
+      "plane": {
+        "dissipated_j": 0.0032461537163978953,
+        "n": 1980,
+        "to_grid_j": 0.0032461537163978953,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "trace": {
+        "dissipated_j": 4.3038130687409223e-10,
+        "n": 125,
+        "to_grid_j": 4.3038130687409223e-10,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "tvs": {
+        "dissipated_j": 6.028564366817962e-17,
+        "n": 6,
+        "to_grid_j": 6.028564366817962e-17,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "usb_source": {
+        "dissipated_j": 2.6560978513993274,
+        "n": 7,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 2.6560978513993274,
+        "to_own_node_j": 0.0
+      },
+      "via": {
+        "dissipated_j": 1.9562712622003235e-10,
+        "n": 1194,
+        "to_grid_j": 1.9562712622003235e-10,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      }
+    },
+    "harness_own_node_j": 0.0,
+    "notes": [
+      "the GND copper is lumped (copper.ground: lumped, the default): the return current's trace and plane heat is not simulated; \"split\" models it"
+    ],
+    "schema": "hil-heat/1",
+    "unlocated": [
+      {
+        "e_j": 2.2888983846119238e-21,
+        "kind": "R",
+        "ref": "E1"
+      },
+      {
+        "e_j": 2.2888983846119236e-22,
+        "kind": "R",
+        "ref": "E2"
+      }
+    ],
+    "unlocated_j": 2.5177882230731163e-21
+  },
+  "metrics": {
+    "duration_s": 0.012,
+    "steps": 618,
+    "tick_overruns": 0
+  },
+  "name": "dirty_bus_vhf_gps_hash",
+  "pass": true,
+  "schema": "hil-circuit-result/1",
+  "seed": 2,
+  "solver": {
+    "ringing_rate_abstol": true,
+    "vetted_growth": true
+  },
+  "trace_fnv1a64": "f3a44ad04e814931"
+}

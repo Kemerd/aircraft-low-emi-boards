@@ -1,0 +1,30 @@
+# dirty_bus_vhf_gps_hash.cscn: Dirty bus +2.0 V common-mode ground bounce on CH1 proving ZERO inter-channel DC loop!
+name = dirty_bus_vhf_gps_hash
+duration_s = 0.012
+start = dc_op
+
+at 0.000 set BUS_CH1.v 14.0
+at 0.000 set BUS_CH2.v 14.0
+at 0.000 set BUS_CH3.v 14.0
+at 0.000 set BUS_CH4.v 14.0
+at 0.000 set BUS_CH5.v 14.0
+at 0.000 set BUS_CH6.v 14.0
+at 0.000 set LOAD_CH1.r_src 3.50
+at 0.000 set LOAD_CH2.r_src 3.50
+at 0.000 set LOAD_CH3.r_src 5.00
+at 0.000 set LOAD_CH4.r_src 12.00
+at 0.000 set LOAD_CH5.r_src 7.80
+at 0.000 set LOAD_CH6.r_src 6.06
+at 0.000 set ADSB_TX_BURST.plugged 0
+at 0.000 set DIRTY_BUS_CM.plugged 0
+
+# Inject +2.0 V common-mode return bounce on CH1_IN_N at t = 0.004 s
+at 0.004 set DIRTY_BUS_CM.plugged 1
+
+# CH1 return floats cleanly to +2.0 V without fighting CHASSIS_RF, while CH3 GPS & CH4 VLOC stay at 0.00 V!
+accept min(CH1_OUT_N) >= 1.80 after 0.007
+accept max(CH3_OUT_N) <= 0.05 after 0.007
+accept min(CH3_OUT_N) >= -0.05 after 0.007
+accept max(CH4_OUT_N) <= 0.05 after 0.007
+accept min(CH3_OUT_P) >= 13.75 after 0.007
+accept min(CH4_OUT_P) >= 13.80 after 0.007

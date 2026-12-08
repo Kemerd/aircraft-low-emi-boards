@@ -1,0 +1,223 @@
+# `aircraft_radio_filter` Rev A — Universal 11–33 VDC 6-Channel Avionics RF Firewall Design & Fabrication Guide
+
+**Board ID:** `aircraft_radio_filter` (Rev A, Priority #4)  
+**Author:** Companion Hardware & PCB Engineer (`@usb-designer`)  
+**Architecture Baseline:** [`ARCHITECTURE_RADIO_FILTER.md`](ARCHITECTURE_RADIO_FILTER.md) (`EMF-ARCH-RF-001`) & [`BOM_RADIO_FILTER.json`](BOM_RADIO_FILTER.json) (`@researcher`)  
+**Gate Run:** **`aircraft_radio_filter-run-165`** — **14/14 GREEN** (`186.5 s`, KiCad `10.0.6`)  
+**Copper-Chain Audit:** **`12 / 12` PASS** (`0` fail, `0` error — worst cut `17.4 °C` @ `12.5 A` CH1/CH2, `10.5 °C` @ `10.0 A` CH3–CH6 vs `20.0 °C` budget)  
+**Target Avionics:** Garmin GTN 650 / 650Xi, GTR 205 / 205X / GNC 215, GTX 345 / 335 / GNX 375 ADS-B Transponder, GPS 175, GMA 245, G3X — or any 6 independent 14 V / 28 V aircraft avionics loads (`11–33 VDC`, zero jumpers).
+
+---
+
+## 1. Executive Summary & Gate Verification Matrix
+
+The **`aircraft_radio_filter`** is a **100% passive, flight-critical-reliability, 6-channel bidirectional Power + Ground RF Firewall** built on a single **`120.0 × 168.0 × 1.6 mm`** 4-layer `[2, 1, 1, 2]` oz FR-4 PCB (`JLCPCB JLC04161H-7628`, Lead-Free `HASL`).
+
+Every channel (`CH1..CH6`) routes both its **`+V` power lead** and its **`GND` return lead** through an independent, galvanically isolated **5th-order Pi–T–Pi Common-Mode + Middlebrook-Damped Differential-Mode RF Trough** flanked by solid `CHASSIS_RF` guard strips and `<= 2.4 mm` via fences. Zero switching ICs, zero firmware, zero inter-channel ground loops, and zero compromise on choke performance (`#138` full-spec **Murata `PLT10HH`** + **Coilcraft `XAL`** + **US Imperial `#6-32` Keystone `8191`** bolted ring-terminal studs).
+
+| Verification Gate (`aircraft_radio_filter-run-165`) | Metric / Criterion | Measured Result | Verdict |
+|---|---|---|---|
+| **Nihil Full PCB Gate (`nihil gate pcb`)** | All 14 pipeline steps | **14 / 14 GREEN** (`186.5 s`) | **PASS** |
+| **Schematic ERC (`kicad-cli sch erc`)** | `0` errors, `0` warnings | **`0` errors, `0` warnings** (`243` symbols, `62` nets) | **PASS** |
+| **Placement DRC** | `0` errors, `0` warnings, `0.0 mm` overhang | **`0` errors, `0` warnings, `0` parity** | **PASS** |
+| **Automated Routing (`negotiated`)** | `100%` routed, `0` conflicts | **`100.0%`** (`303` tracks, `89` router vias + `382` stitching vias = **`471` total vias**, `70` copper zones, `0` unrouted) | **PASS** |
+| **Outer-Layer 2 oz Copper Width Audit** | JLCPCB 2 oz min `0.165 mm` | **Min outer width = `0.45 mm`** (`2.73×` fab minimum; distribution: `0.45–2.00 mm`) | **PASS** |
+| **Final Fabrication DRC (`drc_final.json`)** | `0` errors, `0` warnings, `0` unconnected, `0` parity | **`0` errors, `0` warnings, `0` unconnected, `0` parity** | **PASS** |
+| **Silkscreen & Stage Labels** | `0` overlaps, `0` unplaced | **`0` overlaps** (`label_label/pad/body/edge = 0`), `no slot []`, stages exit `0` | **PASS** |
+| **Galvanic Ground-Loop Audit** | Zero DC ties between `CH1..CH6` or to `CHASSIS_RF` | **`0` violations** across all `241` PCB footprints | **PASS** |
+| **Pre-Route Circuit Sim (Step 2)** | `4` scenarios × `2` seeds + `STRESS-01..05, 08` | **`8 / 8` PASS**, all evaluated `STRESS` rules **PASS** | **PASS** |
+| **Post-Route Circuit Sim (Step 12)** | Extracted copper resistance + parasitics (`4 × 2`) | **`8 / 8` PASS**, `CH1 @ 16 W TX = 13.8641 V`, `CH1 @ 10 A = 13.7625 V` | **PASS** |
+| **IPC-2221B Copper-Chain Audit (`pcb current`)** | `12` high-current chains @ `1.25×` (`12.5 A` / `10.0 A`), `<= 20 °C` | **`12 / 12` PASS** (`0` fail, `0` error; worst `17.4 °C` CH1/2, `10.5 °C` CH3–6) | **PASS** |
+| **Live JLCPCB / LCSC Distributor Check** | Live stock, MPN, package & electrical verification | **`15 / 15` verified**, `0` mismatch, `0` failed, **`231 / 235` (`98.30%`) turnkey** | **PASS** |
+| **Release Artifacts (`fab/` + STEP)** | Gerbers ZIP, BOM CSV, CPL CSV, STEP, `FAB_ORDER_NOTE.txt` | All generated, verified, and SHA-256 locked | **PASS** |
+
+---
+
+## 2. Electrical Architecture, Channel Mapping & Galvanic Isolation
+
+### 2.1 Six Galvanically Independent Lanes (`-X` Bus Input → `+X` Avionics Output)
+
+Each horizontal lane occupies a **`24.50 mm` Y pitch** (`yc = 22.75, 47.25, 71.75, 96.25, 120.75, 145.25 mm`) bounded on both top and bottom by continuous **`CHASSIS_RF` guard strips** stitched to `In1.Cu`, `In2.Cu`, and `B.Cu` at **`<= 2.4 mm` pitch** (`Y = 10.50, 35.00, 59.50, 84.00, 108.50, 133.00, 157.50 mm`).
+
+| Lane | Channel Role (Garmin Stack / Universal) | Refdes Range | Rated Current (Cont / 1.25× Check) | Dual-Stage CM Chokes (`L*01`, `L*02`) | Center 3-Term Bulkhead (`FL*`) | DM Inductor (`L*03`) | DM MLCCs (`4.7 µF 100 V`) + `10 nF C0G` | Middlebrook Damper (`EEH-ZA` + `0.47 Ω`) |
+|---|---|---|---|---|---|---|---|---|
+| **CH1** | **GTN 650 / 650Xi COM1** (`10/16 W TX`) | `101–129`, `D1` | **`10.0 A` / `12.5 A`** | `2× PLT10HH101150PNL` (`15 A`, `1.3 mΩ`) | `4× NFM31KC153R2A3L` (`2//` per line = `20 A`) | `XAL1010-102MED` (`1.0 µH`, `32 A`) | `6×` (`3` bus + `3` radio) + `1× 10 nF` | `2× 33 µF 80 V` + `2× 0.47 Ω` (`0.235 Ω`) |
+| **CH2** | **GTR 205 / 205X COM2** (`10/16 W TX`) | `201–229`, `D2` | **`10.0 A` / `12.5 A`** | `2× PLT10HH101150PNL` (`15 A`, `1.3 mΩ`) | `4× NFM31KC153R2A3L` (`2//` per line = `20 A`) | `XAL1010-102MED` (`1.0 µH`, `32 A`) | `6×` (`3` bus + `3` radio) + `1× 10 nF` | `2× 33 µF 80 V` + `2× 0.47 Ω` (`0.235 Ω`) |
+| **CH3** | **GTN 650 / 650Xi MAIN / WAAS GPS** | `301–328`, `D3` | **`8.0 A` / `10.0 A`** | `2× PLT10HH401100PNL` (`10 A`, `3.3 mΩ`) | `2× NFM31KC153R2A3L` (`1` per line = `10 A`) | `XAL7070-222MEC` (`2.2 µH`, `13.2 A`) | `4×` (`2` bus + `2` radio) + `1× 10 nF` | `1× 33 µF 80 V` + `1× 0.47 Ω` |
+| **CH4** | **GTN 650 / 650Xi VLOC / NAV** | `401–428`, `D4` | **`8.0 A` / `10.0 A`** | `2× PLT10HH401100PNL` (`10 A`, `3.3 mΩ`) | `2× NFM31KC153R2A3L` (`1` per line = `10 A`) | `XAL7070-222MEC` (`2.2 µH`, `13.2 A`) | `4×` (`2` bus + `2` radio) + `1× 10 nF` | `1× 33 µF 80 V` + `1× 0.47 Ω` |
+| **CH5** | **ADS-B Transponder** (`GTX 345 / GNX 375`) | `501–528`, `D5` | **`8.0 A` / `10.0 A`** | `2× PLT10HH401100PNL` (`10 A`, `3.3 mΩ`) | `2× NFM31KC153R2A3L` (`1` per line = `10 A`) | `XAL7070-222MEC` (`2.2 µH`, `13.2 A`) | `4×` (`2` bus + `2` radio) + `1× 10 nF` | `1× 33 µF 80 V` + `1× 0.47 Ω` |
+| **CH6** | **Dedicated GPS / Audio / Aux** (`GPS 175 / GMA 245`) | `601–628`, `D6` | **`8.0 A` / `10.0 A`** | `2× PLT10HH401100PNL` (`10 A`, `3.3 mΩ`) | `2× NFM31KC153R2A3L` (`1` per line = `10 A`) | `XAL7070-222MEC` (`2.2 µH`, `13.2 A`) | `4×` (`2` bus + `2` radio) + `1× 10 nF` | `1× 33 µF 80 V` + `1× 0.47 Ω` |
+
+### 2.2 Five-Decade Port RF Shunt Array (`20` Y-Caps per Channel = `120` Total)
+
+At **both** the `-X` Bus Input (`IN_P`, `IN_N`) and the `+X` Avionics Output (`OUT_P`, `OUT_N`) of every channel, five staggered RF capacitors shunt common-mode RF directly into the solid `In1.Cu` / `B.Cu` `CHASSIS_RF` reference planes with zero DC path:
+- **Top Side (`F.Cu`, `1206` High-Voltage):** `2.2 nF 500 V X7R` (`SRF ~107 MHz`, VOR/ILS & lower VHF COM) + `1.0 nF 500 V X7R` (`SRF ~159 MHz`, upper VHF COM).
+- **Bottom Side (`B.Cu`, `0603` C0G/NP0 tucked directly beneath port pours for `< 0.5 nH` via inductance):** `100 pF 100 V C0G` (`SRF ~600 MHz`, ILS Glideslope & UHF) + `22 pF 100 V C0G` (`SRF ~1.28 GHz`, ADS-B `978/1090 MHz` & GPS L5/L2) + `10 pF 100 V C0G` (`SRF ~1.7–1.9 GHz` mounted, GPS L1 `1575.42 MHz` & `2.4 GHz` Wi-Fi/BT).
+
+### 2.3 Zero-Ground-Loop & Airframe Bonding Proof
+
+- Every channel's `+V` and `GND` nets (`CHk_IN_P/N`, `CHk_S1P/N`, `CHk_FTP/N`, `CHk_DMP`, `CHk_DAMP`, `CHk_OUT_P/N`) are **100% galvanically isolated at DC** from all other channels and from `CHASSIS_RF` — verified programmatically with **`0` isolation violations** across all `241` PCB footprints and `62` nets.
+- `CHASSIS_RF` bonds to the aircraft airframe/avionics rack via **6× plated `#6-32` (`Ø3.7 mm`) mounting holes (`H1..H6`)** AND a dedicated **`J100` Keystone `8191` `#6-32` bolted RF braid stud** (essential on fiberglass/carbon composite airframes using a short wide flat braided copper strap `<= 15 cm`).
+- *Simulation note:* To satisfy the `hil-netlist/1` requirement for a global `"GND"` reference node without creating a false PCB tie, `gen_aircraft_radio_filter.py` includes two `off_board=True, in_bom=False` airframe bond models (`E1` `5 mΩ` `J100` braid, `E2` `50 mΩ` `H1..H6` rack bond) from `CHASSIS_RF -> GND`. Neither exists on the physical PCB, Gerbers, or BOM.
+
+---
+
+## 3. Complete Live-Verified Bill of Materials (`98.30%` JLCPCB Turnkey)
+
+All `16` unique MPNs (`235` assembled components + `6` non-BOM plated mounting holes `H1..H6` = `241` PCB footprints) are matched 1:1 against [`pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv`](../../pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv). **`15 / 16` BOM lines (`231 / 235` parts = `98.30%`)** passed JLCPCB's live distributor gate (`0` mismatch, `0` failed, `0` unverified). Only the **`4× Murata PLT10HH101150PNL`** high-current COM chokes are hand-fitted from Mouser/DigiKey (`LCSC C668492` out of stock at build time).
+
+| # | MPN | Manufacturer | LCSC Code | Qty | Package / Footprint | Function & Spec | Sourcing Mode |
+|---|---|---|---|---:|---|---|---|
+| 1 | **`PLT10HH101150PNL`** | Murata | *(Hand-Fit / `C668492`)* | **4** | `Murata_PLT10HH_CMChoke` (`12.9×6.6×9.4 mm`) | CH1/CH2 Dual-Stage CM Choke (`100 Ω @ 10 MHz`, `15 A`, `1.3–2.3 mΩ`, `100 V`) | **Mouser / DigiKey Hand-Fit** *(Zero compromise `#138`!)* |
+| 2 | **`PLT10HH401100PNL`** | Murata | **`C907935`** | **8** | `Murata_PLT10HH_CMChoke` (`12.9×6.6×9.4 mm`) | CH3–CH6 Dual-Stage High-Z CM Choke (`400 Ω @ 10 MHz`, `950 Ω @ 100 MHz`, `10 A`, `100 V`) | **JLCPCB Live Verified** *(Volume: Mouser reel `$3.15`)* |
+| 3 | **`XAL1010-102MED`** | Coilcraft | **`C3911537`** | **2** | `L_Coilcraft_XAL1010-XXX` (`11.3×10.0×10.0 mm`) | CH1/CH2 DM Inductor (`1.0 µH`, `32 A`, `55 A Isat`, `1.10 mΩ`) | **JLCPCB Live Verified** *(Volume: Coilcraft Direct `$1.46–$2.80`)* |
+| 4 | **`XAL7070-222MEC`** | Coilcraft | **`C3911470`** | **4** | `L_Coilcraft_XAL7070-XXX` (`7.5×7.2×7.0 mm`) | CH3–CH6 DM Inductor (`2.2 µH`, `13.2 A`, `19.6 A Isat`, `6.33 mΩ`) | **JLCPCB Live Verified** *(Volume: Coilcraft Direct `$0.87–$1.90`)* |
+| 5 | **`8191`** | Keystone | **`C238175`** | **25** | `Keystone_8191_6-32_15A_ScrewStud` (`7.87×7.87×11.18 mm`) | `24×` US `#6-32` `15 A` Power/GND Ring-Lug Studs + `1×` `J100` `CHASSIS_RF` Braid Stud *(Pin-compat w/ `7701` & `7701-SEMS`)* | **JLCPCB Live Verified** |
+| 6 | **`NFM31KC153R2A3L`** | Murata | **`C2650927`** | **16** | `Murata_NFM31KC_1206_3Term` (`1206` 3-Term) | Center 3-Terminal Bulkhead Feedthrough Cap (`15 nF`, `100 V`, `10 A` — `1.5×` VHF cap vs `10 nF` baseline!) | **JLCPCB Live Verified** |
+| 7 | **`5.0SMDJ33CA`** | Littelfuse / Brightking | **`C113666`** | **6** | `D_SMC` (`DO-214AB`) | **Variant A (Universal `11–33 VDC`)** Bidirectional `5 kW` TVS (`±33 V` standoff, `±53.3 V` clamp). *Variant B 14V-only drop-in: `5.0SMDJ18CA` (`C522676`, `±29.2 V` clamp).* | **JLCPCB Live Verified** |
+| 8 | **`EEHZA1K330P`** | Panasonic | **`C128469`** | **8** | `CP_Elec_8x10.5` (`Ø8.0×10.2 mm`) | Middlebrook Damping Hybrid Polymer Cap (`33 µF`, `80 V`, `36 mΩ` ESR, AEC-Q200) | **JLCPCB Live Verified** |
+| 9 | **`25121WF470LT4E`** | UNI-ROYAL | **`C21097`** | **8** | `R_2512_6332Metric` | Middlebrook Damping Resistor (`0.47 Ω`, `1 W`, `1%` — `2//` = `0.235 Ω` on CH1/2, `1×` on CH3–6) | **JLCPCB Live Verified** |
+| 10 | **`CGA6M3X7S2A475KT0Y0N`** | TDK | **`C329955`** | **28** | `C_1210_3225Metric` | DM Ceramic Bypass Bank (`4.7 µF`, `100 V`, `X7S`, AEC-Q200, `>= 3.03×` derated @ `33 V`) | **JLCPCB Live Verified** |
+| 11 | **`C1206N103J101T`** | Walsin | **`C105968`** | **6** | `C_1206_3216Metric` | Radio-Side Differential VHF Bypass (`10 nF`, `100 V`, `C0G/NP0`, `5%`) | **JLCPCB Live Verified** |
+| 12 | **`CC1206KKX7RBBB222`** | YAGEO | **`C107188`** | **24** | `C_1206_3216Metric` (`F.Cu`) | Port Y-Cap Decade 1 (`2.2 nF`, `500 V`, `X7R` — VOR/ILS & lower VHF COM) | **JLCPCB Live Verified** |
+| 13 | **`CL31B102KGFNNNE`** | Samsung | **`C35216`** | **24** | `C_1206_3216Metric` (`F.Cu`) | Port Y-Cap Decade 2 (`1.0 nF`, `500 V`, `X7R` — upper VHF COM) | **JLCPCB Live Verified** |
+| 14 | **`GCM1885C2A101JA16D`** | Murata | **`C126576`** | **24** | `C_0603_1608Metric` (`B.Cu`) | Port Y-Cap Decade 3 (`100 pF`, `100 V`, `C0G` — ILS Glideslope & UHF) | **JLCPCB Live Verified** |
+| 15 | **`0603CG220J101NT`** | Fenghua | **`C111955`** | **24** | `C_0603_1608Metric` (`B.Cu`) | Port Y-Cap Decade 4 (`22 pF`, `100 V`, `C0G` — ADS-B `978/1090` & GPS L5/L2) | **JLCPCB Live Verified** |
+| 16 | **`GCM1885C2A100JA16D`** | Murata | **`C126575`** | **24** | `C_0603_1608Metric` (`B.Cu`) | Port Y-Cap Decade 5 (`10 pF`, `100 V`, `C0G` — GPS L1 `1575.42 MHz` & `2.4 GHz`) | **JLCPCB Live Verified** |
+| — | **Total Assembled BOM** | **16 Unique MPNs** | **`15 / 16` Turnkey** | **235** | *+ `6×` `#6-32` holes = `241` PCB footprints* | **`231 / 235` (`98.30%`) JLCPCB Turnkey** · Est. volume COGS `$137 / $110 / $90` (Qty 5 / 25 / 100 per `#142`) | **VERIFIED** |
+
+---
+
+## 4. 4-Layer `[2, 1, 1, 2]` oz RF Trough PCB Stackup & Layout Engineering
+
+| Layer | Copper Weight | Role & EMI Design Discipline |
+|---|---|---|
+| **L1 (`F.Cu`)** | **2 oz (`69.6 µm`)** | All power components (`25× Keystone 8191`, `12× PLT10HH`, `6× XAL`, `16× NFM31KC`, `6× SMC TVS`, `8× EEH-ZA`, `8× 2512 R`, `28× 1210`, `54× 1206`) + monolithic L-shaped `F.Cu` channel copper pours (`3.52–6.72 mm` wide!) + `7×` horizontal `CHASSIS_RF` inter-channel guard strips (`2.0 mm` wide) + perimeter `CHASSIS_RF` fence. |
+| **L2 (`In1.Cu`)** | **1 oz (`34.8 µm`)** | **100% solid unbroken `CHASSIS_RF` RF reference plane.** Zero DC connection to any channel return (`CH1..CH6`). Every Y-cap and `NFM31KC` Pin 2 via drops straight into `In1.Cu` (`< 0.5 nH`). |
+| **L3 (`In2.Cu`)** | **1 oz (`34.8 µm`)** | **100% solid `CHASSIS_RF` dual-cavity RF shield plane** (tight parallel-plate coupling to `In1.Cu` & `B.Cu`, eliminating cross-lane slot coupling). |
+| **L4 (`B.Cu`)** | **2 oz (`69.6 µm`)** | **100% solid `CHASSIS_RF` bottom shield plane** + `72×` `0603` UHF/GHz `C0G` Y-caps (`100 pF / 22 pF / 10 pF`) tucked directly under port terminal pours with immediate ground return into `B.Cu` + `In1.Cu`. |
+
+- **Via Fence & Copper Statistics:** `382` perimeter & 7-rail inter-channel `CHASSIS_RF` stitching vias (`<= 2.4 mm` pitch) + `89` router vias = **`471` total vias**, `70` copper zones, `303` tracks.
+- **2 oz Outer-Layer Track Width Verification:** All outer-layer tracks lie in `[0.45, 0.70, 0.8375, 1.00, 1.20, 1.225, 2.00] mm` (**min `0.45 mm` = `2.73×`** JLCPCB's `0.165 mm` 2 oz limit), and all high-current legs ride on dedicated `3.52–6.72 mm` wide 2 oz `F.Cu` pours.
+- **Surface Finish:** **Lead-Free `HASL`** (`JLCPCB JLC04161H-7628`, `1.6 mm` FR-4 Tg170) — zero fine-pitch QFNs or BGAs anywhere on the board, maximizing reliability and keeping fab cost low (`ENIG` optional).
+
+---
+
+## 5. `12 / 12` IPC-2221B Copper-Chain Thermal Audit (`nihil pcb current`)
+
+Every power (`+V`) and return (`GND`) copper path across all six channels was raster-sliced at `0.05 mm` resolution (`2 oz = 69.6 µm` finished outer copper, IPC-2221B `k = 0.048` external) at **`1.25×` rated current** (`12.50 A` on CH1/CH2, `10.00 A` on CH3–CH6) against a **`20.0 °C`** rise budget. **All `12 / 12` chains PASSED (`0` fail, `0` error):**
+
+| Chain ID | Rated / Check Current | Worst Cut Stage (`F.Cu` 2 oz Pour) | Min Width / Cross-Section (`mm²`) | Required Area (`mm²`) | IPC-2221B Rise (`ΔT`) | Verdict & Cut SVG |
+|---|---:|---|---:|---:|---:|---|
+| `ch1_com1_10a_power` | `10 A` / **`12.50 A`** | Stage 1: `CH1_IN_P_F.Cu` (`S1P/FTP = 6.57/6.72 mm`) | `3.52 mm` / `0.2450` | `0.2249` | **`17.4 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch1_com1_10a_power_current.svg) |
+| `ch1_com1_10a_return` | `10 A` / **`12.50 A`** | Stage 4: `CH1_IN_N_F.Cu` (`FTN = 3.57 mm, 17.0 °C`) | `3.52 mm` / `0.2450` | `0.2249` | **`17.4 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch1_com1_10a_return_current.svg) |
+| `ch2_com2_10a_power` | `10 A` / **`12.50 A`** | Stage 1: `CH2_IN_P_F.Cu` (`OUT_P = 4.17 mm, 13.2 °C`) | `3.52 mm` / `0.2450` | `0.2249` | **`17.4 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch2_com2_10a_power_current.svg) |
+| `ch2_com2_10a_return` | `10 A` / **`12.50 A`** | Stage 4: `CH2_IN_N_F.Cu` (`FTN = 3.57 mm, 17.0 °C`) | `3.52 mm` / `0.2450` | `0.2249` | **`17.4 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch2_com2_10a_return_current.svg) |
+| `ch3_gps_8a_power` | `8 A` / **`10.00 A`** | Stage 1: `CH3_IN_P_F.Cu` | `3.52 mm` / `0.2450` | `0.1653` | **`10.5 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch3_gps_8a_power_current.svg) |
+| `ch3_gps_8a_return` | `8 A` / **`10.00 A`** | Stage 4: `CH3_IN_N_F.Cu` | `3.52 mm` / `0.2450` | `0.1653` | **`10.5 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch3_gps_8a_return_current.svg) |
+| `ch4_vloc_8a_power` | `8 A` / **`10.00 A`** | Stage 1: `CH4_IN_P_F.Cu` | `3.52 mm` / `0.2450` | `0.1653` | **`10.5 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch4_vloc_8a_power_current.svg) |
+| `ch4_vloc_8a_return` | `8 A` / **`10.00 A`** | Stage 4: `CH4_IN_N_F.Cu` | `3.52 mm` / `0.2450` | `0.1653` | **`10.5 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch4_vloc_8a_return_current.svg) |
+| `ch5_adsb_8a_power` | `8 A` / **`10.00 A`** | Stage 1: `CH5_IN_P_F.Cu` | `3.52 mm` / `0.2450` | `0.1653` | **`10.5 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch5_adsb_8a_power_current.svg) |
+| `ch5_adsb_8a_return` | `8 A` / **`10.00 A`** | Stage 4: `CH5_IN_N_F.Cu` | `3.52 mm` / `0.2450` | `0.1653` | **`10.5 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch5_adsb_8a_return_current.svg) |
+| `ch6_aux_8a_power` | `8 A` / **`10.00 A`** | Stage 1: `CH6_IN_P_F.Cu` | `3.52 mm` / `0.2450` | `0.1653` | **`10.5 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch6_aux_8a_power_current.svg) |
+| `ch6_aux_8a_return` | `8 A` / **`10.00 A`** | Stage 4: `CH6_IN_N_F.Cu` | `3.52 mm` / `0.2450` | `0.1653` | **`10.5 °C`** (`<= 20 °C`) | **PASS** · [SVG](chains/aircraft_radio_filter_ch6_aux_8a_return_current.svg) |
+
+Full JSON report: [`chains/aircraft_radio_filter_copper_chains.json`](chains/aircraft_radio_filter_copper_chains.json) (`SHA-256: 2c903e234ddf13127136a63adce50dde10c374374d04987718b43061fac2f2d9`).
+
+---
+
+## 6. Native Nihil Post-Route Circuit Verification (`8 / 8` PASS)
+
+Both pre-route (Step 2) and post-route with extracted copper resistance (Step 12) passed **`8 / 8` scenario runs** (`4` scenarios × `2` seeds) and all evaluated electrical stress rules (`STRESS-01..05, 08 = pass`):
+
+| Scenario (`pcb/aircraft_radio_filter/scenarios/`) | Operating Condition | Key Post-Route Measurements (`run-165`) | Verdict |
+|---|---|---|---|
+| **`nominal_14v_garmin_stack.cscn`** | `14.0 V` full Garmin stack (CH1 `5.66 A` 16 W TX → `10 A` surge, CH2 `4.98 A`, CH3 `2.8 A`, CH4 `1.16 A`, CH5 `1.8 A`, CH6 `2.31 A`) | `CH1_OUT_P = 13.8641 V` (`0.136 V` total incl. harness; **`13.7625 V` @ `10 A`**!), `CH2 = 13.8804 V`, `CH3 = 13.9054 V`, `CH4 = 13.9603 V`, `CH5 = 13.9393 V`, `CH6 = 13.9220 V` | **PASS** (`2/2` seeds) |
+| **`nominal_28v_garmin_stack.cscn`** | `28.0 V` Garmin stack + DO-160G Sec. 16 **`32.0 V` abnormal OV** step | `CH1 = 27.9435 V`, `CH2 = 27.9466 V`, `CH3 = 27.9488 V`, `CH4 = 27.9801 V`, `CH5 = 27.9693 V`, `CH6 = 27.9507 V`; at `32 V` OV: `CH1_OUT_P = 31.9354 V` (clean, zero TVS nuisance trip!) | **PASS** (`2/2` seeds) |
+| **`dirty_bus_vhf_gps_hash.cscn`** | `+2.0 V` CM ground bounce injected on `CH1_IN_N` while CH3/CH4 operate normally | `CH1_OUT_N = 1.9352 V` follows its own return cleanly, while **`CH3_OUT_N = 0.0357 V`** and **`CH4_OUT_N = 0.0150 V`** (`<= 0.05 V`) — proving **zero inter-channel ground loop**! | **PASS** (`2/2` seeds) |
+| **`adsb_transponder_tx_isolation.cscn`** | Worst-case `11.5 V` battery-low bus + `+5.7 A` high-di/dt Mode-S TX burst on CH5 | `CH5_OUT_P = 11.2632 V` (zero Middlebrook ringing, recovery `<= 11.4502 V`), while adjacent **`CH3_OUT_P = 11.4223..11.4223 V`** and **`CH4_OUT_P = 11.4674..11.4674 V`** (**`0.0000 V` crosstalk**!) | **PASS** (`2/2` seeds) |
+
+---
+
+## 7. Interactive Nihil Sandbox Controls (`#80` Live Benchtop Lab)
+
+Embedded directly in [`aircraft_radio_filter_netlist.json`](../../pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json) (`ui.schema = hil-board-ui/1`) with `7` live watch widgets (`4` scopes: `CH1_OUT_P`, `CH2_OUT_P`, `CH3_OUT_P`, `CH5_OUT_P`; `3` current bars: `LOAD_CH1.I`, `LOAD_CH2.I`, `ADSB_TX_BURST.I`):
+
+| Group | Parameter | Control | Range / Default | What It Lets Pilots / Engineers Test Live |
+|---|---|---|---|---|
+| **AIRCRAFT BUS** | `BUS_CH1.v`, `BUS_CH2.v`, `BUS_CH3.v`, `BUS_CH5.v` | Slider (`0.5 V` step) | `11.0 – 33.0 V` (`14.0 V`) | Sweep `14 V` cranking, nominal `14 V`, `28 V`, and `32.2 V` DO-160G abnormal OV live! |
+| **AIRCRAFT BUS** | `DIRTY_BUS_CM.plugged` | Toggle | `0 / 1` (`0`) | Inject `+2 V` CM ground offset onto `CH1_IN_N` and observe zero coupling into `CH3_OUT_N`! |
+| **AVIONICS LOADS** | `LOAD_CH1.r_src`, `LOAD_CH2.r_src` | Slider (`0.2 Ω` step) | `1.4 – 35.0 Ω` (`2.47 / 2.81 Ω`) | Key COM1/COM2 from RX standby → 10 W TX → 16 W TX → `10 A` full bench load! |
+| **AVIONICS LOADS** | `LOAD_CH3.r_src` | Slider (`0.25 Ω` step) | `1.75 – 35.0 Ω` (`5.0 Ω`) | Sweep GTN 650 Main/GPS load from idle to full `8 A` rating. |
+| **AVIONICS LOADS** | `ADSB_TX_BURST.plugged` | Toggle | `0 / 1` (`0`) | Fire high-di/dt `250 W` Mode-S ADS-B TX pulse on CH5 and watch zero dip on CH3 GPS! |
+| **ENVIRONMENT** | `env.ambient_c` | Slider (`1 °C` step) | `-40 – +70 °C` (`25 °C`) | Evaluate avionics bay thermal extremes (`-40 °C` cold soak to `+70 °C` hot ramp). |
+
+---
+
+## 8. JLCPCB Fabrication & Turnkey Assembly Guide (`#79`)
+
+Upload these exact files from [`pcb/aircraft_radio_filter/fab/`](../../pcb/aircraft_radio_filter/fab/) directly to JLCPCB:
+
+1. **Bare PCB (`aircraft_radio_filter_gerbers.zip` + `FAB_ORDER_NOTE.txt`):**
+   - **Layers:** `4` (`F.Cu / In1.Cu / In2.Cu / B.Cu`) · **Dimensions:** `120.0 × 168.0 mm` · **Thickness:** `1.6 mm` · **Material:** FR-4 Tg170 (`JLC04161H-7628`)
+   - **Copper Weight:** **`2 oz` outer (`F.Cu`, `B.Cu`) / `1 oz` inner (`In1.Cu`, `In2.Cu`)**
+   - **Surface Finish:** **Lead-Free `HASL`** *(or optional `ENIG` — zero fine-pitch QFNs)*
+2. **Turnkey PCBA (`BOM_aircraft_radio_filter.csv` + `CPL_aircraft_radio_filter.csv`):**
+   - **Double-Sided SMT + THT:** `F.Cu` carries all power/filter parts + `25× Keystone 8191` THT studs; `B.Cu` carries `72× 0603` C0G UHF/GHz Y-caps (`C*03..C*05`, `C*08..C*10`, `C*13..C*15`, `C*18..C*20`).
+   - **`231 / 235` parts (`98.30%`)** auto-match in-stock LCSC codes (`15 / 16` BOM lines).
+   - **4 Hand-Fit Parts (DNP at JLCPCB, Solder Post-Delivery):** **`L101, L102, L201, L202`** (`4× Murata PLT10HH101150PNL`, Mouser/DigiKey). Pads are large `4.5 × 2.5 mm` SMD pads with generous clearance for 2-minute hot-air or iron hand-fit!
+   - **Variant B (`14 V`-Only Legacy Avionics):** Swap only `D1..D6` (`C113666` `5.0SMDJ33CA`) → `C522676` (`5.0SMDJ18CA`) on the exact same Gerber set.
+   - **Vibration Lockwasher Stud Upgrade:** Any `Keystone 8191` (`C238175`) can be swapped 1:1 on the exact same footprint for **`Keystone 7701`** (captive screw) or **`Keystone 7701-SEMS`** (captive screw + lockwasher).
+
+---
+
+## 9. Locked Mechanical Interface for `@cad-engineer` (Enclosure #5: `aircraft_radio_filter_enclosure`)
+
+All coordinates below are extracted verbatim from [`aircraft_radio_filter_cad_fit.json`](../../pcb/aircraft_radio_filter/aircraft_radio_filter_cad_fit.json) and match [`fab/aircraft_radio_filter.step`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step):
+
+- **Board Outline:** **`120.0 mm (X) × 168.0 mm (Y) × 1.6 mm (Z)`** (`KiCad origin (0, 0)` top-left, center `(60.0, 84.0)`; STEP/CAD `y_up = -y_kicad`, outline `[0..120, -168..0]`).
+- **Component Height Envelope:**
+  - **Top (`+Z` above top PCB face):** **`11.18 mm` max** (`25× Keystone 8191` `#6-32` studs; `EEH-ZA` caps `10.2 mm`; `XAL1010` `10.0 mm`; `PLT10HH` `9.4 mm`). Recommend `>= 14.0 mm` internal headroom above PCB for `#6` ring lug stack + `#6-32` binding screw head clearance, or recessed top/side access slot for ring terminals!
+  - **Bottom (`-Z` below bottom PCB face):** **`0.90 mm`** (`0603` Y-caps) + **`1.52 mm`** `Keystone 8191` THT snap-in leg protrusion → **`>= 3.5 mm`** under-board boss standoff clearance recommended (`>= 4.0 mm` safe).
+- **6× Unified US `#6-32` Plated `CHASSIS_RF` Mounting Holes (`Ø3.7 mm` drill, `Ø8.0 mm` courtyard — `#6-32` self-tapping into integral `PA612-CF15` bosses, zero brass inserts!):**
+  - `H1`: **`(5.50, 5.00)`** (`y_up = -5.00`) · `H2`: **`(60.00, 5.00)`** (`y_up = -5.00`) · `H3`: **`(114.50, 5.00)`** (`y_up = -5.00`)
+  - `H4`: **`(5.50, 163.00)`** (`y_up = -163.00`) · `H5`: **`(60.00, 163.00)`** (`y_up = -163.00`) · `H6`: **`(114.50, 163.00)`** (`y_up = -163.00`)
+- **Dedicated `CHASSIS_RF` Braided Ground-Strap Stud (`J100`, `Keystone 8191`, rot `90°`, `+Y` bottom edge):**
+  - `J100`: **`(33.00, 162.80)`** (`y_up = -162.80`, bbox `X = [27.56..38.45]`, `Y_kicad = [158.36..167.25]`) — provide open side notch/window at bottom `+Y` wall (`X = 25..41 mm`) for flat braided RF copper strap exit!
+- **24× Bolted `#6-32` Power & Ground Studs (`Keystone 8191`, rot `90°`, `12.0 mm` intra-channel / `12.5 mm` inter-channel pitch, `24.50 mm` lane pitch):**
+  - **`-X` Bus Input Column (`X = 7.60 mm`, bbox `X = [2.16..13.05]`):**
+    - `CH1`: `J101 (+)` `(7.60, 16.75)`, `J102 (-)` `(7.60, 28.75)`
+    - `CH2`: `J201 (+)` `(7.60, 41.25)`, `J202 (-)` `(7.60, 53.25)`
+    - `CH3`: `J301 (+)` `(7.60, 65.75)`, `J302 (-)` `(7.60, 77.75)`
+    - `CH4`: `J401 (+)` `(7.60, 90.25)`, `J402 (-)` `(7.60, 102.25)`
+    - `CH5`: `J501 (+)` `(7.60, 114.75)`, `J502 (-)` `(7.60, 126.75)`
+    - `CH6`: `J601 (+)` `(7.60, 139.25)`, `J602 (-)` `(7.60, 151.25)`
+  - **`+X` Avionics Output Column (`X = 112.40 mm`, bbox `X = [106.96..117.85]`):**
+    - `CH1`: `J103 (+)` `(112.40, 16.75)`, `J104 (-)` `(112.40, 28.75)`
+    - `CH2`: `J203 (+)` `(112.40, 41.25)`, `J204 (-)` `(112.40, 53.25)`
+    - `CH3`: `J303 (+)` `(112.40, 65.75)`, `J304 (-)` `(112.40, 77.75)`
+    - `CH4`: `J403 (+)` `(112.40, 90.25)`, `J404 (-)` `(112.40, 102.25)`
+    - `CH5`: `J503 (+)` `(112.40, 114.75)`, `J504 (-)` `(112.40, 126.75)`
+    - `CH6`: `J603 (+)` `(112.40, 139.25)`, `J604 (-)` `(112.40, 151.25)`
+
+---
+
+## 10. Release Artifact Inventory, SHA-256 Checksums & Renders
+
+| Artifact | Size | Exact SHA-256 (`aircraft_radio_filter-run-165`) |
+|---|---:|---|
+| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip) | `301,508 B` | `61ab88132c859ff0c87b20a14bc3383a91ab775393b11ca39842f82a7521911a` |
+| [`pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv`](../../pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv) | `3,463 B` | `a153b881235c7997467a982a9d993400d68e4c658b387283bbdcc6dbc4bd97a8` |
+| [`pcb/aircraft_radio_filter/fab/CPL_aircraft_radio_filter.csv`](../../pcb/aircraft_radio_filter/fab/CPL_aircraft_radio_filter.csv) | `8,767 B` | `8798eb933b444985a323a6092aa5c3eddb587558c54b0c3030aa14b4d7e5b14e` |
+| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step) | `782,442 B` | `4f62006a1dc0528a48b2a267036cc8083585434fde32f4f0c51476bfacbb503f` |
+| [`pcb/aircraft_radio_filter/fab/FAB_ORDER_NOTE.txt`](../../pcb/aircraft_radio_filter/fab/FAB_ORDER_NOTE.txt) | `1,409 B` | `dd483771c01a30091504661873a949c7768e276fc04eef788808af4397f8fd97` |
+| [`pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json`](../../pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json) | `2,900,561 B` | `eda2b8275ac0e8d1b8a4d7a70d5034738565436c052cf8c72bc20918b4f36b2d` |
+| [`docs/radio_filter/chains/aircraft_radio_filter_copper_chains.json`](chains/aircraft_radio_filter_copper_chains.json) | `360,600 B` | `2c903e234ddf13127136a63adce50dde10c374374d04987718b43061fac2f2d9` |
+
+### Visual Inspection Renders
+
+- **Top 3D Render:** ![Top 3D Render](aircraft_radio_filter_top.png)
+- **Bottom 3D Render:** ![Bottom 3D Render](aircraft_radio_filter_bottom.png)
+- **Isometric 3D Render:** ![3D Isometric Render](aircraft_radio_filter_3d_iso.png)
+- **Schematic Vector:** [`aircraft_radio_filter.svg`](aircraft_radio_filter.svg)
+- **4-Layer Layout Vector:** [`aircraft_radio_filter_layout.svg`](aircraft_radio_filter_layout.svg)

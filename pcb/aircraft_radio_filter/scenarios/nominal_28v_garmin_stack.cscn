@@ -1,0 +1,32 @@
+# nominal_28v_garmin_stack.cscn: Universal 28.0 V Garmin stack (zero jumpers + 32.0 V DO-160G Sec 16 abnormal surge!)
+name = nominal_28v_garmin_stack
+duration_s = 0.014
+start = dc_op
+
+at 0.000 set BUS_CH1.v 28.0
+at 0.000 set BUS_CH2.v 28.0
+at 0.000 set BUS_CH3.v 28.0
+at 0.000 set BUS_CH4.v 28.0
+at 0.000 set BUS_CH5.v 28.0
+at 0.000 set BUS_CH6.v 28.0
+at 0.000 set LOAD_CH1.r_src 12.00
+at 0.000 set LOAD_CH2.r_src 12.70
+at 0.000 set LOAD_CH3.r_src 18.60
+at 0.000 set LOAD_CH4.r_src 48.00
+at 0.000 set LOAD_CH5.r_src 31.00
+at 0.000 set LOAD_CH6.r_src 19.30
+at 0.000 set ADSB_TX_BURST.plugged 0
+at 0.000 set DIRTY_BUS_CM.plugged 0
+
+# Step CH1/CH2 to 32.0 V DO-160G Sec 16 abnormal high-voltage bus ride-through at t = 0.006 s
+at 0.006 set BUS_CH1.v 32.0
+at 0.006 set BUS_CH2.v 32.0
+
+accept min(CH1_OUT_P) >= 27.60 in 0.002 0.005
+accept min(CH2_OUT_P) >= 27.60 in 0.002 0.005
+accept min(CH3_OUT_P) >= 27.70 after 0.002
+accept min(CH4_OUT_P) >= 27.75 after 0.002
+accept min(CH5_OUT_P) >= 27.75 after 0.002
+accept min(CH6_OUT_P) >= 27.70 after 0.002
+accept min(CH1_OUT_P) >= 31.50 after 0.009
+accept max(CH1_OUT_P) <= 32.60 after 0.009

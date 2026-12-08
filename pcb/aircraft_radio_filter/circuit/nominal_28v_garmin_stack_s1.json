@@ -1,0 +1,249 @@
+{
+  "checks": [
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 27.6,
+      "line": 25,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH1_OUT_P",
+      "value": 27.95006024186442,
+      "window": [
+        0.002,
+        0.005
+      ]
+    },
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 27.6,
+      "line": 26,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH2_OUT_P",
+      "value": 27.952806960185914,
+      "window": [
+        0.002,
+        0.005
+      ]
+    },
+    {
+      "after_s": 0.002,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 27.7,
+      "line": 27,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH3_OUT_P",
+      "value": 27.953389114223594,
+      "window": [
+        0.002,
+        0.014
+      ]
+    },
+    {
+      "after_s": 0.002,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 27.75,
+      "line": 28,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH4_OUT_P",
+      "value": 27.981913389627447,
+      "window": [
+        0.002,
+        0.014
+      ]
+    },
+    {
+      "after_s": 0.002,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 27.75,
+      "line": 29,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH5_OUT_P",
+      "value": 27.972008557234442,
+      "window": [
+        0.002,
+        0.014
+      ]
+    },
+    {
+      "after_s": 0.002,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 27.7,
+      "line": 30,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH6_OUT_P",
+      "value": 27.955076063822684,
+      "window": [
+        0.002,
+        0.014
+      ]
+    },
+    {
+      "after_s": 0.009,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 31.5,
+      "line": 31,
+      "metric": "min",
+      "op": ">=",
+      "pass": true,
+      "probe": "CH1_OUT_P",
+      "value": 31.942925975493438,
+      "window": [
+        0.009,
+        0.014
+      ]
+    },
+    {
+      "after_s": 0.009,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "averaged/behavioral",
+      "limit": 32.6,
+      "line": 32,
+      "metric": "max",
+      "op": "<=",
+      "pass": true,
+      "probe": "CH1_OUT_P",
+      "value": 31.942926000233495,
+      "window": [
+        0.009,
+        0.014
+      ]
+    }
+  ],
+  "fidelity_notes": [
+    "no copper network in this run (copper fidelity 0 or no copper section): trace heat is not modelled, only the pours' conduction is in the grid",
+    "E1 (R) dissipated 3.05e-21 J and has no thermal node: it reads the ambient",
+    "E2 (R) dissipated 3.05e-22 J and has no thermal node: it reads the ambient"
+  ],
+  "heat": {
+    "bench_j": 3.825831241911229,
+    "boards": [
+      {
+        "board": "board",
+        "coupled_j": 0.03883485393639759,
+        "deposited_j": 0.038834853936397615,
+        "in_j": 0.038834853936397615,
+        "out_j": 6.163698650736715e-06,
+        "stored_j": 0.03882869023773652,
+        "t_max_c": 25.03752741071184
+      }
+    ],
+    "by_kind": {
+      "C": {
+        "dissipated_j": 0.0028547511741692988,
+        "n": 162,
+        "to_grid_j": 0.0028547511741692988,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "L": {
+        "dissipated_j": 0.0011988681142303104,
+        "n": 6,
+        "to_grid_j": 0.0011988681142303104,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "R": {
+        "dissipated_j": 0.02815516117254349,
+        "n": 10,
+        "to_grid_j": 0.02815516117254349,
+        "to_nothing_j": 3.351047041268037e-21,
+        "to_own_node_j": 0.0
+      },
+      "cm_choke": {
+        "dissipated_j": 0.0052820302254619296,
+        "n": 12,
+        "to_grid_j": 0.0052820302254619296,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "connector": {
+        "dissipated_j": 0.0013440432499500427,
+        "n": 41,
+        "to_grid_j": 0.0013440432499500427,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "dc_source": {
+        "dissipated_j": 0.009707098967849994,
+        "n": 13,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.009707098967849994,
+        "to_own_node_j": 0.0
+      },
+      "tvs": {
+        "dissipated_j": 4.251442682674795e-14,
+        "n": 6,
+        "to_grid_j": 4.251442682674795e-14,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "usb_source": {
+        "dissipated_j": 3.8161241429433783,
+        "n": 7,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 3.8161241429433783,
+        "to_own_node_j": 0.0
+      }
+    },
+    "harness_own_node_j": 0.0,
+    "notes": [
+      "no copper network in this run (copper fidelity 0 or no copper section): trace heat is not modelled, only the pours' conduction is in the grid"
+    ],
+    "schema": "hil-heat/1",
+    "unlocated": [
+      {
+        "e_j": 3.046406401152761e-21,
+        "kind": "R",
+        "ref": "E1"
+      },
+      {
+        "e_j": 3.0464064011527583e-22,
+        "kind": "R",
+        "ref": "E2"
+      }
+    ],
+    "unlocated_j": 3.351047041268037e-21
+  },
+  "metrics": {
+    "duration_s": 0.014,
+    "steps": 2192,
+    "tick_overruns": 0
+  },
+  "name": "nominal_28v_garmin_stack",
+  "pass": true,
+  "schema": "hil-circuit-result/1",
+  "seed": 1,
+  "solver": {
+    "ringing_rate_abstol": true,
+    "vetted_growth": true
+  },
+  "trace_fnv1a64": "bdc47bb53ecbfc2c"
+}

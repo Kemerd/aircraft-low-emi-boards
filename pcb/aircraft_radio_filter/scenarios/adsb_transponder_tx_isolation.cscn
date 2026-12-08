@@ -1,0 +1,31 @@
+# adsb_transponder_tx_isolation.cscn: +8.5 A 250W Mode-S ADS-B TX pulse on CH5 @ 11.5 V proving Middlebrook damping & zero GPS/VLOC crosstalk!
+name = adsb_transponder_tx_isolation
+duration_s = 0.014
+start = dc_op
+
+at 0.000 set BUS_CH1.v 11.5
+at 0.000 set BUS_CH2.v 11.5
+at 0.000 set BUS_CH3.v 11.5
+at 0.000 set BUS_CH4.v 11.5
+at 0.000 set BUS_CH5.v 11.5
+at 0.000 set BUS_CH6.v 11.5
+at 0.000 set LOAD_CH1.r_src 4.00
+at 0.000 set LOAD_CH2.r_src 4.00
+at 0.000 set LOAD_CH3.r_src 5.00
+at 0.000 set LOAD_CH4.r_src 12.00
+at 0.000 set LOAD_CH5.r_src 7.80
+at 0.000 set LOAD_CH6.r_src 6.06
+at 0.000 set ADSB_TX_BURST.plugged 0
+at 0.000 set DIRTY_BUS_CM.plugged 0
+
+# Key 250 W Mode-S ADS-B TX burst (+8.5 A step!) at t = 0.004 s, release at t = 0.009 s
+at 0.004 set ADSB_TX_BURST.plugged 1
+at 0.009 set ADSB_TX_BURST.plugged 0
+
+# Verify damped CH5 recovery (> 10.75 V under burst, <= 12.1 V on release) and zero glitch on adjacent CH3 GPS & CH4 VLOC!
+accept min(CH5_OUT_P) >= 10.75 in 0.005 0.0088
+accept max(CH5_OUT_P) <= 12.10 after 0.0095
+accept min(CH3_OUT_P) >= 11.25 after 0.004
+accept max(CH3_OUT_P) <= 11.60 after 0.004
+accept min(CH4_OUT_P) >= 11.30 after 0.004
+accept max(CH4_OUT_P) <= 11.60 after 0.004

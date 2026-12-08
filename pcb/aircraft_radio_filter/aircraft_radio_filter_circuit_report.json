@@ -1,0 +1,1235 @@
+{
+ "schema": "hil-stress/1",
+ "board": "aircraft_radio_filter",
+ "pass": true,
+ "scenarios": [
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.7,
+     "line": 26,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.879725409463521,
+     "window": [
+      0.002,
+      0.005
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.75,
+     "line": 27,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH2_OUT_P",
+     "resolved": "CH2_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.894140649949593,
+     "window": [
+      0.002,
+      0.005
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.75,
+     "line": 28,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.913817479487287,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.8,
+     "line": 29,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.963920231828062,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.8,
+     "line": 30,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH5_OUT_P",
+     "resolved": "CH5_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.944593885012562,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.75,
+     "line": 31,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH6_OUT_P",
+     "resolved": "CH6_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.928791568406142,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.55,
+     "line": 34,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.789528368197724,
+     "window": [
+      0.009,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.25,
+     "line": 35,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.789528382323777,
+     "window": [
+      0.009,
+      0.014
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.014,
+   "name": "nominal_14v_garmin_stack",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 583.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.7,
+     "line": 26,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.879725409463521,
+     "window": [
+      0.002,
+      0.005
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.75,
+     "line": 27,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH2_OUT_P",
+     "resolved": "CH2_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.894140649949593,
+     "window": [
+      0.002,
+      0.005
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.75,
+     "line": 28,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.913817479487287,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.8,
+     "line": 29,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.963920231828062,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.8,
+     "line": 30,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH5_OUT_P",
+     "resolved": "CH5_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.944593885012562,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.75,
+     "line": 31,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH6_OUT_P",
+     "resolved": "CH6_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.928791568406142,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.55,
+     "line": 34,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.789528368197724,
+     "window": [
+      0.009,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 14.25,
+     "line": 35,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.789528382323777,
+     "window": [
+      0.009,
+      0.014
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.014,
+   "name": "nominal_14v_garmin_stack",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 583.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.6,
+     "line": 25,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.95006024186442,
+     "window": [
+      0.002,
+      0.005
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.6,
+     "line": 26,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH2_OUT_P",
+     "resolved": "CH2_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.952806960185914,
+     "window": [
+      0.002,
+      0.005
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.7,
+     "line": 27,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.953389114223594,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.75,
+     "line": 28,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.981913389627447,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.75,
+     "line": 29,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH5_OUT_P",
+     "resolved": "CH5_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.972008557234442,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.7,
+     "line": 30,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH6_OUT_P",
+     "resolved": "CH6_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.955076063822684,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 31.5,
+     "line": 31,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 31.942925975493438,
+     "window": [
+      0.009,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 32.6,
+     "line": 32,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 31.942926000233495,
+     "window": [
+      0.009,
+      0.014
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.014,
+   "name": "nominal_28v_garmin_stack",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 2192.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.6,
+     "line": 25,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.95006024186442,
+     "window": [
+      0.002,
+      0.005
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.6,
+     "line": 26,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH2_OUT_P",
+     "resolved": "CH2_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.952806960185914,
+     "window": [
+      0.002,
+      0.005
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.7,
+     "line": 27,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.953389114223594,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.75,
+     "line": 28,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.981913389627447,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.75,
+     "line": 29,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH5_OUT_P",
+     "resolved": "CH5_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.972008557234442,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 27.7,
+     "line": 30,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH6_OUT_P",
+     "resolved": "CH6_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 27.955076063822684,
+     "window": [
+      0.002,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 31.5,
+     "line": 31,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 31.942925975493438,
+     "window": [
+      0.009,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 32.6,
+     "line": 32,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH1_OUT_P",
+     "resolved": "CH1_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 31.942926000233495,
+     "window": [
+      0.009,
+      0.014
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.014,
+   "name": "nominal_28v_garmin_stack",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 2192.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 1.8,
+     "line": 25,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_N",
+     "resolved": "CH1_OUT_N",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 1.9259992492356808,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.05,
+     "line": 26,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH3_OUT_N",
+     "resolved": "CH3_OUT_N",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 0.026939986958940076,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": -0.05,
+     "line": 27,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_N",
+     "resolved": "CH3_OUT_N",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 0.02693998447877835,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.05,
+     "line": 28,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH4_OUT_N",
+     "resolved": "CH4_OUT_N",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 0.011277827335419488,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.75,
+     "line": 29,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.913817480383956,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.8,
+     "line": 30,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.963920232750725,
+     "window": [
+      0.007,
+      0.012
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.012,
+   "name": "dirty_bus_vhf_gps_hash",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 686.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 1.8,
+     "line": 25,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH1_OUT_N",
+     "resolved": "CH1_OUT_N",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 1.9259992492356808,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.05,
+     "line": 26,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH3_OUT_N",
+     "resolved": "CH3_OUT_N",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 0.026939986958940076,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": -0.05,
+     "line": 27,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_N",
+     "resolved": "CH3_OUT_N",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 0.02693998447877835,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 0.05,
+     "line": 28,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH4_OUT_N",
+     "resolved": "CH4_OUT_N",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 0.011277827335419488,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.75,
+     "line": 29,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.913817480383956,
+     "window": [
+      0.007,
+      0.012
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 13.8,
+     "line": 30,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 13.963920232750725,
+     "window": [
+      0.007,
+      0.012
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.012,
+   "name": "dirty_bus_vhf_gps_hash",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 686.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 10.75,
+     "line": 26,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH5_OUT_P",
+     "resolved": "CH5_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.283100268326299,
+     "window": [
+      0.005,
+      0.0088
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.1,
+     "line": 27,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH5_OUT_P",
+     "resolved": "CH5_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.45448783651992,
+     "window": [
+      0.0095,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.25,
+     "line": 28,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.429207214951985,
+     "window": [
+      0.004,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.6,
+     "line": 29,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.429207219719506,
+     "window": [
+      0.004,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.3,
+     "line": 30,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.470363046619731,
+     "window": [
+      0.004,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.6,
+     "line": 31,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.47036305238078,
+     "window": [
+      0.004,
+      0.014
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.014,
+   "name": "adsb_transponder_tx_isolation",
+   "pass": true,
+   "profile": "normal",
+   "seed": 1,
+   "start": "dc_op",
+   "steps": 1681.0,
+   "tick_overruns": 0.0
+  },
+  {
+   "checks": [
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 10.75,
+     "line": 26,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH5_OUT_P",
+     "resolved": "CH5_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.283100268326299,
+     "window": [
+      0.005,
+      0.0088
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 12.1,
+     "line": 27,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH5_OUT_P",
+     "resolved": "CH5_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.45448783651992,
+     "window": [
+      0.0095,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.25,
+     "line": 28,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.429207214951985,
+     "window": [
+      0.004,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.6,
+     "line": 29,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH3_OUT_P",
+     "resolved": "CH3_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.429207219719506,
+     "window": [
+      0.004,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.3,
+     "line": 30,
+     "metric": "min",
+     "op": ">=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.470363046619731,
+     "window": [
+      0.004,
+      0.014
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "averaged/behavioral",
+     "limit": 11.6,
+     "line": 31,
+     "metric": "max",
+     "op": "<=",
+     "pass": true,
+     "probe": "CH4_OUT_P",
+     "resolved": "CH4_OUT_P",
+     "step_max_s": 5.0000000000000565e-05,
+     "value": 11.47036305238078,
+     "window": [
+      0.004,
+      0.014
+     ]
+    }
+   ],
+   "copper": null,
+   "duration_s": 0.014,
+   "name": "adsb_transponder_tx_isolation",
+   "pass": true,
+   "profile": "normal",
+   "seed": 2,
+   "start": "dc_op",
+   "steps": 1681.0,
+   "tick_overruns": 0.0
+  }
+ ],
+ "rules": [
+  {
+   "id": "STRESS-01",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-02",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-03",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-04",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-05",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  },
+  {
+   "id": "STRESS-06",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-07",
+   "pass": true,
+   "evaluated": false,
+   "findings": []
+  },
+  {
+   "id": "STRESS-08",
+   "pass": true,
+   "evaluated": true,
+   "findings": []
+  }
+ ],
+ "sweeps": [],
+ "fidelity_notes": [],
+ "gate": {
+  "mode": "full",
+  "runs": [
+   {
+    "scenario": "nominal_14v_garmin_stack",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "nominal_14v_garmin_stack",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "nominal_28v_garmin_stack",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "nominal_28v_garmin_stack",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "dirty_bus_vhf_gps_hash",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "dirty_bus_vhf_gps_hash",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "adsb_transponder_tx_isolation",
+    "seed": 1,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   },
+   {
+    "scenario": "adsb_transponder_tx_isolation",
+    "seed": 2,
+    "exit": 0,
+    "pass": true,
+    "expect": "pass"
+   }
+  ],
+  "failures": [],
+  "simulator": "hil_circuit_run.exe",
+  "first_failure": ""
+ }
+}
