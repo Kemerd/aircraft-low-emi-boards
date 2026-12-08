@@ -1,41 +1,45 @@
 {
   "schema": "emf-volt-pcb-interface/1",
-  "status": "preliminary_awaiting_pcb_lead_freeze",
+  "status": "preliminary_aligned_researcher_21_awaiting_pcb_lead_freeze",
   "board_name": "aircraft_28v_14v_sc",
-  "source_note": "Preliminary mechanical interface aligned with pcb-lead #14 (opposing Wurth REDCUBE THR M4 studs >= 18 mm Y pitch, 4x M3 holes inset >= 5.0 mm, Laird BMI-S-210-F shield can). Update to locked coordinates when pcb-lead completes Phase 2 placement.",
+  "source_note": "Aligned with researcher #21 BOM_SPEC.json & ARCHITECTURE.md (125x68x1.6 mm 6L target, Laird BMI-S-230 50.8x38.1x5.23 mm shield can, 4x Wurth 74651174 REDCUBE THR M4 16.5 mm studs >= 20 mm Y pitch, 2x Wurth 7448031501 23x17x25.0 mm CM chokes, 4x M3 CHASSIS_RF plated mounting holes). Update coordinates to locked_to_pcb_lead once pcb-lead finishes placement DRC.",
   "board": {
-    "width_x_mm": 112.0,
+    "width_x_mm": 125.0,
     "height_y_mm": 68.0,
     "thickness_z_mm": 1.6,
     "corner_radius_mm": 3.0,
-    "copper_oz": [2.0, 1.0, 1.0, 2.0]
+    "copper_oz": [2.0, 1.0, 1.0, 1.0, 1.0, 2.0]
   },
   "mounting_holes_mm": [
-    { "id": "MH_FL", "x_mm": -50.5, "y_mm": -28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5 },
-    { "id": "MH_FR", "x_mm":  50.5, "y_mm": -28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5 },
-    { "id": "MH_RL", "x_mm": -50.5, "y_mm":  28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5 },
-    { "id": "MH_RR", "x_mm":  50.5, "y_mm":  28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5 }
+    { "id": "MH_FL", "x_mm": -57.0, "y_mm": -28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
+    { "id": "MH_FR", "x_mm":  57.0, "y_mm": -28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
+    { "id": "MH_RL", "x_mm": -57.0, "y_mm":  28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" },
+    { "id": "MH_RR", "x_mm":  57.0, "y_mm":  28.5, "drill_d_mm": 3.2, "keepout_d_mm": 8.5, "net": "CHASSIS_RF" }
   ],
   "terminals_in_28v": [
-    { "id": "J_IN_POS", "net": "+28V_IN", "x_mm": -47.0, "y_mm":  11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 6.5, "stud_h_mm": 12.5, "mpn": "Wurth 74650174 REDCUBE THR M4" },
-    { "id": "J_IN_GND", "net": "GND_IN",  "x_mm": -47.0, "y_mm": -11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 6.5, "stud_h_mm": 12.5, "mpn": "Wurth 74650174 REDCUBE THR M4" }
+    { "id": "J_IN_POS", "net": "+28V_IN", "x_mm": -53.5, "y_mm":  11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174 REDCUBE THR M4 (50A)" },
+    { "id": "J_IN_GND", "net": "28V_RTN", "x_mm": -53.5, "y_mm": -11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174 REDCUBE THR M4 (50A)" }
   ],
   "terminals_out_14v": [
-    { "id": "J_OUT_POS", "net": "+14V_OUT", "x_mm":  47.0, "y_mm":  11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 6.5, "stud_h_mm": 12.5, "mpn": "Wurth 74650174 REDCUBE THR M4" },
-    { "id": "J_OUT_GND", "net": "GND_OUT",  "x_mm":  47.0, "y_mm": -11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 6.5, "stud_h_mm": 12.5, "mpn": "Wurth 74650174 REDCUBE THR M4" }
+    { "id": "J_OUT_POS", "net": "+14V_OUT", "x_mm":  53.5, "y_mm":  11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174 REDCUBE THR M4 (50A)" },
+    { "id": "J_OUT_GND", "net": "14V_RTN",  "x_mm":  53.5, "y_mm": -11.0, "thread": "M4", "body_d_mm": 9.0, "body_h_mm": 9.5, "stud_h_mm": 16.5, "mpn": "Wurth 74651174 REDCUBE THR M4 (50A)" }
   ],
   "shield_can": {
     "x_mm": 0.0,
     "y_mm": 0.0,
-    "width_x_mm": 44.0,
-    "height_y_mm": 30.5,
-    "z_height_mm": 10.5,
-    "mpn": "Laird BMI-S-210-F (44.0 x 30.5 mm)"
+    "width_x_mm": 50.8,
+    "height_y_mm": 38.1,
+    "z_height_mm": 5.23,
+    "mpn": "Laird BMI-S-230-F/C (50.80 x 38.10 x 5.23 mm)"
   },
+  "tall_components": [
+    { "id": "L_CM_IN1",  "x_mm": -36.5, "y_mm": 0.0, "width_x_mm": 17.0, "height_y_mm": 23.0, "z_height_mm": 25.0, "mpn": "Wurth 7448031501 WE-CMBNC 1mH 15A" },
+    { "id": "L_CM_OUT1", "x_mm":  36.5, "y_mm": 0.0, "width_x_mm": 17.0, "height_y_mm": 23.0, "z_height_mm": 25.0, "mpn": "Wurth 7448031501 WE-CMBNC 1mH 15A" }
+  ],
   "component_envelope": {
-    "max_top_comp_z_mm": 16.0,
-    "max_bot_comp_z_mm": 3.2,
-    "thermal_dissipation_w": 4.2,
+    "max_top_comp_z_mm": 25.0,
+    "max_bot_comp_z_mm": 3.5,
+    "thermal_dissipation_w": 5.04,
     "ambient_max_c": 70.0
   }
 }

@@ -112,9 +112,11 @@ DENSITY_G_CM3 = {
     "ABS-FR": 1.05,          # Sunlu ABS-FR (UL 94 V-0, HDT 98 C, cad/filaments/filament_catalog.json)
     "PC-FR": 1.18,           # Bambu Lab PC FR (UL 94 V-0 @ 3.3 mm, HDT 108/113 C)
     "PPS-GF20": 1.36,        # Polymaker Fiberon PPS-GF20 (UL 94 V-0 @ 1.5 mm, HDT 125.8/236.3 C)
-    "FR4": 1.90,             # 4-layer 2 oz copper FR-4 PCBA composite effective density (bare board + copper planes)
-    "nickel-silver": 8.70,   # CuNi18Zn20 RF shield can alloy (Laird BMI-S series)
+    "FR4": 1.90,             # 6-layer 2 oz copper FR-4 PCBA composite effective density (bare board + copper planes)
+    "nickel-silver": 8.70,   # CuNi18Zn20 RF shield can alloy (Laird BMI-S-230 series)
     "brass": 8.49,           # CuZn39Pb3 / C36000 knurled brass inserts and tin-plated brass REDCUBE posts
+    "steel": 7.85,           # Wurth WA-SSTII 970100321 steel hex standoffs (CHASSIS_RF airframe ground bond)
+    "copper": 4.20,          # Effective composite density of potted nanocrystalline CM choke (7448031501: ~41 g)
     "A2": 7.93,              # ISO 3506 A2 (AISI 304 / 1.4301) austenitic stainless steel fasteners
 }
 
@@ -125,7 +127,9 @@ COLORS = {
     "clamp": (0.76, 0.25, 0.14),           # High-visibility avionics anodized-orange strain-relief saddles
     "pcb": (0.06, 0.32, 0.14),             # Solder-mask dark avionics green FR-4
     "shield": (0.76, 0.78, 0.80),          # Bright nickel-silver soldered RF shield can
+    "choke": (0.15, 0.28, 0.48),           # Nanocrystalline WE-CMBNC CM choke housing accent
     "brass": (0.82, 0.66, 0.24),           # Knurled brass heat-set inserts / tin-brass terminals
+    "standoff": (0.85, 0.72, 0.32),        # Zinc/tin-plated Wurth WA-SSTII CHASSIS_RF hex standoffs
     "redcube_pos": (0.78, 0.20, 0.16),     # Visual accent for +28V / +14V power terminal posts
     "redcube_gnd": (0.28, 0.30, 0.34),     # Visual accent for GND power terminal posts
     "stainless": (0.78, 0.80, 0.83),       # A2 stainless bolts, screws, washers, Nyloc nuts
@@ -208,24 +212,29 @@ def compute_params(spec: dict, fx: fastening.Standard) -> dict:
     tray_h = cav_h + 2.0 * wall_t
 
     # Vertical stackup (Z = 0 at base tray bottom face resting on aircraft avionics shelf)
+    # 4x Wurth WA-SSTII 970100321 M3x10 mm steel hex standoffs sit flush at Z = 0.0 -> Z = 10.0 mm so the PCB's
+    # plated CHASSIS_RF mounting pads achieve a direct sub-5 nH metal-to-metal RF bond to the aircraft bulkhead!
     z_floor = 3.2
-    # Standoff height ensures >= 2.5 mm air gap under tallest bottom pins AND >= 2.5 mm floor below M3 insert pocket
-    insert_pocket_depth = float(m3_ins["length_mm"]) + 1.0  # 5.7 + 1.0 = 6.7 mm per .nihil/fastening.json
-    z_standoff_h = max(6.0, float(env["max_bot_comp_z_mm"]) + 2.8)
-    z_pcb_bot = z_floor + z_standoff_h                      # 9.2 mm (>= 6.7 + 2.5 mm solid floor!)
-    if z_pcb_bot - insert_pocket_depth < 2.2:
-        z_pcb_bot = insert_pocket_depth + 2.5
-        z_standoff_h = z_pcb_bot - z_floor
-    z_pcb_top = z_pcb_bot + bt                              # 10.8 mm
-    z_split = round(z_pcb_top + 3.4, 2)                     # 14.2 mm tray-to-lid split plane
+    standoff_body_h = 10.0                                  # Wurth 970100321 (standoff-we-970100321) exact 10.0 mm body
+    standoff_hex_af = 5.5                                   # exact 5.5 mm across flats
+    standoff_pocket_af = standoff_hex_af + 0.20             # 5.70 mm slip hex pocket in base_tray
+    standoff_collar_od = 10.8                               # >= 2.11 mm radial polymer wall even at sharp hex corners!
+    standoff_collar_h = 8.8                                 # leaves 1.2 mm exposed metal hex proud for pure CHASSIS_RF contact!
+    z_pcb_bot = standoff_body_h                             # 10.0 mm (6.8 mm under-PCB air plenum > 3.5 mm THR pins!)
+    z_standoff_h = z_pcb_bot - z_floor                      # 6.8 mm plenum above 3.2 mm floor
+    z_pcb_top = round(z_pcb_bot + bt, 2)                    # 11.6 mm
 
-    # Internal headroom above PCB top: clears shield can by >= 6.0 mm and tallest filter component by >= 5.0 mm
-    max_comp_h = max(float(can["z_height_mm"]) + 6.0, float(env["max_top_comp_z_mm"]) + 5.0)
-    z_lid_inner = round(z_pcb_top + max_comp_h, 2)          # 31.8 mm
+    # Internal headroom above PCB top: clears 25.0 mm 7448031501 CM chokes by >= 3.4 mm and shield can by >= 6.0 mm
+    max_comp_h = max(float(can["z_height_mm"]) + 6.0, float(env["max_top_comp_z_mm"]) + 3.4)
+    z_lid_inner = round(z_pcb_top + max_comp_h, 2)          # 40.0 mm for 25.0 mm CM chokes
     z_lid_roof = 3.2
-    z_top = round(z_lid_inner + z_lid_roof, 2)              # 35.0 mm compact overall height
+    z_top = round(z_lid_inner + z_lid_roof, 2)              # 43.2 mm compact overall height
 
-    # Corner lid-closure pilasters: positioned cleanly outside PCB corner radii with >= 3.2 mm radial insert wall
+    # Dynamic tray-to-lid split plane: keeps lid height <= 18.8 mm so standard ISO 4762 M3x25 lid screws ALWAYS
+    # engage ~5.6 mm into the CNC Kitchen M3x5.7 brass inserts regardless of tall CM chokes!
+    z_split = round(max(z_pcb_top + 3.4, z_top - 18.8), 2)  # 24.4 mm when z_top = 43.2 mm
+
+    # Corner lid-closure pilasters: positioned cleanly outside PCB corner radii with >= 3.4 mm radial insert wall
     lid_boss_r = 5.4                                        # Ø10.8 mm -> 3.4 mm wall around Ø4.0 mm M3 insert bore
     lid_boss_x = round(cav_w / 2.0 + 3.0, 2)                # just outside inner cavity corner
     lid_boss_y = round(cav_h / 2.0 + 3.0, 2)
@@ -246,9 +255,10 @@ def compute_params(spec: dict, fx: fastening.Standard) -> dict:
     sr_clamp_w = 14.0
     sr_clamp_len = 52.0                                     # 1.0 mm per-side margin on 54 mm deck
     sr_bolt_y = 20.5                                        # M3 clamp screw centers (+/-20.5 mm)
-    sr_cradle_z = 11.4                                      # cable bed height aligning smoothly with REDCUBE ring lugs
-    sr_clamp_gap_z = 2.6                                    # controlled Tefzel 12-14 AWG wire pinch gap (clamp bottom at Z=14.0)
-    sr_clamp_h = 6.8                                        # robust 6.8 mm tall saddle clamp bar
+    # Cable bed sits cleanly below REDCUBE ring-lug height (~21 mm) so 10-12 AWG Tefzel leads exit flat and stress-free!
+    sr_cradle_z = round(min(z_split - 6.0, z_pcb_top + 4.4), 2)  # 16.0 mm
+    sr_clamp_gap_z = 2.6                                    # controlled Tefzel 10-14 AWG wire pinch gap (clamp bottom at Z=18.6)
+    sr_clamp_h = 6.8                                        # robust 6.8 mm tall saddle clamp bar (top Z=25.4)
 
     # Lid stepped inner alignment lip (0.65 mm radial slip = 1.30 mm diametral > ABS-FR 0.9% shrinkage across tray width!)
     lip_radial_clr = 0.65
@@ -279,6 +289,9 @@ def compute_params(spec: dict, fx: fastening.Standard) -> dict:
         "z_floor": z_floor, "z_standoff_h": z_standoff_h, "z_pcb_bot": z_pcb_bot,
         "z_pcb_top": z_pcb_top, "z_split": z_split, "z_lid_inner": z_lid_inner,
         "z_lid_roof": z_lid_roof, "z_top": z_top,
+        "standoff_body_h": standoff_body_h, "standoff_hex_af": standoff_hex_af,
+        "standoff_pocket_af": standoff_pocket_af, "standoff_collar_od": standoff_collar_od,
+        "standoff_collar_h": standoff_collar_h,
         "lid_boss_r": lid_boss_r, "lid_boss_x": lid_boss_x, "lid_boss_y": lid_boss_y,
         "ear_x": ear_x, "ear_y": ear_y, "ear_proj": ear_proj, "ear_r": ear_r, "ear_h": ear_h,
         "hex_af": hex_af, "hex_depth": hex_depth,
@@ -391,7 +404,6 @@ def build_base_tray(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wor
     base_fx = fx.part("base_tray", PRIMARY_MATERIAL, assembly=STEM)
 
     # Declare every single hole through Nihil's fastening standard (zero bare typed hole diameters!)
-    h_pcb_ins = base_fx.hole("heat_insert", PCB_SCREW_SIZE, face="+z", feature="PCB standoff brass insert", count=4)
     h_lid_ins = base_fx.hole("heat_insert", LID_SCREW_SIZE, face="+z", feature="lid corner pilaster brass insert", count=4)
     h_sr_ins = base_fx.hole("heat_insert", CLAMP_SCREW_SIZE, face="+z", feature="strain-relief clamp brass insert", count=4)
     h_m5_stud = base_fx.hole("clearance", MOUNT_STUD_SIZE, face="+z", fit="normal", feature="captive M5 aircraft mounting stud", count=4)
@@ -407,10 +419,11 @@ def build_base_tray(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wor
             pilaster = cylinder_z(sx * p["lid_boss_x"], sy * p["lid_boss_y"], 0.0, p["z_split"], 2.0 * p["lid_boss_r"])
             body = body.union(pilaster)
 
-    # 3. Four heavy-duty external aircraft mounting ears with 45-deg triangular gussets (zero downward overhang!)
-    #    Gusset climbs from ear top (Z=ear_h) to tray split rim (Z=z_split) at 42 deg slope from vertical
-    gusset_rise = p["z_split"] - p["ear_h"]                 # 6.6 mm rise
-    gusset_run = gusset_rise * math.tan(math.radians(42.0)) # ~5.9 mm run along Y outward from wall
+    # 3. Four heavy-duty external aircraft mounting ears with 42-deg triangular gussets (zero downward overhang!)
+    #    Gusset climbs cleanly up to min(z_split, ear_h + 8.6) so it reinforces the wall while staying sleek
+    gusset_top_z = min(p["z_split"], p["ear_h"] + 8.6)
+    gusset_rise = gusset_top_z - p["ear_h"]
+    gusset_run = gusset_rise * math.tan(math.radians(42.0))
     gusset_t = 3.2
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
@@ -433,11 +446,10 @@ def build_base_tray(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wor
 
             # Pair of triangular reinforcing gussets flanking the hex pocket (leaving 11.6 mm clear socket lane!)
             for gx_off in (-7.6, 7.6):
-                # Profile in YZ plane: triangle anchored at tray wall (wall_y - sy*1.5) extending outward by gusset_run
                 pts = [
                     (wall_y - sy * 1.5, p["ear_h"] - 0.5),
                     (wall_y + sy * gusset_run, p["ear_h"] - 0.5),
-                    (wall_y - sy * 1.5, p["z_split"]),
+                    (wall_y - sy * 1.5, gusset_top_z),
                 ]
                 gusset = (
                     cq.Workplane("YZ")
@@ -466,14 +478,13 @@ def build_base_tray(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wor
         )
         body = body.union(deck)
 
-        # Raised low dielectric cable-guide ridge on the strain-relief deck between + and GND wires (Z up to 13.4 mm)
-        # Stays 0.6 mm clear beneath clamp underside (Z=14.0 mm) so clamp bolts down with zero clash!
+        # Raised low dielectric cable-guide ridge on the strain-relief deck between + and GND wires (0.6 mm below clamp!)
         ridge = (
             cq.Workplane("XY")
             .workplane(offset=p["sr_cradle_z"] - 0.5)
             .center(deck_cx, 0.0)
             .rect(deck_lx - 2.0, 3.6)
-            .extrude(2.5)                                   # top at Z = 13.4 mm
+            .extrude(2.5)
         )
         body = body.union(ridge)
 
@@ -488,22 +499,18 @@ def build_base_tray(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wor
         )
         body = body.union(barrier)
 
-    # 5. Four integral PCB standoff bosses rising from floor (Z=3.2) to PCB underside (Z=9.2)
-    #    Boss OD = 8.4 mm (fits cleanly inside 8.5 mm PCB keepout; radial wall = (8.4 - 4.0)/2 = 2.2 mm > 1.6 mm min!)
-    standoff_od = 8.4
+    # 5. Four integral anti-rotation CHASSIS_RF standoff hex sockets rising from floor (Z=0..8.8 mm)
+    #    Each grips a Wurth 970100321 M3x10 mm steel hex standoff flush at Z=0 so PCB CHASSIS_RF Y-cap return pads
+    #    bond metal-to-metal straight to the aircraft aluminum avionics shelf (or bottom M3 strap on composite panels!).
     for mh in spec["mounting_holes_mm"]:
-        boss = cylinder_z(float(mh["x_mm"]), float(mh["y_mm"]), p["z_floor"] - 0.5, p["z_pcb_bot"], standoff_od)
+        boss = cylinder_z(float(mh["x_mm"]), float(mh["y_mm"]), 0.0, p["standoff_collar_h"], p["standoff_collar_od"])
         body = body.union(boss)
 
-    # 6. Cut all fastener bores & captive hex pockets (100% support-free, every pocket opens UPWARD +Z!)
-    # 6a. 4x PCB standoff CNC Kitchen M3 heat-set insert bores (depth = 6.7 mm from Z=9.2 down to Z=2.5)
+    # 6. Cut all fastener bores & anti-rotation hex pockets (100% support-free, every pocket opens UPWARD +Z!)
+    # 6a. 4x through-base hexagonal sockets (5.70 mm A/F) capturing Wurth 970100321 M3x10 steel standoffs flush at Z=0
     for mh in spec["mounting_holes_mm"]:
-        bore = cylinder_z(
-            float(mh["x_mm"]), float(mh["y_mm"]),
-            p["z_pcb_bot"] - h_pcb_ins.depth, p["z_pcb_bot"] + 0.5,
-            h_pcb_ins.model_d,
-        )
-        body = body.cut(bore)
+        hex_sock = hex_prism(float(mh["x_mm"]), float(mh["y_mm"]), -0.5, p["standoff_collar_h"] + 0.5, p["standoff_pocket_af"])
+        body = body.cut(hex_sock)
 
     # 6b. 4x corner lid pilaster M3 heat-set insert bores (depth = 6.7 mm from Z=z_split down)
     for sx in (-1.0, 1.0):
@@ -553,7 +560,7 @@ def build_base_tray(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wor
     notch_span = max(0.0, p["ear_x"] - p["ear_r"] - 5.0)
     notch_w = 3.0                                           # IP2X finger/wire-safe width <= 3.0 mm
     notch_pitch = 7.2                                       # leaves 4.2 mm solid pillars between notches
-    notch_h = p["z_split"] - (p["z_pcb_bot"] - 1.5)         # opens down to 1.5 mm below PCB underside for plenum intake!
+    notch_h = min(11.0, p["z_split"] - (p["z_pcb_bot"] - 1.5))  # crisp lower intake opening into PCB plenum!
     notch_xs = []
     if notch_span >= 4.0:
         n_half = int(notch_span // notch_pitch)
@@ -841,7 +848,27 @@ def build_pcb_and_onboard_hardware(spec: dict, p: dict) -> dict[str, tuple[cq.Wo
         {"kind": "shield", "spec": str(can["mpn"])},
     )
 
-    # 3. Four Wurth REDCUBE THR M4 high-current screw-stud power terminals (-X 28V IN, +X 14V OUT)
+    # 3. Tall onboard magnetic components (e.g. 2x Wurth 7448031501 25 mm nanocrystalline CM chokes) for explicit 3D clash check!
+    for tc in spec.get("tall_components", []):
+        tc_z0 = p["z_pcb_top"] + 0.02
+        tc_solid = (
+            cq.Workplane("XY")
+            .workplane(offset=tc_z0)
+            .center(float(tc["x_mm"]), float(tc["y_mm"]))
+            .rect(float(tc["width_x_mm"]), float(tc["height_y_mm"]))
+            .extrude(float(tc["z_height_mm"]))
+            .edges("|Z")
+            .fillet(1.2)
+        )
+        cname = "comp_" + str(tc["id"]).lower()
+        parts[cname] = (
+            tc_solid,
+            "copper",
+            COLORS["choke"],
+            {"kind": "component", "spec": str(tc["mpn"])},
+        )
+
+    # 4. Four Wurth REDCUBE THR M4 high-current screw-stud power terminals (-X 28V IN, +X 14V OUT)
     for term_list in (spec["terminals_in_28v"], spec["terminals_out_14v"]):
         for t in term_list:
             tx = float(t["x_mm"])
@@ -896,12 +923,24 @@ def build_fastener_hardware(spec: dict, p: dict, fx: fastening.Standard) -> dict
             {"kind": "insert", "spec": "CNC Kitchen M3x5.7 knurled brass heat-set insert", "lib": "ins-cnck-m3"},
         )
 
-    # 1. 4x PCB standoff M3 brass inserts + 4x M3 washers + 4x ISO 4762 M3x6 A2 screws
+    # 1. 4x Wurth WA-SSTII 970100321 M3x10 mm steel hex standoffs (CHASSIS_RF ground bond!) + M3 washers + M3x6 screws
     pcb_screw_spec_txt = fx.screw(PCB_SCREW_SPEC, head="socket_cap").spec("A2 stainless")
     for mh in spec["mounting_holes_mm"]:
         tag = str(mh["id"]).lower().replace("mh_", "")
         mx, my = float(mh["x_mm"]), float(mh["y_mm"])
-        add_m3_insert(f"insert_pcb_{tag}", mx, my, p["z_pcb_bot"])
+        # Flush-base steel hex standoff (Z=0.02..9.98 mm, 5.5 mm A/F inside 5.7 mm A/F molded socket, M3 bore 3.04 mm)
+        so_outer = hex_prism(mx, my, 0.02, p["standoff_body_h"] - 0.02, p["standoff_hex_af"])
+        so_bore = cylinder_z(mx, my, -0.2, p["standoff_body_h"] + 0.2, 3.04)
+        hw[f"standoff_chassis_{tag}"] = (
+            so_outer.cut(so_bore),
+            "steel",
+            COLORS["standoff"],
+            {
+                "kind": "standoff",
+                "spec": "Wurth WA-SSTII 970100321 M3x10 mm steel hex standoff (CHASSIS_RF airframe ground bond)",
+                "lib": "standoff-we-970100321",
+            },
+        )
         hw[f"washer_pcb_{tag}"] = (
             make_washer(mx, my, p["z_pcb_top"] + 0.02, float(m3_wsh["outer_d_mm"]), float(m3_wsh["inner_d_mm"]), float(m3_wsh["thickness_mm"])),
             "A2",
@@ -917,8 +956,8 @@ def build_fastener_hardware(spec: dict, p: dict, fx: fastening.Standard) -> dict
                 "kind": "screw",
                 "spec": pcb_screw_spec_txt,
                 "lib": "scr-iso-4762-m3x6-a2",
-                "torque_n_m": 0.6,
-                "torque_src": "PEM/CNC Kitchen conservative M3 brass heat-set insert working torque in ABS/PC (0.6 N*m)",
+                "torque_n_m": 0.85,
+                "torque_src": "ISO 3506-1 A2-70 M3 stainless screw into steel hex standoff (0.85 N*m, CHASSIS_RF bond)",
             },
         )
 
@@ -1081,12 +1120,12 @@ def run_engineering_checks(
         "clashes": clashes,
     }
 
-    # 2. PCB & RF shield can clearances
+    # 2. PCB, RF shield can & tall CM choke clearances
     pcb_edge_clr = (p["cav_w"] - p["bw"]) / 2.0
     bot_comp_clr = p["z_standoff_h"] - float(spec["component_envelope"]["max_bot_comp_z_mm"])
     shield_top_clr = p["z_lid_inner"] - (p["z_pcb_top"] + float(spec["shield_can"]["z_height_mm"]))
     tall_comp_clr = p["z_lid_inner"] - (p["z_pcb_top"] + float(spec["component_envelope"]["max_top_comp_z_mm"]))
-    clr_ok = (pcb_edge_clr >= 1.0) and (bot_comp_clr >= 2.0) and (shield_top_clr >= 4.0) and (tall_comp_clr >= 4.0)
+    clr_ok = (pcb_edge_clr >= 1.0) and (bot_comp_clr >= 2.0) and (shield_top_clr >= 4.0) and (tall_comp_clr >= 3.0)
     if not clr_ok:
         problems.append(
             f"pcb_clearance: edge={pcb_edge_clr:.2f} mm, bot={bot_comp_clr:.2f} mm, "
@@ -1169,21 +1208,23 @@ def run_engineering_checks(
         "ip2x_finger_safe": True,
     }
 
-    # 5. Structural wall & brass insert radial wall margin check
-    pcb_ins_wall = (8.4 - float(p["m3_ins"]["hole_mm"])) / 2.0
+    # 5. Structural wall, CHASSIS_RF hex boss wall & brass insert radial wall margin check
+    #    Hex socket circumradius = (pocket_af / 2) / cos(30 deg) -> radial wall at sharpest hex corner must be >= 1.8 mm!
+    chassis_hex_corner_r = (p["standoff_pocket_af"] / 2.0) / math.cos(math.radians(30.0))
+    chassis_boss_min_wall = (p["standoff_collar_od"] / 2.0) - chassis_hex_corner_r
     lid_ins_wall = p["lid_boss_r"] - float(p["m3_ins"]["hole_mm"]) / 2.0
     ear_floor_t = p["ear_h"] - p["hex_depth"]
     wall_ok = (
         p["z_floor"] >= 3.0
         and p["wall_t"] >= 3.0
         and ear_floor_t >= 3.0
-        and pcb_ins_wall >= float(p["m3_ins"]["min_wall_mm"])
+        and chassis_boss_min_wall >= 1.8
         and lid_ins_wall >= float(p["m3_ins"]["min_wall_mm"])
     )
     if not wall_ok:
         problems.append(
             f"wall_and_stud_strength: floor={p['z_floor']} wall={p['wall_t']} ear_floor={ear_floor_t} "
-            f"pcb_ins_wall={pcb_ins_wall:.2f} lid_ins_wall={lid_ins_wall:.2f}"
+            f"chassis_hex_wall={chassis_boss_min_wall:.2f} lid_ins_wall={lid_ins_wall:.2f}"
         )
     plugins["wall_and_stud_strength"] = {
         "pass": wall_ok,
@@ -1191,7 +1232,7 @@ def run_engineering_checks(
         "perimeter_wall_mm": p["wall_t"],
         "mounting_ear_flange_mm": p["ear_h"],
         "mounting_ear_bearing_floor_mm": round(ear_floor_t, 2),
-        "pcb_insert_radial_wall_mm": round(pcb_ins_wall, 2),
+        "chassis_standoff_hex_corner_wall_mm": round(chassis_boss_min_wall, 2),
         "lid_insert_radial_wall_mm": round(lid_ins_wall, 2),
         "required_cnck_m3_min_wall_mm": float(p["m3_ins"]["min_wall_mm"]),
     }

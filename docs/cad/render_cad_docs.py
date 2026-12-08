@@ -256,16 +256,16 @@ def render_engineering_sheet(target_png: Path) -> None:
             z_offsets[name] = -24.0
         elif name.startswith("mount_stud_"):
             z_offsets[name] = -10.0
-        elif name == "base_tray" or name.startswith("insert_"):
+        elif name == "base_tray" or name.startswith(("insert_", "standoff_chassis_")):
             z_offsets[name] = 0.0
-        elif name in ("converter_pcba", "rf_shield_can") or name.startswith(("term_", "washer_pcb_", "screw_pcb_")):
-            z_offsets[name] = 36.0
+        elif name in ("converter_pcba", "rf_shield_can") or name.startswith(("comp_", "term_", "washer_pcb_", "screw_pcb_")):
+            z_offsets[name] = 38.0
         elif name in ("clamp_in", "clamp_out") or name.startswith(("washer_clamp_", "screw_clamp_")):
-            z_offsets[name] = 56.0
+            z_offsets[name] = 66.0
         elif name == "vented_lid":
-            z_offsets[name] = 74.0
+            z_offsets[name] = 88.0
         elif name.startswith(("washer_lid_", "screw_lid_")):
-            z_offsets[name] = 94.0
+            z_offsets[name] = 112.0
         else:
             z_offsets[name] = 0.0
 
@@ -279,16 +279,16 @@ def render_engineering_sheet(target_png: Path) -> None:
 
     # Clean right-hand leader annotations pointing directly to each exploded sub-assembly tier
     callout_tiers = [
-        ((ox / 2.0 - 15.0, 18.0, 118.0), "4× M3×25 Lid Screws\n+ Washers (2.5 mm hex)"),
-        ((ox / 2.0 - 10.0, 12.0, 96.0), "Vented Lid (ABS-FR)\nInverted print, 0 supports"),
-        ((ox / 2.0 - 4.0, 0.0, 74.0), "2× Bolted Strain-Relief\nClamps + M3×16 Screws"),
-        ((ox / 2.0 - 14.0, 0.0, 50.0), "10A LTC7820 PCB + RF\nShield + 4× REDCUBE M4"),
-        ((ox / 2.0 - 12.0, -18.0, 8.0), "Base Tray + 12× M3\nBrass Heat-Set Inserts"),
+        ((ox / 2.0 - 15.0, 18.0, 148.0), "4× M3×25 Lid Screws\n+ Washers (2.5 mm hex)"),
+        ((ox / 2.0 - 10.0, 12.0, 118.0), "Vented Lid (ABS-FR)\nInverted print, 0 supports"),
+        ((ox / 2.0 - 4.0, 0.0, 88.0), "2× Bolted Strain-Relief\nClamps + M3×16 Screws"),
+        ((ox / 2.0 - 14.0, 0.0, 56.0), "10A PCB + BMI-S-230 + 2×\n25mm CM Chokes + REDCUBE"),
+        ((ox / 2.0 - 12.0, -18.0, 12.0), "Base Tray + 4× Wurth Steel\nCHASSIS_RF Standoffs (Z=0)"),
         ((sx_pat / 2.0, -sy_pat / 2.0, -24.0), "4× Captive M5×20 Studs\n+ Washers + DIN 982 Nylocs"),
     ]
     for (px, py, pz), txt in callout_tiers:
         u0, v0 = proj_pt(px, py, pz)
-        u_lbl = 104.0
+        u_lbl = 108.0
         ax_exp.annotate(
             txt, xy=(u0, v0), xytext=(u_lbl, v0),
             color="#e2e8f0", fontsize=8.4, fontweight="bold", va="center", ha="left",
@@ -296,8 +296,8 @@ def render_engineering_sheet(target_png: Path) -> None:
             bbox=dict(boxstyle="round,pad=0.22", facecolor="#1c2230", edgecolor="#3b82f6", lw=0.7),
         )
 
-    ax_exp.set_xlim(-118.0, 198.0)
-    ax_exp.set_ylim(-92.0, 102.0)
+    ax_exp.set_xlim(-124.0, 206.0)
+    ax_exp.set_ylim(-96.0, 128.0)
     ax_exp.set_aspect("equal")
     ax_exp.set_title("C. Solid Exploded Z-Axis Serviceability Stack (100% Straight-Line Tool Assembly)", color="#e2e8f0", fontsize=12, fontweight="bold", pad=8)
     ax_exp.set_xticks([])
@@ -317,7 +317,8 @@ def render_engineering_sheet(target_png: Path) -> None:
     ta = checks.get("tool_access", {})
 
     printed_mass = sum(parts_doc["parts"][k]["mass_g"] for k in ("base_tray", "vented_lid", "clamp_in", "clamp_out"))
-    hw_mass = totals["mass_g"] - printed_mass - parts_doc["parts"]["converter_pcba"]["mass_g"] - parts_doc["parts"]["rf_shield_can"]["mass_g"]
+    pcba_mass = sum(parts_doc["parts"][k]["mass_g"] for k in parts_doc["parts"] if k in ("converter_pcba", "rf_shield_can") or k.startswith("comp_"))
+    hw_mass = totals["mass_g"] - printed_mass - pcba_mass
 
     lines = [
         "VERIFIED MECHANICAL, THERMAL & PRINTABILITY METRICS (FROM LIVE BUILD)",
@@ -335,8 +336,9 @@ def render_engineering_sheet(target_png: Path) -> None:
         "",
         "STURDY MOUNTING HARDWARE & SERVICEABILITY:",
         "• Airframe Mounts:   4× Captive ISO 4017 M5×20 A2 Stainless Studs + ISO 7089 Washers + DIN 982 Nylocs",
-        "• Power Terminals:   4× Wurth REDCUBE THR M4 Studs in shrouded wrench bays (6 mm dielectric divider)",
-        "• Service Fasteners: 12× CNC Kitchen M3×5.7 Brass Inserts + A2 Socket Caps (0.6 N·m) + Strain Clamps",
+        "• CHASSIS_RF Bond:   4× Wurth 970100321 M3×10 Steel Hex Standoffs flush at Z=0 (direct Y-cap RF ground!)",
+        "• Power Terminals:   4× Wurth 74651174 REDCUBE M4 Studs in shrouded wrench bays (6 mm dielectric wall)",
+        "• Service Fasteners: 8× CNC Kitchen M3×5.7 Brass Inserts + A2 Socket Caps + Bolted Strain Clamps",
         f"• Tool Clearances:   7 mm deep socket (M4 studs), 8 mm socket (M5 studs), 2.5 mm hex key -> PASS ({len(ta.get('hits', []))} hits)",
         "",
         "AUTOMATED CAD & FDM PRINTABILITY VERIFICATION:",
