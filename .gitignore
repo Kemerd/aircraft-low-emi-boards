@@ -1,4 +1,5 @@
-# Storage tiers and Nihil local state (root-anchored where required)
+# Storage tiers, agent prompt files, and Nihil local/ephemeral state
+.tmp/
 /.tmp/
 /.archive/
 /archive/
@@ -6,7 +7,20 @@
 .nihil/inbox/
 .nihil/build/
 .nihil/journal/
+.nihil/runs/
+.nihil/builds.json
 .nihil/archive/history/
+.nihil/prompts/
+.nihil/skills/
+.nihil/guides/
+
+# Agent / LLM prompt, skill, and guide files (never commit or publish)
+GEMINI.md
+CLAUDE.md
+AGENTS.md
+SKILL.md
+*nihil*prompt*.md
+*nihil*guide*.md
 
 # KiCad per-user state and automatic backups (never commit)
 *.kicad_prl
@@ -17,15 +31,17 @@ fp-info-cache
 *.lck
 ~*.lck
 
-# Router scratch
+# Router scratch and debug simulations
 .router/
+.router/debug_sim/
 
-# Python and C/C++ build artifacts
+# Python and C/C++ build artifacts / compiled binaries
 __pycache__/
 *.py[cod]
 *$py.class
 *.so
 *.dll
+*.dylib
 *.pyd
 *.obj
 *.o
