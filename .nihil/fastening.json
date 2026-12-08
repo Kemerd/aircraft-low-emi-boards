@@ -1,7 +1,7 @@
 {
   "schema": "nihil-fastening/1",
-  "about": "Metric fastener and hole standard for emf_volt (experimental aircraft 28V->14V converter enclosure and hardware). Builders size every hole via cad/fastening.py against Nihil's shipped fastener_systems.json table.",
-  "fasteners": "metric",
+  "about": "SAE / US Imperial fastener and hole standard (#4-40, #6-32, #8-32, #10-32) for emf_volt enclosures and hardware per owner directive (#98/#99). Builders size every hole via cad/fastening.py against Nihil's shipped fastener_systems.json table.",
+  "fasteners": "sae",
   "drill_out_printed": true,
   "sources": {
     "nordlock_engagement": {
@@ -44,6 +44,7 @@
     "ASA": { "process": "fdm", "class": "plastic", "note": "UV/thermal-resistant ASA enclosure filament" },
     "PA612-CF15": { "process": "fdm", "class": "plastic", "note": "carbon-fiber reinforced nylon (Polymaker Fiberon PA612-CF15)" },
     "PETG": { "process": "fdm", "class": "plastic", "note": "prototype-only FDM plastic" },
+    "6060": { "process": "machined-metal", "class": "aluminium", "note": "EN AW-6060 extruded aluminum heatsink (Fischer Elektronik SK 49 100 SA)" },
     "6061": { "process": "machined-metal", "class": "aluminium", "note": "airframe mounting plate or bracket" },
     "steel": { "process": "machined-metal", "class": "steel", "note": "structural steel fasteners and studs" },
     "stainless steel": { "process": "bought", "class": "steel", "note": "A2/304/316 stainless screws, studs, locknuts, and washers" },
@@ -59,9 +60,9 @@
     "clearance": { "fit": "normal", "precision": ["close"], "finish": "auto" },
     "tapped": { "finish": "auto", "model_at": "major", "note": "cosmetic major diameter in machined metal" },
     "self_tap": {
-      "pilot_d": { "gap": "self-tapping screw series not used; use heat-set inserts in printed parts" },
-      "boss_d": { "gap": "self-tapping screw series not used; use heat-set inserts in printed parts" },
-      "finish": "auto"
+      "pilot_d": { "value": 0.85, "basis": "decision", "note": "#32 / 2.98 mm pilot for #6-32 Type F / Plastite thread-forming screws in ABS-FR / PC-FR" },
+      "boss_d": { "value": 2.2, "basis": "decision", "note": "2.2x nominal OD boss wall around #6-32 self-tapping lid screws" },
+      "finish": "as_made"
     },
     "heat_insert": {
       "series": "cnck",
@@ -81,7 +82,7 @@
       "elastomer": { "gap": "never tapped" },
       "laminate": { "gap": "never tapped" }
     },
-    "self_tap_d": { "gap": "self-tapping screws not used" }
+    "self_tap_d": { "value": 2.0, "basis": "decision", "note": "2.0x nominal diameter thread engagement for #6-32 self-tapping screws in printed ABS-FR / PC-FR" }
   },
   "print_rules": {
     "seat_top_layers_margin": { "value": 2, "basis": "decision", "note": "solid layers beneath counterbore/countersink seats" },
