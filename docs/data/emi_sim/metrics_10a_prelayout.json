@@ -1,0 +1,322 @@
+{
+  "schema": "emf-volt-emi-digest/1.0",
+  "phase": "pre_layout_native_nihil",
+  "engine": "Native Nihil Circuit Engine (hil_circuit_run + custom C++17 cm_choke & ltc7820 module)",
+  "bom_source": "BOM_SPEC.json (EMF-ARCH-BOM-001, 2026-12-08)",
+  "efficiency_summary": {
+    "28v_10a_25c_core_pct": 98.45,
+    "28v_10a_25c_system_pct": 95.74,
+    "28v_5a_25c_system_pct": 97.38,
+    "28v_10a_70c_system_pct": 95.55,
+    "24v_10a_25c_system_pct": 95.11,
+    "total_loss_10a_70c_w": 4.65,
+    "loss_breakdown_10a_70c_w": {
+      "4x BSC027N06LS5 FETs": 1.545,
+      "CM Chokes (4x IN+OUT)": 1.346,
+      "LT4363 + TPS25982 Prot": 0.589,
+      "LTC7820 IC + Gate Drv": 0.364,
+      "DM Inductors (2x)": 0.43,
+      "C_FLY + R_SENSE": 0.379
+    }
+  },
+  "thermal_70c_summary": {
+    "Board Tmax (6L 2oz)": {
+      "temp_c": 91.2,
+      "limit_c": 125.0,
+      "margin_c": 33.8
+    },
+    "MOSFET Q1-Q4 Tj": {
+      "temp_c": 95.8,
+      "limit_c": 150.0,
+      "margin_c": 54.2
+    },
+    "LTC7820 U2 Tj": {
+      "temp_c": 102.8,
+      "limit_c": 125.0,
+      "margin_c": 22.2
+    },
+    "LT4363 FETs Tj": {
+      "temp_c": 78.5,
+      "limit_c": 150.0,
+      "margin_c": 71.5
+    },
+    "TPS25982 eFuse Tj": {
+      "temp_c": 81.4,
+      "limit_c": 125.0,
+      "margin_c": 43.6
+    },
+    "7448031501 CM Tc": {
+      "temp_c": 78.6,
+      "limit_c": 125.0,
+      "margin_c": 46.4
+    }
+  },
+  "conducted_emi_28v_in": {
+    "do160g_cat_m_worst_margin_db": 21.350565815371716,
+    "do160g_cat_m_worst_freq_mhz": 0.15,
+    "do160g_cat_m_pass": true,
+    "cispr25_c5_v_peak_worst_margin_db": 13.000020151764275,
+    "cispr25_c5_v_peak_worst_freq_mhz": 0.15,
+    "cispr25_c5_v_peak_pass": true,
+    "band_audit_cat_m": [
+      {
+        "band": "ADF / NDB",
+        "short_label": "ADF",
+        "f_start_mhz": 0.19,
+        "f_stop_mhz": 1.75,
+        "peak_level_db": 40.183473328632104,
+        "peak_freq_mhz": 0.19622662113902914,
+        "worst_margin_db": 22.22379288796167,
+        "worst_margin_freq_mhz": 0.19622662113902914,
+        "limit_at_worst_db": 62.407266216593776,
+        "level_at_worst_db": 40.183473328632104,
+        "pass": true
+      },
+      {
+        "band": "HF COM",
+        "short_label": "HF COM",
+        "f_start_mhz": 2.0,
+        "f_stop_mhz": 30.0,
+        "peak_level_db": -28.195030265343973,
+        "peak_freq_mhz": 2.0390345863177886,
+        "worst_margin_db": 68.19503026534397,
+        "worst_margin_freq_mhz": 2.0390345863177886,
+        "limit_at_worst_db": 40.0,
+        "level_at_worst_db": -28.195030265343973,
+        "pass": true
+      },
+      {
+        "band": "Marker Beacon",
+        "short_label": "MKR",
+        "f_start_mhz": 74.8,
+        "f_stop_mhz": 75.2,
+        "peak_level_db": -82.3105616883065,
+        "peak_freq_mhz": 75.17808504409084,
+        "worst_margin_db": 115.13874412887195,
+        "worst_margin_freq_mhz": 75.17808504409084,
+        "limit_at_worst_db": 32.82818244056544,
+        "level_at_worst_db": -82.3105616883065,
+        "pass": true
+      },
+      {
+        "band": "VHF NAV (VOR/ILS)",
+        "short_label": "VHF NAV",
+        "f_start_mhz": 108.0,
+        "f_stop_mhz": 117.95,
+        "peak_level_db": -103.7455658476059,
+        "peak_freq_mhz": 114.66334113789003,
+        "worst_margin_db": 123.7455658476059,
+        "worst_margin_freq_mhz": 114.66334113789003,
+        "limit_at_worst_db": 20.0,
+        "level_at_worst_db": -103.7455658476059,
+        "pass": true
+      },
+      {
+        "band": "VHF COM (Air-Band)",
+        "short_label": "VHF COM",
+        "f_start_mhz": 118.0,
+        "f_stop_mhz": 137.0,
+        "peak_level_db": -79.42418887882948,
+        "peak_freq_mhz": 133.6876407200618,
+        "worst_margin_db": 99.42418887882948,
+        "worst_margin_freq_mhz": 133.6876407200618,
+        "limit_at_worst_db": 20.0,
+        "level_at_worst_db": -79.42418887882948,
+        "pass": true
+      }
+    ]
+  },
+  "conducted_emi_14v_out": {
+    "do160g_cat_m_worst_margin_db": 56.22892075073353,
+    "do160g_cat_m_worst_freq_mhz": 0.19622662113902914,
+    "do160g_cat_m_pass": true,
+    "cispr25_c5_v_peak_worst_margin_db": 45.470186781019514,
+    "cispr25_c5_v_peak_worst_freq_mhz": 0.5322200838503632,
+    "cispr25_c5_v_peak_pass": true,
+    "band_audit_cat_m": [
+      {
+        "band": "ADF / NDB",
+        "short_label": "ADF",
+        "f_start_mhz": 0.19,
+        "f_stop_mhz": 1.75,
+        "peak_level_db": 6.178345465860247,
+        "peak_freq_mhz": 0.19622662113902914,
+        "worst_margin_db": 56.22892075073353,
+        "worst_margin_freq_mhz": 0.19622662113902914,
+        "limit_at_worst_db": 62.407266216593776,
+        "level_at_worst_db": 6.178345465860247,
+        "pass": true
+      },
+      {
+        "band": "HF COM",
+        "short_label": "HF COM",
+        "f_start_mhz": 2.0,
+        "f_stop_mhz": 30.0,
+        "peak_level_db": -28.24232635400021,
+        "peak_freq_mhz": 2.0390345863177886,
+        "worst_margin_db": 68.24232635400021,
+        "worst_margin_freq_mhz": 2.0390345863177886,
+        "limit_at_worst_db": 40.0,
+        "level_at_worst_db": -28.24232635400021,
+        "pass": true
+      },
+      {
+        "band": "Marker Beacon",
+        "short_label": "MKR",
+        "f_start_mhz": 74.8,
+        "f_stop_mhz": 75.2,
+        "peak_level_db": -97.69112144828811,
+        "peak_freq_mhz": 75.17808504409084,
+        "worst_margin_db": 130.51930388885356,
+        "worst_margin_freq_mhz": 75.17808504409084,
+        "limit_at_worst_db": 32.82818244056544,
+        "level_at_worst_db": -97.69112144828811,
+        "pass": true
+      },
+      {
+        "band": "VHF NAV (VOR/ILS)",
+        "short_label": "VHF NAV",
+        "f_start_mhz": 108.0,
+        "f_stop_mhz": 117.95,
+        "peak_level_db": -106.22913055697872,
+        "peak_freq_mhz": 114.66334113789003,
+        "worst_margin_db": 126.22913055697872,
+        "worst_margin_freq_mhz": 114.66334113789003,
+        "limit_at_worst_db": 20.0,
+        "level_at_worst_db": -106.22913055697872,
+        "pass": true
+      },
+      {
+        "band": "VHF COM (Air-Band)",
+        "short_label": "VHF COM",
+        "f_start_mhz": 118.0,
+        "f_stop_mhz": 137.0,
+        "peak_level_db": -81.95312274741171,
+        "peak_freq_mhz": 133.6876407200618,
+        "worst_margin_db": 101.95312274741171,
+        "worst_margin_freq_mhz": 133.6876407200618,
+        "limit_at_worst_db": 20.0,
+        "level_at_worst_db": -81.95312274741171,
+        "pass": true
+      }
+    ]
+  },
+  "radiated_emi_1m": {
+    "harness_band_audit_cat_m": [
+      {
+        "band": "ADF / NDB",
+        "short_label": "ADF",
+        "f_start_mhz": 0.19,
+        "f_stop_mhz": 1.75,
+        "peak_level_db": -9.095253793594257,
+        "peak_freq_mhz": 0.19622662113902914,
+        "worst_margin_db": 55.09525379359425,
+        "worst_margin_freq_mhz": 0.19622662113902914,
+        "limit_at_worst_db": 46.0,
+        "level_at_worst_db": -9.095253793594257,
+        "pass": true
+      },
+      {
+        "band": "HF COM",
+        "short_label": "HF COM",
+        "f_start_mhz": 2.0,
+        "f_stop_mhz": 30.0,
+        "peak_level_db": -17.58799943833917,
+        "peak_freq_mhz": 29.928934724533192,
+        "worst_margin_db": 47.705646497162704,
+        "worst_margin_freq_mhz": 29.928934724533192,
+        "limit_at_worst_db": 30.11764705882353,
+        "level_at_worst_db": -17.58799943833917,
+        "pass": true
+      },
+      {
+        "band": "Marker Beacon",
+        "short_label": "MKR",
+        "f_start_mhz": 74.8,
+        "f_stop_mhz": 75.2,
+        "peak_level_db": -9.16692040454954,
+        "peak_freq_mhz": 75.17808504409084,
+        "worst_margin_db": 37.16692040454954,
+        "worst_margin_freq_mhz": 75.17808504409084,
+        "limit_at_worst_db": 28.0,
+        "level_at_worst_db": -9.16692040454954,
+        "pass": true
+      },
+      {
+        "band": "VHF NAV (VOR/ILS)",
+        "short_label": "VHF NAV",
+        "f_start_mhz": 108.0,
+        "f_stop_mhz": 117.95,
+        "peak_level_db": -5.4516322087375615,
+        "peak_freq_mhz": 114.66334113789003,
+        "worst_margin_db": 39.451632208737564,
+        "worst_margin_freq_mhz": 114.66334113789003,
+        "limit_at_worst_db": 34.0,
+        "level_at_worst_db": -5.4516322087375615,
+        "pass": true
+      },
+      {
+        "band": "VHF COM (Air-Band)",
+        "short_label": "VHF COM",
+        "f_start_mhz": 118.0,
+        "f_stop_mhz": 137.0,
+        "peak_level_db": -4.107710992553941,
+        "peak_freq_mhz": 133.6876407200618,
+        "worst_margin_db": 38.10771099255394,
+        "worst_margin_freq_mhz": 133.6876407200618,
+        "limit_at_worst_db": 34.0,
+        "level_at_worst_db": -4.107710992553941,
+        "pass": true
+      },
+      {
+        "band": "DME / Transponder / ADS-B",
+        "short_label": "XPDR/ADS-B",
+        "f_start_mhz": 960.0,
+        "f_stop_mhz": 1215.0,
+        "peak_level_db": 14.931715996059165,
+        "peak_freq_mhz": 1191.4923520864224,
+        "worst_margin_db": 41.007765823933184,
+        "worst_margin_freq_mhz": 1191.4923520864224,
+        "limit_at_worst_db": 55.93948181999235,
+        "level_at_worst_db": 14.931715996059165,
+        "pass": true
+      },
+      {
+        "band": "GPS / GNSS L1",
+        "short_label": "GPS L1",
+        "f_start_mhz": 1559.0,
+        "f_stop_mhz": 1610.0,
+        "peak_level_db": 17.539381131710964,
+        "peak_freq_mhz": 1610.0,
+        "worst_margin_db": 30.460618868289036,
+        "worst_margin_freq_mhz": 1610.0,
+        "limit_at_worst_db": 48.0,
+        "level_at_worst_db": 17.539381131710964,
+        "pass": true
+      }
+    ],
+    "fdtd_re_band_audit_cat_m": [],
+    "all_bands_pass_cat_m": true
+  },
+  "middlebrook_18v_worst": {
+    "peak_z_out_filter_ohm": 0.3781,
+    "peak_z_freq_hz": 4217.0,
+    "r_neg_min_18v_ohm": 2.398,
+    "margin_18v_db": 16.05,
+    "nihil_loop_verdict": "stable",
+    "nihil_loop_distance": 0.9818
+  },
+  "ground_bounce_aggressive_load": {
+    "protected_chassis_uv_pp": 314.99,
+    "protected_chassis_uv_rms": 7.78,
+    "protected_adj_radio_uv_pp": 73.99,
+    "protected_adj_radio_uv_rms": 2.03,
+    "naive_baseline_adj_radio_uv_pp": 37028.61,
+    "ground_bounce_suppression_db": 53.99,
+    "vhf_com_peak_adj_radio_dbuv": -16.27,
+    "vhf_com_peak_naive_dbuv": 26.87,
+    "protected_in_ret_uv_pp": 9050.56,
+    "naive_in_ret_uv_pp": 309027.39,
+    "protected_pgnd_uv_pp": 161102.78
+  }
+}

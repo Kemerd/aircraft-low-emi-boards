@@ -1,0 +1,11 @@
+name = test_ltc7820_switching
+duration_s = 0.0015
+start = uic
+fidelity switching behavioral
+window 0 0.0015 switching behavioral dt_max 1e-7
+trace 1e-6 BUS_28V VIN_CORE SW1 SW2 VOUT_CORE VOUT_LOAD U1.p_ic
+
+# Verify real 4-MOSFET 2:1 charge pump settles cleanly to ~13.7-14.0V under 10A load
+accept mean(VOUT_LOAD) >= 13.4 after 0.0012
+accept mean(VOUT_LOAD) <= 14.05 after 0.0012
+accept pp(VOUT_LOAD) <= 0.15 after 0.0012

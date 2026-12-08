@@ -1,0 +1,9 @@
+name = test_ltc7820_ac_middlebrook
+duration_s = 1e-6
+start = dc_op
+ac z_in_filt at 0 inject VIN_CORE from 100 to 1e7 per_decade 20 out VIN_CORE
+loop mb_if at 0 probe U1.VIN from 100 to 1e7 per_decade 20 interface
+accept mean(VOUT_LOAD) >= 13.5
+accept loop_distance(mb_if) >= 0.7
+accept ac_peak_hz(VIN_CORE) >= 3.0e6 of z_in_filt
+accept ac_peak_hz(VIN_CORE) <= 3.8e6 of z_in_filt

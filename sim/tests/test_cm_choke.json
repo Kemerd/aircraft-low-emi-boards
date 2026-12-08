@@ -1,0 +1,127 @@
+{
+  "schema": "hil-netlist/1",
+  "board": "test_cm_choke",
+  "rev": "A",
+  "title": "Closed-form AC & transient verification bench for custom cm_choke device",
+  "environment": {
+    "ambient_c": { "min": -20, "max": 70, "nominal": 25 },
+    "enclosure": "open",
+    "src": "Closed-form device verification testbench [REF-003]"
+  },
+  "board_geometry": {
+    "outline_mm": [[0, 0], [30, 0], [30, 20], [0, 20]],
+    "thickness_mm": 1.6,
+    "layers": 2,
+    "copper_oz": [1, 1],
+    "stackup": ["F.Cu", "B.Cu"],
+    "cell_mm": 2.0,
+    "src": "Closed-form verification carrier"
+  },
+  "nets": [
+    { "name": "GND" },
+    { "name": "CM_IN" },
+    { "name": "CM_OUT" },
+    { "name": "DM_IN_P" },
+    { "name": "DM_IN_N" },
+    { "name": "DM_OUT_P" },
+    { "name": "DM_OUT_N" }
+  ],
+  "parts": [
+    {
+      "ref": "V1",
+      "value": "0V_AC",
+      "mpn": "test_src",
+      "pins": [
+        { "num": "1", "name": "+", "etype": "passive", "net": "CM_IN" },
+        { "num": "2", "name": "-", "etype": "passive", "net": "GND" }
+      ],
+      "model": { "kind": "dc_source", "v": 0.0, "r_src": 50.0, "src": "50 ohm CISPR 17 CM source" }
+    },
+    {
+      "ref": "L1",
+      "value": "220uH_CM",
+      "mpn": "test_cmc",
+      "pins": [
+        { "num": "1", "name": "IN1", "etype": "passive", "net": "CM_IN" },
+        { "num": "2", "name": "OUT1", "etype": "passive", "net": "CM_OUT" },
+        { "num": "3", "name": "IN2", "etype": "passive", "net": "CM_IN" },
+        { "num": "4", "name": "OUT2", "etype": "passive", "net": "CM_OUT" }
+      ],
+      "model": {
+        "kind": "cm_choke",
+        "l_cm": 220e-6,
+        "k": 0.995,
+        "dcr": 0.012,
+        "r_core": 8000.0,
+        "c_w": 5e-12,
+        "c_inter": 4e-12,
+        "i_rated": 10.0,
+        "pins": { "in1": "1", "out1": "2", "in2": "3", "out2": "4" },
+        "src": "Closed-form CM test: L_cm=220uH, k=0.995, R_core_cm=4kohm, C_w_cm=10pF"
+      }
+    },
+    {
+      "ref": "R1",
+      "value": "50R",
+      "mpn": "test_load",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "CM_OUT" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "GND" }
+      ],
+      "model": { "kind": "R", "r": 50.0, "src": "50 ohm CISPR 17 CM load" }
+    },
+    {
+      "ref": "V2",
+      "value": "0V_AC",
+      "mpn": "test_src",
+      "pins": [
+        { "num": "1", "name": "+", "etype": "passive", "net": "DM_IN_P" },
+        { "num": "2", "name": "-", "etype": "passive", "net": "DM_IN_N" }
+      ],
+      "model": { "kind": "dc_source", "v": 0.0, "r_src": 50.0, "src": "50 ohm DM source" }
+    },
+    {
+      "ref": "R2",
+      "value": "1k",
+      "mpn": "test_ref",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "DM_IN_N" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "GND" }
+      ],
+      "model": { "kind": "R", "r": 1e3, "src": "DC reference tie for balanced DM bench" }
+    },
+    {
+      "ref": "L2",
+      "value": "220uH_CM",
+      "mpn": "test_cmc",
+      "pins": [
+        { "num": "1", "name": "IN1", "etype": "passive", "net": "DM_IN_P" },
+        { "num": "2", "name": "OUT1", "etype": "passive", "net": "DM_OUT_P" },
+        { "num": "3", "name": "IN2", "etype": "passive", "net": "DM_IN_N" },
+        { "num": "4", "name": "OUT2", "etype": "passive", "net": "DM_OUT_N" }
+      ],
+      "model": {
+        "kind": "cm_choke",
+        "l_cm": 220e-6,
+        "k": 0.995,
+        "dcr": 0.012,
+        "r_core": 8000.0,
+        "c_w": 5e-12,
+        "c_inter": 0.0,
+        "i_rated": 10.0,
+        "pins": { "in1": "1", "out1": "2", "in2": "3", "out2": "4" },
+        "src": "Closed-form DM test: L_leak_total = 2*220uH*(1-0.995) = 2.2uH"
+      }
+    },
+    {
+      "ref": "R3",
+      "value": "50R",
+      "mpn": "test_load",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "DM_OUT_P" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "DM_OUT_N" }
+      ],
+      "model": { "kind": "R", "r": 50.0, "src": "50 ohm DM load" }
+    }
+  ]
+}

@@ -1,0 +1,253 @@
+{
+  "schema": "hil-netlist/1",
+  "board": "test_ltc7820",
+  "rev": "A",
+  "title": "Closed-form switching + averaged AC/Middlebrook verification of custom ltc7820 & cm_choke",
+  "environment": {
+    "ambient_c": { "min": -20, "max": 70, "nominal": 25 },
+    "enclosure": "open",
+    "src": "Closed-form device verification testbench [REF-001]"
+  },
+  "board_geometry": {
+    "outline_mm": [[0, 0], [50, 0], [50, 30], [0, 30]],
+    "thickness_mm": 1.6,
+    "layers": 4,
+    "copper_oz": [2, 1, 1, 2],
+    "stackup": ["F.Cu", "In1.Cu", "In2.Cu", "B.Cu"],
+    "cell_mm": 2.0,
+    "src": "Verification board geometry"
+  },
+  "nets": [
+    { "name": "GND" },
+    { "name": "BUS_28V" },
+    { "name": "VIN_FILT" },
+    { "name": "VIN_CORE" },
+    { "name": "SW1" },
+    { "name": "SW2" },
+    { "name": "TG1" },
+    { "name": "BG1" },
+    { "name": "TG2" },
+    { "name": "BG2" },
+    { "name": "VOUT_CORE" },
+    { "name": "VOUT_LOAD" },
+    { "name": "GND_CORE" }
+  ],
+  "parts": [
+    {
+      "ref": "V1",
+      "value": "28V",
+      "mpn": "test_bus",
+      "pins": [
+        { "num": "1", "name": "+", "etype": "passive", "net": "BUS_28V" },
+        { "num": "2", "name": "-", "etype": "passive", "net": "GND" }
+      ],
+      "model": { "kind": "dc_source", "v": 28.0, "r_src": 0.01, "src": "Nominal 28V aircraft bus" }
+    },
+    {
+      "ref": "L1",
+      "value": "220uH_CM",
+      "mpn": "test_cmc_in",
+      "pins": [
+        { "num": "1", "name": "IN1", "etype": "passive", "net": "BUS_28V" },
+        { "num": "2", "name": "OUT1", "etype": "passive", "net": "VIN_FILT" },
+        { "num": "3", "name": "IN2", "etype": "passive", "net": "GND" },
+        { "num": "4", "name": "OUT2", "etype": "passive", "net": "GND_CORE" }
+      ],
+      "model": {
+        "kind": "cm_choke",
+        "l_cm": 220e-6,
+        "k": 0.995,
+        "dcr": 0.008,
+        "r_core": 6000.0,
+        "c_w": 5e-12,
+        "pins": { "in1": "1", "out1": "2", "in2": "3", "out2": "4" },
+        "src": "Verification input CM choke"
+      }
+    },
+    {
+      "ref": "R1",
+      "value": "100k",
+      "mpn": "test_gnd",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "GND_CORE" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "GND" }
+      ],
+      "model": { "kind": "R", "r": 100e3, "src": "High-Z bleed across CM choke (chassis Y-caps shunt RF; return flows through L1 winding 2)" }
+    },
+    {
+      "ref": "L2",
+      "value": "2.2uH",
+      "mpn": "test_ldm",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "VIN_FILT" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "VIN_CORE" }
+      ],
+      "model": { "kind": "L", "l": 2.2e-6, "dcr": 0.008, "src": "Input DM choke" }
+    },
+    {
+      "ref": "C1",
+      "value": "100uF",
+      "mpn": "test_cdamp",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "VIN_CORE" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "GND_CORE" }
+      ],
+      "model": { "kind": "C", "c": 100e-6, "v_rated": 63.0, "esr": 0.25, "esl": 3e-9, "src": "Damped input bulk cap for Middlebrook stability" }
+    },
+    {
+      "ref": "C2",
+      "value": "44uF",
+      "mpn": "test_cin",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "VIN_CORE" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "GND_CORE" }
+      ],
+      "model": { "kind": "C", "c": 44e-6, "v_rated": 63.0, "esr": 0.002, "esl": 0.3e-9, "src": "Low-ESL MLCC input decoupling bank" }
+    },
+    {
+      "ref": "U1",
+      "value": "LTC7820",
+      "mpn": "LTC7820EUFD",
+      "pins": [
+        { "num": "1", "name": "VIN", "etype": "power_in", "net": "VIN_CORE" },
+        { "num": "2", "name": "GND", "etype": "power_in", "net": "GND_CORE" },
+        { "num": "3", "name": "VOUT", "etype": "power_in", "net": "VOUT_CORE" },
+        { "num": "4", "name": "SW1", "etype": "passive", "net": "SW1" },
+        { "num": "5", "name": "SW2", "etype": "passive", "net": "SW2" },
+        { "num": "6", "name": "TG1", "etype": "output", "net": "TG1" },
+        { "num": "7", "name": "BG1", "etype": "output", "net": "BG1" },
+        { "num": "8", "name": "TG2", "etype": "output", "net": "TG2" },
+        { "num": "9", "name": "BG2", "etype": "output", "net": "BG2" }
+      ],
+      "model": {
+        "kind": "ltc7820",
+        "f_sw": 200e3,
+        "t_dead_s": 45e-9,
+        "v_drv": 5.2,
+        "t_rise_s": 15e-9,
+        "t_fall_s": 12e-9,
+        "r_drv_hi": 2.0,
+        "r_drv_lo": 1.0,
+        "r_eq_avg": 0.022,
+        "i_q": 3.5e-3,
+        "qg_total_c": 64e-9,
+        "fidelity": "switching",
+        "src": "LTC7820 datasheet Rev. C [REF-001]"
+      }
+    },
+    {
+      "ref": "Q1",
+      "value": "NMOS_4mR",
+      "mpn": "test_fet",
+      "pins": [
+        { "num": "1", "name": "D", "etype": "passive", "net": "VIN_CORE" },
+        { "num": "2", "name": "G", "etype": "input", "net": "TG1" },
+        { "num": "3", "name": "S", "etype": "passive", "net": "SW1" }
+      ],
+      "model": {
+        "kind": "mosfet", "type": "nmos", "vth": 1.8, "kp": 120.0, "lambda": 0.01, "rds_on": 0.004,
+        "vgs_rds_on": 5.0, "cgs": 1.2e-9, "cgd": 0.25e-9, "vds_max_v": 40.0, "vgs_max_v": 20.0,
+        "pins": { "d": "1", "g": "2", "s": "3" },
+        "src": "Verification 40V 4mOhm power MOSFET"
+      }
+    },
+    {
+      "ref": "Q2",
+      "value": "NMOS_4mR",
+      "mpn": "test_fet",
+      "pins": [
+        { "num": "1", "name": "D", "etype": "passive", "net": "SW1" },
+        { "num": "2", "name": "G", "etype": "input", "net": "BG1" },
+        { "num": "3", "name": "S", "etype": "passive", "net": "VOUT_CORE" }
+      ],
+      "model": {
+        "kind": "mosfet", "type": "nmos", "vth": 1.8, "kp": 120.0, "lambda": 0.01, "rds_on": 0.004,
+        "vgs_rds_on": 5.0, "cgs": 1.2e-9, "cgd": 0.25e-9, "vds_max_v": 40.0, "vgs_max_v": 20.0,
+        "pins": { "d": "1", "g": "2", "s": "3" },
+        "src": "Verification 40V 4mOhm power MOSFET"
+      }
+    },
+    {
+      "ref": "Q3",
+      "value": "NMOS_4mR",
+      "mpn": "test_fet",
+      "pins": [
+        { "num": "1", "name": "D", "etype": "passive", "net": "VOUT_CORE" },
+        { "num": "2", "name": "G", "etype": "input", "net": "TG2" },
+        { "num": "3", "name": "S", "etype": "passive", "net": "SW2" }
+      ],
+      "model": {
+        "kind": "mosfet", "type": "nmos", "vth": 1.8, "kp": 120.0, "lambda": 0.01, "rds_on": 0.004,
+        "vgs_rds_on": 5.0, "cgs": 1.2e-9, "cgd": 0.25e-9, "vds_max_v": 40.0, "vgs_max_v": 20.0,
+        "pins": { "d": "1", "g": "2", "s": "3" },
+        "src": "Verification 40V 4mOhm power MOSFET"
+      }
+    },
+    {
+      "ref": "Q4",
+      "value": "NMOS_4mR",
+      "mpn": "test_fet",
+      "pins": [
+        { "num": "1", "name": "D", "etype": "passive", "net": "SW2" },
+        { "num": "2", "name": "G", "etype": "input", "net": "BG2" },
+        { "num": "3", "name": "S", "etype": "passive", "net": "GND_CORE" }
+      ],
+      "model": {
+        "kind": "mosfet", "type": "nmos", "vth": 1.8, "kp": 120.0, "lambda": 0.01, "rds_on": 0.004,
+        "vgs_rds_on": 5.0, "cgs": 1.2e-9, "cgd": 0.25e-9, "vds_max_v": 40.0, "vgs_max_v": 20.0,
+        "pins": { "d": "1", "g": "2", "s": "3" },
+        "src": "Verification 40V 4mOhm power MOSFET"
+      }
+    },
+    {
+      "ref": "C3",
+      "value": "66uF",
+      "mpn": "test_cfly",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "SW1" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "SW2" }
+      ],
+      "model": { "kind": "C", "c": 66e-6, "v_rated": 35.0, "esr": 0.0015, "esl": 0.25e-9, "src": "Flying MLCC bank" }
+    },
+    {
+      "ref": "C4",
+      "value": "100uF",
+      "mpn": "test_cout",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "VOUT_CORE" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "GND_CORE" }
+      ],
+      "model": { "kind": "C", "c": 100e-6, "v_rated": 35.0, "esr": 0.0012, "esl": 0.25e-9, "src": "Output MLCC bank" }
+    },
+    {
+      "ref": "L3",
+      "value": "1.0uH",
+      "mpn": "test_lout",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "VOUT_CORE" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "VOUT_LOAD" }
+      ],
+      "model": { "kind": "L", "l": 1.0e-6, "dcr": 0.004, "src": "Output DM filter choke" }
+    },
+    {
+      "ref": "C5",
+      "value": "44uF",
+      "mpn": "test_cout_ext",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "VOUT_LOAD" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "GND_CORE" }
+      ],
+      "model": { "kind": "C", "c": 44e-6, "v_rated": 35.0, "esr": 0.002, "esl": 0.3e-9, "src": "External output filter cap" }
+    },
+    {
+      "ref": "R2",
+      "value": "1.4R",
+      "mpn": "test_load",
+      "pins": [
+        { "num": "1", "name": "1", "etype": "passive", "net": "VOUT_LOAD" },
+        { "num": "2", "name": "2", "etype": "passive", "net": "GND_CORE" }
+      ],
+      "model": { "kind": "R", "r": 1.4, "src": "10 A nominal load at 14V" }
+    }
+  ]
+}

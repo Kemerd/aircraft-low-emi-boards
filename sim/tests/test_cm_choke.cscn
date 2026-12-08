@@ -1,0 +1,18 @@
+name = test_cm_choke_ac
+duration_s = 1e-6
+start = dc_op
+
+# Closed-form check 1: CM attenuation across 100 kHz - 100 MHz
+# At 1 MHz: Z_cm = (j*2*pi*1e6*219.45uH) || 4000 ohm || (1 / j*2*pi*1e6*10pF) -> |V(CM_OUT)/V_src| ~= -28.7 dB
+# At 3.4 MHz (SRF = 1/(2*pi*sqrt(219.45uH * 10pF)) = 3.397 MHz): |Z_cm| peaks at 4000 ohm -> -38.3 dB
+ac cm_sweep at 0 source V1 from 1e5 to 1e8 per_decade 20 out CM_OUT
+accept ac_gain_db(CM_OUT) <= -27.5 at 1e6 of cm_sweep
+accept ac_gain_db(CM_OUT) >= -30.0 at 1e6 of cm_sweep
+accept ac_gain_db(CM_OUT) <= -37.0 at 3.4e6 of cm_sweep
+accept ac_gain_db(CM_OUT) >= -39.5 at 3.4e6 of cm_sweep
+
+# Closed-form check 2: DM leakage attenuation (L_leak = 2*220uH*(1-0.995) = 2.2 uH)
+# At 1 MHz: |Z_dm| = 13.82 ohm << 100 ohm -> |V(DM_OUT_P) - V(DM_OUT_N)| / V_src ~= -6.1 dB
+ac dm_sweep at 0 source V2 from 1e5 to 1e8 per_decade 20 out DM_OUT_P
+accept ac_gain_db(DM_OUT_P) >= -7.0 at 1e6 of dm_sweep
+accept ac_gain_db(DM_OUT_P) <= -5.5 at 1e6 of dm_sweep
