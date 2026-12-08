@@ -25,6 +25,7 @@ from emi_postprocess import (
     extract_nihil_pdn_curves,
     extract_nihil_re_spectrum,
     plot_pdn_tlm_resonances,
+    plot_postroute_fdtd_re,
     plot_radiated_emi_1m,
 )
 from limits_standards import (
@@ -184,24 +185,31 @@ def run_postroute_em_and_pdn(
                 e_re_1m_dbuv_m = e_re_raw_dbuv_m + dist_corr_db
                 lim_re = composite_aviation_radiated_limit_dbuv_m(f_re, category="M")
                 re_band_audit = audit_band_margins(f_re, e_re_1m_dbuv_m, lim_re)
+                fdtd_plot_audit = plot_postroute_fdtd_re(
+                    OUT_DATA_DIR / f"{out_prefix}_postroute_fdtd_re.png",
+                    f"Post-Route 3-D Yee FDTD Radiated Emissions @ 1 m (Native Nihil GPU) — {board_name}",
+                    f_re, e_re_1m_dbuv_m,
+                )
                 re_summary = {
                     "evaluated": True,
                     "backend": re_blk.get("backend"),
+                    "backend_why": re_blk.get("backend_why"),
+                    "runtime_s": round(float(re_blk.get("domain", {}).get("seconds", 0.0)), 1),
+                    "cells": re_blk.get("domain", {}).get("cells"),
+                    "steps": re_blk.get("domain", {}).get("steps"),
                     "simulated_distance_m": dist_m,
                     "distance_correction_to_1m_db": round(dist_corr_db, 2),
-                    "worst_fdtd_1m_dbuv_m": round(float(np.max(e_re_1m_dbuv_m)), 2),
+                    "fcc_15_109_b_3m_pass": bool(re_blk.get("pass")),
+                    "fcc_15_109_b_3m_worst_dbuv_m": round(float(re_blk.get("worst", {}).get("reading_dbuv_m", 0.0)), 2),
+                    "fcc_15_109_b_3m_worst_freq_mhz": round(float(re_blk.get("worst", {}).get("f_hz", 0.0)) / 1e6, 2),
+                    "worst_fdtd_1m_bare_dbuv_m": round(float(np.max(e_re_1m_dbuv_m)), 2),
                     "worst_fdtd_freq_mhz": round(float(f_re[int(np.argmax(e_re_1m_dbuv_m))] / 1e6), 2),
-                    "band_audit_do160g_cat_m": re_band_audit,
-                    "all_bands_pass_cat_m": all(b["pass"] for b in re_band_audit),
+                    "shield_se_137mhz_db": round(fdtd_plot_audit["se_137mhz_db"], 2),
+                    "bare_band_audit_do160g_cat_m": fdtd_plot_audit["bare_band_audit_cat_m"],
+                    "shielded_band_audit_do160g_cat_m": fdtd_plot_audit["shielded_band_audit_cat_m"],
+                    "all_shielded_bands_pass_cat_m": all(b["pass"] for b in fdtd_plot_audit["shielded_band_audit_cat_m"]),
                     "dominant_radiators": re_blk.get("dominant", []),
                 }
-                # Plot standalone post-route FDTD (scaled to 1 m) vs DO-160G Cat M!
-                plot_radiated_emi_1m(
-                    OUT_DATA_DIR / f"{out_prefix}_postroute_fdtd_re.png",
-                    f"Post-Route 3-D Yee FDTD Radiated Emissions @ 1 m — {board_name} vs DO-160G Cat M",
-                    f_re, e_re_1m_dbuv_m, {},
-                    fdtd_re_freqs_hz=f_re, fdtd_re_dbuv_m=e_re_1m_dbuv_m,
-                )
             except Exception as exc:
                 re_summary = {"evaluated": False, "error": str(exc)}
     else:

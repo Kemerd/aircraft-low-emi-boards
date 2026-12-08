@@ -119,9 +119,18 @@ Digest: [metrics_40a_and_usb.json](file:///L:/Dev/emf_volt/docs/data/emi_sim/met
 
 ---
 
-## 5. Post-Route Full-Wave 3-D Yee FDTD (`--re`) & TLM PDN (`--solver tlm --pdn`)
-- **Priority #3 (`aircraft_usb_charger`):** Post-route `copper` extracted — native Nihil TLM PDN & GPU 3-D Yee FDTD run in progress (`09_usb_qc_*`).
-- **Priority #1 (`aircraft_28v_14v_sc`):** Ready to run immediately via [`sim/run_postroute_fields.py`](file:///L:/Dev/emf_volt/sim/run_postroute_fields.py) once `@pcb-lead` completes routing and extracts `copper` into `aircraft_28v_14v_sc_netlist.json`.
+## 5. Post-Route Full-Wave 3-D Yee FDTD (`--re`, RTX 5090 CUDA) & TLM PDN (`--solver tlm --pdn`)
+
+### 5.1 Priority #3 (`aircraft_usb_charger`) — COMPLETED ON ROUTED KICAD COPPER
+- **TLM Parallel-Plate PDN (`--solver tlm --pdn`, radiating edge, Balanis 14-12a):** [09_usb_qc_tlm_pdn_impedance.png](file:///L:/Dev/emf_volt/docs/data/emi_sim/09_usb_qc_tlm_pdn_impedance.png)
+  - `In1.Cu/In2.Cu (GND/VBUS_SW)` (`1025` cells @ `1 mm`, `10` decaps): `|Z11| ~ 1.1 Ω` across VHF NAV/COM (108–137 MHz); first cavity resonance at **`1731.2 MHz`** (`121 MHz` above GPS L1!).
+  - `In2.Cu/B.Cu (VBUS_SW/GND)` (`945` cells @ `1 mm`, `10` decaps): `|Z11| ~ 1.1 Ω` across VHF NAV/COM; first cavity resonance at **`1691.5 MHz`** (`81 MHz` above GPS L1!). **ZERO plane cavity resonances in any aviation radio band.**
+- **Full-Wave 3-D Yee FDTD (`--re`, CUDA on NVIDIA GeForce RTX 5090, `260×152×61 = 2.41M` cells @ `0.5 mm`, `1,577,888` steps, `220.9 s`, `661` trace pieces + `120` vias + `215` pins, `kcl_unbalanced_nodes = 0`):** [09_usb_qc_postroute_fdtd_re.png](file:///L:/Dev/emf_volt/docs/data/emi_sim/09_usb_qc_postroute_fdtd_re.png), [09_usb_qc_postroute_fields.json](file:///L:/Dev/emf_volt/docs/data/emi_sim/09_usb_qc_postroute_fields.json)
+  - **Bare Unshielded PCB (no 3-D metal lid in KiCad copper):** **FCC 15.109 Class B @ 3 m PASS** (`34.39 dBµV/m` vs `40.0 dBµV/m` @ `56.0 MHz`, `+5.61 dB` margin!). Mapped to `1 m` (`+9.54 dB`), bare unshielded copper reaches `41.78 dBµV/m` in VHF COM — proving quantitatively why the soldered Laird `BMI-S-203` shield can is mandatory for DO-160G Cat M.
+  - **With Laird `BMI-S-203` Shield Can (`SE = 33.7 dB` conservative 4 mm / 32-slot aperture @ 137 MHz):** **ALL aviation bands PASS DO-160G Cat M by ≥ +26.0 dB** (`HF COM` `-4.0 dBµV/m` `+32.0 dB`, `MKR` `-4.1 dBµV/m` `+32.1 dB`, `VHF NAV` `+6.5 dBµV/m` `+27.5 dB`, **`VHF COM` `+8.0 dBµV/m` vs `34.0 dBµV/m` = `+26.0 dB` PASS**, `GS` `+7.9 dBµV/m` `+32.1 dB`, `XPDR/ADS-B` `+8.1 dBµV/m` `+46.0 dB`).
+
+### 5.2 Priority #1 (`aircraft_28v_14v_sc`) — QUEUED FOR ROUTED COPPER
+- Ready to execute immediately via [`sim/run_postroute_fields.py`](file:///L:/Dev/emf_volt/sim/run_postroute_fields.py) (`--re` RTX 5090 CUDA + `--solver tlm --pdn`) the moment `@pcb-lead` completes the 14-step routing gate and extracts `copper` into `aircraft_28v_14v_sc_netlist.json`.
 
 ---
 

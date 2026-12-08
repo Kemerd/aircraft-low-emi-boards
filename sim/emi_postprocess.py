@@ -208,6 +208,8 @@ def extract_nihil_re_spectrum(re_report: Dict[str, Any]) -> Tuple[np.ndarray, np
     """
     Extract raw full-wave 3-D Yee FDTD radiated E-field spectrum (f_hz, dBuV/m)
     directly from Nihil's `hil_circuit_fields --re` JSON report (`hil-fields/1`).
+    Supports both Nihil's columnar row-list format (`spectrum_columns` + list rows)
+    and legacy list-of-dict rows.
     """
     re_blk = re_report.get("re", re_report)
     if not re_blk.get("evaluated", False):
@@ -215,8 +217,15 @@ def extract_nihil_re_spectrum(re_report: Dict[str, Any]) -> Tuple[np.ndarray, np
     spec = re_blk.get("spectrum", [])
     if not spec:
         raise ValueError("Nihil FDTD RE report contains empty spectrum.")
-    f_hz = np.asarray([pt["f_hz"] for pt in spec], dtype=np.float64)
-    e_dbuv_m = np.asarray([pt["reading_dbuv_m"] for pt in spec], dtype=np.float64)
+    if isinstance(spec[0], dict):
+        f_hz = np.asarray([pt["f_hz"] for pt in spec], dtype=np.float64)
+        e_dbuv_m = np.asarray([pt["reading_dbuv_m"] for pt in spec], dtype=np.float64)
+    else:
+        cols = re_blk.get("spectrum_columns", ["f_hz", "reading_dbuv_m", "limit_dbuv_m", "pol"])
+        idx_f = cols.index("f_hz") if "f_hz" in cols else 0
+        idx_e = cols.index("reading_dbuv_m") if "reading_dbuv_m" in cols else 1
+        f_hz = np.asarray([float(row[idx_f]) for row in spec], dtype=np.float64)
+        e_dbuv_m = np.asarray([float(row[idx_e]) for row in spec], dtype=np.float64)
     return f_hz, e_dbuv_m, re_blk
 
 
@@ -704,3 +713,61 @@ def plot_pdn_tlm_resonances(
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png)
     plt.close(fig)
+
+
+def plot_postroute_fdtd_re(
+    out_png: Path,
+    title: str,
+    f_re_hz: np.ndarray,
+    e_bare_1m_dbuv_m: np.ndarray,
+    shield_label: str = "Laird Shield Can (Aperture-Limited SE)",
+    shield_aperture_mm: float = 4.0,
+    shield_slot_count: int = 32,
+) -> Dict[str, Any]:
+    """
+    Generate a zoomed, publication-grade 25 MHz - 1.2 GHz plot of native Nihil
+    full-wave 3-D Yee FDTD radiated emissions (`--re`), showing BOTH:
+      1. Raw Bare-PCB 3-D Yee FDTD @ 1 m (unshielded KiCad copper mesh)
+      2. Shielded-Core Projected 3-D Yee FDTD @ 1 m (with conservative aperture-limited
+         Faraday shield can SE = 20*log10(lambda/(2*L_slot)) - 10*log10(N_slots))
+    against DO-160G Section 21 Category M (34 dBuV/m VHF COM!), Category H, and CISPR 25 Class 5.
+    """
+    apply_apple_plot_style()
+    f_mhz = f_re_hz / 1.0e6
+    lam = C_LIGHT_M_S / f_re_hz
+    se_db = np.maximum(
+        20.0 * np.log10(lam / (2.0 * (shield_aperture_mm * 1e-3))) - 10.0 * math.log10(max(shield_slot_count, 1)),
+        0.0,
+    )
+    e_shielded_1m = e_bare_1m_dbuv_m - se_db
+
+    fig, ax = plt.subplots(figsize=(12.0, 6.2))
+    lim_cat_m = do160g_radiated_limit_dbuv_m(f_re_hz, category="M", outside_nan=True)
+    lim_cat_h = do160g_radiated_limit_dbuv_m(f_re_hz, category="H", outside_nan=True)
+    lim_c25_pk = cispr25_c5_re_alse_dbuv_m(f_re_hz, detector="peak", continuous_envelope=False)
+
+    shade_aviation_bands(ax, 25.0, 1250.0, y_label_frac=0.96)
+    ax.plot(f_mhz, lim_cat_m, color=APPLE_PALETTE["red"], lw=2.4, label="DO-160G Sec 21 Cat M @ 1 m (34 dBµV/m VHF COM)")
+    ax.plot(f_mhz, lim_cat_h, color=APPLE_PALETTE["orange"], lw=1.6, ls="--", label="DO-160G Sec 21 Cat H @ 1 m (24 dBµV/m VHF COM)")
+    ax.plot(f_mhz, lim_c25_pk, color=APPLE_PALETTE["purple"], lw=1.5, ls=":", label="CISPR 25 Class 5 ALSE Peak @ 1 m")
+    ax.plot(f_mhz, e_bare_1m_dbuv_m, color="#1C1C1E", lw=1.4, alpha=0.85,
+            label="Bare-PCB 3-D Yee FDTD @ 1 m (Unshielded KiCad Copper, Native Nihil GPU)")
+    ax.plot(f_mhz, e_shielded_1m, color=APPLE_PALETTE["blue"], lw=2.0,
+            label=f"With {shield_label} Applied (Conservative Aperture SE)")
+
+    ax.set_title(title, pad=12)
+    ax.set_ylabel("Radiated Electric Field @ 1 m (dBµV/m Peak)")
+    ax.set_ylim(-45.0, 72.0)
+    _format_log_freq_axis(ax, 25.0, 1250.0)
+    ax.legend(loc="lower left", ncol=1, framealpha=0.94)
+
+    out_png.parent.mkdir(parents=True, exist_ok=True)
+    fig.savefig(out_png)
+    plt.close(fig)
+
+    lim_comp = composite_aviation_radiated_limit_dbuv_m(f_re_hz, category="M")
+    return {
+        "bare_band_audit_cat_m": audit_band_margins(f_re_hz, e_bare_1m_dbuv_m, lim_comp),
+        "shielded_band_audit_cat_m": audit_band_margins(f_re_hz, e_shielded_1m, lim_comp),
+        "se_137mhz_db": float(np.interp(137.0e6, f_re_hz, se_db)),
+    }
