@@ -3,7 +3,7 @@
 This is the step-by-step builder's guide for printing, assembling, wiring, and installing the **thumb-drive `PA612-CF15` + US SAE Phillips-only** housing for the `aircraft_usb_charger` Rev B (`58.0 × 26.0 mm`) QC 3.0 / USB-PD 3.0 aircraft charger.
 
 - **Zero CNC machining, zero brass heat-set inserts, zero Allen/hex keys!**
-- **Total flight-ready weight:** **`41.3 g` (`1.46 oz`)** including populated 4-layer PCBA (`16.8 g` printed `PA612-CF15` + `14.9 g` US SAE stainless hardware).
+- **Total flight-ready weight:** **`~39.4 g` (`1.39 oz`) sliced** (`~14.9 g` `PA612-CF15` at `4–5` walls + `25–35%` Gyroid infill; **`41.3 g` / `1.46 oz`** 100%-solid CAD upper bound including populated 4-layer PCBA + `14.9 g` US SAE stainless hardware).
 - **Mechanical & thermal engineering spec:** [`MATERIAL_AND_MECHANICAL_SPEC.md`](MATERIAL_AND_MECHANICAL_SPEC.md)
 - **Exported STLs / STEPs:** [`cad/aircraft_usb_charger_enclosure/out/stl/`](../../cad/aircraft_usb_charger_enclosure/out/stl/) (`base_tray.stl`, `vented_lid.stl`)
 
@@ -27,20 +27,26 @@ This is the step-by-step builder's guide for printing, assembling, wiring, and i
 
 Both STLs verify **`0.00 mm²` unsupported overhang** and print in `< 45 minutes` combined on any modern enclosed or open-frame FDM printer with a hardened nozzle!
 
-### Filament Prep & Slicer Settings
-- **Filament:** **Polymaker Fiberon `PA612-CF15`** (`1.03 g/cm³`, HDT `114 °C / 175 °C`, `138 MPa` flex — **`16.8 g` = `$1.18`/unit**!). *(UL 94 V-0 alternates: `Bambu Lab PC FR` or `Polymaker Fiberon PPS-GF20`.)*
-- **Drying (mandatory):** Dry spool at **`100 °C` for `10 hours`** before printing and print from a dry box (`< 20% RH`).
-- **Printer settings:** `0.4 mm` **hardened steel** nozzle at `270–290 °C`, `45–50 °C` textured PEI bed w/ glue stick or Magigoo PA, room-temp chamber, **cooling fan `OFF` (`0%`)**, `0.20 mm` layers, `0.45 mm` line width, **`5` perimeters**, `5` top/bottom layers, `35%` gyroid infill, **Supports: `OFF`**.
+### Filament Prep & Recommended Slicer Profile (`PA612-CF15`)
+- **Filament:** **Polymaker Fiberon `PA612-CF15`** (`1.03 g/cm³`, HDT `114 °C / 175 °C`, `138 MPa` flex — **`~14.9 g` sliced = `$1.04`/unit**!). *(UL 94 V-0 alternates: `Bambu Lab PC FR` or `Polymaker Fiberon PPS-GF20`.)*
+- **Drying (mandatory):** Dry spool at **`70–80 °C`** (`8–12 h`, or up to `100 °C` per Polymaker Fiberon TDS) before printing and print from a sealed dry box (`< 20% RH`).
+- **Printer & slicer profile:**
+  - **Nozzle & layer:** `0.4 mm` **hardened steel** (`270–290 °C`), **`0.20 mm` layer height**, `0.45 mm` line width
+  - **Bed & fan:** `45–50 °C` textured PEI w/ glue stick or Magigoo PA, room-temp chamber (`<= 50 °C`), **cooling fan `OFF` (`0%`)**
+  - **Walls / Perimeters:** **`4–5` walls** (`1.6–2.0 mm` solid perimeter w/ `0.4 mm` nozzle) so **`1.8–2.0 mm` vented lid walls & every `#2-56`/`#6-32` self-tap boss print 100% solid!**
+  - **Infill (thick base/ear sections only):** **`25–35%` Gyroid infill** (`5` top / `5` bottom layers) inside thicker mounting ears and base floor — saves `~15–20%` filament mass & print time with zero loss in clamping or thread-pullout strength!
+  - **Supports:** **`OFF`** (`0.00 mm²` overhang on both STLs)
 
-### Build-Plate Orientations
+### Build-Plate Orientations & Mass (Solid B-Rep vs. Realistic Sliced)
 
-| STL File | Build-Plate Orientation | Printed Mass | Notes |
-|---|---|---:|---|
-| `base_tray.stl` | **`+Z` up** (flat bottom on bed) | `10.22 g` | Integral wall-fused `#2-56` corner bosses, `#6-32` pilasters, `-X` tie lip, `+X` lower USB-C bay & `#6-32` ears print support-free. |
-| `vented_lid.stl` | **`-Z` up** (inverted — flat roof on bed) | `6.57 g` | Top exhaust slots, `D3`/`D4` LED ports, `J3`/`J4` vertical plug bays, upper USB-C bay & `40°` diamond side louvers print support-free. |
+| STL File | Build-Plate Orientation | Solid CAD Mass (100%) | Realistic Sliced Mass (`4–5` walls + `25–35%` Gyroid) | Notes |
+|---|---|---:|---:|---|
+| `base_tray.stl` | **`+Z` up** (flat bottom on bed) | `10.22 g` | **`~8.3 g`** | Wall-fused `#2-56` corner bosses & `#6-32` pilasters print 100% solid via `4–5` walls; thick side ears/floor use `25–35%` Gyroid. |
+| `vented_lid.stl` | **`-Z` up** (inverted — flat roof on bed) | `6.57 g` | **`~6.5 g`** | `1.8 mm` vented lid prints ~100% solid under `4–5` walls; zero supports (`40°` diamond louvers & `J3`/`J4` bays). |
+| **Combined** | **2 STLs (support-free)** | **`16.79 g`** (`$1.18`) | **`~14.8–15.1 g`** (**`~$1.04`**) | Prints in `< 40 min` combined! |
 
-### Annealing & Post-Print Bench Prep
-1. **Anneal (`100 °C` / `16 hours` recommended):** Unlocks the full **`175 °C` (`0.45 MPa`)** HDT for hot sunlit wing bays and overhead glareshields.
+### Optional Post-Print Annealing & Bench Prep
+1. **Optional `100 °C` post-print anneal (`16 hours`, recommended for hot avionics bays):** Unlocks the full **`175 °C` (`0.45 MPa`)** HDT for hot sunlit wing bays and overhead glareshields (as-printed HDT already exceeds `114 °C` @ `1.8 MPa`).
 2. **Chase `vented_lid` 4 corner holes (Nihil Guide Step 10):** Chase the 4 corner holes in `vented_lid` with a **`#23` (`3.91 mm`)** drill bit by hand at low speed so the `#6-32 × 5/8"` pan screws slip cleanly and pull the lid tight.
 3. **Pre-thread `base_tray` on the bench:** Do NOT drill out the `base_tray` pilot bores (`1.86 mm` for `#2-56`, `2.98 mm` for `#6-32`). Wax a spare screw and pre-cut threads straight down once before installing the PCB, then blow out any polymer dust.
 
@@ -52,13 +58,13 @@ Per-unit enclosure & hardware COGS for small-to-medium production batches (exclu
 
 | Item | Qty / Unit | Specification / Supplier | Qty 5 (ea) | Qty 25 (ea) | Qty 100 (ea) |
 |---|---:|---|---:|---:|---:|
-| **3D-Printed `PA612-CF15` (2 STLs)** | `16.8 g` | Polymaker Fiberon `PA612-CF15` (`$34.99 / 500 g` retail -> bulk spool) | `$1.18` | `$1.05` | `$0.92` |
+| **3D-Printed `PA612-CF15` (2 STLs)** | `~14.9 g` sliced (`16.8 g` solid) | Polymaker Fiberon `PA612-CF15` (`4–5` walls + `25–35%` Gyroid; `$34.99 / 500 g` -> bulk) | `$1.04` | `$0.93` | `$0.81` |
 | **`#6-32 × 5/8"` Pan Screws (Lid + Ears)** | 6 | ASME B18.6.3 `#6-32 × 5/8"` Phillips #2 pan, 18-8 SS (McMaster `91772A151`) | `$0.54` | `$0.42` | `$0.30` |
 | **`#6` Washers & `#6-32` Nylocs** | 2 + 2 | ANSI B18.22.1 `#6` narrow + ASME B18.16.6 `#6-32` Nyloc, 18-8 SS | `$0.28` | `$0.20` | `$0.14` |
 | **`#2-56 × 1/4"` Pan PCB Screws** | 4 | ASME B18.6.3 `#2-56 × 1/4"` Phillips #1 pan, 18-8 SS (McMaster `91772A077`) | `$0.32` | `$0.24` | `$0.16` |
-| **Total Mechanical + Hardware COGS** | **14 pcs + 2 STL** | **Zero CNC, zero inserts, zero Allen keys, 3 fastener SKUs total!** | **`$2.32`** | **`$1.91`** | **`$1.52`** |
+| **Total Mechanical + Hardware COGS** | **14 pcs + 2 STL** | **Zero CNC, zero inserts, zero Allen keys, 3 fastener SKUs (`4–5` walls + `25–35%` Gyroid)** | **`$2.18`** | **`$1.79`** | **`$1.41`** |
 
-*Single-prototype note:* Buying first-time retail 100-packs of stainless screws plus a 500 g spool of `PA612-CF15` (~`$55` upfront) yields enough filament and hardware for **~25–30 enclosures**!
+*Note:* 100%-solid CAD filament upper bound adds `+$0.14/$0.12/$0.11` (`$2.32 / $1.91 / $1.52`). Buying first-time retail 100-packs of stainless screws plus a 500 g spool of `PA612-CF15` (~`$55` upfront) yields enough filament and hardware for **~30+ enclosures**!
 
 ---
 

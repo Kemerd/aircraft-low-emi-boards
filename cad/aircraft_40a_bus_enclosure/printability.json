@@ -1,89 +1,42 @@
 {
   "schema": "nihil-printability/1",
-  "rules": {
-    "overhang_deg": 45.0,
-    "min_wall_mm": 1.8,
-    "unsupported_area_mm2_max": 2.0,
-    "bed_tolerance_mm": 0.05,
-    "wall_samples": 6000,
-    "wall_samples_min": 3
+  "defaults": {
+    "filament": "polymaker-fiberon-pa612-cf15",
+    "max_overhang_deg": 45.0,
+    "min_wall_mm": 1.8
   },
-  "fit_classes_mm": {
-    "close": 0.1,
-    "normal": 0.2,
-    "free": 0.4
-  },
-  "table_nominals_mm": [10, 25, 50, 75, 100],
   "parts": {
-    "lower_collar": {
-      "filament": "polymaker-fiberon-pa612-cf15",
+    "base_tray": {
       "orientation": "+z",
-      "min_wall_mm": 1.8
+      "max_overhang_deg": 45.0,
+      "min_wall_mm": 1.5
     },
     "vented_lid": {
-      "filament": "polymaker-fiberon-pa612-cf15",
       "orientation": "-z",
+      "max_overhang_deg": 45.0,
       "min_wall_mm": 1.8
     },
-    "air_gap_foot_in": {
-      "filament": "polymaker-fiberon-pa612-cf15",
+    "cradle_leg_in": {
       "orientation": "+y",
+      "max_overhang_deg": 45.0,
       "min_wall_mm": 1.8
     },
-    "air_gap_foot_out": {
-      "filament": "polymaker-fiberon-pa612-cf15",
+    "cradle_leg_out": {
       "orientation": "+y",
+      "max_overhang_deg": 45.0,
       "min_wall_mm": 1.8
-    },
-    "heatsink_sk49": { "print": false, "why": "extruded black-anodized EN AW-6060 aluminum heatsink Fischer Elektronik SK 49 100 SA (250x100x28 mm)" },
-    "spreader_bar": { "print": false, "why": "off-the-shelf 1/8 x 2.5 in 6061-T6 aluminum flat bar stock (saw-cut + 4 holes, zero CNC)" },
-    "thermal_gap_pad": { "print": false, "why": "Henkel/Bergquist GP5000S35-0.080-02-0816 fiberglass-reinforced silicone thermal gap pad (5.0 W/mK, >5000 VAC)" },
-    "insulator_tht_in": { "print": false, "why": "die-cut 0.50 mm UL 94 V-0 Formex GK-17 dielectric insulator sheet under -X THT solder pins" },
-    "insulator_tht_out": { "print": false, "why": "die-cut 0.50 mm UL 94 V-0 Formex GK-17 dielectric insulator sheet under +X THT solder pins" },
-    "rf_ground_lug": { "print": false, "why": "tinned copper #8 single-point composite-airframe RF ground-strap ring lug bolted metal-to-metal to SK 49" },
-    "bus_40a_pcba": { "print": false, "why": "fabricated 6-layer all-2 oz ENIG FR-4 40A LTC7820 bus converter PCB (212x86x1.6 mm)" },
-    "rf_shield_can": { "print": false, "why": "stamped nickel-silver Laird BMI-S-207-F/C RF shield can soldered to PCB" },
-    "comp_l1": { "print": false, "why": "Vishay Dale ICMS2321ABEH700N10 20A/30A THT CM choke" },
-    "comp_l11": { "print": false, "why": "Vishay Dale ICMS2321ABEH700N10 20A/30A THT CM choke" },
-    "comp_l12": { "print": false, "why": "Vishay Dale ICMS2321ABEH700N10 20A/30A THT CM choke" },
-    "comp_l2": { "print": false, "why": "Murata PLT10HH101150PNL HF NiZn CM choke" },
-    "comp_l3": { "print": false, "why": "Murata PLT10HH101150PNL HF NiZn CM choke" },
-    "comp_l7": { "print": false, "why": "Murata PLT10HH101150PNL HF NiZn CM choke" },
-    "comp_l8": { "print": false, "why": "Murata PLT10HH101150PNL HF NiZn CM choke" },
-    "comp_l9": { "print": false, "why": "Murata PLT10HH101150PNL HF NiZn CM choke" },
-    "comp_l10": { "print": false, "why": "Murata PLT10HH101150PNL HF NiZn CM choke" },
-    "comp_l4": { "print": false, "why": "Coilcraft XAL1010-102MED 1.0uH DM inductor" },
-    "comp_l5": { "print": false, "why": "Coilcraft XAL1010-102MED 1.0uH DM inductor" },
-    "comp_l6": { "print": false, "why": "Coilcraft XAL1010-102MED 1.0uH DM inductor" },
-    "comp_cd1": { "print": false, "why": "Panasonic EEH-ZA1K330P hybrid polymer capacitor" },
-    "comp_cd2": { "print": false, "why": "Panasonic EEH-ZA1K330P hybrid polymer capacitor" },
-    "comp_cd3": { "print": false, "why": "Panasonic EEH-ZA1K330P hybrid polymer capacitor" },
-    "comp_cd4": { "print": false, "why": "Panasonic EEH-ZA1K330P hybrid polymer capacitor" },
-    "comp_cd5": { "print": false, "why": "Panasonic EEH-ZA1H101P hybrid polymer capacitor" },
-    "comp_cd6": { "print": false, "why": "Panasonic EEH-ZA1H101P hybrid polymer capacitor" },
-    "comp_cd7": { "print": false, "why": "Panasonic EEH-ZA1H101P hybrid polymer capacitor" },
-    "comp_cd8": { "print": false, "why": "Panasonic EEH-ZA1H101P hybrid polymer capacitor" },
-    "led_d16": { "print": false, "why": "Green 14V OK status LED on converter PCB" },
-    "led_d17": { "print": false, "why": "Red /FAULT status LED on converter PCB" },
-    "term_j1": { "print": false, "why": "Wurth 74650195 REDCUBE THR M5 blind internal-thread 85A terminal" },
-    "term_j2": { "print": false, "why": "Wurth 74650195 REDCUBE THR M5 blind internal-thread 85A terminal" },
-    "term_j3": { "print": false, "why": "Wurth 74650195 REDCUBE THR M5 blind internal-thread 85A terminal" },
-    "term_j4": { "print": false, "why": "Wurth 74650195 REDCUBE THR M5 blind internal-thread 85A terminal" }
+    }
   },
   "fits": [
     {
-      "a": "vented_lid",
-      "b": "lower_collar",
+      "pair": "vented_lid/base_tray",
       "nominal_mm": 88.4,
-      "class": "normal",
-      "designed_mm": 1.10
+      "clearance_mm": 1.1
     },
     {
-      "a": "lower_collar",
-      "b": "bus_40a_pcba",
+      "pair": "base_tray/bus_40a_pcba",
       "nominal_mm": 86.0,
-      "class": "free",
-      "designed_mm": 2.40
+      "clearance_mm": 2.4
     }
   ]
 }

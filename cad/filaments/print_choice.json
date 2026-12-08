@@ -37,24 +37,24 @@
         "nozzle_mm": 0.4,
         "layer_mm": 0.2,
         "line_mm": 0.45,
-        "basis": "stated, not measured (0.4 mm hardened nozzle, 0.20 mm structural layers, 5 perimeters in Polymaker Fiberon PA612-CF15: HDT 114/175 C, zero CNC brackets, annealed 100 C / 16 h)"
+        "basis": "stated, not measured (0.4 mm hardened nozzle, 0.20 mm structural layers, 5 perimeters in Polymaker Fiberon PA612-CF15: HDT 114/175 C, zero custom metal, annealed 100 C / 16 h)"
       },
       "orientation": {
-        "lower_collar": {
+        "base_tray": {
           "up": "+z",
-          "basis": "open-bottom perimeter collar printed flat on SK 49 mating rim; upward-open lower intake U-notches and vertical #6-32 self-tapping corner pilot bores print 100% support-free"
+          "basis": "printed flat on its Z=38 mm bottom face; center 120x69 mm commodity heatsink window, captive 3/8 in hex pockets for male #10-32 brass power studs, integral #4-40 PCB bosses, lower intake U-notches, and vertical #6-32 self-tap lid pilots print 100% support-free"
         },
         "vented_lid": {
           "up": "-z",
-          "basis": "printed inverted on flat roof face; top exhaust slots, D16/D17 LED view ports, open-top terminal wrench bays, central divider, 42-deg diamond side louvers and cable lacing slots print 100% support-free"
+          "basis": "printed inverted on flat roof face; top IP2X exhaust slots, D16/D17 LED view ports, open-top 3/8 in deep-socket male #10-32 terminal bays, 4.4 mm central barrier, 42-deg diamond side louvers and cable lacing slots print 100% support-free"
         },
-        "air_gap_foot_in": {
+        "cradle_leg_in": {
           "up": "+y",
-          "basis": "printed flat on its Y side face so continuous XY carbon-fiber grain wraps around the Z-bracket bends and triangular gussets for maximum shear/bending strength with 0.00 mm2 overhang"
+          "basis": "printed flat on its Y side face so continuous XY carbon-fiber grain wraps around the bulkhead foot, vertical airflow-slotted leg, top base_tray mount, and lower 8 mm heatsink cradle arm with 0.00 mm2 overhang"
         },
-        "air_gap_foot_out": {
+        "cradle_leg_out": {
           "up": "+y",
-          "basis": "printed flat on its Y side face so continuous XY carbon-fiber grain wraps around the Z-bracket bends and triangular gussets for maximum shear/bending strength with 0.00 mm2 overhang"
+          "basis": "printed flat on its Y side face so continuous XY carbon-fiber grain wraps around the bulkhead foot, vertical airflow-slotted leg, top base_tray mount, and lower 8 mm heatsink cradle arm with 0.00 mm2 overhang"
         }
       }
     },

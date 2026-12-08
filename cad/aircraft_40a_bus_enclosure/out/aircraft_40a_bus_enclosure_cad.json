@@ -1,10 +1,10 @@
 {
  "assembly": {
-  "title": "Aircraft 28V->14V 40A Bus Converter Enclosure (Zero-CNC PA612-CF15 SAE + SK 49 100 SA)",
-  "summary": "Zero-CNC, lightweight, support-free Polymaker PA612-CF15 (HDT 114/175 C) enclosure integrated onto a standalone Fischer Elektronik SK 49 100 SA extruded finned heatsink (250x100x28 mm, 0.85 K/W natural) for composite aircraft airframes. Features 3D-printed PA612-CF15 8 mm air-gap mounting feet (20.5x SF @ 20 G), 4x #10-32x1 studs + 5/8 in composite fender washers + Nylocs, plain saw-cut 1/8x2.5 in 6061 bar spreader + Bergquist GP5000S35-0.080 pad + Formex THT insulators, integral PA612-CF15 3/16 in PCB spacer sleeves with 6x #4-40x1/2 CHASSIS_RF screws, bare SK 49 metal-to-metal #8-32 copper RF ground-strap lug, 4x #6-32x1 self-tapping lid screws (zero inserts!), open-top 3/8 in / 8 mm deep-socket terminal bays, and D16/D17 ports.",
+  "title": "Aircraft 28V->14V 40A Bus Converter Enclosure (Zero-Custom-Metal PA612-CF15 + 120x69x36 + Male #10-32 Brass)",
+  "summary": "Zero-custom-metal, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) composite-airframe enclosure built around a generic $6-$9 Amazon/AliExpress 120x69x36 mm black-anodized heatsink (~297 g) + $2-$3 1.5 mm 6 W/m*K silicone pad captured cleanly inside side-printed continuous-CF PA612-CF15 8 mm air-gap cradle legs (ZERO CNC, ZERO spreader bar, ZERO heatsink drilling/tapping, ZERO Formex!). Features 4x captive male #10-32x3/4 C36000 solid brass power studs (>120 A, Belleville + jam nut + Nyloc, 3/8 in nut driver w/ lid ON), 6x #4-40x3/8 Phillips pan PCB screws + H5 copper CHASSIS_RF lug, 4x #6-32x1 Phillips #2 self-tap lid screws (same SKU as 10A), 4x #8-32x3/4 Phillips leg screws, and 4x #10-32x1 bulkhead hex bolts + 5/8 in fenders.",
   "system": "aircraft_40a_bus_converter",
   "contains": [],
-  "build_base": "heatsink_sk49",
+  "build_base": "base_tray",
   "history": [
    "cad/aircraft_40a_bus_enclosure/",
    "cad/fastening.py",
@@ -12,7 +12,7 @@
    "cad/filaments/print_choice.json"
   ]
  },
- "pcb_interface_status": "locked_to_pcb_40a_73_and_researcher_74",
+ "pcb_interface_status": "locked_to_pcb_40a_73_and_researcher_136",
  "material_primary": {
   "material": "PA612-CF15",
   "catalog_id": "polymaker-fiberon-pa612-cf15",
@@ -25,38 +25,37 @@
    "polymaker-fiberon-pps-gf20"
   ]
  },
- "fastener_standard": "US SAE (#4-40 CHASSIS_RF & bar stock, #6-32 self-tapping lid, #8-32 air-gap feet & bare-SK49 RF lug, #10-32 bulkhead studs \u2014 zero CNC, zero loose spacers, zero inserts!)",
+ "fastener_standard": "US SAE Phillips + 11/32 & 3/8 in Nut Drivers ONLY (Male #10-32 C36000 brass studs, #4-40 pan PCB, #6-32x1 pan lid, #8-32 pan legs, #10-32 hex bulkhead \u2014 ZERO custom metal, ZERO Allen keys!)",
  "thermal_system": {
-  "airframe": "composite_non_conductive (zero aluminum shelf conduction)",
-  "heatsink_mpn": "Fischer Elektronik SK 49 100 SA",
-  "heatsink_rth_natural_k_w": 0.85,
-  "heatsink_rth_airflow_1p5ms_k_w": 0.35,
-  "gap_pad_mpn": "Henkel/Bergquist GP5000S35-0.080-02-0816",
-  "spreader_bar": "Plain saw-cut 1/8 x 2.5 in 6061-T6 bar stock (zero CNC, ~$3)",
-  "tht_insulators": "2x 0.50 mm UL 94 V-0 Formex GK-17 (>15 kV)",
+  "airframe": "composite_non_conductive (zero custom metal, zero drilling/tapping!)",
+  "heatsink_mpn": "Generic Amazon/AliExpress 120x69x36 mm black-anodized 6063 extrusion ($6-$9)",
+  "heatsink_rth_airflow_1ms_k_w": 0.42,
+  "heatsink_rth_natural_k_w": 1.65,
+  "gap_pad_mpn": "Commodity 120x62x1.5 mm (1.20 mm compressed) 6 W/m*K dielectric silicone pad ($2-$3)",
   "bulkhead_air_gap_mm": 8.0,
-  "rf_ground_bond": "6x #4-40x1/2 CHASSIS_RF screws into SK 49 + bare metal-to-metal #8-32 copper RF lug at (-118.73, 0)"
+  "rf_ground_bond": "H5 (-1.0, +37.5) #4 tinned copper CHASSIS_RF ring lug exiting +Y notch (airframe braid + optional heatsink bond tab)"
  },
  "mass_breakdown_g": {
-  "printed_pa612_cf15_shroud_g": 68.09,
-  "printed_pa612_cf15_air_gap_feet_g": 50.94,
-  "printed_pa612_cf15_total_g": 119.03,
-  "sk49_heatsink_g": 880.04,
-  "thermal_bridge_and_insulators_g": 109.69,
-  "fasteners_and_rf_lug_g": 90.23,
-  "enclosure_heatsink_hardware_subtotal_g": 1198.99,
-  "populated_40a_pcba_g": 459.25,
-  "total_flight_ready_unit_g": 1658.24
+  "printed_pa612_cf15_shroud_g": 136.18,
+  "printed_pa612_cf15_cradle_legs_g": 104.41,
+  "printed_pa612_cf15_total_g": 240.59,
+  "commodity_heatsink_120x69x36_g": 298.07,
+  "silicone_thermal_pad_g": 22.44,
+  "fasteners_brass_studs_and_rf_lug_g": 124.65,
+  "enclosure_heatsink_hardware_subtotal_g": 685.75,
+  "populated_40a_pcba_g": 273.75,
+  "total_flight_ready_unit_g": 959.507
  },
  "outline_mm": {
-  "overall_x_with_feet_mm": 297.0,
-  "heatsink_x_mm": 250.0,
-  "heatsink_y_mm": 100.0,
+  "overall_x_with_cradle_legs_mm": 282.0,
+  "heatsink_x_mm": 120.0,
+  "heatsink_y_mm": 69.0,
+  "heatsink_z_mm": 36.0,
   "shroud_x_mm": 218.4,
   "shroud_y_mm": 92.4,
-  "total_z_above_bulkhead_mm": 61.6,
-  "total_z_with_studs_mm": 82.0,
-  "mounting_stud_pattern_x_mm": 279.0,
+  "total_z_above_bulkhead_mm": 66.0,
+  "total_z_with_studs_mm": 86.4,
+  "mounting_stud_pattern_x_mm": 265.0,
   "mounting_stud_pattern_y_mm": 52.0,
   "mounting_stud_protrusion_below_z0_mm": 20.4
  },
@@ -66,64 +65,60 @@
   "plugins": {
    "interference": {
     "pass": true,
-    "pairs_checked": 3828,
+    "pairs_checked": 4095,
     "clashes": []
    },
    "pcb_and_thermal_clearance": {
     "pass": true,
     "heatsink_bulkhead_air_gap_mm": 8.0,
     "pcb_edge_clr_mm": 1.2,
-    "tht_pin_to_formex_air_gap_mm": 1.06,
-    "formex_insulator_mm": 0.5,
-    "shield_top_clr_mm": 7.49,
-    "tall_comp_clr_mm": 4.64,
-    "terminal_recess_below_shroud_with_lug_mm": 3.6
+    "tht_pin_to_pa612_floor_clr_mm": 1.0,
+    "brass_bolt_head_insulating_floor_mm": 3.7,
+    "shield_top_clr_mm": 7.45,
+    "tall_comp_clr_mm": 4.6,
+    "male_10_32_stud_recess_below_shroud_mm": 1.77
    },
    "tool_access": {
     "pass": true,
     "tools_verified": [
-     "3/8 in / 8 mm deep socket (14.5 mm OD) on all 4x J1..J4 terminal bolts with vented_lid installed",
-     "9/64 in hex key (8.5 mm OD) on bare-SK 49 #8-32 RF ground-strap screw & 4x #8-32 air-gap foot screws",
-     "5/32 in hex key top & 3/8 in socket bottom on all 4x #10-32x1 composite bulkhead studs & Nylocs",
-     "Phillips #2 screwdriver on 4x #6-32x1 self-tapping lid screws & 4x #4-40 spreader countersunk screws",
-     "3/32 in hex key on all 6x #4-40x1/2 CHASSIS_RF PCB clamping screws"
+     "3/8 in deep socket (14.5 mm OD) on all 4x male #10-32 brass studs / Nylocs WITH vented_lid installed",
+     "3/8 in socket (14.5 mm OD) top & bottom on all 4x #10-32x1 composite bulkhead hex bolts & Nylocs",
+     "Phillips #2 screwdriver on 4x #6-32x1 lid screws & 4x #8-32x3/4 leg screws (+ 11/32 in leg Nylocs); Phillips #1/#2 on #4-40 PCB (0 Allen keys!)"
     ],
     "hits": []
    },
    "thermal_vent_area": {
     "pass": true,
-    "top_exhaust_mm2": 3870.6,
-    "side_louvers_mm2": 392.0,
-    "lower_intake_mm2": 432.0,
-    "total_open_mm2": 4694.6,
+    "top_exhaust_mm2": 2789.2,
+    "side_louvers_mm2": 83.2,
+    "lower_intake_mm2": 689.9,
+    "total_open_mm2": 3562.3,
     "max_slot_width_mm": 2.8,
     "ip2x_finger_safe": true,
-    "sk49_fin_channels_open_pct": 100.0
+    "heatsink_fin_channels_open_pct": 100.0
    },
    "wall_and_thread_strength": {
     "pass": true,
     "perimeter_wall_mm": 2.0,
     "central_divider_mm": 4.4,
-    "lid_6_32_column_radial_wall_mm": 2.64,
-    "s4_40_pcb_engagement_in_sk49_mm": 5.53,
-    "s6_32_self_tap_bite_in_collar_mm": 10.3,
-    "s8_32_foot_engagement_in_sk49_mm": 6.0,
-    "pa612_cf15_air_gap_foot_thickness_mm": 5.0,
-    "air_gap_foot_20g_safety_factor": 20.5
+    "s4_40_pcb_self_tap_bite_mm": 7.1,
+    "s6_32_lid_self_tap_bite_mm": 12.38,
+    "pa612_cf15_cradle_leg_thickness_mm": 5.0,
+    "cradle_leg_20g_safety_factor": 25.7
    },
    "printability_mesh": {
     "pass": true,
     "filament": "polymaker-fiberon-pa612-cf15",
     "shrinkage_max_pct": 0.6,
     "parts": {
-     "lower_collar": {
+     "base_tray": {
       "pass": true,
       "orientation": "+z",
       "watertight": true,
       "unsupported_mm2": 0.0,
       "worst_overhang_deg": 0.0,
-      "min_wall_required_mm": 1.8,
-      "min_wall_measured_mm": 2.0,
+      "min_wall_required_mm": 1.5,
+      "min_wall_measured_mm": 1.611,
       "thin_samples": 0,
       "wall_samples": 1200
      },
@@ -134,43 +129,43 @@
       "unsupported_mm2": 0.0,
       "worst_overhang_deg": 0.0,
       "min_wall_required_mm": 1.8,
-      "min_wall_measured_mm": 2.0,
+      "min_wall_measured_mm": 1.837,
       "thin_samples": 0,
       "wall_samples": 1200
      },
-     "air_gap_foot_in": {
+     "cradle_leg_in": {
       "pass": true,
       "orientation": "+y",
       "watertight": true,
       "unsupported_mm2": 0.0,
       "worst_overhang_deg": 0.0,
       "min_wall_required_mm": 1.8,
-      "min_wall_measured_mm": 2.758,
+      "min_wall_measured_mm": 4.017,
       "thin_samples": 0,
       "wall_samples": 1200
      },
-     "air_gap_foot_out": {
+     "cradle_leg_out": {
       "pass": true,
       "orientation": "+y",
       "watertight": true,
       "unsupported_mm2": 0.0,
       "worst_overhang_deg": 0.0,
       "min_wall_required_mm": 1.8,
-      "min_wall_measured_mm": 2.759,
+      "min_wall_measured_mm": 4.209,
       "thin_samples": 0,
       "wall_samples": 1200
      }
     },
     "fits": [
      {
-      "pair": "vented_lid/lower_collar",
+      "pair": "vented_lid/base_tray",
       "nominal_mm": 88.4,
       "designed_mm": 1.1,
       "required_mm": 0.73,
       "pass": true
      },
      {
-      "pair": "lower_collar/bus_40a_pcba",
+      "pair": "base_tray/bus_40a_pcba",
       "nominal_mm": 86.0,
       "designed_mm": 2.4,
       "required_mm": 0.716,

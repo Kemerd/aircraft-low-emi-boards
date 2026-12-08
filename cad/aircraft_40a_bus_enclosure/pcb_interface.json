@@ -1,9 +1,9 @@
 {
   "schema": "emf-volt-pcb-interface/1",
-  "status": "locked_to_pcb_40a_73_and_researcher_74",
+  "status": "locked_to_pcb_40a_73_and_researcher_136",
   "source_board": "pcb/aircraft_40a_bus/kicad/aircraft_40a_bus.kicad_pcb",
-  "source_ref": "Board #73 (pcb-40a locked 212x86x1.6 mm 6L 2oz/all-layers) & Board #74 / MAX_AMP_HEADROOM_40A.md (researcher SK 49 100 SA + GP5000S35 composite-airframe thermal stack)",
-  "notes": "Origin = PCB geometric center (KiCad 106.0, 43.0) -> CAD (0, 0). X_cad = X_kicad - 106.0, Y_cad = 43.0 - Y_kicad. -X = 28V IN, +X = 14V OUT. 100% top-side components for flat bottom cold-plate zone X=[-61.0..+60.5], Y=[-31.0..+31.0].",
+  "source_ref": "Board #73 (pcb-40a locked 212x86x1.6 mm 6L 2oz/all-layers) & #127/#129/#133/#134/#136 (researcher zero-custom-metal 120x69x36 mm commodity heatsink + 1.5 mm silicone pad + male #10-32 captive C36000 brass power studs)",
+  "notes": "Origin = PCB geometric center (KiCad 106.0, 43.0) -> CAD (0, 0). X_cad = X_kicad - 106.0, Y_cad = 43.0 - Y_kicad. -X = 28V IN, +X = 14V OUT. 100% top-side components for flat bottom core thermal zone X=[-61.0..+60.5], Y=[-31.0..+31.0].",
   "board": {
     "width_x_mm": 212.0,
     "height_y_mm": 86.0,
@@ -68,71 +68,56 @@
   "terminals_in_28v": [
     {
       "id": "J1", "net": "V28_IN", "x_mm": -96.0, "y_mm":  15.5,
-      "type": "Wurth 74650195 REDCUBE THR M5 blind internal thread (85A, 9-pin)",
-      "body_xy_mm": 10.0, "body_h_mm": 9.5, "thread": "M5"
+      "type": "Captive #10-32 x 3/4 in C36000 Solid Brass Male Stud (>120 A, Belleville + Jam Nut + Nyloc)",
+      "pad_od_mm": 13.0, "drill_mm": 5.10, "stud_len_mm": 19.05, "thread": "#10-32"
     },
     {
       "id": "J2", "net": "RTN_28V", "x_mm": -96.0, "y_mm": -15.5,
-      "type": "Wurth 74650195 REDCUBE THR M5 blind internal thread (85A, 9-pin)",
-      "body_xy_mm": 10.0, "body_h_mm": 9.5, "thread": "M5"
+      "type": "Captive #10-32 x 3/4 in C36000 Solid Brass Male Stud (>120 A, Belleville + Jam Nut + Nyloc)",
+      "pad_od_mm": 13.0, "drill_mm": 5.10, "stud_len_mm": 19.05, "thread": "#10-32"
     }
   ],
   "terminals_out_14v": [
     {
       "id": "J3", "net": "V14_OUT", "x_mm":  96.0, "y_mm":  15.5,
-      "type": "Wurth 74650195 REDCUBE THR M5 blind internal thread (85A, 9-pin)",
-      "body_xy_mm": 10.0, "body_h_mm": 9.5, "thread": "M5"
+      "type": "Captive #10-32 x 3/4 in C36000 Solid Brass Male Stud (>120 A, Belleville + Jam Nut + Nyloc)",
+      "pad_od_mm": 13.0, "drill_mm": 5.10, "stud_len_mm": 19.05, "thread": "#10-32"
     },
     {
       "id": "J4", "net": "RTN_14V", "x_mm":  96.0, "y_mm": -15.5,
-      "type": "Wurth 74650195 REDCUBE THR M5 blind internal thread (85A, 9-pin)",
-      "body_xy_mm": 10.0, "body_h_mm": 9.5, "thread": "M5"
+      "type": "Captive #10-32 x 3/4 in C36000 Solid Brass Male Stud (>120 A, Belleville + Jam Nut + Nyloc)",
+      "pad_od_mm": 13.0, "drill_mm": 5.10, "stud_len_mm": 19.05, "thread": "#10-32"
     }
   ],
   "thermal_stack": {
     "airframe_type": "composite_non_conductive",
     "heatsink": {
-      "manufacturer": "Fischer Elektronik",
-      "mpn": "SK 49 100 SA",
-      "material": "EN AW-6060 black anodized",
-      "width_x_mm": 250.0,
-      "length_y_mm": 100.0,
-      "height_z_mm": 28.0,
-      "base_t_mm": 6.0,
-      "fin_h_mm": 22.0,
-      "fin_count": 28,
-      "fin_root_mm": 3.4,
-      "fin_tip_mm": 2.3,
-      "rth_natural_k_w": 0.85,
-      "rth_airflow_1p5ms_k_w": 0.35,
-      "datasheet_mass_g": 880.0
-    },
-    "spreader_bar": {
-      "material": "Off-the-shelf 1/8 in x 2.5 in 6061-T6 aluminum flat bar stock (saw-cut + 4 drilled holes, zero CNC)",
-      "x_mm": -0.25,
-      "y_mm": 0.0,
+      "manufacturer": "Generic Commodity (Amazon/AliExpress \"120x69x36 aluminum heatsink\")",
+      "mpn": "120x69x36-BLK-6063",
+      "material": "6063-T5 black anodized aluminum",
       "width_x_mm": 120.0,
-      "depth_y_mm": 63.5,
-      "thickness_z_mm": 3.175
+      "length_y_mm": 69.0,
+      "height_z_mm": 36.0,
+      "base_t_mm": 4.6,
+      "fin_h_mm": 31.4,
+      "fin_count": 16,
+      "fin_root_mm": 1.4,
+      "fin_tip_mm": 1.0,
+      "rth_airflow_1ms_k_w": 0.42,
+      "rth_natural_k_w": 1.65,
+      "datasheet_mass_g": 297.0
     },
     "gap_pad": {
-      "manufacturer": "Henkel / Bergquist",
-      "mpn": "GP5000S35-0.080-02-0816",
-      "x_mm": -0.25,
+      "manufacturer": "Commodity High-k Silicone (T-Global / AliExpress 6 W/m*K)",
+      "mpn": "Silicone-6WmK-120x62x1.5mm",
+      "x_mm": 0.0,
       "y_mm": 0.0,
       "width_x_mm": 120.0,
       "depth_y_mm": 62.0,
-      "uncompressed_mm": 2.032,
-      "compressed_mm": 1.588,
-      "k_w_mk": 5.0,
-      "dielectric_vac": 5000.0
-    },
-    "tht_insulators": {
-      "material": "UL 94 V-0 Formex GK-17 polypropylene",
-      "thickness_z_mm": 0.50,
-      "width_x_mm": 37.0,
-      "depth_y_mm": 62.0,
-      "x_centers_mm": [-86.0, 86.0]
+      "uncompressed_mm": 1.50,
+      "compressed_mm": 1.20,
+      "k_w_mk": 6.0,
+      "dielectric_vac": 6000.0
     }
   },
   "thermal_dissipation_w": 30.7,
