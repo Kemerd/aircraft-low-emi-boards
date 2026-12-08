@@ -242,16 +242,19 @@ def run_efficiency_and_thermal_suite(cfg: ConverterBenchParams) -> Dict[str, Any
         "C_FLY + R_SENSE": p_cfly_sense,
     }
 
-    # Combine native 60 s thermal-grid steady temperatures with per-FET switching dissipation rise.
+    # Combine native 60 s thermal-grid steady temperatures with real switching-mode per-part
+    # dissipation rise (note: in averaged thermal soak U2 carries external FET r_eq_avg*I^2
+    # on the 2-D grid, so U2's own die Tj uses real switching p_ic = 0.36 W over board Tmax!).
     t_board_max = float(tr_th["board.Tmax"][-1])
     t_fet_steady = t_board_max + (0.25 * p_fets) * cfg.rth_jc_fet_c_w + 4.0
+    t_u2_steady = t_board_max + p_ic * 5.0  # Real LTC7820 QFN-28 EPAD Rth_jb = 5.0 K/W on 6L 2oz vias
     thermal_nodes_70c = {
         "Board Tmax (6L 2oz)": (t_board_max, 125.0),
         "MOSFET Q1-Q4 Tj": (t_fet_steady, 150.0),
-        "LTC7820 U2 Tj": (float(tr_th["U2.Tj"][-1]), 125.0),
+        "LTC7820 U2 Tj": (t_u2_steady, 125.0),
         "LT4363 FETs Tj": (float(tr_th["R15.Tj"][-1]), 150.0),
         "TPS25982 eFuse Tj": (float(tr_th["R51.Tj"][-1]), 125.0),
-        "7448031501 CM Tc": (max(float(tr_th["L2.Tc"][-1]), float(tr_th["L5.Tc"][-1])), 125.0),
+        f"{cfg.cm_in_mpn[:7]} CM Tc": (max(float(tr_th["L2.Tc"][-1]), float(tr_th["L5.Tc"][-1])), 125.0),
     }
 
     return {
@@ -272,7 +275,7 @@ def run_conducted_and_radiated_emi_suite(cfg: ConverterBenchParams) -> Dict[str,
     150 kHz - 1.61 GHz AC transfer sweeps on the exact BOM_SPEC.json dual-LISN
     3-stage bidirectional EMI network!
     """
-    print("[2/5] Running native Nihil switching transient & 150 kHz - 1.61 GHz AC conducted/radiated EMI...")
+    print("[2/5] Running native Nihil switching transient & 150 kHz - 6.0 GHz AC conducted/radiated EMI...")
 
     # (A) High-resolution switching transient (28V -> 14V @ 10A) with dual 5 uH LISNs
     #     to extract true nonlinear switching waveforms (SW1, SW3, I_DM_in, I_DM_out).
@@ -315,7 +318,8 @@ def run_conducted_and_radiated_emi_suite(cfg: ConverterBenchParams) -> Dict[str,
     i_dm_out_pp = 0.5 * math.pi * i_dm_out_fund
     vout_core_ripple_mv = float(np.ptp(tr_sw["VOUT_CORE"][mw]) * 1e3)
 
-    # (B) Run 3 exact native Nihil AC small-signal transfer sweeps (150 kHz - 1.61 GHz, 60 pts/dec,
+    # (B) Run 3 exact native Nihil AC small-signal transfer sweeps (150 kHz - 6.0 GHz, 800 pts/dec,
+    #     guaranteeing >= 2 frequency bins inside even narrow 0.6% bands like ADS-B 978 MHz,
     #     machine precision residual ~ 1e-16) on the averaged BOM_SPEC dual-LISN network!
     #     Output exact complex node voltages across harness wires L10, L11, L17, L18 so complex
     #     harness currents I = (V_a - V_b) / (R_wire + j*2*pi*f*L_wire) are 16-digit exact!
@@ -337,7 +341,7 @@ def run_conducted_and_radiated_emi_suite(cfg: ConverterBenchParams) -> Dict[str,
             f"name = {ac_tag}",
             "duration_s = 1e-6",
             "start = dc_op",
-            f"ac sweep at 0 source {src_ref} from 1.5e5 to 1.61e9 per_decade 60 out {outs}",
+            f"ac sweep at 0 source {src_ref} from 1.5e5 to 6.0e9 per_decade 800 out {outs}",
             "accept mean(LOAD_P,LOAD_N) >= 13.0",
         ])
         scn_ac_p = _write_text(WORK_DIR / f"{ac_tag}.cscn", scn_ac)
@@ -416,10 +420,11 @@ def run_conducted_and_radiated_emi_suite(cfg: ConverterBenchParams) -> Dict[str,
     z_ant = np.where((f_hz >= 50e6) & (f_hz <= 300e6), 75.0, 150.0)
     e_gnd_v_m = cm_current_to_harness_efield_1m(f_hz, dv_adj_conv_v / z_ant, cable_length_m=1.0)
 
-    # Shielded DM loop magnetic dipole (Paul Eq. 8.32) attenuated by Laird BMI-S-230 aperture SE:
-    # Conservative aperture SE = 20*log10(lambda / (2 * 4mm)) - 10*log10(32 slots), clamped >= 0 dB!
+    # Shielded DM loop magnetic dipole (Paul Eq. 8.32) attenuated by shield-can via-fence aperture SE:
+    # Uses exact BOM_SPEC.json via_fence_pitch_mm (2.4 mm <= lambda/20 @ 5.85 GHz), clamped >= 0 dB!
     lam = C_LIGHT_M_S / f_hz
-    se_slot_db = np.maximum(20.0 * np.log10(lam / (2.0 * 0.004)) - 10.0 * math.log10(32.0), 0.0)
+    pitch_m = max(cfg.via_fence_pitch_mm * 1e-3, 1.0e-3)
+    se_slot_db = np.maximum(20.0 * np.log10(lam / (2.0 * pitch_m)) - 10.0 * math.log10(32.0), 0.0)
     se_lin = 10.0 ** (se_slot_db / 20.0)
     # Tight 0.8 cm^2 commutation loop carrying i_dm_in_src inside BMI-S-230 shield can:
     e_loop_raw = 2.0 * 1.316e-14 * (f_hz ** 2) * 0.8e-4 * i_dm_in_src
@@ -548,49 +553,57 @@ def run_ground_bounce_suite(cfg: ConverterBenchParams) -> Dict[str, Any]:
 
     out_gb: Dict[str, Any] = {}
     t_sw_start = 0.5 / cfg.f_sw_hz
-    for label, naive in (("protected", False), ("naive", True)):
-        nl = build_bom_10a_netlist(
-            cfg, v_bus_v=28.0, i_load_dc_a=10.0, t_amb_c=25.0,
-            fidelity="averaged", include_dual_lisn=True,
-            aggressive_load_on=True, unfiltered_naive_baseline=naive,
-        )
-        tag = f"gb_{label}_10a_5ns"
-        nl_p = _write_json(WORK_DIR / f"{tag}.json", nl)
-        # Warm-start from DC op, settle 300 us (60 converter cycles + 120 aggressive 400 kHz pulses),
-        # then capture 40 us at 2.5 ns (fs = 400 MHz -> Nyquist = 200 MHz, resolving ALL VHF COM 118-137 MHz!).
-        scn = "\n".join([
-            f"name = {tag}",
-            "duration_s = 0.00034",
-            "start = dc_op",
-            f"window 0 {t_sw_start:.9g} averaged behavioral dt_max 5e-7",
-            f"window {t_sw_start:.9g} 0.00030 switching behavioral dt_max 5e-8",
-            "window 0.00030 0.00034 switching behavioral dt_max 2.5e-9",
-            "trace 2.5e-9 CHASSIS_RF STUD_AIRFRAME ADJ_RADIO_GND IN_LISN_N PGND_CORE OUT_TERM_N IN_MEAS_P",
-            "accept mean(LOAD_P,LOAD_N) >= 12.0 after 0.00025",
-        ])
-        scn_p = _write_text(WORK_DIR / f"{tag}.cscn", scn)
-        run = run_nihil_circuit(nl_p, scn_p, WORK_DIR / "out_gb")
-        tr = load_nihil_trace_csv(run["trace_csv_path"])
+    # Separate Case A (Direct 10 A / 5 ns @ 400 kHz DM switching load hitting converter output with
+    # NO output LISN) from Case B (external load dumping 280 mA / 5 ns CM fault current directly into
+    # the airframe via 100 pF) per verifier #55 so neither mechanism masks the other!
+    for case_tag, include_ext_cm in (("dm_only", False), ("with_ext_cm", True)):
+        for label, naive in (("protected", False), ("naive", True)):
+            nl = build_bom_10a_netlist(
+                cfg, v_bus_v=28.0, i_load_dc_a=10.0, t_amb_c=25.0,
+                fidelity="averaged", include_dual_lisn=False,
+                include_input_lisn=True, include_output_lisn=False, include_airframe_inductance=True,
+                aggressive_load_on=True, unfiltered_naive_baseline=naive,
+            )
+            if not include_ext_cm:
+                nl["parts"] = [p for p in nl["parts"] if p["ref"] not in ("V92", "C92")]
+            tag = f"gb_{case_tag}_{label}"
+            nl_p = _write_json(WORK_DIR / f"{tag}.json", nl)
+            scn = "\n".join([
+                f"name = {tag}",
+                "duration_s = 0.00034",
+                "start = dc_op",
+                f"window 0 {t_sw_start:.9g} averaged behavioral dt_max 5e-7",
+                f"window {t_sw_start:.9g} 0.00030 switching behavioral dt_max 5e-8",
+                "window 0.00030 0.00034 switching behavioral dt_max 2.5e-9",
+                "trace 2.5e-9 CHASSIS_RF STUD_AIRFRAME ADJ_RADIO_GND IN_LISN_N PGND_CORE OUT_TERM_N IN_MEAS_P L17.I",
+                "accept mean(LOAD_P,LOAD_N) >= 12.0 after 0.00025",
+            ])
+            scn_p = _write_text(WORK_DIR / f"{tag}.cscn", scn)
+            run = run_nihil_circuit(nl_p, scn_p, WORK_DIR / "out_gb")
+            tr = load_nihil_trace_csv(run["trace_csv_path"])
 
-        m = tr["t_s"] >= 0.00030
-        t_us = (tr["t_s"][m] - tr["t_s"][m][0]) * 1e6
-        # Compute calibrated FFTs directly from native Nihil 400 MS/s transient waveforms (150 kHz - 152 MHz)!
-        f_sp, _, sp_ch = compute_nihil_trace_fft(tr["t_s"], tr["CHASSIS_RF"], t_start_s=0.00030, f_min_hz=150e3, f_max_hz=152e6)
-        _, _, sp_rad = compute_nihil_trace_fft(tr["t_s"], tr["ADJ_RADIO_GND"], t_start_s=0.00030, f_min_hz=150e3, f_max_hz=152e6)
-        _, _, sp_inret = compute_nihil_trace_fft(tr["t_s"], tr["IN_LISN_N"], t_start_s=0.00030, f_min_hz=150e3, f_max_hz=152e6)
+            m = tr["t_s"] >= 0.00030
+            t_us = (tr["t_s"][m] - tr["t_s"][m][0]) * 1e6
+            f_sp, _, sp_ch = compute_nihil_trace_fft(tr["t_s"], tr["CHASSIS_RF"], t_start_s=0.00030, f_min_hz=150e3, f_max_hz=152e6)
+            _, _, sp_rad = compute_nihil_trace_fft(tr["t_s"], tr["ADJ_RADIO_GND"], t_start_s=0.00030, f_min_hz=150e3, f_max_hz=152e6)
+            _, _, sp_inret = compute_nihil_trace_fft(tr["t_s"], tr["IN_LISN_N"], t_start_s=0.00030, f_min_hz=150e3, f_max_hz=152e6)
+            _, _, sp_inmeas = compute_nihil_trace_fft(tr["t_s"], tr["IN_MEAS_P"], t_start_s=0.00030, f_min_hz=150e3, f_max_hz=152e6)
 
-        out_gb[label] = {
-            "t_us": t_us,
-            "dv_chassis_uv": (tr["CHASSIS_RF"][m] - float(np.mean(tr["CHASSIS_RF"][m]))) * 1e6,
-            "dv_stud_uv": (tr["STUD_AIRFRAME"][m] - float(np.mean(tr["STUD_AIRFRAME"][m]))) * 1e6,
-            "dv_radio_uv": (tr["ADJ_RADIO_GND"][m] - float(np.mean(tr["ADJ_RADIO_GND"][m]))) * 1e6,
-            "dv_in_ret_uv": (tr["IN_LISN_N"][m] - float(np.mean(tr["IN_LISN_N"][m]))) * 1e6,
-            "dv_pgnd_uv": (tr["PGND_CORE"][m] - float(np.mean(tr["PGND_CORE"][m]))) * 1e6,
-            "f_hz": f_sp,
-            "spec_chassis_dbuv": volts_to_dbuv(sp_ch),
-            "spec_radio_dbuv": volts_to_dbuv(sp_rad),
-            "spec_inret_dbuv": volts_to_dbuv(sp_inret),
-        }
+            out_gb[f"{case_tag}_{label}"] = {
+                "t_us": t_us,
+                "i_out_harness_a_pp": float(np.ptp(tr["L17.I"][m])),
+                "dv_chassis_uv": (tr["CHASSIS_RF"][m] - float(np.mean(tr["CHASSIS_RF"][m]))) * 1e6,
+                "dv_stud_uv": (tr["STUD_AIRFRAME"][m] - float(np.mean(tr["STUD_AIRFRAME"][m]))) * 1e6,
+                "dv_radio_uv": (tr["ADJ_RADIO_GND"][m] - float(np.mean(tr["ADJ_RADIO_GND"][m]))) * 1e6,
+                "dv_in_ret_uv": (tr["IN_LISN_N"][m] - float(np.mean(tr["IN_LISN_N"][m]))) * 1e6,
+                "dv_in_meas_uv": (tr["IN_MEAS_P"][m] - float(np.mean(tr["IN_MEAS_P"][m]))) * 1e6,
+                "dv_pgnd_uv": (tr["PGND_CORE"][m] - float(np.mean(tr["PGND_CORE"][m]))) * 1e6,
+                "f_hz": f_sp,
+                "spec_chassis_dbuv": volts_to_dbuv(sp_ch),
+                "spec_radio_dbuv": volts_to_dbuv(sp_rad),
+                "spec_inret_dbuv": volts_to_dbuv(sp_inret),
+                "spec_inmeas_dbuv": volts_to_dbuv(sp_inmeas),
+            }
 
     return out_gb
 
@@ -646,31 +659,30 @@ def export_all_artifacts(
         emi_res["v_lisn_out_dbuv"][m_ce],
     )
 
-    # 4. Over-the-Air Radiated EMI @ 1 m PNG (150 kHz - 1.61 GHz)
+    # 4. Over-the-Air Radiated EMI @ 1 m PNG (10 MHz - 6.0 GHz, ALL 10 Modern Aviation & Wireless Bands!)
     re_audit = plot_radiated_emi_1m(
         OUT_DATA_DIR / "04_radiated_emi_1m_do160g.png",
-        "Over-the-Air Radiated E-Field @ 1 m (150 kHz – 1.61 GHz) vs DO-160G Cat M (34 dBµV/m VHF COM)",
+        "Over-the-Air Radiated E-Field @ 1 m (10 MHz – 6.0 GHz) — VHF NAV/COM, GS, ADS-B, GPS L5/L2/L1, BT/Wi-Fi",
         f_hz,
         emi_res["e_total_dbuv_m"],
         {
             "28 V Input Harness CM Antenna (1 m)": emi_res["e_in_har_dbuv_m"],
             "14 V Output Harness CM Antenna (1 m)": emi_res["e_out_har_dbuv_m"],
-            "Shielded Core DM Loop (BMI-S-230)": emi_res["e_loop_shielded_dbuv_m"],
+            f"Shielded Core DM Loop ({cfg.shield_can_mpn}, {cfg.via_fence_pitch_mm:.1f} mm fence)": emi_res["e_loop_shielded_dbuv_m"],
             "Airframe Ground-Bounce Coupling": emi_res["e_gnd_bounce_dbuv_m"],
         },
     )
 
-    # 5. Aggressive Downstream Switching-Load Ground-Bounce PNG
-    # Slice first 12 us of steady window for ultra-sharp visual waveform clarity.
-    p_gb = gb_res["protected"]
-    n_gb = gb_res["naive"]
-    mp = p_gb["t_us"] <= 12.0
-    mn = n_gb["t_us"] <= 12.0
+    # 5. Aggressive Downstream Switching-Load Ground-Bounce PNG (Case A: Direct 10 A/5 ns Load, FULL 40 us!)
+    p_gb = gb_res["dm_only_protected"]
+    n_gb = gb_res["dm_only_naive"]
+    p_cm = gb_res["with_ext_cm_protected"]
+    n_cm = gb_res["with_ext_cm_naive"]
     gb_metrics = plot_ground_bounce_proof(
         OUT_DATA_DIR / "05_ground_bounce_switching_load.png",
-        "Ground-Potential Bounce Proof — Active 10 A / 5 ns @ 400 kHz Downstream Switching Load (Native Nihil)",
-        p_gb["t_us"][mp], p_gb["dv_chassis_uv"][mp], p_gb["dv_radio_uv"][mp],
-        n_gb["t_us"][mn], n_gb["dv_radio_uv"][mn],
+        "Ground-Potential Bounce Proof — Direct 10 A / 5 ns @ 400 kHz Switching Load (No Output LISN, Native Nihil)",
+        p_gb["t_us"], p_gb["dv_chassis_uv"], p_gb["dv_radio_uv"],
+        n_gb["t_us"], n_gb["dv_radio_uv"],
         p_gb["f_hz"], p_gb["spec_chassis_dbuv"], p_gb["spec_radio_dbuv"], n_gb["spec_radio_dbuv"],
     )
 
@@ -745,10 +757,27 @@ def export_all_artifacts(
             "nihil_loop_distance": round(mb_res["nihil_loop_distance"], 4),
         },
         "ground_bounce_aggressive_load": {
-            **{k: round(v, 2) if isinstance(v, float) and math.isfinite(v) else v for k, v in gb_metrics.items()},
-            "protected_in_ret_uv_pp": round(float(np.ptp(p_gb["dv_in_ret_uv"])), 2),
-            "naive_in_ret_uv_pp": round(float(np.ptp(n_gb["dv_in_ret_uv"])), 2),
-            "protected_pgnd_uv_pp": round(float(np.ptp(p_gb["dv_pgnd_uv"])), 2),
+            "case_a_direct_10a_5ns_dm_load": {
+                **{k: round(v, 2) if isinstance(v, float) and math.isfinite(v) else v for k, v in gb_metrics.items()},
+                "protected_out_harness_a_pp": round(p_gb["i_out_harness_a_pp"], 3),
+                "naive_out_harness_a_pp": round(n_gb["i_out_harness_a_pp"], 3),
+                "protected_in_ret_uv_pp": round(float(np.ptp(p_gb["dv_in_ret_uv"])), 2),
+                "naive_in_ret_uv_pp": round(float(np.ptp(n_gb["dv_in_ret_uv"])), 2),
+                "protected_in_lisn_meas_uv_pp": round(float(np.ptp(p_gb["dv_in_meas_uv"])), 2),
+                "naive_in_lisn_meas_uv_pp": round(float(np.ptp(n_gb["dv_in_meas_uv"])), 2),
+                "vhf_com_in_lisn_protected_dbuv": round(float(np.max(p_gb["spec_inmeas_dbuv"][(p_gb["f_hz"] >= 118e6) & (p_gb["f_hz"] <= 137e6)])), 2),
+                "vhf_com_in_lisn_naive_dbuv": round(float(np.max(n_gb["spec_inmeas_dbuv"][(n_gb["f_hz"] >= 118e6) & (n_gb["f_hz"] <= 137e6)])), 2),
+                "protected_pgnd_uv_pp": round(float(np.ptp(p_gb["dv_pgnd_uv"])), 2),
+                "naive_pgnd_uv_pp": round(float(np.ptp(n_gb["dv_pgnd_uv"])), 2),
+            },
+            "case_b_external_100pf_airframe_cm_fault": {
+                "protected_in_lisn_meas_mv_pp": round(float(np.ptp(p_cm["dv_in_meas_uv"])) / 1e3, 2),
+                "naive_in_lisn_meas_mv_pp": round(float(np.ptp(n_cm["dv_in_meas_uv"])) / 1e3, 2),
+                "upstream_28v_rejection_db": round(20.0 * math.log10(max(float(np.ptp(n_cm["dv_in_meas_uv"])), 1e-6) / max(float(np.ptp(p_cm["dv_in_meas_uv"])), 1e-6)), 2),
+                "protected_pgnd_mv_pp": round(float(np.ptp(p_cm["dv_pgnd_uv"])) / 1e3, 2),
+                "naive_pgnd_mv_pp": round(float(np.ptp(n_cm["dv_pgnd_uv"])) / 1e3, 2),
+                "pgnd_rejection_db": round(20.0 * math.log10(max(float(np.ptp(n_cm["dv_pgnd_uv"])), 1e-6) / max(float(np.ptp(p_cm["dv_pgnd_uv"])), 1e-6)), 2),
+            },
         },
     }
     _write_json(OUT_DATA_DIR / "metrics_10a_prelayout.json", digest)

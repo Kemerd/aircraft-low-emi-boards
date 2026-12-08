@@ -136,9 +136,12 @@ def build_40a_params() -> ConverterBenchParams:
         "r_prot_in_ohm": 0.00475,         # LT4363 + 2x IPB020 + 2x BSC040 + 1.75 mOhm sense
         "r_prot_out_ohm": 0.0021,         # LM5069 + 2x IPB020 + 1.1 mOhm sense
         "in_cm1_l_h": 0.0009,             # Wurth 7448053201 (0.9 mH, 32 A, 1.1 mOhm)
+        "in_cm1_k": 0.999,
         "in_cm1_dcr_ohm": 0.0011,
+        "in_cm1_rcore_ohm": 5000.0,
         "in_cm1_cw_f": 10.0e-12,
         "in_cm2_l_h": 1.0e-6,             # 2x parallel PLT10HH101150PNL
+        "in_cm2_k": 0.980,
         "in_cm2_dcr_ohm": 0.00115,
         "in_cm2_rcore_ohm": 400.0,
         "in_cm2_cw_f": 4.4e-12,
@@ -154,12 +157,17 @@ def build_40a_params() -> ConverterBenchParams:
         "out_x_damp_f": 400.0e-6,         # 4x EEH-ZA1H101P
         "out_r_damp_ohm": 0.09,
         "out_cm1_l_h": 0.00045,           # 2x parallel 7448053201 (64 A)
+        "out_cm1_k": 0.999,
         "out_cm1_dcr_ohm": 0.00055,
+        "out_cm1_rcore_ohm": 2500.0,
         "out_cm1_cw_f": 20.0e-12,
         "out_cm2_l_h": 1.0e-6,            # 2x parallel PLT10HH101150PNL
+        "out_cm2_k": 0.980,
         "out_cm2_dcr_ohm": 0.00115,
         "out_cm2_rcore_ohm": 400.0,
         "out_cm2_cw_f": 4.4e-12,
+        "cm_in_mpn": "7448053201",
+        "cm_out_mpn": "7448053201",
         "out_x_load_f": 61.6e-6,
         "out_ft_c_f": 60.0e-9,            # 6x parallel NFM31HK103R2A3L (per verifier #24 thermal derating)
         "out_ft_esl_h": 0.05e-9,
@@ -220,7 +228,7 @@ def run_40a_bus_suite() -> Dict[str, Any]:
     nl_cm_p = _write_json(WORK_DIR / "bus40a_ac_cm.json", nl_cm)
     scn_cm_p = _write_text(WORK_DIR / "bus40a_ac_cm.cscn", "\n".join([
         "name = bus40a_ac_cm", "duration_s = 1e-6", "start = dc_op",
-        "ac sweep at 0 source V99 from 1.5e5 to 1.61e9 per_decade 50 out IN_MEAS_P OUT_MEAS_P IN_LISN_P IN_TERM_P IN_LISN_N IN_TERM_N OUT_TERM_P OUT_LISN_P OUT_TERM_N OUT_LISN_N",
+        "ac sweep at 0 source V99 from 1.5e5 to 6.0e9 per_decade 800 out IN_MEAS_P OUT_MEAS_P IN_LISN_P IN_TERM_P IN_LISN_N IN_TERM_N OUT_TERM_P OUT_LISN_P OUT_TERM_N OUT_LISN_N",
         "accept mean(LOAD_P,LOAD_N) >= 11.0",
     ]))
     res_cm = run_nihil_circuit(nl_cm_p, scn_cm_p, WORK_DIR / "out_40a")["result"]
@@ -289,6 +297,13 @@ def build_usb_qc_emi_netlist(
     idx = _append_lisn_5uh(parts, nets, idx, "BUS14_P", "LISN14_P", "MEAS14_P", "GND", "USB_14V_P")
     idx = _append_lisn_5uh(parts, nets, idx, "BUS14_N", "LISN14_N", "MEAS14_N", "GND", "USB_14V_N")
 
+    # Entry bypass (C1=100nF, C2=10nF) BEFORE L1, matching aircraft_usb_charger Rev B netlist 1:1.
+    parts.append(_part_2pin("C1", "C_IN_100N", "LISN14_P", "LISN14_N",
+                            {"kind": "C", "c": 100e-9, "v_rated": 50.0, "esr": 0.015, "esl": 0.6e-9,
+                             "src": "C1 entry 100nF bypass [USB_CHARGER_BOM]"}))
+    parts.append(_part_2pin("C2", "C_IN_10N", "LISN14_P", "LISN14_N",
+                            {"kind": "C", "c": 10e-9, "v_rated": 50.0, "esr": 0.02, "esl": 0.55e-9,
+                             "src": "C2 entry 10nF bypass [USB_CHARGER_BOM]"}))
     # Input CM Choke L1: TDK ACM70V-701-2PL-TL00 (700 Ohm @ 100 MHz -> L_cm~14 uH, R_core=1400/w, C_w=3.5 pF)
     parts.append({
         "ref": "L1", "value": "ACM70V-701", "mpn": "ACM70V-701-2PL-TL00",
@@ -305,17 +320,31 @@ def build_usb_qc_emi_netlist(
             "src": "TDK ACM70V-701-2PL-TL00 USB input CM choke [USB_CHARGER_BOM]",
         },
     })
-    # Input DM Filter: Coilcraft XAL4020-222MEC (2.2 uH) + 33 uF EEHZC1H330XP damper + 14 uF MLCC
+    # Pi-filter input leg C4 (10 uF -> 7 uF eff @ 14V) + C5 (100 nF) right at VIN_EFUSE (USB_IN_CM_P)!
+    parts.append(_part_2pin("C4", "C_EFUSE_10U", "USB_IN_CM_P", "USB_PGND",
+                            {"kind": "C", "c": 7.0e-6, "v_rated": 50.0, "esr": 0.005, "esl": 0.85e-9,
+                             "src": "C4 10uF 50V X7R Pi-filter input leg [USB_CHARGER_BOM]"}))
+    parts.append(_part_2pin("C5", "C_EFUSE_100N", "USB_IN_CM_P", "USB_PGND",
+                            {"kind": "C", "c": 100e-9, "v_rated": 50.0, "esr": 0.015, "esl": 0.6e-9,
+                             "src": "C5 100nF Pi-filter VHF leg [USB_CHARGER_BOM]"}))
+    # Input DM Filter: Coilcraft XAL4020-222MEC (2.2 uH) + ceramic RC damper + local MLCCs + RF shunts (all on VIN_FILT!)
+    c_damp_uf = float(inf.get("c_damp_ceramic_eff_14v_uf", inf.get("c_damp_uf", 21.0)))
+    r_damp_ohm = float(inf.get("r_damp_ohm", inf.get("c_damp_esr_ohm", 0.33)))
     parts.append(_part_2pin("L2", "XAL4020_222", "USB_IN_CM_P", "USB_IN_DM_P",
                             {"kind": "L", "l": float(inf["dm_l_uh"]) * 1e-6, "dcr": float(inf["dm_dcr_ohm"]),
                              "src": "Coilcraft XAL4020-222MEC [USB_CHARGER_BOM]"}))
-    parts.append(_part_2pin("C10", "C_DAMP_33U", "USB_IN_DM_P", "USB_PGND",
-                            {"kind": "C", "c": float(inf["c_damp_uf"]) * 1e-6, "v_rated": 50.0,
-                             "esr": float(inf["c_damp_esr_ohm"]), "esl": 2.5e-9, "src": "EEHZC1H330XP damper"}))
-    parts.append(_part_2pin("C11", "C_MLCC_14U", "USB_IN_DM_P", "USB_PGND",
+    parts.append(_part_2pin("C10", "C_DAMP_RC", "USB_IN_DM_P", "USB_PGND",
+                            {"kind": "C", "c": c_damp_uf * 1e-6, "v_rated": 50.0,
+                             "esr": r_damp_ohm, "esl": 1.2e-9, "src": "3x 10uF ceramic + 0.33R Middlebrook damper"}))
+    parts.append(_part_2pin("C11", "C_MLCC_IN", "USB_IN_DM_P", "USB_PGND",
                             {"kind": "C", "c": float(inf["c_mlcc_eff_14v_uf"]) * 1e-6, "v_rated": 50.0,
                              "esr": float(inf["c_mlcc_esr_ohm"]), "esl": float(inf["c_mlcc_esl_nh"]) * 1e-9,
                              "src": "USB Silent Switcher local MLCC bank"}))
+    for in_k, c_pf in enumerate(inf.get("in_rf_shunts_pf", []), start=70):
+        parts.append(_part_2pin(f"C{in_k}", f"IN_RF_{int(c_pf)}pF", "USB_IN_DM_P", "USB_PGND",
+                                {"kind": "C", "c": float(c_pf) * 1e-12, "v_rated": 50.0,
+                                 "esr": 0.04, "esl": 0.5e-9,
+                                 "src": "USB VIN_FILT GHz C0G shunt (C8/C9/C41) [USB_CHARGER_BOM]"}))
     # Realistic cockpit panel mounting inductance (5 nH + 5 mOhm) from USB enclosure/shell to airframe!
     parts.append(_part_2pin("L45", "USB_PANEL_STRAP", "USB_SHELL", "GND",
                             {"kind": "L", "l": 5.0e-9, "dcr": 0.005, "src": "5 nH cockpit panel mount bond"}))
@@ -353,10 +382,13 @@ def build_usb_qc_emi_netlist(
     parts.append(_part_2pin("C210", "SW_TO_AIRFRAME", "USB_SW_STIM", "GND",
                             {"kind": "C", "c": 0.25e-12, "v_rated": 100.0,
                              "src": "Residual aperture coupling past BMI-S-203 shield to airframe"}))
-    # Output bulk MLCCs (2x 22 uF -> 28 uF eff @ 5V) inside shield.
+    # Output bulk MLCCs (3x 22 uF -> 42 uF eff @ 5V + 200 nF + 1 nF) inside BMI-S-202 shield.
     parts.append(_part_2pin("C22", "COUT_USB", "USB_VOUT_CORE", "USB_PGND",
-                            {"kind": "C", "c": 28e-6, "v_rated": 25.0, "esr": 0.002, "esl": 0.45e-9,
-                             "src": "2x GRM32ER71E226KE15L output bulk"}))
+                            {"kind": "C", "c": 42e-6, "v_rated": 25.0, "esr": 0.0015, "esl": 0.35e-9,
+                             "src": "3x GRM32ER71E226KE15L output bulk [USB_CHARGER_BOM]"}))
+    parts.append(_part_2pin("C221", "COUT_USB_VHF", "USB_VOUT_CORE", "USB_PGND",
+                            {"kind": "C", "c": 1.0e-9, "v_rated": 50.0, "esr": 0.03, "esl": 0.5e-9,
+                             "src": "C20 1nF C0G core output VHF shunt [USB_CHARGER_BOM]"}))
 
     # Output Quarantine Filter (between shield exit and USB-C receptacle J2):
     # 1) Murata BLM31KN121SN1L (120 Ohm @ 100 MHz, 9 mOhm DCR) VHF ferrite bead
@@ -380,13 +412,14 @@ def build_usb_qc_emi_netlist(
             "src": "TDK ACM70V-701-2PL-TL00 USB VBUS output CM choke [USB_CHARGER_BOM]",
         },
     })
-    # 3) 5-Decade VHF C0G/X7R Shunt Array right at USB-C receptacle (33pF, 100pF, 1nF, 10nF, 1uF)!
-    for k_idx, c_pf in enumerate(outf["vbus_vhf_shunts_pf"], start=30):
+    # 3) Multi-Decade VHF/GHz C0G/X7R Shunt Array right at USB-C receptacle (10pF..10uF)!
+    vbus_shunts = outf.get("vbus_rf_shunts_pf", outf.get("vbus_vhf_shunts_pf", []))
+    for k_idx, c_pf in enumerate(vbus_shunts, start=30):
         esl_val = 0.45e-9 if c_pf <= 1000.0 else 0.7e-9
         parts.append(_part_2pin(f"C{k_idx}", f"VHF_{int(c_pf)}pF", "USB_VBUS_OUT", "USB_GND_OUT",
                                 {"kind": "C", "c": float(c_pf) * 1e-12, "v_rated": 50.0,
                                  "esr": 0.02, "esl": esl_val,
-                                 "src": "USB-C 5-decade VHF shunt capacitor [USB_CHARGER_BOM]"}))
+                                 "src": "USB-C multi-decade RF shunt capacitor [USB_CHARGER_BOM]"}))
     # Shielded USB-C metal shell bonded to PCB chassis shell (`USB_SHELL`, NOT ideal 0 nH GND!):
     parts.append(_part_2pin("C40", "USB_SHELL_YP", "USB_VBUS_OUT", "USB_SHELL",
                             {"kind": "C", "c": 1.0e-9, "v_rated": 50.0, "esr": 0.02, "esl": 0.5e-9,
@@ -434,7 +467,7 @@ def run_usb_qc_emi_suite() -> Dict[str, Any]:
     nl_cm_p = _write_json(WORK_DIR / "usb_qc_ac_cm.json", nl_cm)
     scn_cm_p = _write_text(WORK_DIR / "usb_qc_ac_cm.cscn", "\n".join([
         "name = usb_qc_ac_cm", "duration_s = 1e-6", "start = dc_op",
-        "ac sweep at 0 source V99 from 1.5e5 to 1.61e9 per_decade 50 out MEAS14_P USB_CABLE_ANT",
+        "ac sweep at 0 source V99 from 1.5e5 to 6.0e9 per_decade 800 out MEAS14_P USB_CABLE_ANT",
         "accept mean(LISN14_P) >= 13.0",
     ]))
     res_cm = run_nihil_circuit(nl_cm_p, scn_cm_p, WORK_DIR / "out_usb")["result"]
@@ -444,7 +477,7 @@ def run_usb_qc_emi_suite() -> Dict[str, Any]:
     nl_dm_p = _write_json(WORK_DIR / "usb_qc_ac_dm.json", nl_dm)
     scn_dm_p = _write_text(WORK_DIR / "usb_qc_ac_dm.cscn", "\n".join([
         "name = usb_qc_ac_dm", "duration_s = 1e-6", "start = dc_op",
-        "ac sweep at 0 source I99 from 1.5e5 to 1.61e9 per_decade 50 out MEAS14_P USB_CABLE_ANT",
+        "ac sweep at 0 source I99 from 1.5e5 to 6.0e9 per_decade 800 out MEAS14_P USB_CABLE_ANT",
         "accept mean(LISN14_P) >= 13.0",
     ]))
     res_dm = run_nihil_circuit(nl_dm_p, scn_dm_p, WORK_DIR / "out_usb")["result"]
@@ -495,7 +528,7 @@ def plot_40a_and_usb_summary(res40: Dict[str, Any], res_usb: Dict[str, Any]) -> 
     lim_m = do160g_radiated_limit_dbuv_m(res40["freqs_hz"], "M", outside_nan=True)
     lim_h = do160g_radiated_limit_dbuv_m(res40["freqs_hz"], "H", outside_nan=True)
 
-    shade_aviation_bands(ax1, 0.15, 1650.0, y_label_frac=0.97)
+    shade_aviation_bands(ax1, 10.0, 6200.0, y_label_frac=0.975)
     ax1.plot(f40_mhz, lim_m, color=APPLE_PALETTE["red"], lw=2.2, label="DO-160G Sec 21 Cat M @ 1 m (34 dBµV/m VHF COM)")
     ax1.plot(f40_mhz, lim_h, color=APPLE_PALETTE["orange"], lw=1.5, ls="--", label="DO-160G Sec 21 Cat H @ 1 m")
     ax1.plot(f40_mhz, res40["e_1m_dbuv_m"], color=APPLE_PALETTE["blue"], lw=2.1,
@@ -503,8 +536,8 @@ def plot_40a_and_usb_summary(res40: Dict[str, Any], res_usb: Dict[str, Any]) -> 
     ax1.plot(f_usb_mhz, res_usb["e_usb_cable_1m_dbuv_m"], color="#EC4899", lw=2.1, ls="-.",
              label="Priority #3: Companion QC USB 1 m Cable @ 1 m (Native Nihil)")
     ax1.set_xscale("log")
-    ax1.set_xlim(0.15, 1650.0)
-    ax1.set_ylim(-55.0, 75.0)
+    ax1.set_xlim(10.0, 6200.0)
+    ax1.set_ylim(-55.0, 96.0)
     ax1.set_title("Priority #2 (40 A Bus) & Priority #3 (1 m USB-C Cable) Radiated EMI @ 1 m", fontsize=10.8)
     ax1.set_xlabel("Frequency (MHz)")
     ax1.set_ylabel("Radiated E-Field @ 1 m (dBµV/m Peak)")

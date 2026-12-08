@@ -1,10 +1,11 @@
 """
 Avionics 28V->14V Ultra-Low-EMI Converter Simulation & Compliance Suite.
 
-Provides physics-grounded SPICE (ngspice.dll), frequency-domain multi-port
-EMI filter transfer functions, DO-160G / CISPR 25 compliance limit masks,
-radiated-field and cable-antenna solvers, ground-bounce isolation modeling,
-and Nihil board-level EM/PDN result ingestion.
+Provides 100% Native Nihil circuit & electromagnetic simulation orchestration
+(`hil_circuit_run`, `hil_circuit_fields --re` 3-D Yee FDTD & `--solver tlm --pdn`,
+plus compiled C++17 `cm_choke` and `ltc7820` project module devices), DO-160G /
+CISPR 25 compliance limit masks, ground-bounce isolation testing, and publication
+plot/digest post-processing.
 """
 
 from __future__ import annotations

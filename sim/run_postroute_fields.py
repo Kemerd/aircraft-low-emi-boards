@@ -56,6 +56,7 @@ def run_postroute_em_and_pdn(
     use_gpu: bool = True,
     base_scenario_path: Optional[Path] = None,
     f_rep_hz: Optional[float] = None,
+    dominant: int = 0,
     shield_label: str = "Laird Shield Can (4 mm via pitch, 32 slots)",
 ) -> Dict[str, Any]:
     """
@@ -179,7 +180,7 @@ def run_postroute_em_and_pdn(
         print(f"[{board_name}] Running native Nihil 3-D Yee FDTD Radiated Emissions (`--re`, GPU={use_gpu})...")
         re_run = run_nihil_fields_re(
             run_netlist_path, scn_path, actual_cur, re_report_path,
-            use_gpu=use_gpu, f_rep_hz=f_rep_hz, timeout_s=1200,
+            use_gpu=use_gpu, f_rep_hz=f_rep_hz, dominant=dominant, timeout_s=1200,
         )
         print(re_run["stdout"].strip())
         if re_run["stderr"].strip():
@@ -257,6 +258,7 @@ def main() -> None:
     parser.add_argument("--dur", type=float, default=0.00093, help="Scenario duration (s)")
     parser.add_argument("--scenario", default=None, help="Optional base .cscn scenario to extend with copper=2 & record")
     parser.add_argument("--f-rep", type=float, default=None, help="Switching repetition rate Hz for --re --f-rep")
+    parser.add_argument("--dominant", type=int, default=0, help="Number of dominant radiators to attribute (--dominant N)")
     parser.add_argument("--shield-label", default="Laird BMI-S-230 Shield Can (4 mm via pitch, 32 slots)", help="Shield label for overlay")
     parser.add_argument("--cpu", action="store_true", help="Force CPU backend instead of GPU")
     args = parser.parse_args()
@@ -271,6 +273,7 @@ def main() -> None:
         use_gpu=not args.cpu,
         base_scenario_path=Path(args.scenario) if args.scenario else None,
         f_rep_hz=args.f_rep,
+        dominant=args.dominant,
         shield_label=args.shield_label,
     )
     print(json.dumps(digest, indent=2))

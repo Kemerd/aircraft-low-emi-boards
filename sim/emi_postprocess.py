@@ -289,17 +289,28 @@ def cm_current_to_harness_efield_1m(
 # Publication-Grade Plotting Helpers
 # =============================================================================
 def shade_aviation_bands(ax: plt.Axes, f_min_mhz: float, f_max_mhz: float, y_label_frac: float = 0.96) -> None:
-    """Overlay translucent shaded columns and staggered non-overlapping pills for all aviation bands."""
-    # Stagger vertically adjacent narrow bands so pills never collide horizontally.
+    """Overlay translucent shaded columns and staggered non-overlapping pills for modern aviation & wireless bands."""
+    # Stagger vertically adjacent narrow bands so zero pills ever collide from 100 MHz to 6 GHz.
     stagger_offsets = {
-        "MKR": -0.065,
-        "VHF NAV": -0.130,
-        "GS": -0.065,
-        "GPS L1": -0.075,
+        "VHF NAV": -0.060,
+        "VHF COM": 0.0,
+        "GS": 0.0,
+        "ADS-B 978": 0.0,
+        "ADS-B 1090": -0.058,
+        "GPS L5": -0.116,
+        "GPS L2": -0.174,
+        "GPS L1": 0.0,
+        "BT/WiFi 2.4G": -0.058,
+        "WiFi 5G": 0.0,
     }
     short_display = {
         "VHF NAV": "NAV",
-        "XPDR/ADS-B": "XPDR",
+        "ADS-B 978": "978",
+        "ADS-B 1090": "1090",
+        "GPS L5": "L5",
+        "GPS L2": "L2",
+        "BT/WiFi 2.4G": "2.4G",
+        "WiFi 5G": "5G",
     }
     for band in AVIATION_RADIO_BANDS:
         f0 = band.f_start_hz / 1.0e6
@@ -308,7 +319,7 @@ def shade_aviation_bands(ax: plt.Axes, f_min_mhz: float, f_max_mhz: float, y_lab
             continue
         x0 = max(f0, f_min_mhz)
         x1 = min(f1, f_max_mhz)
-        alpha = 0.14 if band.priority == 1 else 0.08
+        alpha = 0.14 if band.priority == 1 else 0.09
         ax.axvspan(x0, x1, color=band.color_hex, alpha=alpha, lw=0, zorder=0)
         x_mid = math.sqrt(x0 * x1)
         y_pos = y_label_frac + stagger_offsets.get(band.short_label, 0.0)
@@ -316,9 +327,9 @@ def shade_aviation_bands(ax: plt.Axes, f_min_mhz: float, f_max_mhz: float, y_lab
         ax.text(
             x_mid, y_pos, lbl,
             transform=ax.get_xaxis_transform(),
-            ha="center", va="top", fontsize=7.2, fontweight="bold",
+            ha="center", va="top", fontsize=7.0, fontweight="bold",
             color=band.color_hex,
-            bbox={"boxstyle": "round,pad=0.16", "fc": "#FFFFFF", "ec": band.color_hex, "alpha": 0.90, "lw": 0.65},
+            bbox={"boxstyle": "round,pad=0.15", "fc": "#FFFFFF", "ec": band.color_hex, "alpha": 0.92, "lw": 0.65},
             zorder=5,
         )
 
@@ -434,7 +445,9 @@ def plot_radiated_emi_1m(
     lim_c25_pk = cispr25_c5_re_alse_dbuv_m(freqs_hz, detector="peak", continuous_envelope=False)
     lim_composite = composite_aviation_radiated_limit_dbuv_m(freqs_hz, category="M")
 
-    shade_aviation_bands(ax, 0.15, 1650.0, y_label_frac=0.97)
+    f_lo_plot = 10.0
+    f_hi_plot = max(1650.0, float(np.max(f_mhz)) * 1.05)
+    shade_aviation_bands(ax, f_lo_plot, f_hi_plot, y_label_frac=0.97)
     ax.plot(f_mhz, lim_cat_m, color=APPLE_PALETTE["red"], lw=2.4, label="DO-160G Sec 21 Cat M @ 1 m (34 dBµV/m VHF COM)")
     ax.plot(f_mhz, lim_cat_h, color=APPLE_PALETTE["orange"], lw=1.6, ls="--", label="DO-160G Sec 21 Cat H @ 1 m (24 dBµV/m VHF COM)")
     ax.plot(f_mhz, lim_c25_pk, color=APPLE_PALETTE["purple"], lw=1.5, ls=":", label="CISPR 25 Class 5 ALSE Peak @ 1 m")
@@ -458,8 +471,8 @@ def plot_radiated_emi_1m(
 
     ax.set_title(title, pad=12)
     ax.set_ylabel("Radiated Electric Field @ 1 m (dBµV/m Peak)")
-    ax.set_ylim(-50.0, 82.0)
-    _format_log_freq_axis(ax, 0.15, 1650.0)
+    ax.set_ylim(-50.0, 96.0)
+    _format_log_freq_axis(ax, f_lo_plot, f_hi_plot)
     ax.legend(loc="lower left", ncol=2, framealpha=0.93)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
@@ -507,12 +520,15 @@ def plot_ground_bounce_proof(
     apply_apple_plot_style()
     fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(11.5, 8.0), gridspec_kw={"hspace": 0.28})
 
-    # Top panel: Time-domain waveform over a crisp 12 us steady-state window.
-    ax1.plot(t_naive_us, dv_radio_naive_uv / 1000.0, color=APPLE_PALETTE["red"], alpha=0.45, lw=1.2,
+    # Top panel: Time-domain waveform over a crisp 12 us display slice, while reporting
+    # exact FULL-WINDOW peak-to-peak metrics (never truncated to the zoomed display window!).
+    m_disp_p = t_prot_us <= 12.0
+    m_disp_n = t_naive_us <= 12.0
+    ax1.plot(t_naive_us[m_disp_n], dv_radio_naive_uv[m_disp_n] / 1000.0, color=APPLE_PALETTE["red"], alpha=0.45, lw=1.2,
              label=f"Naive Unfiltered Split-GND Baseline (Adjacent Radio: {np.ptp(dv_radio_naive_uv)/1000.0:.2f} mVpp)")
-    ax1.plot(t_prot_us, dv_chassis_prot_uv / 1000.0, color=APPLE_PALETTE["blue"], lw=1.6,
+    ax1.plot(t_prot_us[m_disp_p], dv_chassis_prot_uv[m_disp_p] / 1000.0, color=APPLE_PALETTE["blue"], lw=1.6,
              label=f"Protected Converter Chassis Stud ({np.ptp(dv_chassis_prot_uv):.1f} µVpp)")
-    ax1.plot(t_prot_us, dv_radio_prot_uv / 1000.0, color=APPLE_PALETTE["green"], lw=1.6,
+    ax1.plot(t_prot_us[m_disp_p], dv_radio_prot_uv[m_disp_p] / 1000.0, color=APPLE_PALETTE["green"], lw=1.6,
              label=f"Protected Converter Adjacent VHF Radio GND ({np.ptp(dv_radio_prot_uv):.1f} µVpp)")
     ax1.set_title(title, pad=10)
     ax1.set_xlabel("Steady-State Time (µs) — Aggressive 10 A / 5 ns @ 400 kHz Downstream Switching Load ACTIVE")
@@ -720,8 +736,8 @@ def plot_postroute_fdtd_re(
     title: str,
     f_re_hz: np.ndarray,
     e_bare_1m_dbuv_m: np.ndarray,
-    shield_label: str = "Laird Shield Can (Aperture-Limited SE)",
-    shield_aperture_mm: float = 4.0,
+    shield_label: str = "Laird Shield Can (2.5 mm via pitch, 32 slots)",
+    shield_aperture_mm: float = 2.5,
     shield_slot_count: int = 32,
 ) -> Dict[str, Any]:
     """
@@ -753,7 +769,7 @@ def plot_postroute_fdtd_re(
     ax.plot(f_mhz, e_bare_1m_dbuv_m, color="#1C1C1E", lw=1.4, alpha=0.85,
             label="Bare-PCB 3-D Yee FDTD @ 1 m (Unshielded KiCad Copper, Native Nihil GPU)")
     ax.plot(f_mhz, e_shielded_1m, color=APPLE_PALETTE["blue"], lw=2.0,
-            label=f"With {shield_label} Applied (Conservative Aperture SE)")
+            label=f"Core-Shielded Estimate ({shield_label}; in-can radiators only)")
 
     ax.set_title(title, pad=12)
     ax.set_ylabel("Radiated Electric Field @ 1 m (dBµV/m Peak)")

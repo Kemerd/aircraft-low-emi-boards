@@ -176,6 +176,7 @@ def run_nihil_fields_re(
     report_json_path: Path,
     use_gpu: bool = True,
     f_rep_hz: Optional[float] = None,
+    dominant: int = 0,
     timeout_s: int = 1200,
 ) -> Dict[str, Any]:
     """Execute Nihil's native 3-D Yee FDTD radiated-emissions field solver (`--re`)."""
@@ -193,6 +194,8 @@ def run_nihil_fields_re(
     cmd.extend(["--re", str(netlist_path), str(currents_bin_path), str(report_json_path)])
     if f_rep_hz is not None and f_rep_hz > 0.0:
         cmd.extend(["--f-rep", f"{f_rep_hz:.6g}"])
+    if dominant > 0:
+        cmd.extend(["--dominant", str(int(dominant))])
     proc = subprocess.run(cmd, env=env, capture_output=True, text=True, encoding="utf-8", errors="replace", timeout=timeout_s, check=False)
     report_data = json.loads(report_json_path.read_text(encoding="utf-8")) if report_json_path.is_file() else {}
     return {"returncode": proc.returncode, "stdout": proc.stdout, "stderr": proc.stderr, "report_path": report_json_path, "report": report_data}
@@ -349,10 +352,17 @@ class ConverterBenchParams:
 
     board_w_mm: float
     board_h_mm: float
+    in_y_quad_pf: Tuple[float, ...] = (2200.0, 1000.0, 100.0, 22.0)
+    out_y_quad_pf: Tuple[float, ...] = (2200.0, 1000.0, 100.0, 22.0)
+    y_0603_esl_h: float = 0.6e-9
+    via_fence_pitch_mm: float = 2.4
+    shield_can_mpn: str = "BMI-S-206"
+    cm_in_mpn: str = "PLT10HH401100PNL"
+    cm_out_mpn: str = "PLT10HH101150PNL"
 
     @classmethod
     def from_bom_spec_10a(cls, bom_path: Path = BOM_SPEC_10A_PATH) -> "ConverterBenchParams":
-        """Parse `docs/architecture/BOM_SPEC.json` verbatim into ConverterBenchParams."""
+        """Parse `docs/architecture/BOM_SPEC.json` verbatim into ConverterBenchParams (supports v1 & v2-compact)."""
         if not bom_path.is_file():
             raise FileNotFoundError(f"BOM_SPEC.json not found at {bom_path}")
         d = json.loads(bom_path.read_text(encoding="utf-8"))
@@ -364,10 +374,19 @@ class ConverterBenchParams:
         gb = emi["ground_bounce_model"]
         nm = d["nihil_native_model_params"]
         u2 = nm["ltc7820_U2"]
-        cm1 = nm["cm_choke_L_CM_IN1_and_L_CM_OUT1"]
-        cmin2 = nm["cm_choke_L_CM_IN2"]
-        cmout2 = nm["cm_choke_L_CM_OUT2"]
+        # Support both v2-compact dual-SMD CM keys and legacy v1 hybrid CM keys.
+        if "cm_choke_L_CM_IN1_and_L_CM_IN2" in nm:
+            cmin1 = nm["cm_choke_L_CM_IN1_and_L_CM_IN2"]
+            cmin2 = cmin1
+            cmout1 = nm["cm_choke_L_CM_OUT1_and_L_CM_OUT2"]
+            cmout2 = cmout1
+        else:
+            cmin1 = nm["cm_choke_L_CM_IN1_and_L_CM_OUT1"]
+            cmin2 = nm["cm_choke_L_CM_IN2"]
+            cmout1 = cmin1
+            cmout2 = nm["cm_choke_L_CM_OUT2"]
         mech = sys_s["mechanical_guidance"]
+        shield_info = mech.get("shield_can", {})
 
         # Derive parallel DM inductor SRF capacitances from datasheet SRF values.
         in_dm_cp = 1.0 / ((2.0 * math.pi * inf["l_dm_srf_MHz"] * 1e6) ** 2 * inf["l_dm_H"])
@@ -375,7 +394,7 @@ class ConverterBenchParams:
 
         return cls(
             design_name=d["board_id"],
-            source_label=f"BOM_SPEC.json ({d['document_id']}, {d['date']})",
+            source_label=f"BOM_SPEC.json ({d['document_id']}, {mech.get('revision', d['date'])})",
             n_phases=1,
             f_sw_hz=float(sc["f_sw_Hz"]),
             i_out_rated_a=float(sys_s["iout_continuous_A"]),
@@ -398,7 +417,7 @@ class ConverterBenchParams:
             r_sense_sc_ohm=float(sc["r_sense_sc_mOhm"]) * 1e-3,
             rth_ja_fet_c_w=32.0,
             rth_jc_fet_c_w=1.5,
-            rth_ja_ic_c_w=43.0,
+            rth_ja_ic_c_w=34.0,  # LTC7820IUFD QFN-28 4L/6L thermal-via board (7820fc.pdf p. 2)
             c_fly_eff_f=float(sc["c_fly_eff_uF"]) * 1e-6,
             c_fly_esr_ohm=float(sc["c_fly_esr_mOhm"]) * 1e-3,
             c_fly_esl_h=float(sc["c_fly_esl_nH"]) * 1e-9,
@@ -414,12 +433,12 @@ class ConverterBenchParams:
             # Output eFuse: TPS259827ONRGER (2.7 mOhm typ, ~3.4 mOhm @ 85C)
             r_prot_out_ohm=0.0034,
             # Input 3-stage filter
-            in_cm1_l_h=float(cm1["l_cm"]),
-            in_cm1_k=float(cm1["k"]),
-            in_cm1_dcr_ohm=float(cm1["dcr"]),
-            in_cm1_rcore_ohm=float(cm1["r_core"]),
-            in_cm1_cw_f=float(cm1["c_w"]),
-            in_cm1_cinter_f=float(cm1["c_inter"]),
+            in_cm1_l_h=float(cmin1["l_cm"]),
+            in_cm1_k=float(cmin1["k"]),
+            in_cm1_dcr_ohm=float(cmin1["dcr"]),
+            in_cm1_rcore_ohm=float(cmin1["r_core"]),
+            in_cm1_cw_f=float(cmin1["c_w"]),
+            in_cm1_cinter_f=float(cmin1["c_inter"]),
             in_cm2_l_h=float(cmin2["l_cm"]),
             in_cm2_k=float(cmin2["k"]),
             in_cm2_dcr_ohm=float(cmin2["dcr"]),
@@ -429,11 +448,11 @@ class ConverterBenchParams:
             in_dm_l_h=float(inf["l_dm_H"]),
             in_dm_dcr_ohm=float(inf["l_dm_dcr_mOhm"]) * 1e-3,
             in_dm_cp_f=in_dm_cp,
-            in_x_pre_f=float(inf.get("c_in_pre_eff_uF", 12.8)) * 1e-6,  # 4x CGA6P3X7S2A475K200AE (12.8 uF eff @ 28V)
+            in_x_pre_f=float(inf.get("c_in_pre_eff_uF", 12.8)) * 1e-6,
             in_x_damp_f=float(inf["c_damp_uF"]) * 1e-6,
-            in_r_damp_ohm=float(inf["r_damp_Ohm"]) + 0.018,  # 0.39R + 2x 36mR/2 ESR
+            in_r_damp_ohm=float(inf["r_damp_Ohm"]) + 0.018,  # R_damp + 2x 36mR/2 ESR
             in_y_outer_f=float(inf["c_y_outer_per_line_nF"]) * 1e-9,
-            in_y_esl_h=float(inf["c_y_esl_nH"]) * 1e-9,
+            in_y_esl_h=float(inf.get("c_y_1206_esl_nH", inf.get("c_y_esl_nH", 1.0))) * 1e-9,
             in_ft_c_f=float(inf["c_ft_nF"]) * 1e-9,
             in_ft_esl_h=float(inf["c_ft_esl_nH"]) * 1e-9,
             in_ft_dcr_ohm=0.0015,
@@ -442,13 +461,13 @@ class ConverterBenchParams:
             out_dm_dcr_ohm=float(outf["l_dm_dcr_mOhm"]) * 1e-3,
             out_dm_cp_f=out_dm_cp,
             out_x_damp_f=float(outf["c_damp_uF"]) * 1e-6,
-            out_r_damp_ohm=float(outf["r_damp_Ohm"]) + 0.014,  # 0.18R + 2x 28mR/2 ESR
-            out_cm1_l_h=float(cm1["l_cm"]),
-            out_cm1_k=float(cm1["k"]),
-            out_cm1_dcr_ohm=float(cm1["dcr"]),
-            out_cm1_rcore_ohm=float(cm1["r_core"]),
-            out_cm1_cw_f=float(cm1["c_w"]),
-            out_cm1_cinter_f=float(cm1["c_inter"]),
+            out_r_damp_ohm=float(outf["r_damp_Ohm"]) + 0.014,  # R_damp + 2x 28mR/2 ESR
+            out_cm1_l_h=float(cmout1["l_cm"]),
+            out_cm1_k=float(cmout1["k"]),
+            out_cm1_dcr_ohm=float(cmout1["dcr"]),
+            out_cm1_rcore_ohm=float(cmout1["r_core"]),
+            out_cm1_cw_f=float(cmout1["c_w"]),
+            out_cm1_cinter_f=float(cmout1["c_inter"]),
             out_cm2_l_h=float(cmout2["l_cm"]),
             out_cm2_k=float(cmout2["k"]),
             out_cm2_dcr_ohm=float(cmout2["dcr"]),
@@ -458,7 +477,7 @@ class ConverterBenchParams:
             out_x_load_f=float(outf["c_out_local_load_eff_uF"]) * 1e-6,
             out_x_load_esl_h=float(outf["c_out_local_load_esl_nH"]) * 1e-9,
             out_y_outer_f=float(outf["c_y_outer_per_line_nF"]) * 1e-9,
-            out_y_esl_h=float(outf["c_y_esl_nH"]) * 1e-9,
+            out_y_esl_h=float(outf.get("c_y_1206_esl_nH", outf.get("c_y_esl_nH", 1.0))) * 1e-9,
             out_ft_c_f=float(outf["c_ft_parallel_nF"]) * 1e-9,
             out_ft_esl_h=float(outf["c_ft_esl_nH"]) * 1e-9,
             out_ft_dcr_ohm=0.00075,
@@ -485,6 +504,13 @@ class ConverterBenchParams:
             agg_load_c_cm_airframe_f=float(gb["aggressive_load_c_to_airframe_pF"]) * 1e-12,
             board_w_mm=float(mech["target_outline_mm"][0]),
             board_h_mm=float(mech["target_outline_mm"][1]),
+            in_y_quad_pf=tuple(float(x) for x in inf.get("c_y_quad_decade_pF", [2200.0, 1000.0])),
+            out_y_quad_pf=tuple(float(x) for x in outf.get("c_y_quad_decade_pF", [2200.0, 1000.0])),
+            y_0603_esl_h=float(inf.get("c_y_0603_esl_nH", 0.6)) * 1e-9,
+            via_fence_pitch_mm=float(sc.get("via_fence_pitch_mm", shield_info.get("via_fence_pitch_mm", 2.4))),
+            shield_can_mpn=str(shield_info.get("frame_mpn", "BMI-S-206-F")).replace("-F", ""),
+            cm_in_mpn=str(cmin1.get("mpn", "PLT10HH401100PNL")),
+            cm_out_mpn=str(cmout1.get("mpn", "PLT10HH101150PNL")),
         )
 
 
@@ -564,6 +590,9 @@ def build_bom_10a_netlist(
     unfiltered_naive_baseline: bool = False,
     ac_inject_mode: Optional[str] = None,
     disable_shield_can_local_return: bool = False,
+    include_input_lisn: Optional[bool] = None,
+    include_output_lisn: Optional[bool] = None,
+    include_airframe_inductance: Optional[bool] = None,
 ) -> Dict[str, Any]:
     """
     Build the EXACT 10 A `BOM_SPEC.json` converter netlist in native Nihil
@@ -595,7 +624,11 @@ def build_bom_10a_netlist(
     parts.append(_part_2pin("R1", "1mR_BUS_REF", "BUS_N", "GND",
                             {"kind": "R", "r": 0.001, "src": "Airframe negative bus reference"}))
 
-    if include_dual_lisn:
+    use_in_lisn = include_dual_lisn if include_input_lisn is None else include_input_lisn
+    use_out_lisn = include_dual_lisn if include_output_lisn is None else include_output_lisn
+    use_airframe_l = (include_dual_lisn or use_in_lisn or use_out_lisn) if include_airframe_inductance is None else include_airframe_inductance
+
+    if use_in_lisn:
         idx = _append_lisn_5uh(parts, nets, idx, "BUS_P", "IN_LISN_P", "IN_MEAS_P", "GND", "IN_POS")
         idx = _append_lisn_5uh(parts, nets, idx, "BUS_N", "IN_LISN_N", "IN_MEAS_N", "GND", "IN_NEG")
     else:
@@ -616,7 +649,7 @@ def build_bom_10a_netlist(
     # runs (include_dual_lisn=True). For pure DC-to-DC efficiency sweeps (include_dual_lisn=False),
     # the airframe studs carry <1 uA (<1e-15 W) so resistive stud bonds avoid spurious 14 MHz ring.
     add_net("STUD_AIRFRAME")
-    if include_dual_lisn:
+    if use_airframe_l:
         parts.append(_part_2pin("L12", "M4_STUDS", "CHASSIS_RF", "STUD_AIRFRAME",
                                 {"kind": "L", "l": cfg.l_chassis_stud_h, "dcr": cfg.r_chassis_stud_ohm,
                                  "src": "4x M3/M4 bolted mounting stud bond from CHASSIS_RF ring to airframe"}))
@@ -645,8 +678,10 @@ def build_bom_10a_netlist(
 
     # ---- 3. Input 3-Stage Bidirectional EMI Filter & LT4363-2 Protection (28V Side) ----
     add_net("IN_S2_P", "IN_S2_N", "IN_MID_P", "IN_MID_N", "IN_DM_NODE", "IN_FT_NODE", "VIN_CORE", "PGND_IN", "PGND_CORE", "PGND_OUT")
+    sx = cfg.board_w_mm / 118.0
+    sy = cfg.board_h_mm / 56.0
     if not unfiltered_naive_baseline:
-        # Outer Y-caps (2.2 nF 500V X7R || 1.0 nF 250V U2J) directly to CHASSIS_RF ring!
+        # Outer Quad-Decade Y-caps (2.2 nF 500V X7R || 1.0 nF 250V U2J || 100 pF & 22 pF C0G 0603 -> CHASSIS_RF)
         parts.append(_part_2pin("C10", "CY_IN_P_2N2", "IN_TERM_P", "CHASSIS_RF",
                                 {"kind": "C", "c": 2.2e-9, "v_rated": 500.0, "esr": 0.02, "esl": cfg.in_y_esl_h,
                                  "src": "C1206C222KCRACAUTO outer Y-cap (+)"}))
@@ -659,13 +694,20 @@ def build_bom_10a_netlist(
         parts.append(_part_2pin("C13", "CY_IN_N_1N0", "IN_TERM_N", "CHASSIS_RF",
                                 {"kind": "C", "c": 1.0e-9, "v_rated": 250.0, "esr": 0.015, "esl": cfg.in_y_esl_h,
                                  "src": "GCM31A7U2E102JX01D VHF Y-cap (-)"}))
+        for q_i, c_pf in enumerate(x for x in cfg.in_y_quad_pf if x < 500.0):
+            parts.append(_part_2pin(f"CY{9 + 2 * q_i}", f"CY_IN_P_{int(c_pf)}P", "IN_TERM_P", "CHASSIS_RF",
+                                    {"kind": "C", "c": c_pf * 1e-12, "v_rated": 100.0, "esr": 0.055, "esl": cfg.y_0603_esl_h,
+                                     "src": f"0603 C0G GHz port shunt {int(c_pf)}pF (+) [BOM_SPEC]"}))
+            parts.append(_part_2pin(f"CY{10 + 2 * q_i}", f"CY_IN_N_{int(c_pf)}P", "IN_TERM_N", "CHASSIS_RF",
+                                    {"kind": "C", "c": c_pf * 1e-12, "v_rated": 100.0, "esr": 0.055, "esl": cfg.y_0603_esl_h,
+                                     "src": f"0603 C0G GHz port shunt {int(c_pf)}pF (-) [BOM_SPEC]"}))
         # Outer VHF C0G DM bypass (2x 10 nF C0G) at entry.
         parts.append(_part_2pin("C14", "CX_IN_VHF", "IN_TERM_P", "IN_TERM_N",
                                 {"kind": "C", "c": 20e-9, "v_rated": 100.0, "esr": 0.01, "esl": 0.5e-9,
                                  "src": "2x CGA5L2C0G2A103J160AA entry VHF C0G bypass"}))
-        # Stage 2 HF NiZn CM Choke: Murata PLT10HH401100PNL (outer side, blocks VHF 10-300 MHz!)
+        # Stage 2 Outer Input CM Choke (aligned to board_w_mm x board_h_mm thermal coordinates)
         parts.append({
-            "ref": "L1", "value": "PLT10HH401100PNL", "mpn": "PLT10HH401100PNL",
+            "ref": "L1", "value": cfg.cm_in_mpn, "mpn": cfg.cm_in_mpn,
             "pins": [
                 {"num": "1", "name": "IN1", "etype": "passive", "net": "IN_TERM_P"},
                 {"num": "2", "name": "OUT1", "etype": "passive", "net": "IN_S2_P"},
@@ -677,14 +719,15 @@ def build_bom_10a_netlist(
                 "dcr": cfg.in_cm2_dcr_ohm, "r_core": cfg.in_cm2_rcore_ohm,
                 "c_w": cfg.in_cm2_cw_f, "c_inter": cfg.in_cm2_cinter_f, "i_rated": 10.0,
                 "pins": {"in1": "1", "out1": "2", "in2": "3", "out2": "4"},
-                "src": "Murata PLT10HH401100PNL HF NiZn CM choke [BOM_SPEC]",
+                "src": f"{cfg.cm_in_mpn} outer input CM choke [BOM_SPEC]",
             },
-            "place": {"x": 18.0, "y_up": 34.0, "rot_deg": 0, "side": "top", "box_mm": [12, 30, 24, 38], "height_mm": 9.4},
-            "thermal": {"tc_max_c": 125.0, "rth_jc_k_per_w": 8.0, "pad_mm2": 18.0, "src": "PLT10HH thermal"},
+            "place": {"x": 16.2 * sx, "y_up": 28.0 * sy, "rot_deg": 0, "side": "top",
+                      "box_mm": [12.9 * sx, 21.3 * sy, 19.5 * sx, 34.7 * sy], "height_mm": 9.4},
+            "thermal": {"tc_max_c": 125.0, "rth_jc_k_per_w": 8.0, "pad_mm2": 18.0, "src": "Input CM1 thermal"},
         })
-        # Stage 1 LF Nanocrystalline CM Choke: Wurth 7448031501 (1.0 mH, 15 A @ 70 C)
+        # Stage 1 Inner Input CM Choke
         parts.append({
-            "ref": "L2", "value": "7448031501", "mpn": "7448031501",
+            "ref": "L2", "value": cfg.cm_in_mpn, "mpn": cfg.cm_in_mpn,
             "pins": [
                 {"num": "1", "name": "IN1", "etype": "passive", "net": "IN_S2_P"},
                 {"num": "2", "name": "OUT1", "etype": "passive", "net": "IN_MID_P"},
@@ -694,12 +737,13 @@ def build_bom_10a_netlist(
             "model": {
                 "kind": "cm_choke", "l_cm": cfg.in_cm1_l_h, "k": cfg.in_cm1_k,
                 "dcr": cfg.in_cm1_dcr_ohm, "r_core": cfg.in_cm1_rcore_ohm,
-                "c_w": cfg.in_cm1_cw_f, "c_inter": cfg.in_cm1_cinter_f, "i_rated": 15.0,
+                "c_w": cfg.in_cm1_cw_f, "c_inter": cfg.in_cm1_cinter_f, "i_rated": 10.0,
                 "pins": {"in1": "1", "out1": "2", "in2": "3", "out2": "4"},
-                "src": "Wurth 7448031501 1mH nanocrystalline CM choke [BOM_SPEC]",
+                "src": f"{cfg.cm_in_mpn} inner input CM choke [BOM_SPEC]",
             },
-            "place": {"x": 32.0, "y_up": 34.0, "rot_deg": 0, "side": "top", "box_mm": [24, 24, 41, 44], "height_mm": 25.0},
-            "thermal": {"tc_max_c": 125.0, "rth_jc_k_per_w": 5.0, "pad_mm2": 25.0, "src": "7448031501 thermal"},
+            "place": {"x": 24.4 * sx, "y_up": 28.0 * sy, "rot_deg": 0, "side": "top",
+                      "box_mm": [21.1 * sx, 21.3 * sy, 27.7 * sx, 34.7 * sy], "height_mm": 9.4},
+            "thermal": {"tc_max_c": 125.0, "rth_jc_k_per_w": 8.0, "pad_mm2": 18.0, "src": "Input CM2 thermal"},
         })
         # Pre-filter DM MLCC bank (4x 4.7 uF 100V = 12.8 uF eff) + LT4363-2 pass path (12 mOhm)
         parts.append(_part_2pin("C15", "CX_IN_PRE", "IN_MID_P", "PGND_IN",
@@ -708,14 +752,16 @@ def build_bom_10a_netlist(
         parts.append(_part_2pin("R15", "LT4363_PATH", "IN_MID_P", "IN_DM_NODE",
                                 {"kind": "R", "r": cfg.r_prot_in_ohm,
                                  "src": "LT4363-2 path: IPB020N10N5LF(2mR)+BSC040N10NS5(4mR)+WSL25126L000(6mR)"},
-                                place={"x": 42.0, "y_up": 48.0, "rot_deg": 0, "side": "top", "box_mm": [38, 44, 47, 53], "height_mm": 4.6},
+                                place={"x": 35.0 * sx, "y_up": 44.0 * sy, "rot_deg": 0, "side": "top",
+                                       "box_mm": [30.5 * sx, 40.0 * sy, 39.5 * sx, 48.0 * sy], "height_mm": 4.6},
                                 thermal={"tj_max_c": 150.0, "rth_jc_k_per_w": 2.0, "rth_ja_k_per_w": 28.0, "pad_mm2": 40.0, "margin_c": 25.0,
                                          "src": "LT4363 pass FETs thermal"}))
-        # Input DM Inductor: Coilcraft XAL7070-472ME (4.7 uH, 14.26 mOhm max, 15.2 A Isat, 26 MHz SRF)
-        parts.append(_part_2pin("L3", "XAL7070_472", "IN_DM_NODE", "IN_FT_NODE",
-                                {"kind": "L", "l": cfg.in_dm_l_h, "dcr": cfg.in_dm_dcr_ohm, "i_sat": 15.2, "l_sat_frac": 0.7,
-                                 "src": "Coilcraft XAL7070-472ME 4.7 uH DM inductor [BOM_SPEC]"},
-                                place={"x": 42.0, "y_up": 26.0, "rot_deg": 0, "side": "top", "box_mm": [38, 22, 46, 30], "height_mm": 7.0},
+        # Input DM Inductor: Coilcraft XAL7070-682MEC (6.8 uH, 19.62 mOhm max, 12.8 A Isat)
+        parts.append(_part_2pin("L3", "XAL7070_DM", "IN_DM_NODE", "IN_FT_NODE",
+                                {"kind": "L", "l": cfg.in_dm_l_h, "dcr": cfg.in_dm_dcr_ohm, "i_sat": 12.8, "l_sat_frac": 0.7,
+                                 "src": "Coilcraft XAL7070 input DM inductor [BOM_SPEC]"},
+                                place={"x": 33.5 * sx, "y_up": 28.0 * sy, "rot_deg": 0, "side": "top",
+                                       "box_mm": [29.7 * sx, 24.4 * sy, 37.3 * sx, 31.6 * sy], "height_mm": 7.0},
                                 thermal={"tc_max_c": 125.0, "rth_jc_k_per_w": 6.0, "pad_mm2": 24.0, "src": "XAL7070 thermal"}))
         parts.append(_part_2pin("C16", "L3_CP_SRF", "IN_DM_NODE", "IN_FT_NODE",
                                 {"kind": "C", "c": cfg.in_dm_cp_f, "v_rated": 100.0,
@@ -808,17 +854,18 @@ def build_bom_10a_netlist(
             "fidelity": fidelity,
             "src": "Analog Devices LTC7820IUFD#PBF [BOM_SPEC]",
         },
-        "place": {"x": 62.0, "y_up": 26.0, "rot_deg": 0, "side": "top", "box_mm": [60, 23.5, 64, 28.5], "height_mm": 0.8},
+        "place": {"x": 59.0 * sx, "y_up": 22.0 * sy, "rot_deg": 0, "side": "top",
+                  "box_mm": [57.0 * sx, 19.5 * sy, 61.0 * sx, 24.5 * sy], "height_mm": 0.8},
         "thermal": {"tj_max_c": 125.0, "rth_jc_k_per_w": 5.0, "rth_ja_k_per_w": cfg.rth_ja_ic_c_w,
                     "pad_mm2": 9.7, "margin_c": 25.0, "src": "LTC7820 QFN-28 thermal [BOM_SPEC]"},
     })
 
-    # 4x BSC027N06LS5 logic-level 60V MOSFETs inside BMI-S-230 shield can.
+    # 4x BSC027N06LS5 logic-level 60V MOSFETs inside shield can.
     for q_idx, (nd, ng, ns, qx, qy) in enumerate((
-        ("VIN_SENSE_NODE", "TG1", "SW1", 55.0, 38.0),
-        ("SW1", "BG1", "VOUT_CORE", 62.0, 38.0),
-        ("VOUT_CORE", "TG2", "SW3", 69.0, 38.0),
-        ("SW3", "BG2", "PGND_CORE", 76.0, 38.0),
+        ("VIN_SENSE_NODE", "TG1", "SW1", 50.0 * sx, 33.0 * sy),
+        ("SW1", "BG1", "VOUT_CORE", 56.0 * sx, 33.0 * sy),
+        ("VOUT_CORE", "TG2", "SW3", 62.0 * sx, 33.0 * sy),
+        ("SW3", "BG2", "PGND_CORE", 68.0 * sx, 33.0 * sy),
     ), start=1):
         parts.append({
             "ref": f"Q{q_idx}", "value": cfg.mosfet_mpn, "mpn": cfg.mosfet_mpn,
@@ -884,14 +931,16 @@ def build_bom_10a_netlist(
         parts.append(_part_2pin("R51", "TPS25982_RON", "OUT_FT_NODE", "OUT_EFUSE_NODE",
                                 {"kind": "R", "r": cfg.r_prot_out_ohm,
                                  "src": "TI TPS259827ONRGER auto-retry output eFuse R_ON [BOM_SPEC]"},
-                                place={"x": 82.0, "y_up": 44.0, "rot_deg": 0, "side": "top", "box_mm": [80, 42, 84, 46], "height_mm": 1.0},
+                                place={"x": 80.0 * sx, "y_up": 41.0 * sy, "rot_deg": 0, "side": "top",
+                                       "box_mm": [78.0 * sx, 39.0 * sy, 82.0 * sx, 43.0 * sy], "height_mm": 1.0},
                                 thermal={"tj_max_c": 125.0, "rth_jc_k_per_w": 2.5, "rth_ja_k_per_w": 36.0, "pad_mm2": 14.0, "margin_c": 25.0,
                                          "src": "TPS25982 thermal [BOM_SPEC]"}))
         # Output DM Inductor: Coilcraft XAL1010-102ME (1.0 uH, 1.1 mOhm, 42 MHz SRF)
         parts.append(_part_2pin("L4", "XAL1010_102", "OUT_EFUSE_NODE", "OUT_DM_NODE",
                                 {"kind": "L", "l": cfg.out_dm_l_h, "dcr": cfg.out_dm_dcr_ohm, "i_sat": 55.0, "l_sat_frac": 0.7,
                                  "src": "Coilcraft XAL1010-102ME 1.0 uH DM inductor [BOM_SPEC]"},
-                                place={"x": 85.0, "y_up": 26.0, "rot_deg": 0, "side": "top", "box_mm": [79, 21, 91, 31], "height_mm": 10.0},
+                                place={"x": 84.3 * sx, "y_up": 21.6 * sy, "rot_deg": 0, "side": "top",
+                                       "box_mm": [78.8 * sx, 15.5 * sy, 89.8 * sx, 27.7 * sy], "height_mm": 10.0},
                                 thermal={"tc_max_c": 125.0, "rth_jc_k_per_w": 5.0, "pad_mm2": 36.0, "src": "XAL1010 thermal"}))
         parts.append(_part_2pin("C51", "L4_CP_SRF", "OUT_EFUSE_NODE", "OUT_DM_NODE",
                                 {"kind": "C", "c": cfg.out_dm_cp_f, "v_rated": 100.0,
@@ -901,9 +950,9 @@ def build_bom_10a_netlist(
                                 {"kind": "C", "c": cfg.out_x_damp_f, "v_rated": 50.0,
                                  "esr": cfg.out_r_damp_ohm, "esl": 2.5e-9,
                                  "src": "2x EEH-ZA1H101P (200uF) + 0.18R Middlebrook damper [BOM_SPEC]"}))
-        # Stage 1 Output LF Nanocrystalline CM Choke: Wurth 7448031501 (1.0 mH, 15 A @ 70 C)
+        # Stage 1 Inner Output CM Choke
         parts.append({
-            "ref": "L5", "value": "7448031501", "mpn": "7448031501",
+            "ref": "L5", "value": cfg.cm_out_mpn, "mpn": cfg.cm_out_mpn,
             "pins": [
                 {"num": "1", "name": "IN1", "etype": "passive", "net": "OUT_DM_NODE"},
                 {"num": "2", "name": "OUT1", "etype": "passive", "net": "OUT_S1_P"},
@@ -915,14 +964,15 @@ def build_bom_10a_netlist(
                 "dcr": cfg.out_cm1_dcr_ohm, "r_core": cfg.out_cm1_rcore_ohm,
                 "c_w": cfg.out_cm1_cw_f, "c_inter": cfg.out_cm1_cinter_f, "i_rated": 15.0,
                 "pins": {"in1": "1", "out1": "2", "in2": "3", "out2": "4"},
-                "src": "Wurth 7448031501 output Stage 1 CM choke [BOM_SPEC]",
+                "src": f"{cfg.cm_out_mpn} output Stage 1 CM choke [BOM_SPEC]",
             },
-            "place": {"x": 98.0, "y_up": 34.0, "rot_deg": 0, "side": "top", "box_mm": [90, 24, 107, 44], "height_mm": 25.0},
-            "thermal": {"tc_max_c": 125.0, "rth_jc_k_per_w": 5.0, "pad_mm2": 25.0, "src": "7448031501 thermal"},
+            "place": {"x": 94.0 * sx, "y_up": 28.0 * sy, "rot_deg": 0, "side": "top",
+                      "box_mm": [90.7 * sx, 21.3 * sy, 97.3 * sx, 34.7 * sy], "height_mm": 9.4},
+            "thermal": {"tc_max_c": 125.0, "rth_jc_k_per_w": 7.0, "pad_mm2": 18.0, "src": "Output CM1 thermal"},
         })
-        # Stage 2 Output HF NiZn CM Choke: Murata PLT10HH101150PNL (15 A, blocks VHF 10-300 MHz!)
+        # Stage 2 Outer Output CM Choke
         parts.append({
-            "ref": "L6", "value": "PLT10HH101150PNL", "mpn": "PLT10HH101150PNL",
+            "ref": "L6", "value": cfg.cm_out_mpn, "mpn": cfg.cm_out_mpn,
             "pins": [
                 {"num": "1", "name": "IN1", "etype": "passive", "net": "OUT_S1_P"},
                 {"num": "2", "name": "OUT1", "etype": "passive", "net": "OUT_TERM_P"},
@@ -934,10 +984,11 @@ def build_bom_10a_netlist(
                 "dcr": cfg.out_cm2_dcr_ohm, "r_core": cfg.out_cm2_rcore_ohm,
                 "c_w": cfg.out_cm2_cw_f, "c_inter": cfg.out_cm2_cinter_f, "i_rated": 15.0,
                 "pins": {"in1": "1", "out1": "2", "in2": "3", "out2": "4"},
-                "src": "Murata PLT10HH101150PNL output HF NiZn CM choke [BOM_SPEC]",
+                "src": f"{cfg.cm_out_mpn} output Stage 2 CM choke [BOM_SPEC]",
             },
-            "place": {"x": 112.0, "y_up": 34.0, "rot_deg": 0, "side": "top", "box_mm": [106, 30, 118, 38], "height_mm": 9.4},
-            "thermal": {"tc_max_c": 125.0, "rth_jc_k_per_w": 7.0, "pad_mm2": 18.0, "src": "PLT10HH thermal"},
+            "place": {"x": 102.0 * sx, "y_up": 28.0 * sy, "rot_deg": 0, "side": "top",
+                      "box_mm": [98.7 * sx, 21.3 * sy, 105.3 * sx, 34.7 * sy], "height_mm": 9.4},
+            "thermal": {"tc_max_c": 125.0, "rth_jc_k_per_w": 7.0, "pad_mm2": 18.0, "src": "Output CM2 thermal"},
         })
         # Load-Side Fast di/dt Charge Reservoir (4x 10 uF = 30.8 uF eff + 2x 10 nF C0G!)
         parts.append(_part_2pin("C53", "CX_OUT_LOAD", "OUT_TERM_P", "OUT_TERM_N",
@@ -947,7 +998,7 @@ def build_bom_10a_netlist(
         parts.append(_part_2pin("C54", "CX_OUT_VHF", "OUT_TERM_P", "OUT_TERM_N",
                                 {"kind": "C", "c": 20e-9, "v_rated": 100.0, "esr": 0.01, "esl": 0.5e-9,
                                  "src": "2x CGA5L2C0G2A103J160AA output VHF C0G bypass"}))
-        # Outer Output Y-Caps (2.2 nF 500V X7R || 1.0 nF 250V U2J -> CHASSIS_RF)
+        # Outer Quad-Decade Output Y-Caps (2.2 nF || 1.0 nF || 100 pF & 22 pF C0G 0603 -> CHASSIS_RF)
         parts.append(_part_2pin("C55", "CY_OUT_P_2N2", "OUT_TERM_P", "CHASSIS_RF",
                                 {"kind": "C", "c": 2.2e-9, "v_rated": 500.0, "esr": 0.02, "esl": cfg.out_y_esl_h,
                                  "src": "C1206C222KCRACAUTO output outer Y-cap (+)"}))
@@ -960,6 +1011,13 @@ def build_bom_10a_netlist(
         parts.append(_part_2pin("C58", "CY_OUT_N_1N0", "OUT_TERM_N", "CHASSIS_RF",
                                 {"kind": "C", "c": 1.0e-9, "v_rated": 250.0, "esr": 0.015, "esl": cfg.out_y_esl_h,
                                  "src": "GCM31A7U2E102JX01D output VHF Y-cap (-)"}))
+        for q_i, c_pf in enumerate(x for x in cfg.out_y_quad_pf if x < 500.0):
+            parts.append(_part_2pin(f"CY{13 + 2 * q_i}", f"CY_OUT_P_{int(c_pf)}P", "OUT_TERM_P", "CHASSIS_RF",
+                                    {"kind": "C", "c": c_pf * 1e-12, "v_rated": 100.0, "esr": 0.055, "esl": cfg.y_0603_esl_h,
+                                     "src": f"0603 C0G GHz output shunt {int(c_pf)}pF (+) [BOM_SPEC]"}))
+            parts.append(_part_2pin(f"CY{14 + 2 * q_i}", f"CY_OUT_N_{int(c_pf)}P", "OUT_TERM_N", "CHASSIS_RF",
+                                    {"kind": "C", "c": c_pf * 1e-12, "v_rated": 100.0, "esr": 0.055, "esl": cfg.y_0603_esl_h,
+                                     "src": f"0603 C0G GHz output shunt {int(c_pf)}pF (-) [BOM_SPEC]"}))
         parts.append(_part_2pin("C59", "BYP_WALL_OUT", "VOUT_CORE", "OUT_TERM_P",
                                 {"kind": "C", "c": cfg.c_barrier_bypass_f, "v_rated": 100.0,
                                  "src": "Residual shield-wall fringing capacitance"}))
@@ -969,8 +1027,8 @@ def build_bom_10a_netlist(
         parts.append(_part_2pin("R51", "NAIVE_OUT_N", "PGND_OUT", "OUT_TERM_N",
                                 {"kind": "R", "r": 0.005, "src": "Naive unfiltered output return"}))
 
-    # ---- 6. Output 5 uH LISN + 1 m Load Harness + Nominal / Aggressive Switching Load ----
-    if include_dual_lisn:
+    # ---- 6. Output 5 uH LISN + Load Harness + Nominal / Aggressive Switching Load ----
+    if use_out_lisn:
         idx = _append_lisn_5uh(parts, nets, idx, "LOAD_P", "OUT_LISN_P", "OUT_MEAS_P", "GND", "OUT_POS")
         idx = _append_lisn_5uh(parts, nets, idx, "LOAD_N", "OUT_LISN_N", "OUT_MEAS_N", "GND", "OUT_NEG")
         parts.append(_part_2pin("L17", "OUT_HAR_P", "OUT_TERM_P", "OUT_LISN_P",
@@ -980,12 +1038,21 @@ def build_bom_10a_netlist(
                                 {"kind": "L", "l": 0.5 * cfg.l_ret_out_wire_h, "dcr": 0.5 * cfg.r_ret_out_wire_ohm,
                                  "src": "1 m 12 AWG output load harness (-)"}))
     else:
+        # When aggressive switching load is attached directly (no output LISN shunt caps!),
+        # use a short 15 cm avionics tap harness (60 nH/line) + modest 1.0 uF local load-input
+        # cap so FULL multi-amp 5 ns di/dt pulses and 100 pF CM surges hit OUT_TERM_P/N directly!
+        l_tap = 60.0e-9 if aggressive_load_on else (0.5 * cfg.l_ret_out_wire_h)
+        r_tap = 0.002 if aggressive_load_on else (0.5 * cfg.r_ret_out_wire_ohm)
         parts.append(_part_2pin("L17", "OUT_HAR_P", "OUT_TERM_P", "LOAD_P",
-                                {"kind": "L", "l": 0.5 * cfg.l_ret_out_wire_h, "dcr": 0.5 * cfg.r_ret_out_wire_ohm,
-                                 "src": "1 m 12 AWG output load harness (+)"}))
+                                {"kind": "L", "l": l_tap, "dcr": r_tap,
+                                 "src": "Output load harness (+) directly feeding avionics load"}))
         parts.append(_part_2pin("L18", "OUT_HAR_N", "OUT_TERM_N", "LOAD_N",
-                                {"kind": "L", "l": 0.5 * cfg.l_ret_out_wire_h, "dcr": 0.5 * cfg.r_ret_out_wire_ohm,
-                                 "src": "1 m 12 AWG output load harness (-)"}))
+                                {"kind": "L", "l": l_tap, "dcr": r_tap,
+                                 "src": "Output load harness (-) directly feeding avionics load"}))
+        if aggressive_load_on:
+            parts.append(_part_2pin("C93", "CLOAD_INPUT", "LOAD_P", "LOAD_N",
+                                    {"kind": "C", "c": 1.0e-6, "v_rated": 50.0, "esr": 0.40, "esl": 1.0e-9,
+                                     "src": "Damped 1 uF downstream switcher input bypass (Q<1, full 10A/5ns surge hits OUT_TERM)"}))
 
     i_base = max(0.25, i_load_dc_a - (0.45 * cfg.agg_load_i_pulse_a if aggressive_load_on else 0.0))
     r_load_ohm = (0.5 * v_bus_v) / i_base
