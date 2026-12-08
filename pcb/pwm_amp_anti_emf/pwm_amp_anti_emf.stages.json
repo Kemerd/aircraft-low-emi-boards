@@ -13,6 +13,8 @@
         "J4",
         "J5",
         "J2",
+        "F1",
+        "F2",
         "D3",
         "D4",
         "D5",
@@ -23,8 +25,8 @@
       "out": [
         "VIN_EXT",
         "RTN_EXT",
-        "SIG1_EXT",
-        "SIG2_EXT"
+        "SIG1_P",
+        "SIG2_P"
       ]
     },
     {
@@ -49,8 +51,8 @@
       "in": [
         "VIN_EXT",
         "RTN_EXT",
-        "SIG1_EXT",
-        "SIG2_EXT"
+        "SIG1_P",
+        "SIG2_P"
       ],
       "out": [
         "VIN_DM",
@@ -88,7 +90,7 @@
     },
     {
       "name": "OUTPUT-EMI",
-      "job": "Anti-antenna motor-lead LC slew filter (XAL5030 + damped 10nF/22R), internal kickback clamps & ACM90V CM choke",
+      "job": "Anti-antenna LC slew filter (XAL5030 + 10nF/22R), internal clamps, bidirectional 60V 5A PTCs (F_OUT1/2) & L6 CM choke",
       "parts": [
         "C28",
         "C29",
@@ -98,7 +100,9 @@
         "L5",
         "L6",
         "D14",
-        "D15"
+        "D15",
+        "F3",
+        "F4"
       ],
       "kind": "real",
       "in": [

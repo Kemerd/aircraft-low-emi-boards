@@ -1,8 +1,11 @@
 # Native Nihil circuit stress matrix for pwm_amp_anti_emf (pipeline Steps 2 & 12)
-# Exercises forward 1 kHz PWM, reverse 1 kHz PWM, 5 kHz HF PWM, locked-rotor stall, and post-route 3-D FDTD RE.
--  clock_in.cscn      1
--  reverse.cscn       1
--  hf_pwm_5khz.cscn   1
--  stall_24v.cscn     1
+# Exercises forward 1 kHz PWM, reverse 1 kHz PWM, 5 kHz HF PWM, locked-rotor stall, both PTC short-circuit fault trips,
+# and post-route 3-D FDTD radiated emissions.
+-  clock_in.cscn        1
+-  reverse.cscn         1
+-  hf_pwm_5khz.cscn     1
+-  stall_24v.cscn       1
+-  short_sig_fault.cscn 1
+-  short_out_fault.cscn 1
 # Post-route radiated emissions row (STRESS-10, run by fields_gate / emi-sim once copper is extracted):
 re -  emissions.cscn  class B  f_rep=1000

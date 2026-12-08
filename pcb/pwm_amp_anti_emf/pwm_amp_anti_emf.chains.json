@@ -18,7 +18,7 @@
         {"net": "VIN_CM1",  "from": ["L1.2"],                         "to": ["L2.1"]},
         {"net": "VIN_CM2",  "from": ["L2.4"],                         "to": ["L3.1"]},
         {"net": "VIN_DM",   "from": ["L3.2"],                         "to": ["FL1.1"]},
-        {"net": "VIN_CORE", "from": ["FL1.3"],                        "to": ["Q7.3", "Q8.3"]}
+        {"net": "VIN_CORE", "from": ["FL1.3"],                        "to": ["Q7.1", "Q7.2", "Q7.3", "Q8.1", "Q8.2", "Q8.3"]}
       ]
     },
     {
@@ -34,9 +34,10 @@
       "id": "OUT1_MOTOR_LEG",
       "current_a": 3.75,
       "legs": [
-        {"net": "SW_OUT1",  "from": ["Q7.2", "Q9.5"], "to": ["FL2.1"]},
+        {"net": "SW_OUT1",  "from": ["Q7.5", "Q9.5"], "to": ["FL2.1"]},
         {"net": "OUT1_FT",  "from": ["FL2.3"],        "to": ["L4.1"]},
-        {"net": "OUT1_LC",  "from": ["L4.2"],         "to": ["L6.1"]},
+        {"net": "OUT1_LC",  "from": ["L4.2"],         "to": ["F3.1"]},
+        {"net": "OUT1_F",   "from": ["F3.2"],         "to": ["L6.1"]},
         {"net": "OUT1_EXT", "from": ["L6.4"],         "to": ["J1.1", "J1.2", "J1.3", "J1.4"]}
       ]
     },
@@ -44,9 +45,10 @@
       "id": "OUT2_MOTOR_LEG",
       "current_a": 3.75,
       "legs": [
-        {"net": "SW_OUT2",  "from": ["Q8.2", "Q10.5"], "to": ["FL3.1"]},
+        {"net": "SW_OUT2",  "from": ["Q8.5", "Q10.5"], "to": ["FL3.1"]},
         {"net": "OUT2_FT",  "from": ["FL3.3"],         "to": ["L5.1"]},
-        {"net": "OUT2_LC",  "from": ["L5.2"],          "to": ["L6.2"]},
+        {"net": "OUT2_LC",  "from": ["L5.2"],          "to": ["F4.1"]},
+        {"net": "OUT2_F",   "from": ["F4.2"],          "to": ["L6.2"]},
         {"net": "OUT2_EXT", "from": ["L6.3"],          "to": ["J3.1", "J3.2", "J3.3", "J3.4"]}
       ]
     }

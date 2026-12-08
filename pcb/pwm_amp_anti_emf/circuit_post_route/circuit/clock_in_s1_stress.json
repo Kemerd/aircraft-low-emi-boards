@@ -16,8 +16,8 @@
      "pin": "L1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.1843464066673,
+     "t_s": 0.039001206949365555,
+     "value": 24.191549194973412,
      "violated": false
     },
     {
@@ -30,8 +30,8 @@
      "pin": "L2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.18434409981563,
+     "t_s": 0.039001206949365555,
+     "value": 24.191546885885238,
      "violated": false
     },
     {
@@ -44,8 +44,8 @@
      "pin": "L3",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.184344065118758,
+     "t_s": 0.039001206949365555,
+     "value": 24.191546851139943,
      "violated": false
     },
     {
@@ -58,8 +58,8 @@
      "pin": "L4",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.184344079310243,
+     "t_s": 0.039001206949365555,
+     "value": 24.191546865351228,
      "violated": false
     },
     {
@@ -72,8 +72,8 @@
      "pin": "L1",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.23191761047704748,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24191958690745746,
      "violated": false
     },
     {
@@ -86,8 +86,8 @@
      "pin": "L2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.23176578502419037,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24176404858291964,
      "violated": false
     },
     {
@@ -100,8 +100,8 @@
      "pin": "L3",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.23176686145068068,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24176539704663272,
      "violated": false
     },
     {
@@ -114,8 +114,8 @@
      "pin": "L4",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.231766869870903,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24176521499067502,
      "violated": false
     },
     {
@@ -128,8 +128,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.10500051316069323,
-     "value": 12.192095835858627,
+     "t_s": 0.09800117382316707,
+     "value": 12.2491871752954,
      "violated": false
     },
     {
@@ -142,8 +142,64 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 5.3e-08,
-     "value": 2.5739210878945884,
+     "t_s": 3.343831909921794e-08,
+     "value": 0.6272123297563041,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "SIG1_EXT",
+     "part": "F1",
+     "peak": null,
+     "pin": "1",
+     "quantity": "v_pin_max",
+     "scenario": "clock_in",
+     "t_s": 0.09800117382316707,
+     "value": 12.24922621177448,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "SIG1_P",
+     "part": "F1",
+     "peak": null,
+     "pin": "2",
+     "quantity": "v_pin_max",
+     "scenario": "clock_in",
+     "t_s": 0.09800117382316707,
+     "value": 12.2580376519551,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "SIG2_EXT",
+     "part": "F2",
+     "peak": null,
+     "pin": "1",
+     "quantity": "v_pin_max",
+     "scenario": "clock_in",
+     "t_s": 3.343831909921794e-08,
+     "value": 0.6277549968353185,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "SIG2_P",
+     "part": "F2",
+     "peak": null,
+     "pin": "2",
+     "quantity": "v_pin_max",
+     "scenario": "clock_in",
+     "t_s": 3.343831909921794e-08,
+     "value": 0.7502475844820432,
      "violated": false
     },
     {
@@ -156,8 +212,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.18434436167933,
+     "t_s": 0.039001206949365555,
+     "value": 24.191547168083765,
      "violated": false
     },
     {
@@ -170,8 +226,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.0483838923488911,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897587608277255,
      "violated": false
     },
     {
@@ -184,8 +240,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.18434436908253,
+     "t_s": 0.039001206949365555,
+     "value": 24.191547173160984,
      "violated": false
     },
     {
@@ -198,8 +254,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838379718411743,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897586420842248,
      "violated": false
     },
     {
@@ -212,8 +268,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.184344400054673,
+     "t_s": 0.039001206949365555,
+     "value": 24.191547194391347,
      "violated": false
     },
     {
@@ -226,8 +282,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.048383717621288715,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897585440570649,
      "violated": false
     },
     {
@@ -240,8 +296,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.184344400498592,
+     "t_s": 0.039001206949365555,
+     "value": 24.1915471946948,
      "violated": false
     },
     {
@@ -254,8 +310,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838371502046456,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897585407164949,
      "violated": false
     },
     {
@@ -268,8 +324,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.184344406552068,
+     "t_s": 0.039001206949365555,
+     "value": 24.191547198842954,
      "violated": false
     },
     {
@@ -282,8 +338,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.048383714645718945,
+     "t_s": 0.0015011944961035733,
+     "value": -0.048975854023308334,
      "violated": false
     },
     {
@@ -296,8 +352,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.2317911875366246,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24178840585073091,
      "violated": false
     },
     {
@@ -310,8 +366,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838388877543715,
+     "t_s": 0.0015011944961035733,
+     "value": -0.048975876230251916,
      "violated": false
     },
     {
@@ -324,8 +380,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.23179117693365475,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24178841118459463,
      "violated": false
     },
     {
@@ -338,8 +394,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838379708769722,
+     "t_s": 0.0015011944961035733,
+     "value": -0.048975864470900334,
      "violated": false
     },
     {
@@ -352,8 +408,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.23179113245268737,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24178843350075785,
      "violated": false
     },
     {
@@ -366,8 +422,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838371728387752,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897585437591922,
      "violated": false
     },
     {
@@ -380,8 +436,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.23179113180543257,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24178843382068022,
      "violated": false
     },
     {
@@ -394,8 +450,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.048383714965903525,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897585406745015,
      "violated": false
     },
     {
@@ -408,8 +464,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.23179112309677732,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24178843818241752,
      "violated": false
     },
     {
@@ -422,22 +478,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838371463096191,
+     "t_s": 0.0015011944961035733,
+     "value": -0.048975854022669484,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY11",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.10500051316069323,
-     "value": 12.192134554901214,
+     "t_s": 0.09800117382316707,
+     "value": 12.258037712232367,
      "violated": false
     },
     {
@@ -450,22 +506,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.048382293371728696,
+     "t_s": 0.0015011944961035733,
+     "value": -0.048975668603063384,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN220 (LCSC C513605): 22pF 100V C0G, ESR=60 mOhm, ESL=0.5 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY13",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.10500051316069323,
-     "value": 12.192134599394238,
+     "t_s": 0.09800117382316707,
+     "value": 12.258037721113281,
      "violated": false
     },
     {
@@ -478,22 +534,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838239812474182,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897567819660693,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY12",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 5.3e-08,
-     "value": 2.5745938553922714,
+     "t_s": 3.343831909921794e-08,
+     "value": 0.7509705180568149,
      "violated": false
     },
     {
@@ -506,22 +562,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.048382267230206305,
+     "t_s": 0.0015011944961035733,
+     "value": -0.048975668732013505,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN220 (LCSC C513605): 22pF 100V C0G, ESR=60 mOhm, ESL=0.5 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY14",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 5.3e-08,
-     "value": 2.574593078047752,
+     "t_s": 3.343831909921794e-08,
+     "value": 0.7509704529497371,
      "violated": false
     },
     {
@@ -534,8 +590,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.048382263759257915,
+     "t_s": 0.0015011944961035733,
+     "value": -0.048975678242411017,
      "violated": false
     },
     {
@@ -548,8 +604,8 @@
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 24.184340769011985,
+     "t_s": 0.039001206949365555,
+     "value": 24.191543551065653,
      "violated": false
     },
     {
@@ -562,8 +618,8 @@
      "pin": "OUT1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15804338585481095,
-     "value": 24.088461098281282,
+     "t_s": 0.15902550233660406,
+     "value": 24.105639482177054,
      "violated": false
     },
     {
@@ -576,8 +632,8 @@
      "pin": "OUT2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.09044156058388521,
+     "t_s": 0.0015011944961035733,
+     "value": -0.09397428596716868,
      "violated": false
     },
     {
@@ -590,8 +646,8 @@
      "pin": "IN2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.2313151404724691,
+     "t_s": 0.0015011944961035733,
+     "value": -0.24131483481900953,
      "violated": false
     },
     {
@@ -604,8 +660,8 @@
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15804338585481095,
-     "value": 24.088547986972404,
+     "t_s": 0.15902550233660406,
+     "value": 24.10572165981243,
      "violated": false
     },
     {
@@ -618,8 +674,8 @@
      "pin": "IN2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.08988201561076505,
+     "t_s": 0.0015011944961035733,
+     "value": -0.09341248951861347,
      "violated": false
     },
     {
@@ -632,8 +688,8 @@
      "pin": "OUT1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.092869900723027,
+     "t_s": 0.1590310074789399,
+     "value": 24.10162072727981,
      "violated": false
     },
     {
@@ -646,8 +702,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.09292521521978,
+     "t_s": 0.1590310074789399,
+     "value": 24.101679353626807,
      "violated": false
     },
     {
@@ -660,8 +716,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.09292521513196,
+     "t_s": 0.1590310074789399,
+     "value": 24.101679352888905,
      "violated": false
     },
     {
@@ -674,12 +730,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.092925234427323,
+     "t_s": 0.1590310074789399,
+     "value": 24.101679534080958,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL6060-103MEC (LCSC C5329540): 10 uH, 27 mOhm, 5.0 A Irms, 7.6 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL6060-472MEC (LCSC C7421717): 4.7 uH, 13.1 mOhm, 8.0 A Irms, 10.5 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "VIN_CM2",
@@ -688,12 +744,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.092959048370236,
+     "t_s": 0.1590310074789399,
+     "value": 24.10171575628393,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL6060-103MEC (LCSC C5329540): 10 uH, 27 mOhm, 5.0 A Irms, 7.6 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL6060-472MEC (LCSC C7421717): 4.7 uH, 13.1 mOhm, 8.0 A Irms, 10.5 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "VIN_DM",
@@ -702,8 +758,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770895144873492,
+     "t_s": 0.001523567017269883,
+     "value": 24.548022051827495,
      "violated": false
     },
     {
@@ -716,8 +772,8 @@
      "pin": "+",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.76896433794367,
+     "t_s": 0.001523567017269883,
+     "value": 24.546009806666973,
      "violated": false
     },
     {
@@ -730,8 +786,8 @@
      "pin": "-",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015207791587957067,
-     "value": 0.6677719328005066,
+     "t_s": 0.0015188146031771843,
+     "value": 0.5938652213326469,
      "violated": false
     },
     {
@@ -744,36 +800,36 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015207791587957067,
-     "value": 0.663741338345232,
+     "t_s": 0.0015188146031771843,
+     "value": 0.5902807213530227,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Coilank ACM2520T801W2 (LCSC C49073861): 800R @ 100 MHz, 300 mA, 420 mOhm DCR, 50 V)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "L7",
      "peak": null,
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 5.3e-08,
-     "value": 2.57460829960569,
+     "t_s": 3.343831909921794e-08,
+     "value": 0.7513007271407588,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Coilank ACM2520T801W2 (LCSC C49073861): 800R @ 100 MHz, 300 mA, 420 mOhm DCR, 50 V)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "L7",
      "peak": null,
      "pin": "IN2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.10500051316069323,
-     "value": 12.192168215706968,
+     "t_s": 0.09800117382316707,
+     "value": 12.25813722368054,
      "violated": false
     },
     {
@@ -786,22 +842,22 @@
      "pin": "OUT2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.014000359091432296,
-     "value": 13.689732089127988,
+     "t_s": 0.022000336243598394,
+     "value": 16.184029789084033,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Coilank ACM2520T801W2 (LCSC C49073861): 800R @ 100 MHz, 300 mA, 420 mOhm DCR, 50 V)",
-     "limit": 50.0,
+     "limit": -50.0,
      "mode": "switching/behavioral",
      "net": "SIG2_F",
      "part": "L7",
      "peak": null,
      "pin": "OUT1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.15950008928003406,
-     "value": 3.811595336157966,
+     "t_s": 0.149000065,
+     "value": -6.213134218828447,
      "violated": false
     },
     {
@@ -814,8 +870,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.014000359091432296,
-     "value": 13.689706124094181,
+     "t_s": 0.022000336243598394,
+     "value": 16.183990305314953,
      "violated": false
     },
     {
@@ -828,22 +884,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.23177786264655437,
+     "t_s": 0.0015011944961035733,
+     "value": -0.2415304584898125,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN102 (LCSC C113793): 1.0nF 100V C0G, ESR=40 mOhm, ESL=0.6 nH)",
-     "limit": 100.0,
+     "limit": -100.0,
      "mode": "switching/behavioral",
      "net": "SIG2_F",
      "part": "C14",
      "peak": null,
      "pin": "1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.15950008928003406,
-     "value": 3.81158885285507,
+     "t_s": 0.149000065,
+     "value": -6.213104457261155,
      "violated": false
     },
     {
@@ -856,8 +912,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012842654122368,
-     "value": -0.23178139601179887,
+     "t_s": 0.0015011944961035733,
+     "value": -0.2414987465346109,
      "violated": false
     },
     {
@@ -870,8 +926,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.014000359091432296,
-     "value": 12.833985294883105,
+     "t_s": 0.022000336243598394,
+     "value": 15.314219335030105,
      "violated": false
     },
     {
@@ -884,8 +940,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.014000359091432296,
-     "value": 13.68965003915092,
+     "t_s": 0.022000336243598394,
+     "value": 16.183956259912755,
      "violated": false
     },
     {
@@ -898,22 +954,22 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15950008928003406,
-     "value": 3.0659149649076434,
+     "t_s": 0.138500065,
+     "value": 5.388815300659044,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Diodes Inc 1N4148WS-7-F DS30097 Rev 28-2 (LCSC C60580): VRRM 75 V, IFM 300 mA)",
-     "limit": 75.0,
+     "limit": -75.0,
      "mode": "switching/behavioral",
      "net": "SIG2_F",
      "part": "D2",
      "peak": null,
      "pin": "A",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.15950008928003406,
-     "value": 3.811579537974438,
+     "t_s": 0.149000065,
+     "value": -6.213104457254415,
      "violated": false
     },
     {
@@ -926,8 +982,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.014000359091432296,
-     "value": 12.83393506046968,
+     "t_s": 0.022000336243598394,
+     "value": 15.314166427290743,
      "violated": false
     },
     {
@@ -940,8 +996,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.11300124652185413,
-     "value": 1.3285256550826785,
+     "t_s": 0.06300112095062975,
+     "value": 1.3477366364572814,
      "violated": false
     },
     {
@@ -954,8 +1010,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15950008928003406,
-     "value": 3.0659044337823724,
+     "t_s": 0.138500065,
+     "value": 5.388799208985439,
      "violated": false
     },
     {
@@ -968,8 +1024,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.1595000838325664,
-     "value": 1.1827542038545478,
+     "t_s": 0.159500065,
+     "value": 1.265216173414773,
      "violated": false
     },
     {
@@ -982,8 +1038,8 @@
      "pin": "C2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015002509355969127,
-     "value": 8.024910972529897,
+     "t_s": 0.0015061340944416035,
+     "value": 7.961304963528151,
      "violated": false
     },
     {
@@ -997,7 +1053,7 @@
      "quantity": "v_pin_min",
      "scenario": "clock_in",
      "t_s": 0.001500001,
-     "value": 0.08338451685335999,
+     "value": 0.08230196964104816,
      "violated": false
     },
     {
@@ -1011,7 +1067,7 @@
      "quantity": "vce_max",
      "scenario": "clock_in",
      "t_s": 3.0000000000000004e-09,
-     "value": 8.162477617254364,
+     "value": 8.162623471161158,
      "violated": false
     },
     {
@@ -1025,7 +1081,7 @@
      "quantity": "vr_max",
      "scenario": "clock_in",
      "t_s": 0.0,
-     "value": 6.318089757908303e-07,
+     "value": 6.996167584486217e-07,
      "violated": false
     },
     {
@@ -1038,8 +1094,8 @@
      "pin": "C2-E2",
      "quantity": "vce_max",
      "scenario": "clock_in",
-     "t_s": 0.0005313610780928909,
-     "value": 8.387341977274286,
+     "t_s": 0.0005320084163544981,
+     "value": 8.21528709447783,
      "violated": false
     },
     {
@@ -1052,8 +1108,8 @@
      "pin": "K2-A2",
      "quantity": "vr_max",
      "scenario": "clock_in",
-     "t_s": 1.9511573623720102e-07,
-     "value": 3.984315263966254e-06,
+     "t_s": 1.8796378564096388e-07,
+     "value": 3.858235423565004e-06,
      "violated": false
     },
     {
@@ -1067,7 +1123,7 @@
      "quantity": "v_pin_max",
      "scenario": "clock_in",
      "t_s": 3.0000000000000004e-09,
-     "value": 8.162493035905145,
+     "value": 8.162638890113099,
      "violated": false
     },
     {
@@ -1080,8 +1136,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770579075795034,
+     "t_s": 0.001523567017269883,
+     "value": 24.54769899182227,
      "violated": false
     },
     {
@@ -1094,8 +1150,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0005313610780928909,
-     "value": 8.387351580065737,
+     "t_s": 0.0005320084163544981,
+     "value": 8.215296759362502,
      "violated": false
     },
     {
@@ -1108,8 +1164,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.7704154951265,
+     "t_s": 0.001523567017269883,
+     "value": 24.547536760331965,
      "violated": false
     },
     {
@@ -1123,7 +1179,7 @@
      "quantity": "v_pin_max",
      "scenario": "clock_in",
      "t_s": 3.0000000000000004e-09,
-     "value": 8.162476849919306,
+     "value": 8.162622703811111,
      "violated": false
     },
     {
@@ -1136,8 +1192,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0016774315129887047,
-     "value": 0.7214486509994985,
+     "t_s": 1.5000000000000002e-08,
+     "value": 0.7214329681113514,
      "violated": false
     },
     {
@@ -1150,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0005313610780928909,
-     "value": 8.38734171422487,
+     "t_s": 0.0005320084163544981,
+     "value": 8.215287005477238,
      "violated": false
     },
     {
@@ -1164,8 +1220,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.000530714025967575,
-     "value": 0.7222647394972085,
+     "t_s": 0.0005243891884072317,
+     "value": 0.7219319420721256,
      "violated": false
     },
     {
@@ -1178,8 +1234,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.1590219590794174,
-     "value": 24.305731286505544,
+     "t_s": 0.15901760780549234,
+     "value": 24.247901447245837,
      "violated": false
     },
     {
@@ -1192,8 +1248,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77043068018261,
+     "t_s": 0.001523567017269883,
+     "value": 24.547551887594615,
      "violated": false
     },
     {
@@ -1206,8 +1262,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.011509825418723927,
-     "value": 0.0735249197461923,
+     "t_s": 0.005509907113115538,
+     "value": 0.07361970077595505,
      "violated": false
     },
     {
@@ -1220,8 +1276,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77042529982434,
+     "t_s": 0.001523567017269883,
+     "value": 24.5475465510407,
      "violated": false
     },
     {
@@ -1234,8 +1290,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.1590219590794174,
-     "value": 24.30573128657159,
+     "t_s": 0.15901760780549234,
+     "value": 24.247901447355712,
      "violated": false
     },
     {
@@ -1248,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.011509825418723927,
-     "value": 0.07352478922768675,
+     "t_s": 0.005509907113115538,
+     "value": 0.0736194448978394,
      "violated": false
     },
     {
@@ -1262,8 +1318,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "clock_in",
-     "t_s": 0.1590219590794174,
-     "value": 24.305731231131492,
+     "t_s": 0.15901760780549234,
+     "value": 24.247901383556098,
      "violated": false
     },
     {
@@ -1277,7 +1333,7 @@
      "quantity": "veb_max",
      "scenario": "clock_in",
      "t_s": 0.001500001,
-     "value": -0.08340169684021627,
+     "value": -0.08231918122047688,
      "violated": false
     },
     {
@@ -1290,8 +1346,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "clock_in",
-     "t_s": 0.011509825418723927,
-     "value": 0.07344724735058693,
+     "t_s": 0.005509907113115538,
+     "value": 0.07354222924755158,
      "violated": false
     },
     {
@@ -1304,8 +1360,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "clock_in",
-     "t_s": 0.004509828947531223,
-     "value": -0.7207737462987781,
+     "t_s": 0.0055099114340896715,
+     "value": -0.7207961304969871,
      "violated": false
     },
     {
@@ -1318,8 +1374,8 @@
      "pin": "IN",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770683611314706,
+     "t_s": 0.001523567017269883,
+     "value": 24.5478042986443,
      "violated": false
     },
     {
@@ -1332,8 +1388,8 @@
      "pin": "OUT",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770671200844806,
+     "t_s": 0.001523567017269883,
+     "value": 24.54780058101883,
      "violated": false
     },
     {
@@ -1346,8 +1402,8 @@
      "pin": "IN",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0010061956265297477,
-     "value": 25.002710332245115,
+     "t_s": 0.004512869563023255,
+     "value": 24.78358237484523,
      "violated": false
     },
     {
@@ -1360,8 +1416,8 @@
      "pin": "OUT",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0010061956265297477,
-     "value": 25.00319974134017,
+     "t_s": 0.004512869563023255,
+     "value": 24.787298999543427,
      "violated": false
     },
     {
@@ -1374,8 +1430,8 @@
      "pin": "IN",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.711374610470113,
+     "t_s": 0.001523567017269883,
+     "value": 24.528083093564195,
      "violated": false
     },
     {
@@ -1388,8 +1444,8 @@
      "pin": "OUT",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.707877645114607,
+     "t_s": 0.001523567017269883,
+     "value": 24.524466338278216,
      "violated": false
     },
     {
@@ -1402,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77066766753264,
+     "t_s": 0.001523567017269883,
+     "value": 24.547800264336047,
      "violated": false
     },
     {
@@ -1416,8 +1472,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77066742980802,
+     "t_s": 0.001523567017269883,
+     "value": 24.547800690629124,
      "violated": false
     },
     {
@@ -1430,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77066769542012,
+     "t_s": 0.001523567017269883,
+     "value": 24.54780031199857,
      "violated": false
     },
     {
@@ -1444,8 +1500,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77066557888607,
+     "t_s": 0.001523567017269883,
+     "value": 24.54779763640122,
      "violated": false
     },
     {
@@ -1458,8 +1514,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770667716188967,
+     "t_s": 0.001523567017269883,
+     "value": 24.54779956134071,
      "violated": false
     },
     {
@@ -1472,8 +1528,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.001523567017269883,
+     "value": 24.547797647487045,
      "violated": false
     },
     {
@@ -1486,8 +1542,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770668163055994,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799512885433,
      "violated": false
     },
     {
@@ -1500,8 +1556,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770668162969873,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799513616905,
      "violated": false
     },
     {
@@ -1514,8 +1570,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770668164460158,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799507062066,
      "violated": false
     },
     {
@@ -1528,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799507061157,
      "violated": false
     },
     {
@@ -1542,8 +1598,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "clock_in",
-     "t_s": 0.0015309254530175172,
-     "value": 24.007302856030076,
+     "t_s": 0.0015238872761560228,
+     "value": 23.77218783112558,
      "violated": false
     },
     {
@@ -1556,8 +1612,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "clock_in",
-     "t_s": 0.011509825141792615,
-     "value": 0.7695004082299021,
+     "t_s": 0.08750989592792695,
+     "value": 0.7691413761971327,
      "violated": false
     },
     {
@@ -1570,8 +1626,8 @@
      "pin": "E-C",
      "quantity": "vec_max",
      "scenario": "clock_in",
-     "t_s": 0.15902228186446077,
-     "value": 23.645677951390038,
+     "t_s": 0.15901778814877293,
+     "value": 23.584251811210116,
      "violated": false
     },
     {
@@ -1584,8 +1640,8 @@
      "pin": "B-E",
      "quantity": "vbe_max",
      "scenario": "clock_in",
-     "t_s": 0.049003993169459845,
-     "value": 0.7831812119735737,
+     "t_s": 0.1450039144126238,
+     "value": 0.7910801411676118,
      "violated": false
     },
     {
@@ -1598,8 +1654,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.01891950793673,
+     "t_s": 0.001523567017269883,
+     "value": 23.796217400255887,
      "violated": false
     },
     {
@@ -1612,8 +1668,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 0.6790156720220565,
+     "t_s": 0.001523567017269883,
+     "value": 0.6786013036991372,
      "violated": false
     },
     {
@@ -1626,8 +1682,8 @@
      "pin": "E-C",
      "quantity": "vec_max",
      "scenario": "clock_in",
-     "t_s": 0.0025295238904873333,
-     "value": 0.7517686751525605,
+     "t_s": 0.00152200380631324,
+     "value": 0.7515812299721293,
      "violated": false
     },
     {
@@ -1640,8 +1696,8 @@
      "pin": "B-E",
      "quantity": "vbe_max",
      "scenario": "clock_in",
-     "t_s": 0.003509840224134866,
-     "value": -0.6766324905020851,
+     "t_s": 0.0005099442770171575,
+     "value": -0.6767294791744614,
      "violated": false
     },
     {
@@ -1654,8 +1710,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77067068817529,
+     "t_s": 0.001523567017269883,
+     "value": 24.547800061107058,
      "violated": false
     },
     {
@@ -1668,8 +1724,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770670773375407,
+     "t_s": 0.001523567017269883,
+     "value": 24.547800163268402,
      "violated": false
     },
     {
@@ -1682,8 +1738,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770659046526962,
+     "t_s": 0.001523567017269883,
+     "value": 24.547790508207612,
      "violated": false
     },
     {
@@ -1696,12 +1752,68 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770659066135412,
+     "t_s": 0.001523567017269883,
+     "value": 24.547790484173703,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Vishay SQD50P08-25L_GE3 S12-1846-Rev.B (LCSC C5334380): -80V, 25 mOhm max @ -10V, Vth -1.5..-2.5V, Ciss 4279pF, Qgd 24nC, IDM 120A)",
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q7",
+     "peak": null,
+     "pin": "S1",
+     "quantity": "v_pin_min",
+     "scenario": "clock_in",
+     "t_s": 0.005509910844836043,
+     "value": 23.58199996049385,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q7",
+     "peak": null,
+     "pin": "S2",
+     "quantity": "v_pin_min",
+     "scenario": "clock_in",
+     "t_s": 0.005509910844836043,
+     "value": 23.581840998902788,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q7",
+     "peak": null,
+     "pin": "S3",
+     "quantity": "v_pin_min",
+     "scenario": "clock_in",
+     "t_s": 0.005509910844836043,
+     "value": 23.581840998902805,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "GP1",
+     "part": "Q7",
+     "peak": null,
+     "pin": "G",
+     "quantity": "v_pin_min",
+     "scenario": "clock_in",
+     "t_s": 0.0015666620548098545,
+     "value": 13.987293277293176,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
      "limit": -5.0,
      "mode": "switching/behavioral",
      "net": "SW_OUT1",
@@ -1710,22 +1822,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.15900680990657295,
-     "value": -0.8862231545584751,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: Vishay SQD50P08-25L_GE3 S12-1846-Rev.B (LCSC C5334380): -80V, 25 mOhm max @ -10V, Vth -1.5..-2.5V, Ciss 4279pF, Qgd 24nC, IDM 120A)",
-     "limit": -5.0,
-     "mode": "switching/behavioral",
-     "net": "VIN_CORE",
-     "part": "Q7",
-     "peak": null,
-     "pin": "S",
-     "quantity": "v_pin_min",
-     "scenario": "clock_in",
-     "t_s": 0.004509828704391812,
-     "value": 23.53508029700293,
+     "t_s": 0.15900672010537734,
+     "value": -0.8890789237971872,
      "violated": false
     },
     {
@@ -1735,29 +1833,85 @@
      "net": "GP1",
      "part": "Q7",
      "peak": null,
-     "pin": "G-S",
+     "pin": "G-S1",
      "quantity": "vgs_min",
      "scenario": "clock_in",
-     "t_s": 0.1315235941605984,
-     "value": -9.961572797700699,
+     "t_s": 0.0045318490005613835,
+     "value": -9.957859369083545,
      "violated": false
     },
     {
      "basis": "model.vds_max_v: V(S) - V(D) of a p-channel part (drain-source blocking voltage)",
-     "limit": 80.0,
+     "limit": 60.0,
      "mode": "switching/behavioral",
      "net": "VIN_CORE",
      "part": "Q7",
      "peak": null,
-     "pin": "S-D",
+     "pin": "S1-D",
      "quantity": "vsd_max",
      "scenario": "clock_in",
-     "t_s": 0.1590068243877636,
-     "value": 24.96640881249314,
+     "t_s": 0.15900676277451709,
+     "value": 24.955731030003058,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Vishay SQD50P08-25L_GE3 S12-1846-Rev.B (LCSC C5334380): -80V, 25 mOhm max @ -10V, Vth -1.5..-2.5V, Ciss 4279pF, Qgd 24nC, IDM 120A)",
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q8",
+     "peak": null,
+     "pin": "S1",
+     "quantity": "v_pin_min",
+     "scenario": "clock_in",
+     "t_s": 0.005509910844836043,
+     "value": 23.580752801841342,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q8",
+     "peak": null,
+     "pin": "S2",
+     "quantity": "v_pin_min",
+     "scenario": "clock_in",
+     "t_s": 0.005509910844836043,
+     "value": 23.58094479877761,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q8",
+     "peak": null,
+     "pin": "S3",
+     "quantity": "v_pin_min",
+     "scenario": "clock_in",
+     "t_s": 0.005509910844836043,
+     "value": 23.580944798777626,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "GP2",
+     "part": "Q8",
+     "peak": null,
+     "pin": "G",
+     "quantity": "v_pin_min",
+     "scenario": "clock_in",
+     "t_s": 0.005509910844836043,
+     "value": 13.63279403738965,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
      "limit": -5.0,
      "mode": "switching/behavioral",
      "net": "SW_OUT2",
@@ -1766,22 +1920,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.004509840859953843,
-     "value": 23.47295193024137,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: Vishay SQD50P08-25L_GE3 S12-1846-Rev.B (LCSC C5334380): -80V, 25 mOhm max @ -10V, Vth -1.5..-2.5V, Ciss 4279pF, Qgd 24nC, IDM 120A)",
-     "limit": -5.0,
-     "mode": "switching/behavioral",
-     "net": "VIN_CORE",
-     "part": "Q8",
-     "peak": null,
-     "pin": "S",
-     "quantity": "v_pin_min",
-     "scenario": "clock_in",
-     "t_s": 0.004509828704391812,
-     "value": 23.534032029122805,
+     "t_s": 0.005509910844836043,
+     "value": 23.56415363392416,
      "violated": false
     },
     {
@@ -1791,25 +1931,25 @@
      "net": "GP2",
      "part": "Q8",
      "peak": null,
-     "pin": "G-S",
+     "pin": "G-S1",
      "quantity": "vgs_min",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": -9.954026888586785,
+     "t_s": 0.15901646888506651,
+     "value": -9.952853269550655,
      "violated": false
     },
     {
      "basis": "model.vds_max_v: V(S) - V(D) of a p-channel part (drain-source blocking voltage)",
-     "limit": 80.0,
+     "limit": 60.0,
      "mode": "switching/behavioral",
      "net": "VIN_CORE",
      "part": "Q8",
      "peak": null,
-     "pin": "S-D",
+     "pin": "S1-D",
      "quantity": "vsd_max",
      "scenario": "clock_in",
-     "t_s": 0.004509830748095591,
-     "value": 0.06931868961992649,
+     "t_s": 0.005509913088928416,
+     "value": 0.020561317000353796,
      "violated": false
     },
     {
@@ -1822,8 +1962,8 @@
      "pin": "G",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.914052762682726,
+     "t_s": 0.11002290528517089,
+     "value": 9.915368421190728,
      "violated": false
     },
     {
@@ -1836,8 +1976,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.15900680990657295,
-     "value": -0.8862011123432382,
+     "t_s": 0.15900672010537734,
+     "value": -0.8890542954646016,
      "violated": false
     },
     {
@@ -1850,8 +1990,8 @@
      "pin": "G-S1",
      "quantity": "vgs_max",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.914052762682726,
+     "t_s": 0.11002290528517089,
+     "value": 9.915368421190728,
      "violated": false
     },
     {
@@ -1864,8 +2004,8 @@
      "pin": "D-S1",
      "quantity": "vds_max",
      "scenario": "clock_in",
-     "t_s": 0.0010061956265297477,
-     "value": 25.002673755658,
+     "t_s": 0.004512869563023255,
+     "value": 24.78330458107945,
      "violated": false
     },
     {
@@ -1878,8 +2018,8 @@
      "pin": "G",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.7137688765312786,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095500457131635,
      "violated": false
     },
     {
@@ -1892,8 +2032,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.004509840859953843,
-     "value": 23.472864209002292,
+     "t_s": 0.005509910844836043,
+     "value": 23.564079165351114,
      "violated": false
     },
     {
@@ -1906,8 +2046,8 @@
      "pin": "G-S1",
      "quantity": "vgs_max",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.7137688765312786,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095500457131635,
      "violated": false
     },
     {
@@ -1920,8 +2060,8 @@
      "pin": "D-S1",
      "quantity": "vds_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.711626405490737,
+     "t_s": 0.001523567017269883,
+     "value": 24.528343513853116,
      "violated": false
     },
     {
@@ -1934,8 +2074,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15902228186446077,
-     "value": 23.64566956422489,
+     "t_s": 0.15901778814877293,
+     "value": 23.584242021426412,
      "violated": false
     },
     {
@@ -1948,8 +2088,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.1495097996208333,
-     "value": 25.37047745138793,
+     "t_s": 0.15250988484535227,
+     "value": 24.3639703850525,
      "violated": false
     },
     {
@@ -1962,8 +2102,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15902228186446077,
-     "value": 23.645669687796044,
+     "t_s": 0.15901778814877293,
+     "value": 23.584242319506917,
      "violated": false
     },
     {
@@ -1976,8 +2116,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.914058026853997,
+     "t_s": 0.11002290528517089,
+     "value": 9.915372915469646,
      "violated": false
     },
     {
@@ -1990,8 +2130,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15902228186446077,
-     "value": 23.645669556736017,
+     "t_s": 0.15901778814877293,
+     "value": 23.584241958182524,
      "violated": false
     },
     {
@@ -2004,8 +2144,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15902228186446077,
-     "value": 23.645656126834318,
+     "t_s": 0.15901778814877293,
+     "value": 23.584128527761518,
      "violated": false
     },
     {
@@ -2018,8 +2158,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.1495097996208333,
-     "value": 25.370490805803747,
+     "t_s": 0.15250988484535227,
+     "value": 24.363982419939028,
      "violated": false
     },
     {
@@ -2032,8 +2172,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15902228186446077,
-     "value": 23.645656119921487,
+     "t_s": 0.15901778814877293,
+     "value": 23.58412847468333,
      "violated": false
     },
     {
@@ -2046,8 +2186,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.91405395483099,
+     "t_s": 0.11002290528517089,
+     "value": 9.91536883907165,
      "violated": false
     },
     {
@@ -2060,8 +2200,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.914055788509188,
+     "t_s": 0.11002290528517089,
+     "value": 9.915370673135582,
      "violated": false
     },
     {
@@ -2074,8 +2214,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.15902228186446077,
-     "value": 23.64567450234704,
+     "t_s": 0.15901778814877293,
+     "value": 23.58424784962033,
      "violated": false
     },
     {
@@ -2088,8 +2228,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.914055789310542,
+     "t_s": 0.11002290528517089,
+     "value": 9.915370673914644,
      "violated": false
     },
     {
@@ -2102,8 +2242,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.1495097996208333,
-     "value": 25.370515117471477,
+     "t_s": 0.15250988484535227,
+     "value": 24.364006974564592,
      "violated": false
     },
     {
@@ -2116,8 +2256,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77066764210774,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799380495462,
      "violated": false
     },
     {
@@ -2130,8 +2270,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.914049889782834,
+     "t_s": 0.11002290528517089,
+     "value": 9.915364808494969,
      "violated": false
     },
     {
@@ -2144,8 +2284,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.1495097996208333,
-     "value": 25.370705854428948,
+     "t_s": 0.15250988484535227,
+     "value": 24.36402586705389,
      "violated": false
     },
     {
@@ -2158,8 +2298,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770667699882228,
+     "t_s": 0.001523567017269883,
+     "value": 24.547800220001697,
      "violated": false
     },
     {
@@ -2172,8 +2312,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.914050301814767,
+     "t_s": 0.11002290528517089,
+     "value": 9.91536532662973,
      "violated": false
     },
     {
@@ -2186,8 +2326,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0025295238904873333,
-     "value": 0.7518071217919136,
+     "t_s": 0.00152200380631324,
+     "value": 0.7516190670983622,
      "violated": false
     },
     {
@@ -2200,8 +2340,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 14.816000040505267,
+     "t_s": 0.001523567017269883,
+     "value": 14.59425415875403,
      "violated": false
     },
     {
@@ -2214,8 +2354,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0025295238904873333,
-     "value": 0.7517905084019172,
+     "t_s": 0.00152200380631324,
+     "value": 0.751602716402397,
      "violated": false
     },
     {
@@ -2228,8 +2368,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.7137688651191322,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095500444319872,
      "violated": false
     },
     {
@@ -2242,8 +2382,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0025295238904873333,
-     "value": 0.7518071229780403,
+     "t_s": 0.00152200380631324,
+     "value": 0.7516190682845205,
      "violated": false
     },
     {
@@ -2256,8 +2396,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0025295238904873333,
-     "value": 0.7518089569384453,
+     "t_s": 0.00152200380631324,
+     "value": 0.7516209022573883,
      "violated": false
     },
     {
@@ -2270,8 +2410,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 14.816000039051374,
+     "t_s": 0.001523567017269883,
+     "value": 14.594254157300163,
      "violated": false
     },
     {
@@ -2284,8 +2424,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0025295238904873333,
-     "value": 0.7518089576918671,
+     "t_s": 0.00152200380631324,
+     "value": 0.7516209030213815,
      "violated": false
     },
     {
@@ -2298,8 +2438,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.7137688494992972,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095500270591166,
      "violated": false
     },
     {
@@ -2312,8 +2452,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.7137699802656156,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095512295377447,
      "violated": false
     },
     {
@@ -2326,8 +2466,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0025295238904873333,
-     "value": 0.7517990484244345,
+     "t_s": 0.00152200380631324,
+     "value": 0.751611121385709,
      "violated": false
     },
     {
@@ -2340,8 +2480,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.713769981018155,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095512302967459,
      "violated": false
     },
     {
@@ -2354,8 +2494,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 14.816010414879837,
+     "t_s": 0.001523567017269883,
+     "value": 14.59426448981157,
      "violated": false
     },
     {
@@ -2368,8 +2508,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770663965017572,
+     "t_s": 0.001523567017269883,
+     "value": 24.547795365223617,
      "violated": false
     },
     {
@@ -2382,8 +2522,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.7137688322083771,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095500078521406,
      "violated": false
     },
     {
@@ -2396,8 +2536,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 14.816017714016407,
+     "t_s": 0.001523567017269883,
+     "value": 14.59427211419,
      "violated": false
     },
     {
@@ -2410,8 +2550,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77066742980802,
+     "t_s": 0.001523567017269883,
+     "value": 24.547800689433615,
      "violated": false
     },
     {
@@ -2424,8 +2564,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.713768832212985,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095500078562388,
      "violated": false
     },
     {
@@ -2438,8 +2578,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0010061956265297477,
-     "value": 25.002673752059827,
+     "t_s": 0.004512869563023255,
+     "value": 24.783304580945448,
      "violated": false
     },
     {
@@ -2452,8 +2592,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.1575099410757074,
-     "value": 25.313978843842104,
+     "t_s": 0.14750999644107182,
+     "value": 25.007788978152192,
      "violated": false
     },
     {
@@ -2466,8 +2606,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.1575099410757074,
-     "value": 25.314097626107994,
+     "t_s": 0.14750999644107182,
+     "value": 25.007903102383175,
      "violated": false
     },
     {
@@ -2480,8 +2620,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.71162640543451,
+     "t_s": 0.001523567017269883,
+     "value": 24.52834351390521,
      "violated": false
     },
     {
@@ -2494,8 +2634,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.7116227074837,
+     "t_s": 0.001523567017269883,
+     "value": 24.52834641765137,
      "violated": false
     },
     {
@@ -2508,8 +2648,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.711622706762967,
+     "t_s": 0.001523567017269883,
+     "value": 24.528346418217456,
      "violated": false
     },
     {
@@ -2522,8 +2662,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838195632785996,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897561309112412,
      "violated": false
     },
     {
@@ -2536,8 +2676,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838238840674181,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897568019282902,
      "violated": false
     },
     {
@@ -2550,8 +2690,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838242702784078,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897568075320007,
      "violated": false
     },
     {
@@ -2564,8 +2704,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0010061956265297477,
-     "value": 25.003301250958934,
+     "t_s": 0.004512869563023255,
+     "value": 24.7880519407933,
      "violated": false
     },
     {
@@ -2578,12 +2718,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.707124814695984,
+     "t_s": 0.001523567017269883,
+     "value": 24.52373196114772,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-472MEC (LCSC C7432409): 4.7 uH, 36 mOhm, 5.9 A Irms, 6.7 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-222MEC (LCSC C920280): 2.2 uH, 13.2 mOhm, 9.2 A Irms, 9.7 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "OUT1_FT",
@@ -2592,12 +2732,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0010061956265297477,
-     "value": 25.003313808254283,
+     "t_s": 0.004512869563023255,
+     "value": 24.788438598570544,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-472MEC (LCSC C7432409): 4.7 uH, 36 mOhm, 5.9 A Irms, 6.7 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-222MEC (LCSC C920280): 2.2 uH, 13.2 mOhm, 9.2 A Irms, 9.7 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "OUT1_LC",
@@ -2606,12 +2746,12 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.12751057236971325,
-     "value": 30.412448800520192,
+     "t_s": 0.15751031049381908,
+     "value": 28.492443826935194,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-472MEC (LCSC C7432409): 4.7 uH, 36 mOhm, 5.9 A Irms, 6.7 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-222MEC (LCSC C920280): 2.2 uH, 13.2 mOhm, 9.2 A Irms, 9.7 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "OUT2_FT",
@@ -2620,12 +2760,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.7069919326153,
+     "t_s": 0.001523567017269883,
+     "value": 24.523356890324138,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-472MEC (LCSC C7432409): 4.7 uH, 36 mOhm, 5.9 A Irms, 6.7 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-222MEC (LCSC C920280): 2.2 uH, 13.2 mOhm, 9.2 A Irms, 9.7 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "OUT2_LC",
@@ -2634,8 +2774,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.14950991052863438,
-     "value": 33.41832126574201,
+     "t_s": 0.1395098914336009,
+     "value": 33.292811760149824,
      "violated": false
     },
     {
@@ -2648,8 +2788,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.12751057236971325,
-     "value": 30.412284917119905,
+     "t_s": 0.15751031049381908,
+     "value": 28.49227550041315,
      "violated": false
     },
     {
@@ -2662,8 +2802,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.14950995963135283,
-     "value": 41.51140658387789,
+     "t_s": 0.15750999041565023,
+     "value": 40.72875214692093,
      "violated": false
     },
     {
@@ -2676,8 +2816,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.14950995963135283,
-     "value": 41.510452796929926,
+     "t_s": 0.15750999041565023,
+     "value": 40.72748000488674,
      "violated": false
     },
     {
@@ -2690,36 +2830,92 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.14950991052863438,
-     "value": 33.41813666331788,
+     "t_s": 0.1395098914336009,
+     "value": 33.292862750055164,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "OUT1_LC",
+     "part": "F3",
+     "peak": null,
+     "pin": "1",
+     "quantity": "v_pin_max",
+     "scenario": "clock_in",
+     "t_s": 0.15751031049381908,
+     "value": 28.49356667741078,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "OUT1_F",
+     "part": "F3",
+     "peak": null,
+     "pin": "2",
+     "quantity": "v_pin_max",
+     "scenario": "clock_in",
+     "t_s": 0.146510308833428,
+     "value": 28.524061594461966,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "OUT2_LC",
+     "part": "F4",
+     "peak": null,
+     "pin": "1",
+     "quantity": "v_pin_max",
+     "scenario": "clock_in",
+     "t_s": 0.1395098914336009,
+     "value": 33.2916325458111,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "OUT2_F",
+     "part": "F4",
+     "peak": null,
+     "pin": "2",
+     "quantity": "v_pin_max",
+     "scenario": "clock_in",
+     "t_s": 0.15750988997264836,
+     "value": 33.260449451542534,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: TDK ACM90V-701-2PL-TL00 (LCSC C87510): 700R @ 100 MHz, 8A@85C/5A@125C, 10 mOhm DCR, 80V AEC-Q200)",
      "limit": 80.0,
      "mode": "switching/behavioral",
-     "net": "OUT1_LC",
+     "net": "OUT1_F",
      "part": "L6",
      "peak": null,
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.12751057236971325,
-     "value": 30.41280754878986,
+     "t_s": 0.146510308833428,
+     "value": 28.524883610418183,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: TDK ACM90V-701-2PL-TL00 (LCSC C87510): 700R @ 100 MHz, 8A@85C/5A@125C, 10 mOhm DCR, 80V AEC-Q200)",
      "limit": 80.0,
      "mode": "switching/behavioral",
-     "net": "OUT2_LC",
+     "net": "OUT2_F",
      "part": "L6",
      "peak": null,
      "pin": "IN2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.14950991052863438,
-     "value": 33.41792835519197,
+     "t_s": 0.15750988997264836,
+     "value": 33.25945266319875,
      "violated": false
     },
     {
@@ -2732,8 +2928,8 @@
      "pin": "OUT2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.61669012345261,
+     "t_s": 0.14650998835555484,
+     "value": 37.1308573421993,
      "violated": false
     },
     {
@@ -2746,8 +2942,8 @@
      "pin": "OUT1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68650649212911,
+     "t_s": 0.13951030422967717,
+     "value": 32.619174585253305,
      "violated": false
     },
     {
@@ -2760,8 +2956,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.686912399344266,
+     "t_s": 0.13951030422967717,
+     "value": 32.61948277639659,
      "violated": false
     },
     {
@@ -2774,8 +2970,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.048383144900247935,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897577841329618,
      "violated": false
     },
     {
@@ -2788,8 +2984,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.686912105442005,
+     "t_s": 0.13951030422967717,
+     "value": 32.61948283306737,
      "violated": false
     },
     {
@@ -2802,8 +2998,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.048383127239380604,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897577613014839,
      "violated": false
     },
     {
@@ -2816,8 +3012,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68691174680902,
+     "t_s": 0.13951030422967717,
+     "value": 32.619482902078445,
      "violated": false
     },
     {
@@ -2830,8 +3026,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838310708184865,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897577363267202,
      "violated": false
     },
     {
@@ -2844,8 +3040,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.61594727135787,
+     "t_s": 0.14650998835555484,
+     "value": 37.13040377566286,
      "violated": false
     },
     {
@@ -2858,8 +3054,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.048382721711811565,
+     "t_s": 0.0015011944961035733,
+     "value": -0.048975726975777095,
      "violated": false
     },
     {
@@ -2872,8 +3068,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.61594725436803,
+     "t_s": 0.14650998835555484,
+     "value": 37.13040378830338,
      "violated": false
     },
     {
@@ -2886,8 +3082,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838270442577097,
+     "t_s": 0.0015011944961035733,
+     "value": -0.04897572463197848,
      "violated": false
     },
     {
@@ -2900,8 +3096,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.61594724906796,
+     "t_s": 0.14650998835555484,
+     "value": 37.130403792265824,
      "violated": false
     },
     {
@@ -2914,8 +3110,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": -0.04838269101312056,
+     "t_s": 0.0015011944961035733,
+     "value": -0.048975722775397364,
      "violated": false
     },
     {
@@ -2928,8 +3124,8 @@
      "pin": "L1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68702708503757,
+     "t_s": 0.13951030422967717,
+     "value": 32.61957187034109,
      "violated": false
     },
     {
@@ -2942,8 +3138,8 @@
      "pin": "L2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68693154314988,
+     "t_s": 0.13951030422967717,
+     "value": 32.61949893836217,
      "violated": false
     },
     {
@@ -2956,8 +3152,8 @@
      "pin": "L3",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68693126168037,
+     "t_s": 0.13951030422967717,
+     "value": 32.61949872350222,
      "violated": false
     },
     {
@@ -2970,8 +3166,8 @@
      "pin": "L4",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.686931358473956,
+     "t_s": 0.13951030422967717,
+     "value": 32.619498797389674,
      "violated": false
     },
     {
@@ -2984,8 +3180,8 @@
      "pin": "L1",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.61583408847898,
+     "t_s": 0.14650998835555484,
+     "value": 37.13033439065746,
      "violated": false
     },
     {
@@ -2998,8 +3194,8 @@
      "pin": "L2",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.61592150289967,
+     "t_s": 0.14650998835555484,
+     "value": 37.13038779635888,
      "violated": false
     },
     {
@@ -3012,8 +3208,8 @@
      "pin": "L3",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.61592107520366,
+     "t_s": 0.14650998835555484,
+     "value": 37.13038753505862,
      "violated": false
     },
     {
@@ -3026,8 +3222,8 @@
      "pin": "L4",
      "quantity": "v_pin_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.615921556930736,
+     "t_s": 0.14650998835555484,
+     "value": 37.13038782936909,
      "violated": false
     },
     {
@@ -3040,8 +3236,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.171495433301427,
+     "t_s": 0.09000593242757253,
+     "value": 24.173623721988612,
      "violated": false
     },
     {
@@ -3054,8 +3250,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.171494013812957,
+     "t_s": 0.09000593242757253,
+     "value": 24.173622336108156,
      "violated": false
     },
     {
@@ -3068,8 +3264,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.17149289439998,
+     "t_s": 0.09000593242757253,
+     "value": 24.17362124342371,
      "violated": false
     },
     {
@@ -3082,8 +3278,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.171492842264847,
+     "t_s": 0.09000593242757253,
+     "value": 24.173621196795963,
      "violated": false
     },
     {
@@ -3096,8 +3292,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.17149283461929,
+     "t_s": 0.09000593242757253,
+     "value": 24.17362119154329,
      "violated": false
     },
     {
@@ -3110,8 +3306,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.1906443264426015,
+     "t_s": 0.159000053,
+     "value": 0.21491362629990757,
      "violated": false
     },
     {
@@ -3124,8 +3320,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.19064298241199903,
+     "t_s": 0.159000057,
+     "value": 0.21371633030655707,
      "violated": false
     },
     {
@@ -3138,8 +3334,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.19064192338973227,
+     "t_s": 0.159000057,
+     "value": 0.21431159773918007,
      "violated": false
     },
     {
@@ -3152,8 +3348,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.19064188461396642,
+     "t_s": 0.159000057,
+     "value": 0.21425624517347153,
      "violated": false
     },
     {
@@ -3166,64 +3362,64 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.19064188286489905,
+     "t_s": 0.159000057,
+     "value": 0.21424554139799568,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY11",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.004000509193204252,
-     "value": 12.180075895962435,
+     "t_s": 0.00500116573903217,
+     "value": 12.232710420611031,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY13",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.004000509193204252,
-     "value": 12.180071062795523,
+     "t_s": 0.00500116573903217,
+     "value": 12.232709468411507,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY12",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 5.3e-08,
-     "value": 2.5747826951611414,
+     "t_s": 3.343831909921794e-08,
+     "value": 0.7510931697100224,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY14",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 5.3e-08,
-     "value": 2.5745667354962083,
+     "t_s": 3.343831909921794e-08,
+     "value": 0.7509669870079544,
      "violated": false
     },
     {
@@ -3236,8 +3432,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.092925359827515,
+     "t_s": 0.1590310074789399,
+     "value": 24.10167988517112,
      "violated": false
     },
     {
@@ -3250,8 +3446,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.09292521495794,
+     "t_s": 0.1590310074789399,
+     "value": 24.10167933323783,
      "violated": false
     },
     {
@@ -3264,8 +3460,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.092925234865913,
+     "t_s": 0.1590310074789399,
+     "value": 24.10167953498432,
      "violated": false
     },
     {
@@ -3278,8 +3474,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015493663384666084,
-     "value": 24.504954181433426,
+     "t_s": 0.0015393550532804632,
+     "value": 24.22776414562406,
      "violated": false
     },
     {
@@ -3292,8 +3488,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.014000359091432296,
-     "value": 13.828625699329198,
+     "t_s": 0.022000336243598394,
+     "value": 16.32363489264153,
      "violated": false
     },
     {
@@ -3306,8 +3502,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.05550009031095169,
-     "value": 3.673120594704942,
+     "t_s": 0.149000065,
+     "value": 6.012948601362688,
      "violated": false
     },
     {
@@ -3320,8 +3516,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.1590219590794174,
-     "value": 24.30573128736689,
+     "t_s": 0.15901760780549234,
+     "value": 24.247901448686463,
      "violated": false
     },
     {
@@ -3334,8 +3530,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.04350981915942647,
-     "value": 0.07348318707290512,
+     "t_s": 0.03750991206098433,
+     "value": 0.07356619727745563,
      "violated": false
     },
     {
@@ -3348,8 +3544,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770677906208615,
+     "t_s": 0.001523567017269883,
+     "value": 24.54784100789104,
      "violated": false
     },
     {
@@ -3362,8 +3558,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77067758128049,
+     "t_s": 0.001523567017269883,
+     "value": 24.547841124384835,
      "violated": false
     },
     {
@@ -3376,8 +3572,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77067306284386,
+     "t_s": 0.001523567017269883,
+     "value": 24.54781917876171,
      "violated": false
     },
     {
@@ -3390,8 +3586,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770670971609334,
+     "t_s": 0.001523567017269883,
+     "value": 24.547816546865317,
      "violated": false
     },
     {
@@ -3404,8 +3600,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770667592769136,
+     "t_s": 0.001523567017269883,
+     "value": 24.54780094246413,
      "violated": false
     },
     {
@@ -3418,8 +3614,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799002436147,
      "violated": false
     },
     {
@@ -3432,8 +3628,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770668171395076,
+     "t_s": 0.001523567017269883,
+     "value": 24.54779962823826,
      "violated": false
     },
     {
@@ -3446,8 +3642,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77066817130864,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799628968335,
      "violated": false
     },
     {
@@ -3460,8 +3656,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770668164086175,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799509484673,
      "violated": false
     },
     {
@@ -3474,8 +3670,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799509483763,
      "violated": false
     },
     {
@@ -3488,8 +3684,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.1315235941605984,
-     "value": 9.961182632794909,
+     "t_s": 0.05353196304827727,
+     "value": 9.95728780299712,
      "violated": false
     },
     {
@@ -3502,8 +3698,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.914050520697709,
+     "t_s": 0.11002290528517089,
+     "value": 9.915365605424634,
      "violated": false
     },
     {
@@ -3516,8 +3712,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.001531246683181901,
-     "value": 9.954652067368107,
+     "t_s": 0.0015242075350421626,
+     "value": 9.953534025542837,
      "violated": false
     },
     {
@@ -3530,8 +3726,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.7137688323096126,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095500079506509,
      "violated": false
     },
     {
@@ -3544,8 +3740,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.1575099410757074,
-     "value": 25.3199115148635,
+     "t_s": 0.14750999644107182,
+     "value": 25.014948525348608,
      "violated": false
     },
     {
@@ -3558,8 +3754,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.711622693469582,
+     "t_s": 0.001523567017269883,
+     "value": 24.528346433105828,
      "violated": false
     },
     {
@@ -3572,8 +3768,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": 0.04838276135221594,
+     "t_s": 0.0015011944961035733,
+     "value": 0.04898038476289364,
      "violated": false
     },
     {
@@ -3586,8 +3782,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": 0.04838290649707527,
+     "t_s": 0.0015011944961035733,
+     "value": 0.04897646135610894,
      "violated": false
     },
     {
@@ -3600,8 +3796,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.09350980581420891,
-     "value": 25.20960505298902,
+     "t_s": 0.1075098880433757,
+     "value": 24.913078755261044,
      "violated": false
     },
     {
@@ -3614,8 +3810,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.70712480165793,
+     "t_s": 0.001523567017269883,
+     "value": 24.5237319774556,
      "violated": false
     },
     {
@@ -3628,8 +3824,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.1540057981707777,
-     "value": 27.683078399008348,
+     "t_s": 0.15800595696956393,
+     "value": 25.586295284838354,
      "violated": false
     },
     {
@@ -3642,8 +3838,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68744008838231,
+     "t_s": 0.13951030422967717,
+     "value": 32.61159245670634,
      "violated": false
     },
     {
@@ -3656,8 +3852,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68736968305726,
+     "t_s": 0.13951030422967717,
+     "value": 32.61150004094743,
      "violated": false
     },
     {
@@ -3670,8 +3866,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68735850760331,
+     "t_s": 0.13951030422967717,
+     "value": 32.61148635969408,
      "violated": false
     },
     {
@@ -3684,8 +3880,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.59676712996705,
+     "t_s": 0.14650998835555484,
+     "value": 37.10647899858495,
      "violated": false
     },
     {
@@ -3698,8 +3894,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.596635259106755,
+     "t_s": 0.14650998835555484,
+     "value": 37.106309889014994,
      "violated": false
     },
     {
@@ -3712,8 +3908,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.596616139454355,
+     "t_s": 0.14650998835555484,
+     "value": 37.10628535304438,
      "violated": false
     }
    ],
@@ -3733,8 +3929,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "clock_in",
-     "t_s": 2.657542451149876e-08,
-     "value": 9.370536318235294e-10,
+     "t_s": 0.14400000300000002,
+     "value": 1.1431517599012025e-09,
      "violated": false
     },
     {
@@ -3747,8 +3943,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 2.478771225574938e-08,
-     "value": 3.913093011947145e-11,
+     "t_s": 0.14400000100000002,
+     "value": 6.571429930844113e-11,
      "violated": false
     },
     {
@@ -3761,8 +3957,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "clock_in",
-     "t_s": 0.15150052046629628,
-     "value": 0.001381496371706356,
+     "t_s": 5e-08,
+     "value": 4.414391835818242e-10,
      "violated": false
     },
     {
@@ -3775,8 +3971,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.13150051554212192,
-     "value": 0.0021348273277135847,
+     "t_s": 0.05850049518480253,
+     "value": 1.3281439938103102e-10,
      "violated": false
     },
     {
@@ -3789,8 +3985,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "clock_in",
-     "t_s": 0.055500051,
-     "value": 0.05175009869525919,
+     "t_s": 0.0015000365392282044,
+     "value": 0.020985885079513766,
      "violated": false
     },
     {
@@ -3803,8 +3999,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.055500051,
-     "value": 0.0635468935914774,
+     "t_s": 0.0025000355211347485,
+     "value": 0.027658500295191464,
      "violated": false
     },
     {
@@ -3813,13 +4009,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 0.8809687304911393,
+     "peak": 0.6968310585744488,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015207791587957067,
+     "t_peak_s": 0.0015188146031771843,
      "t_s": 0.16,
-     "value": 0.001840244889706397,
+     "value": 0.0009546732781901449,
      "violated": false
     },
     {
@@ -3832,8 +4028,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.014000359091432296,
-     "value": 0.011815890809482121,
+     "t_s": 0.022000336243598394,
+     "value": 0.014282058932089229,
      "violated": false
     },
     {
@@ -3846,8 +4042,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.05550009031095169,
-     "value": 0.0018846994254655943,
+     "t_s": 0.138500065,
+     "value": 0.004124719702159258,
      "violated": false
     },
     {
@@ -3856,13 +4052,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R1",
-     "peak": 0.13948836906016887,
+     "peak": 0.20356844484962117,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.10000035990933989,
+     "t_peak_s": 0.14100034333376035,
      "t_s": 0.16,
-     "value": 0.0072760250673860934,
+     "value": 0.007921763636492826,
      "violated": false
     },
     {
@@ -3871,13 +4067,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R2",
-     "peak": 0.0035519073969529627,
+     "peak": 0.0163103483635164,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.138500090533603,
+     "t_peak_s": 0.138500073,
      "t_s": 0.16,
-     "value": 5.6313616846580804e-08,
+     "value": 3.4279435304372673e-07,
      "violated": false
     },
     {
@@ -3890,8 +4086,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.014000359091432296,
-     "value": 0.011816131664076572,
+     "t_s": 0.022000336243598394,
+     "value": 0.014282102350805,
      "violated": false
     },
     {
@@ -3900,13 +4096,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "U1",
-     "peak": 0.01609305095346932,
+     "peak": 0.019504346200188823,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.14800229406229837,
+     "t_peak_s": 0.14100034333376035,
      "t_s": 0.16,
-     "value": 0.0009336227603788039,
+     "value": 0.000978268054563796,
      "violated": false
     },
     {
@@ -3919,8 +4115,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.1590213477458477,
-     "value": 0.002423710243683524,
+     "t_s": 0.15901712651462566,
+     "value": 0.002418287485877549,
      "violated": false
     },
     {
@@ -3929,13 +4125,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R3",
-     "peak": 0.05874495263439174,
+     "peak": 0.05848228689496192,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.1590213477458477,
+     "t_peak_s": 0.15901729092201544,
      "t_s": 0.16,
-     "value": 0.027695830388970187,
+     "value": 0.027707035024877036,
      "violated": false
     },
     {
@@ -3944,13 +4140,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R4",
-     "peak": 0.027012595372249967,
+     "peak": 0.02690742136621646,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0035293249673698053,
+     "t_peak_s": 0.00152200380631324,
      "t_s": 0.16,
-     "value": 0.024954074883452377,
+     "value": 0.0249873067461472,
      "violated": false
     },
     {
@@ -3959,13 +4155,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.011780668441304577,
+     "peak": 0.011781128655219898,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
      "t_peak_s": 3.0000000000000004e-09,
      "t_s": 0.16,
-     "value": 0.005417923904276535,
+     "value": 0.00540953418651476,
      "violated": false
     },
     {
@@ -3974,13 +4170,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.012500705666236938,
+     "peak": 0.011947190856388606,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0005313610780928909,
+     "t_peak_s": 0.0005322185944797183,
      "t_s": 0.16,
-     "value": 0.011716271075462461,
+     "value": 0.011698957038826467,
      "violated": false
     },
     {
@@ -3989,13 +4185,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R7",
-     "peak": 0.3046999573265101,
+     "peak": 0.29903509958302377,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.001531246683181901,
+     "t_peak_s": 0.0015238872761560228,
      "t_s": 0.16,
-     "value": 0.1417683885718966,
+     "value": 0.14152845445492904,
      "violated": false
     },
     {
@@ -4004,13 +4200,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R8",
-     "peak": 0.3049847684511394,
+     "peak": 0.29949936177711106,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015309254530175172,
+     "t_peak_s": 0.001523567017269883,
      "t_s": 0.16,
-     "value": 0.28480047666630304,
+     "value": 0.28491917664765537,
      "violated": false
     },
     {
@@ -4019,13 +4215,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q1",
-     "peak": 0.08698536141810304,
+     "peak": 0.08725326009326186,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.14650885765511873,
+     "t_peak_s": 0.15950896489432181,
      "t_s": 0.16,
-     "value": 0.0011063854588024065,
+     "value": 0.0011051415171343829,
      "violated": false
     },
     {
@@ -4038,8 +4234,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.14550981806336818,
-     "value": 0.013668658398926265,
+     "t_s": 0.15650990986027477,
+     "value": 0.013678107791898379,
      "violated": false
     },
     {
@@ -4048,13 +4244,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q2",
-     "peak": 0.0020753055621780085,
+     "peak": 0.002040057005915781,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0005309868635383667,
+     "t_peak_s": 0.0005256951414722361,
      "t_s": 0.16,
-     "value": 0.0020005939138889586,
+     "value": 0.002000222892668739,
      "violated": false
     },
     {
@@ -4067,8 +4263,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 0.012363821568955323,
+     "t_s": 0.001523567017269883,
+     "value": 0.012252019525444928,
      "violated": false
     },
     {
@@ -4077,13 +4273,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q3",
-     "peak": 0.3016165910981212,
+     "peak": 0.3257997042507441,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.1400038495835009,
+     "t_peak_s": 0.10800370685605545,
      "t_s": 0.16,
-     "value": 7.925607520332705e-05,
+     "value": 8.258993735060171e-05,
      "violated": false
     },
     {
@@ -4096,8 +4292,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.1390039994591608,
-     "value": 0.07100541927430698,
+     "t_s": 0.1450039144126238,
+     "value": 0.08589585800041105,
      "violated": false
     },
     {
@@ -4106,13 +4302,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q4",
-     "peak": 0.3259490014183361,
+     "peak": 0.32325934079300855,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.09150937942908413,
+     "t_peak_s": 0.1555094509764806,
      "t_s": 0.16,
-     "value": 0.001216854447136004,
+     "value": 0.0012215982840216599,
      "violated": false
     },
     {
@@ -4125,8 +4321,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.011509825141792615,
-     "value": 0.07917950943320025,
+     "t_s": 0.08750989592792695,
+     "value": 0.07828575138947114,
      "violated": false
     },
     {
@@ -4135,13 +4331,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q5",
-     "peak": 0.008471867957308449,
+     "peak": 0.007552794487916053,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.02150981735489683,
+     "t_peak_s": 0.005509906573181791,
      "t_s": 0.16,
-     "value": 1.0715234216260739e-08,
+     "value": 8.787108339689336e-09,
      "violated": false
     },
     {
@@ -4154,8 +4350,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.011509824656443193,
-     "value": 0.00037206799655699986,
+     "t_s": 0.0055099064852535224,
+     "value": 0.0003343395333720819,
      "violated": false
     },
     {
@@ -4164,13 +4360,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q6",
-     "peak": 0.002245275334274504,
+     "peak": 0.002209231077393878,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015306042228531334,
+     "t_peak_s": 0.001523567017269883,
      "t_s": 0.16,
-     "value": 0.0021050466452274806,
+     "value": 0.0021059518899545944,
      "violated": false
     },
     {
@@ -4183,8 +4379,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 0.0029732655016830333,
+     "t_s": 0.001523567017269883,
+     "value": 0.0029261763109813595,
      "violated": false
     },
     {
@@ -4193,13 +4389,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.23692535101286513,
+     "peak": 0.34636188900507553,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.09300400027421168,
+     "t_peak_s": 0.011003925530976781,
      "t_s": 0.16,
-     "value": 2.595945042428707e-05,
+     "value": 4.045534733795656e-05,
      "violated": false
     },
     {
@@ -4208,18 +4404,18 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 6.073319581745876e-06,
+     "peak": 4.833861481274195e-06,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.02150981735489683,
+     "t_peak_s": 0.005509906573181791,
      "t_s": 0.16,
-     "value": 4.297720885634473e-13,
+     "value": 4.314450994444321e-13,
      "violated": false
     },
     {
      "basis": "model.i_max_a against the instantaneous current",
-     "limit": 120.0,
+     "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q7",
@@ -4227,13 +4423,13 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.0015111721911120074,
-     "value": 2.6731479199128527,
+     "t_s": 0.00151088801380975,
+     "value": 2.6248972940226873,
      "violated": false
     },
     {
      "basis": "model.i_max_a against the instantaneous current",
-     "limit": 120.0,
+     "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q8",
@@ -4241,8 +4437,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.004509830748095591,
-     "value": 2.769897624101627,
+     "t_s": 0.005509913088928416,
+     "value": 2.6676026612249326,
      "violated": false
     },
     {
@@ -4255,8 +4451,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "clock_in",
-     "t_s": 0.0015098261108623411,
-     "value": 22.852148434220595,
+     "t_s": 0.000509902685468287,
+     "value": 22.00505367342474,
      "violated": false
     },
     {
@@ -4269,8 +4465,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.0015091753773135302,
-     "value": 2.539569486080586,
+     "t_s": 0.0015092537068865243,
+     "value": 2.5508577649878235,
      "violated": false
     },
     {
@@ -4283,8 +4479,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "clock_in",
-     "t_s": 0.004509823957659527,
-     "value": 1.9925800760133026e-06,
+     "t_s": 0.0055099064852535224,
+     "value": 1.8099653636000507e-06,
      "violated": false
     },
     {
@@ -4297,8 +4493,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.15953117723652205,
-     "value": 4.9972098026928505e-16,
+     "t_s": 0.15952346015592056,
+     "value": 4.996123647910582e-16,
      "violated": false
     },
     {
@@ -4307,13 +4503,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R11",
-     "peak": 0.12453532625974931,
+     "peak": 0.11684856508725329,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.15950982380628548,
+     "t_peak_s": 0.15750991095428782,
      "t_s": 0.16,
-     "value": 0.019152419567206286,
+     "value": 0.019357856831184385,
      "violated": false
     },
     {
@@ -4322,13 +4518,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 0.049923367359401866,
+     "peak": 0.048612922108008785,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.15600542247183122,
+     "t_peak_s": 0.15900569184854121,
      "t_s": 0.16,
-     "value": 0.0014507739107061759,
+     "value": 0.0014579035015457446,
      "violated": false
     },
     {
@@ -4337,13 +4533,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R19",
-     "peak": 0.04903532458445076,
+     "peak": 0.07253920337404826,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.1210039865271866,
+     "t_peak_s": 0.065003920298128,
      "t_s": 0.16,
-     "value": 3.818783388599033e-06,
+     "value": 6.835777311600601e-06,
      "violated": false
     },
     {
@@ -4356,8 +4552,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.09300399017415054,
-     "value": 0.07002828386980418,
+     "t_s": 0.1450039144126238,
+     "value": 0.08520102102545148,
      "violated": false
     },
     {
@@ -4366,13 +4562,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.05608089397972164,
+     "peak": 0.054969225663096616,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.01150982442465268,
+     "t_peak_s": 0.048509897491592964,
      "t_s": 0.16,
-     "value": 2.2250121094017995e-06,
+     "value": 2.144572299169577e-06,
      "violated": false
     },
     {
@@ -4385,8 +4581,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.011509824334981118,
-     "value": 0.07489658068992537,
+     "t_s": 0.08750989512221068,
+     "value": 0.07416524581449593,
      "violated": false
     },
     {
@@ -4395,13 +4591,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.000991883314630636,
+     "peak": 0.0009913302943941535,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.01752363489139136,
+     "t_peak_s": 0.06653204976616774,
      "t_s": 0.16,
-     "value": 0.0004831932795632927,
+     "value": 0.00047820572987896114,
      "violated": false
     },
     {
@@ -4410,13 +4606,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R17",
-     "peak": 0.0009826941915160898,
+     "peak": 0.000982810652571804,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.15702301037569516,
+     "t_peak_s": 0.11002329400115803,
      "t_s": 0.16,
-     "value": 8.191004715838339e-05,
+     "value": 8.194146867968799e-05,
      "violated": false
     },
     {
@@ -4425,13 +4621,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 0.042085413863457315,
+     "peak": 0.040769641882695176,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015309254530175172,
+     "t_peak_s": 0.0015237271467129529,
      "t_s": 0.16,
-     "value": 0.03728718444965084,
+     "value": 0.03731399894792022,
      "violated": false
     },
     {
@@ -4440,13 +4636,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 5.769102954226678e-07,
+     "peak": 4.996872265059267e-07,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015822062074104723,
+     "t_peak_s": 0.0010193166196245025,
      "t_s": 0.16,
-     "value": 4.4577516419987976e-07,
+     "value": 4.4601279003054387e-07,
      "violated": false
     },
     {
@@ -4455,13 +4651,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 3.3865908624316724e-13,
+     "peak": 3.385676175614728e-13,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.14750979642477952,
+     "t_peak_s": 0.13550989071586114,
      "t_s": 0.16,
-     "value": 3.377535175051166e-13,
+     "value": 3.3774913218368744e-13,
      "violated": false
     },
     {
@@ -4474,8 +4670,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.15950979777312146,
-     "value": 1.8382476109483778e-07,
+     "t_s": 0.15250988344779987,
+     "value": 1.8380640923440242e-07,
      "violated": false
     },
     {
@@ -4484,13 +4680,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R22",
-     "peak": 2.455527150242236e-13,
+     "peak": 2.33740861581613e-13,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015822062074104723,
+     "t_peak_s": 0.0010193166196245025,
      "t_s": 0.16,
-     "value": 2.242794369083575e-13,
+     "value": 2.2441279697586784e-13,
      "violated": false
     },
     {
@@ -4503,8 +4699,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.0015822062074104723,
-     "value": 1.5670852961239975e-07,
+     "t_s": 0.0010193166196245025,
+     "value": 1.5289252376775184e-07,
      "violated": false
     },
     {
@@ -4513,13 +4709,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 0.0009909512666821695,
+     "peak": 0.0009907277765797474,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015309254530175172,
+     "t_peak_s": 0.0015237271467129529,
      "t_s": 0.16,
-     "value": 0.000990209017005795,
+     "value": 0.0009902132397809809,
      "violated": false
     },
     {
@@ -4528,13 +4724,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 5.094640798478355e-06,
+     "peak": 5.034577058943486e-06,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015232044445449055,
+     "t_peak_s": 0.001520339588269689,
      "t_s": 0.16,
-     "value": 4.6619184510713535e-06,
+     "value": 4.662288898712032e-06,
      "violated": false
     },
     {
@@ -4543,13 +4739,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R24",
-     "peak": 3.0195510389250324,
+     "peak": 2.976055540185106,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.01150982442465268,
+     "t_peak_s": 0.00550990626543285,
      "t_s": 0.16,
-     "value": 1.3531545894495057e-05,
+     "value": 1.5932928546620462e-05,
      "violated": false
     },
     {
@@ -4558,13 +4754,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R25",
-     "peak": 0.001502366582528016,
+     "peak": 0.0011242837392581551,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.004509825146206003,
+     "t_peak_s": 0.005509907565779676,
      "t_s": 0.16,
-     "value": 3.923208128066751e-10,
+     "value": 3.5954444380128055e-10,
      "violated": false
     },
     {
@@ -4573,13 +4769,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R26",
-     "peak": 2.3396014478217345e-09,
+     "peak": 2.3969212673570902e-09,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015012842654122368,
+     "t_peak_s": 0.0015012236153755464,
      "t_s": 0.16,
-     "value": 6.584466361089679e-11,
+     "value": 6.284131512288541e-11,
      "violated": false
     },
     {
@@ -4592,8 +4788,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "clock_in",
-     "t_s": 0.15400600193755354,
-     "value": 0.584127245036056,
+     "t_s": 0.15800595696956393,
+     "value": 0.4678849666422309,
      "violated": false
     },
     {
@@ -4606,8 +4802,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.15400598161218138,
-     "value": 0.43875248545069695,
+     "t_s": 0.15800595696956393,
+     "value": 0.3740510557324804,
      "violated": false
     },
     {
@@ -4620,8 +4816,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "clock_in",
-     "t_s": 0.1495099110143711,
-     "value": 0.9392004511888639,
+     "t_s": 0.13950989152425278,
+     "value": 0.024739686748705636,
      "violated": false
     },
     {
@@ -4634,8 +4830,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.14950991052863438,
-     "value": 0.028104932926680957,
+     "t_s": 0.1395098914336009,
+     "value": 0.0007431330384115026,
      "violated": false
     },
     {
@@ -4644,13 +4840,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R27",
-     "peak": 5.630910997453107,
+     "peak": 8.522192075863694,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015101924260717897,
+     "t_peak_s": 0.14651011341784648,
      "t_s": 0.16,
-     "value": 0.0006822990347309085,
+     "value": 0.0006780532621667501,
      "violated": false
     },
     {
@@ -4663,8 +4859,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "clock_in",
-     "t_s": 0.011509859494245768,
-     "value": 3.4506406661629606e-08,
+     "t_s": 0.1425099080415118,
+     "value": 2.763877940340307e-08,
      "violated": false
     },
     {
@@ -4677,8 +4873,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "clock_in",
-     "t_s": 0.0015100353133014595,
-     "value": 1.8294659799487921e-09,
+     "t_s": 0.08751008000352611,
+     "value": 1.939823691208546e-09,
      "violated": false
     }
    ],
@@ -4698,8 +4894,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.171495433301427,
+     "t_s": 0.09000593242757253,
+     "value": 24.173623721988612,
      "violated": false
     },
     {
@@ -4712,8 +4908,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.171494013812957,
+     "t_s": 0.09000593242757253,
+     "value": 24.173622336108156,
      "violated": false
     },
     {
@@ -4726,8 +4922,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.17149289439998,
+     "t_s": 0.09000593242757253,
+     "value": 24.17362124342371,
      "violated": false
     },
     {
@@ -4740,8 +4936,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.171492842264847,
+     "t_s": 0.09000593242757253,
+     "value": 24.173621196795963,
      "violated": false
     },
     {
@@ -4754,8 +4950,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.08300593118138953,
-     "value": 24.17149283461929,
+     "t_s": 0.09000593242757253,
+     "value": 24.17362119154329,
      "violated": false
     },
     {
@@ -4768,8 +4964,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.1906443264426015,
+     "t_s": 0.159000053,
+     "value": 0.21491362629990757,
      "violated": false
     },
     {
@@ -4782,8 +4978,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.19064298241199903,
+     "t_s": 0.159000057,
+     "value": 0.21371633030655707,
      "violated": false
     },
     {
@@ -4796,8 +4992,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.19064192338973227,
+     "t_s": 0.159000057,
+     "value": 0.21431159773918007,
      "violated": false
     },
     {
@@ -4810,8 +5006,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.19064188461396642,
+     "t_s": 0.159000057,
+     "value": 0.21425624517347153,
      "violated": false
     },
     {
@@ -4824,64 +5020,64 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.15100241198828285,
-     "value": 0.19064188286489905,
+     "t_s": 0.159000057,
+     "value": 0.21424554139799568,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY11",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.004000509193204252,
-     "value": 12.180075895962435,
+     "t_s": 0.00500116573903217,
+     "value": 12.232710420611031,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY13",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.004000509193204252,
-     "value": 12.180071062795523,
+     "t_s": 0.00500116573903217,
+     "value": 12.232709468411507,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY12",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 5.3e-08,
-     "value": 2.5747826951611414,
+     "t_s": 3.343831909921794e-08,
+     "value": 0.7510931697100224,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY14",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 5.3e-08,
-     "value": 2.5745667354962083,
+     "t_s": 3.343831909921794e-08,
+     "value": 0.7509669870079544,
      "violated": false
     },
     {
@@ -4894,8 +5090,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.092925359827515,
+     "t_s": 0.1590310074789399,
+     "value": 24.10167988517112,
      "violated": false
     },
     {
@@ -4908,8 +5104,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.09292521495794,
+     "t_s": 0.1590310074789399,
+     "value": 24.10167933323783,
      "violated": false
     },
     {
@@ -4922,8 +5118,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.15904399738426855,
-     "value": 24.092925234865913,
+     "t_s": 0.1590310074789399,
+     "value": 24.10167953498432,
      "violated": false
     },
     {
@@ -4936,8 +5132,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015493663384666084,
-     "value": 24.504954181433426,
+     "t_s": 0.0015393550532804632,
+     "value": 24.22776414562406,
      "violated": false
     },
     {
@@ -4950,8 +5146,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.014000359091432296,
-     "value": 13.828625699329198,
+     "t_s": 0.022000336243598394,
+     "value": 16.32363489264153,
      "violated": false
     },
     {
@@ -4964,8 +5160,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.05550009031095169,
-     "value": 3.673120594704942,
+     "t_s": 0.149000065,
+     "value": 6.012948601362688,
      "violated": false
     },
     {
@@ -4978,8 +5174,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.1590219590794174,
-     "value": 24.30573128736689,
+     "t_s": 0.15901760780549234,
+     "value": 24.247901448686463,
      "violated": false
     },
     {
@@ -4992,8 +5188,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.04350981915942647,
-     "value": 0.07348318707290512,
+     "t_s": 0.03750991206098433,
+     "value": 0.07356619727745563,
      "violated": false
     },
     {
@@ -5006,8 +5202,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770677906208615,
+     "t_s": 0.001523567017269883,
+     "value": 24.54784100789104,
      "violated": false
     },
     {
@@ -5020,8 +5216,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77067758128049,
+     "t_s": 0.001523567017269883,
+     "value": 24.547841124384835,
      "violated": false
     },
     {
@@ -5034,8 +5230,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77067306284386,
+     "t_s": 0.001523567017269883,
+     "value": 24.54781917876171,
      "violated": false
     },
     {
@@ -5048,8 +5244,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770670971609334,
+     "t_s": 0.001523567017269883,
+     "value": 24.547816546865317,
      "violated": false
     },
     {
@@ -5062,8 +5258,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770667592769136,
+     "t_s": 0.001523567017269883,
+     "value": 24.54780094246413,
      "violated": false
     },
     {
@@ -5076,8 +5272,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799002436147,
      "violated": false
     },
     {
@@ -5090,8 +5286,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770668171395076,
+     "t_s": 0.001523567017269883,
+     "value": 24.54779962823826,
      "violated": false
     },
     {
@@ -5104,8 +5300,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.77066817130864,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799628968335,
      "violated": false
     },
     {
@@ -5118,8 +5314,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770668164086175,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799509484673,
      "violated": false
     },
     {
@@ -5132,8 +5328,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.001523567017269883,
+     "value": 24.547799509483763,
      "violated": false
     },
     {
@@ -5146,8 +5342,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.1315235941605984,
-     "value": 9.961182632794909,
+     "t_s": 0.05353196304827727,
+     "value": 9.95728780299712,
      "violated": false
     },
     {
@@ -5160,8 +5356,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0800230000782228,
-     "value": 9.914050520697709,
+     "t_s": 0.11002290528517089,
+     "value": 9.915365605424634,
      "violated": false
     },
     {
@@ -5174,8 +5370,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.001531246683181901,
-     "value": 9.954652067368107,
+     "t_s": 0.0015242075350421626,
+     "value": 9.953534025542837,
      "violated": false
     },
     {
@@ -5188,8 +5384,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015232044445449055,
-     "value": 0.7137688323096126,
+     "t_s": 0.0015202027295630335,
+     "value": 0.7095500079506509,
      "violated": false
     },
     {
@@ -5202,8 +5398,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.1575099410757074,
-     "value": 25.3199115148635,
+     "t_s": 0.14750999644107182,
+     "value": 25.014948525348608,
      "violated": false
     },
     {
@@ -5216,8 +5412,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.711622693469582,
+     "t_s": 0.001523567017269883,
+     "value": 24.528346433105828,
      "violated": false
     },
     {
@@ -5230,8 +5426,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": 0.04838276135221594,
+     "t_s": 0.0015011944961035733,
+     "value": 0.04898038476289364,
      "violated": false
     },
     {
@@ -5244,8 +5440,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015012331471937776,
-     "value": 0.04838290649707527,
+     "t_s": 0.0015011944961035733,
+     "value": 0.04897646135610894,
      "violated": false
     },
     {
@@ -5258,8 +5454,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.09350980581420891,
-     "value": 25.20960505298902,
+     "t_s": 0.1075098880433757,
+     "value": 24.913078755261044,
      "violated": false
     },
     {
@@ -5272,8 +5468,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.70712480165793,
+     "t_s": 0.001523567017269883,
+     "value": 24.5237319774556,
      "violated": false
     },
     {
@@ -5286,8 +5482,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.1540057981707777,
-     "value": 27.683078399008348,
+     "t_s": 0.15800595696956393,
+     "value": 25.586295284838354,
      "violated": false
     },
     {
@@ -5300,8 +5496,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68744008838231,
+     "t_s": 0.13951030422967717,
+     "value": 32.61159245670634,
      "violated": false
     },
     {
@@ -5314,8 +5510,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68736968305726,
+     "t_s": 0.13951030422967717,
+     "value": 32.61150004094743,
      "violated": false
     },
     {
@@ -5328,8 +5524,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.05451059454576418,
-     "value": 32.68735850760331,
+     "t_s": 0.13951030422967717,
+     "value": 32.61148635969408,
      "violated": false
     },
     {
@@ -5342,8 +5538,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.59676712996705,
+     "t_s": 0.14650998835555484,
+     "value": 37.10647899858495,
      "violated": false
     },
     {
@@ -5356,8 +5552,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.596635259106755,
+     "t_s": 0.14650998835555484,
+     "value": 37.106309889014994,
      "violated": false
     },
     {
@@ -5370,8 +5566,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "clock_in",
-     "t_s": 0.01150994225466689,
-     "value": 39.596616139454355,
+     "t_s": 0.14650998835555484,
+     "value": 37.10628535304438,
      "violated": false
     }
    ],
@@ -5391,8 +5587,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "clock_in",
-     "t_s": 0.0015306042228531334,
-     "value": 24.770671200844806,
+     "t_s": 0.001523567017269883,
+     "value": 24.54780058101883,
      "violated": false
     },
     {
@@ -5405,8 +5601,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "clock_in",
-     "t_s": 0.011509829270597202,
-     "value": 23.54971465435741,
+     "t_s": 0.01150991062206622,
+     "value": 23.601429080537564,
      "violated": false
     }
    ],
@@ -5417,18 +5613,91 @@
    "evaluated": true,
    "findings": [
     {
-     "basis": "model.i_rated_a (contact continuous rating) against the 1 s sliding RMS, normal profiles",
-     "limit": 10.0,
+     "basis": "model.i_hold (ptc continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 0.2,
      "mode": "switching/behavioral",
      "net": "",
-     "part": "FL1",
-     "peak": 2.5394145180107,
-     "pin": "1",
+     "part": "F1",
+     "peak": 0.20225408244286894,
+     "pin": "",
      "quantity": "i_rms",
      "scenario": "clock_in",
-     "t_peak_s": 0.001507722083179667,
+     "t_peak_s": 0.1580000380685787,
      "t_s": 0.16,
-     "value": 0.3709451956225961,
+     "value": 0.0029487838357453396,
+     "violated": false
+    },
+    {
+     "basis": "model.i_max (instantaneous rating) against the peak current",
+     "limit": 40.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F1",
+     "peak": 0.20225408244286894,
+     "pin": "",
+     "quantity": "i_peak",
+     "scenario": "clock_in",
+     "t_peak_s": 0.1580000380685787,
+     "t_s": 0.1580000380685787,
+     "value": 0.20225408244286894,
+     "violated": false
+    },
+    {
+     "basis": "a ptc trips only in scenarios declared fault",
+     "limit": 0.0,
+     "mode": "",
+     "net": "",
+     "part": "F1",
+     "peak": null,
+     "pin": "",
+     "quantity": "trips",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "model.i_hold (ptc continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 0.2,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F2",
+     "peak": 0.15401113176236964,
+     "pin": "",
+     "quantity": "i_rms",
+     "scenario": "clock_in",
+     "t_peak_s": 3.5596789875182664e-08,
+     "t_s": 0.16,
+     "value": 0.0007607076205410816,
+     "violated": false
+    },
+    {
+     "basis": "model.i_max (instantaneous rating) against the peak current",
+     "limit": 40.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F2",
+     "peak": 0.15401113176236964,
+     "pin": "",
+     "quantity": "i_peak",
+     "scenario": "clock_in",
+     "t_peak_s": 3.5596789875182664e-08,
+     "t_s": 3.5596789875182664e-08,
+     "value": 0.15401113176236964,
+     "violated": false
+    },
+    {
+     "basis": "a ptc trips only in scenarios declared fault",
+     "limit": 0.0,
+     "mode": "",
+     "net": "",
+     "part": "F2",
+     "peak": null,
+     "pin": "",
+     "quantity": "trips",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 0.0,
      "violated": false
     },
     {
@@ -5437,13 +5706,28 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL1",
-     "peak": 2.5394145180107,
+     "peak": 2.5504480485197814,
+     "pin": "1",
+     "quantity": "i_rms",
+     "scenario": "clock_in",
+     "t_peak_s": 0.0015078288506293984,
+     "t_s": 0.16,
+     "value": 0.37152889561076075,
+     "violated": false
+    },
+    {
+     "basis": "model.i_rated_a (contact continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 10.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "FL1",
+     "peak": 2.5504480485197814,
      "pin": "3",
      "quantity": "i_rms",
      "scenario": "clock_in",
-     "t_peak_s": 0.001507722083179667,
+     "t_peak_s": 0.0015078288506293984,
      "t_s": 0.16,
-     "value": 0.3709451956225961,
+     "value": 0.37152889561076075,
      "violated": false
     },
     {
@@ -5452,13 +5736,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL2",
-     "peak": 2.872539509161795,
+     "peak": 2.8096580679183347,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "clock_in",
-     "t_peak_s": 0.004509826518804246,
+     "t_peak_s": 0.005509908984560653,
      "t_s": 0.16,
-     "value": 0.8438042426570561,
+     "value": 0.8464507051264611,
      "violated": false
     },
     {
@@ -5467,13 +5751,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL2",
-     "peak": 2.872539509161795,
+     "peak": 2.8096580679183347,
      "pin": "3",
      "quantity": "i_rms",
      "scenario": "clock_in",
-     "t_peak_s": 0.004509826518804246,
+     "t_peak_s": 0.005509908984560653,
      "t_s": 0.16,
-     "value": 0.8438042426570561,
+     "value": 0.8464507051264611,
      "violated": false
     },
     {
@@ -5482,13 +5766,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL3",
-     "peak": 2.759552173463828,
+     "peak": 2.6578270917767415,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "clock_in",
-     "t_peak_s": 0.004509830748095591,
+     "t_peak_s": 0.005509913088928416,
      "t_s": 0.16,
-     "value": 0.8444513943832856,
+     "value": 0.8469026826172673,
      "violated": false
     },
     {
@@ -5497,13 +5781,101 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL3",
-     "peak": 2.759552173463828,
+     "peak": 2.6578270917767415,
      "pin": "3",
      "quantity": "i_rms",
      "scenario": "clock_in",
-     "t_peak_s": 0.004509830748095591,
+     "t_peak_s": 0.005509913088928416,
      "t_s": 0.16,
-     "value": 0.8444513943832856,
+     "value": 0.8469026826172673,
+     "violated": false
+    },
+    {
+     "basis": "model.i_hold (ptc continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 5.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F3",
+     "peak": 2.5591177463993,
+     "pin": "",
+     "quantity": "i_rms",
+     "scenario": "clock_in",
+     "t_peak_s": 0.0015101042625881857,
+     "t_s": 0.16,
+     "value": 0.8473996489733776,
+     "violated": false
+    },
+    {
+     "basis": "model.i_max (instantaneous rating) against the peak current",
+     "limit": 40.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F3",
+     "peak": 2.5591177463993,
+     "pin": "",
+     "quantity": "i_peak",
+     "scenario": "clock_in",
+     "t_peak_s": 0.0015101042625881857,
+     "t_s": 0.0015101042625881857,
+     "value": 2.5591177463993,
+     "violated": false
+    },
+    {
+     "basis": "a ptc trips only in scenarios declared fault",
+     "limit": 0.0,
+     "mode": "",
+     "net": "",
+     "part": "F3",
+     "peak": null,
+     "pin": "",
+     "quantity": "trips",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "model.i_hold (ptc continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 5.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F4",
+     "peak": 2.5623072301288117,
+     "pin": "",
+     "quantity": "i_rms",
+     "scenario": "clock_in",
+     "t_peak_s": 0.0015099051000878687,
+     "t_s": 0.16,
+     "value": 0.8474078565930976,
+     "violated": false
+    },
+    {
+     "basis": "model.i_max (instantaneous rating) against the peak current",
+     "limit": 40.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F4",
+     "peak": 2.5623072301288117,
+     "pin": "",
+     "quantity": "i_peak",
+     "scenario": "clock_in",
+     "t_peak_s": 0.0015099051000878687,
+     "t_s": 0.0015099051000878687,
+     "value": 2.5623072301288117,
+     "violated": false
+    },
+    {
+     "basis": "a ptc trips only in scenarios declared fault",
+     "limit": 0.0,
+     "mode": "",
+     "net": "",
+     "part": "F4",
+     "peak": null,
+     "pin": "",
+     "quantity": "trips",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 0.0,
      "violated": false
     },
     {
@@ -5512,13 +5884,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "J1",
-     "peak": 2.5407805310337053,
+     "peak": 2.5518361099934075,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015098458731482504,
+     "t_peak_s": 0.0015098421772809468,
      "t_s": 0.16,
-     "value": 0.8449473979943766,
+     "value": 0.8474079087401758,
      "violated": false
     },
     {
@@ -5527,13 +5899,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "J3",
-     "peak": 2.5407805385067266,
+     "peak": 2.5518361100462803,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015098458731482504,
+     "t_peak_s": 0.0015098421772809468,
      "t_s": 0.16,
-     "value": 0.8449473980186561,
+     "value": 0.847407908764356,
      "violated": false
     }
    ],
@@ -5591,13 +5963,13 @@
      "mode": "switching/behavioral",
      "net": "OUT1_EXT",
      "part": "MOTOR_LEAD_1.1",
-     "peak": 2.5407805332020916,
+     "peak": 2.551836109995616,
      "pin": "",
      "quantity": "harness_t",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015098458731482504,
+     "t_peak_s": 0.0015098421772809468,
      "t_s": 0.16,
-     "value": 25.00353432017239,
+     "value": 25.003558039532983,
      "violated": false
     },
     {
@@ -5606,13 +5978,13 @@
      "mode": "switching/behavioral",
      "net": "OUT2_EXT",
      "part": "MOTOR_LEAD_2.1",
-     "peak": 2.5407805369386023,
+     "peak": 2.5518361100220526,
      "pin": "",
      "quantity": "harness_t",
      "scenario": "clock_in",
-     "t_peak_s": 0.0015098458731482504,
+     "t_peak_s": 0.0015098421772809468,
      "t_s": 0.16,
-     "value": 25.003534320172616,
+     "value": 25.00355803953316,
      "violated": false
     },
     {
@@ -5626,7 +5998,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000043201415334,
+     "value": 25.000040872239925,
      "violated": false
     },
     {
@@ -5640,7 +6012,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000036143483158,
+     "value": 25.000034414709027,
      "violated": false
     },
     {
@@ -5654,7 +6026,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000000112633213,
+     "value": 25.000001430878907,
      "violated": false
     },
     {
@@ -5668,7 +6040,35 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00026884060473,
+     "value": 25.000086663479657,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 145 minus margin_c 15",
+     "limit": 130.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F1",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 25.000055829318004,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 145 minus margin_c 15",
+     "limit": 130.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F2",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 25.000003758364848,
      "violated": false
     },
     {
@@ -5682,7 +6082,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000001405305966,
+     "value": 25.00001186027587,
      "violated": false
     },
     {
@@ -5696,7 +6096,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000015024697635,
+     "value": 25.00000536279651,
      "violated": false
     },
     {
@@ -5710,7 +6110,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000000002656293,
+     "value": 25.00000000251344,
      "violated": false
     },
     {
@@ -5724,7 +6124,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.0000000228887,
+     "value": 25.000000006343406,
      "violated": false
     },
     {
@@ -5738,7 +6138,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000000002315918,
+     "value": 25.000000002717428,
      "violated": false
     },
     {
@@ -5752,7 +6152,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000000358623,
+     "value": 25.000000002000824,
      "violated": false
     },
     {
@@ -5766,7 +6166,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000011123534,
+     "value": 25.000000035735106,
      "violated": false
     },
     {
@@ -5780,7 +6180,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000000577368,
+     "value": 25.000000002956725,
      "violated": false
     },
     {
@@ -5794,7 +6194,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000000120200845,
+     "value": 25.000000022815225,
      "violated": false
     },
     {
@@ -5808,7 +6208,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000000003786436,
+     "value": 25.00000000292468,
      "violated": false
     },
     {
@@ -5822,7 +6222,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000001997788,
+     "value": 25.00000000445636,
      "violated": false
     },
     {
@@ -5836,7 +6236,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000093704076,
+     "value": 25.000000200408284,
      "violated": false
     },
     {
@@ -5850,7 +6250,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000022726828725,
+     "value": 25.000023323988913,
      "violated": false
     },
     {
@@ -5864,7 +6264,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00001030355829,
+     "value": 25.000017745900763,
      "violated": false
     },
     {
@@ -5878,7 +6278,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.002130903177243,
+     "value": 25.002117722380174,
      "violated": false
     },
     {
@@ -5892,7 +6292,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.0009063194067,
+     "value": 25.001623346512766,
      "violated": false
     },
     {
@@ -5906,7 +6306,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00666267076449,
+     "value": 25.001255745543705,
      "violated": false
     },
     {
@@ -5920,7 +6320,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00666267076449,
+     "value": 25.001255745543705,
      "violated": false
     },
     {
@@ -5934,7 +6334,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.010868002497624,
+     "value": 25.002556900399004,
      "violated": false
     },
     {
@@ -5948,7 +6348,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000000334259862,
+     "value": 25.000000616454674,
      "violated": false
     },
     {
@@ -5962,7 +6362,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000001576263,
+     "value": 25.000000022754094,
      "violated": false
     },
     {
@@ -5976,7 +6376,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000024740795006,
+     "value": 25.00000264305611,
      "violated": false
     },
     {
@@ -5990,7 +6390,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.016282370979717,
+     "value": 25.002214882818265,
      "violated": false
     },
     {
@@ -6004,7 +6404,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.016282370979717,
+     "value": 25.002214882818265,
      "violated": false
     },
     {
@@ -6018,7 +6418,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00531734055637,
+     "value": 25.002887036773494,
      "violated": false
     },
     {
@@ -6032,7 +6432,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.014651841387703,
+     "value": 25.007607220968875,
      "violated": false
     },
     {
@@ -6046,7 +6446,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000101904139015,
+     "value": 25.000173543760738,
      "violated": false
     },
     {
@@ -6060,7 +6460,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.004137325898697,
+     "value": 25.00062574628706,
      "violated": false
     },
     {
@@ -6074,7 +6474,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000006089445467,
+     "value": 25.00000297795389,
      "violated": false
     },
     {
@@ -6088,7 +6488,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.023693473469596,
+     "value": 25.033956633801886,
      "violated": false
     },
     {
@@ -6102,7 +6502,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000022144870414,
+     "value": 25.0000049349087,
      "violated": false
     },
     {
@@ -6116,7 +6516,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.075681505537972,
+     "value": 25.077055397823408,
      "violated": false
     },
     {
@@ -6130,7 +6530,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000090658261,
+     "value": 25.000004433150078,
      "violated": false
     },
     {
@@ -6144,7 +6544,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.05493047337138,
+     "value": 25.05505013292964,
      "violated": false
     },
     {
@@ -6158,7 +6558,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.22130193582733,
+     "value": 25.22163147318344,
      "violated": false
     },
     {
@@ -6172,7 +6572,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.142845350521707,
+     "value": 25.143058199908182,
      "violated": false
     },
     {
@@ -6186,7 +6586,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.03381498405369,
+     "value": 25.03377039570165,
      "violated": false
     },
     {
@@ -6200,7 +6600,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.07558312272781,
+     "value": 25.07551230749533,
      "violated": false
     },
     {
@@ -6214,7 +6614,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.221801996344777,
+     "value": 25.221496550048986,
      "violated": false
     },
     {
@@ -6228,7 +6628,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.374839616024012,
+     "value": 25.37505131102598,
      "violated": false
     },
     {
@@ -6242,7 +6642,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.012184854890513,
+     "value": 25.0123001361882,
      "violated": false
     },
     {
@@ -6256,7 +6656,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.015921460864618,
+     "value": 25.0159713165133,
      "violated": false
     },
     {
@@ -6270,7 +6670,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.02057996034675,
+     "value": 25.020542575153133,
      "violated": false
     },
     {
@@ -6284,12 +6684,12 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.05225886277607,
+     "value": 25.052283665907936,
      "violated": false
     },
     {
-     "basis": "tc_max_c 105 minus margin_c 20",
-     "limit": 85.0,
+     "basis": "tc_max_c 135 minus margin_c 15",
+     "limit": 120.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL1",
@@ -6298,12 +6698,12 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.004379684643464,
+     "value": 25.002605713906497,
      "violated": false
     },
     {
-     "basis": "tc_max_c 105 minus margin_c 20",
-     "limit": 85.0,
+     "basis": "tc_max_c 135 minus margin_c 15",
+     "limit": 120.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL2",
@@ -6312,12 +6712,12 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00272124729905,
+     "value": 25.001831974471123,
      "violated": false
     },
     {
-     "basis": "tc_max_c 105 minus margin_c 20",
-     "limit": 85.0,
+     "basis": "tc_max_c 135 minus margin_c 15",
+     "limit": 120.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL3",
@@ -6326,7 +6726,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.002729309561513,
+     "value": 25.00172599679722,
      "violated": false
     },
     {
@@ -6340,7 +6740,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.0011406538909,
+     "value": 25.000138107971818,
      "violated": false
     },
     {
@@ -6354,7 +6754,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00252557461927,
+     "value": 25.00013711821165,
      "violated": false
     },
     {
@@ -6368,7 +6768,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00124268590951,
+     "value": 25.000323239979824,
      "violated": false
     },
     {
@@ -6382,7 +6782,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00256278236737,
+     "value": 25.000454993520517,
      "violated": false
     },
     {
@@ -6396,7 +6796,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00044681115125,
+     "value": 25.000190237319387,
      "violated": false
     },
     {
@@ -6410,7 +6810,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000676868871075,
+     "value": 25.000271136231646,
      "violated": false
     },
     {
@@ -6424,7 +6824,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00027888025084,
+     "value": 25.000217166398137,
      "violated": false
     },
     {
@@ -6438,7 +6838,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000214436723553,
+     "value": 25.000113107108305,
      "violated": false
     },
     {
@@ -6452,7 +6852,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000127811605665,
+     "value": 25.000130834008754,
      "violated": false
     },
     {
@@ -6466,7 +6866,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000103042422587,
+     "value": 25.00012232762052,
      "violated": false
     },
     {
@@ -6480,7 +6880,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.002031078578465,
+     "value": 25.002105204853788,
      "violated": false
     },
     {
@@ -6494,7 +6894,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.002715822598407,
+     "value": 25.002745459837918,
      "violated": false
     },
     {
@@ -6508,7 +6908,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00157668452029,
+     "value": 25.001575101295824,
      "violated": false
     },
     {
@@ -6522,7 +6922,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00436885788872,
+     "value": 25.00437847389267,
      "violated": false
     },
     {
@@ -6536,7 +6936,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00184538277475,
+     "value": 25.00193462433399,
      "violated": false
     },
     {
@@ -6550,7 +6950,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.006460601465264,
+     "value": 25.006517358815522,
      "violated": false
     },
     {
@@ -6563,8 +6963,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "clock_in",
-     "t_s": 0.002,
-     "value": 25.03644182022913,
+     "t_s": 0.16,
+     "value": 25.017217985615925,
      "violated": false
     },
     {
@@ -6578,7 +6978,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.002,
-     "value": 25.08846237501254,
+     "value": 25.02519730475046,
      "violated": false
     },
     {
@@ -6591,8 +6991,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "clock_in",
-     "t_s": 0.017,
-     "value": 25.03709000739582,
+     "t_s": 0.002,
+     "value": 25.029372443554063,
      "violated": false
     },
     {
@@ -6606,7 +7006,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.002490054944666,
+     "value": 25.001078293345916,
      "violated": false
     },
     {
@@ -6620,7 +7020,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.03249790506906,
+     "value": 25.03262939455756,
      "violated": false
     },
     {
@@ -6634,7 +7034,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.020742237299036,
+     "value": 25.0207279500351,
      "violated": false
     },
     {
@@ -6648,7 +7048,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.012507082257102,
+     "value": 25.012368111399226,
      "violated": false
     },
     {
@@ -6662,7 +7062,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.015520996471583,
+     "value": 25.015471864302032,
      "violated": false
     },
     {
@@ -6676,7 +7076,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.006652295337656,
+     "value": 25.006711406283202,
      "violated": false
     },
     {
@@ -6690,7 +7090,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.004395470697723,
+     "value": 25.004406003513374,
      "violated": false
     },
     {
@@ -6704,7 +7104,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.036736322327936,
+     "value": 25.035731459149297,
      "violated": false
     },
     {
@@ -6718,7 +7118,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.02099317756054,
+     "value": 25.02105975638724,
      "violated": false
     },
     {
@@ -6732,7 +7132,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.012987593870314,
+     "value": 25.01316536808052,
      "violated": false
     },
     {
@@ -6746,7 +7146,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.002129690045212,
+     "value": 25.002121370227748,
      "violated": false
     },
     {
@@ -6760,7 +7160,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00168228927249,
+     "value": 25.001633189487052,
      "violated": false
     },
     {
@@ -6774,7 +7174,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.002582809004856,
+     "value": 25.00257968001061,
      "violated": false
     },
     {
@@ -6788,7 +7188,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.090052224787872,
+     "value": 25.09014831523072,
      "violated": false
     },
     {
@@ -6802,7 +7202,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000508659604478,
+     "value": 25.000508878369114,
      "violated": false
     },
     {
@@ -6816,7 +7216,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.021135572896856,
+     "value": 25.02110079382996,
      "violated": false
     },
     {
@@ -6830,7 +7230,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.02158296405328,
+     "value": 25.021571027498858,
      "violated": false
     },
     {
@@ -6844,7 +7244,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000222401732238,
+     "value": 25.000226611185678,
      "violated": false
     },
     {
@@ -6858,7 +7258,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.009313207259208,
+     "value": 25.009297754710595,
      "violated": false
     },
     {
@@ -6872,7 +7272,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.08596773764179,
+     "value": 25.085151375783504,
      "violated": false
     },
     {
@@ -6886,7 +7286,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.002897917395806,
+     "value": 25.002999470668133,
      "violated": false
     },
     {
@@ -6900,7 +7300,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.026035461931404,
+     "value": 25.026498217195893,
      "violated": false
     },
     {
@@ -6914,7 +7314,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000073771514337,
+     "value": 25.00007308685464,
      "violated": false
     },
     {
@@ -6928,7 +7328,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.002735571093403,
+     "value": 25.00269360022937,
      "violated": false
     },
     {
@@ -6942,7 +7342,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000524351942147,
+     "value": 25.000528445253703,
      "violated": false
     },
     {
@@ -6956,7 +7356,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000744846114525,
+     "value": 25.00033964889563,
      "violated": false
     },
     {
@@ -6970,7 +7370,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.001021465134944,
+     "value": 25.000464672802305,
      "violated": false
     },
     {
@@ -6984,7 +7384,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00125726525114,
+     "value": 25.00019848240544,
      "violated": false
     },
     {
@@ -6998,7 +7398,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.001596325797916,
+     "value": 25.000426284279975,
      "violated": false
     },
     {
@@ -7012,7 +7412,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000000386229917,
+     "value": 25.00000039123235,
      "violated": false
     },
     {
@@ -7026,7 +7426,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.0000001476216,
+     "value": 25.00000006695008,
      "violated": false
     },
     {
@@ -7040,7 +7440,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.0000049511839,
+     "value": 25.000000880146185,
      "violated": false
     },
     {
@@ -7054,7 +7454,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.006620163541776,
+     "value": 25.000935372415828,
      "violated": false
     },
     {
@@ -7068,7 +7468,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.006608610699885,
+     "value": 25.000925766453754,
      "violated": false
     },
     {
@@ -7082,7 +7482,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.036430680104846,
+     "value": 25.005681546688564,
      "violated": false
     },
     {
@@ -7096,7 +7496,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.036430680104846,
+     "value": 25.005681546688564,
      "violated": false
     },
     {
@@ -7110,7 +7510,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.036943900188014,
+     "value": 25.005847902257138,
      "violated": false
     },
     {
@@ -7124,7 +7524,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.036943900188014,
+     "value": 25.005847902257138,
      "violated": false
     },
     {
@@ -7137,8 +7537,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "clock_in",
-     "t_s": 0.16,
-     "value": 25.02165764175145,
+     "t_s": 0.159,
+     "value": 25.01417917723722,
      "violated": false
     },
     {
@@ -7151,8 +7551,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "clock_in",
-     "t_s": 0.15,
-     "value": 25.001815511558558,
+     "t_s": 0.158,
+     "value": 25.000264957475693,
      "violated": false
     },
     {
@@ -7166,7 +7566,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.008264893799968,
+     "value": 25.00245939620372,
      "violated": false
     },
     {
@@ -7180,7 +7580,35 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.016073929080683,
+     "value": 25.009313934281046,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 145 minus margin_c 15",
+     "limit": 130.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F3",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 25.001855126491527,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 145 minus margin_c 15",
+     "limit": 130.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F4",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 25.001857974948706,
      "violated": false
     },
     {
@@ -7194,7 +7622,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.0143453283766,
+     "value": 25.003466652239997,
      "violated": false
     },
     {
@@ -7208,7 +7636,7 @@
      "quantity": "tj",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000019740572306,
+     "value": 25.000019438153785,
      "violated": false
     },
     {
@@ -7222,7 +7650,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000001663617,
+     "value": 25.000000022228747,
      "violated": false
     },
     {
@@ -7236,7 +7664,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000000565676,
+     "value": 25.000000006885767,
      "violated": false
     },
     {
@@ -7250,7 +7678,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000004474866,
+     "value": 25.00000004543258,
      "violated": false
     },
     {
@@ -7264,7 +7692,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000000050767856,
+     "value": 25.000000052355936,
      "violated": false
     },
     {
@@ -7278,7 +7706,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.000000003947363,
+     "value": 25.000000004285948,
      "violated": false
     },
     {
@@ -7292,7 +7720,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00000000061027,
+     "value": 25.000000000712994,
      "violated": false
     },
     {
@@ -7306,7 +7734,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.00117430488023,
+     "value": 25.001182085777174,
      "violated": false
     },
     {
@@ -7320,7 +7748,7 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.001169136631304,
+     "value": 25.001176882843083,
      "violated": false
     },
     {
@@ -7334,7 +7762,7 @@
      "quantity": "tw",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.037143870515024,
+     "value": 25.03739327752638,
      "violated": false
     },
     {
@@ -7348,11 +7776,39 @@
      "quantity": "tc",
      "scenario": "clock_in",
      "t_s": 0.16,
-     "value": 25.018220721582075,
+     "value": 25.018342757785106,
      "violated": false
     },
     {
-     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.INV2.22: T 25.4519 degC, I 0.0119606 A, R 0.00013947 ohm; T = cell mean 25.4517 degC + own rise 0.000145151 K",
+     "basis": "tc_max_c 250 minus margin_c 20",
+     "limit": 230.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "SW1",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 25.000000000090484,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 250 minus margin_c 20",
+     "limit": 230.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "SW2",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "clock_in",
+     "t_s": 0.16,
+     "value": 25.000000000114255,
+     "violated": false
+    },
+    {
+     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.INV2.22: T 25.4522 degC, I 0.0119608 A, R 0.000139471 ohm; T = cell mean 25.452 degC + own rise 0.00014524 K",
      "limit": 90.0,
      "mode": "switching/behavioral",
      "net": "INV2",
@@ -7362,7 +7818,7 @@
      "quantity": "copper_t",
      "scenario": "clock_in",
      "t_s": 0.159000001,
-     "value": 25.451870010356792,
+     "value": 25.452188987092068,
      "violated": false
     }
    ],
@@ -7385,7 +7841,7 @@
      "probe": "M1.rpm",
      "resolved": "M1.rpm",
      "step_max_s": 1.000000000001e-06,
-     "value": 3818.270583459673,
+     "value": 3827.3442071214936,
      "window": [
       0.12,
       0.16
@@ -7403,7 +7859,7 @@
      "probe": "M1.rpm",
      "resolved": "M1.rpm",
      "step_max_s": 1.000000000001e-06,
-     "value": 3818.270583459673,
+     "value": 3827.3442071214936,
      "window": [
       0.12,
       0.16
@@ -7421,7 +7877,7 @@
      "probe": "Q7.I",
      "resolved": "Q7.I",
      "step_max_s": 1.000000000001e-06,
-     "value": 2.6731479199128527,
+     "value": 2.6248972940226873,
      "window": [
       0.0,
       0.16
@@ -7439,7 +7895,7 @@
      "probe": "Q9.I",
      "resolved": "Q9.I",
      "step_max_s": 1.000000000001e-06,
-     "value": 2.539569486080586,
+     "value": 2.5508577649878235,
      "window": [
       0.0,
       0.16
@@ -7457,7 +7913,7 @@
      "probe": "Q8.I",
      "resolved": "Q8.I",
      "step_max_s": 1.000000000001e-06,
-     "value": 2.769897624101627,
+     "value": 2.6676026612249326,
      "window": [
       0.0,
       0.16
@@ -7475,7 +7931,7 @@
      "probe": "Q10.I",
      "resolved": "Q10.I",
      "step_max_s": 1.000000000001e-06,
-     "value": 4.9972098026928505e-16,
+     "value": 4.996123647910582e-16,
      "window": [
       0.0,
       0.16
@@ -7493,7 +7949,7 @@
      "probe": "Q7.vgs",
      "resolved": "Q7.vgs",
      "step_max_s": 1.000000000001e-06,
-     "value": -9.961572797700699,
+     "value": -9.957859369083545,
      "window": [
       0.0,
       0.16
@@ -7511,7 +7967,7 @@
      "probe": "Q9.vgs",
      "resolved": "Q9.vgs",
      "step_max_s": 1.000000000001e-06,
-     "value": 9.914052762682726,
+     "value": 9.915368421190728,
      "window": [
       0.0,
       0.16
@@ -7529,7 +7985,7 @@
      "probe": "Q8.vgs",
      "resolved": "Q8.vgs",
      "step_max_s": 1.000000000001e-06,
-     "value": -9.954026888586785,
+     "value": -9.952853269550655,
      "window": [
       0.0,
       0.16
@@ -7547,7 +8003,7 @@
      "probe": "Q10.vgs",
      "resolved": "Q10.vgs",
      "step_max_s": 1.000000000001e-06,
-     "value": 0.7137688765312786,
+     "value": 0.7095500457131635,
      "window": [
       0.0,
       0.16
@@ -7565,7 +8021,7 @@
      "probe": "VIN_CORE",
      "resolved": "VIN_CORE",
      "step_max_s": 1.000000000001e-06,
-     "value": 23.54971465435741,
+     "value": 23.601429080537564,
      "window": [
       0.01,
       0.16
@@ -7583,7 +8039,7 @@
      "probe": "VIN_CORE",
      "resolved": "VIN_CORE",
      "step_max_s": 1.000000000001e-06,
-     "value": 24.770671200844806,
+     "value": 24.54780058101883,
      "window": [
       0.0,
       0.16
@@ -7601,9 +8057,81 @@
      "probe": "RTN_EXT",
      "resolved": "RTN_EXT",
      "step_max_s": 1.000000000001e-06,
-     "value": 0.2295127440265255,
+     "value": 0.23961812281798048,
      "window": [
       0.01,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 0.0,
+     "line": 28,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "F1",
+     "resolved": "F1.trips",
+     "step_max_s": 1.000000000001e-06,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 0.0,
+     "line": 29,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "F2",
+     "resolved": "F2.trips",
+     "step_max_s": 1.000000000001e-06,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 0.0,
+     "line": 30,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "F3",
+     "resolved": "F3.trips",
+     "step_max_s": 1.000000000001e-06,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.16
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 0.0,
+     "line": 31,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "F4",
+     "resolved": "F4.trips",
+     "step_max_s": 1.000000000001e-06,
+     "value": 0.0,
+     "window": [
+      0.0,
       0.16
      ]
     }
@@ -7615,7 +8143,7 @@
    "profile": "normal",
    "seed": 1,
    "start": "dc_op",
-   "steps": 451720.0,
+   "steps": 468795.0,
    "tick_overruns": 0.0
   }
  ],

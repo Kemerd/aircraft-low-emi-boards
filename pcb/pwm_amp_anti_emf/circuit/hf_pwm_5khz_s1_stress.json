@@ -16,8 +16,8 @@
      "pin": "L1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -30,8 +30,8 @@
      "pin": "L2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -44,8 +44,8 @@
      "pin": "L3",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -58,8 +58,8 @@
      "pin": "L4",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -72,8 +72,8 @@
      "pin": "L1",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -86,8 +86,8 @@
      "pin": "L2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -100,8 +100,8 @@
      "pin": "L3",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -114,8 +114,8 @@
      "pin": "L4",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -128,8 +128,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1100005112597119,
-     "value": 12.201302496312051,
+     "t_s": 0.03480116148721539,
+     "value": 12.25065268740094,
      "violated": false
     },
     {
@@ -142,8 +142,64 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.3e-08,
-     "value": 2.5746260747402396,
+     "t_s": 3.343532182141909e-08,
+     "value": 0.62808212390906,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "SIG1_EXT",
+     "part": "F1",
+     "peak": null,
+     "pin": "1",
+     "quantity": "v_pin_max",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.03480116148721539,
+     "value": 12.25065268740094,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "SIG1_P",
+     "part": "F1",
+     "peak": null,
+     "pin": "2",
+     "quantity": "v_pin_max",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.03480116148721539,
+     "value": 12.259809922336322,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "SIG2_EXT",
+     "part": "F2",
+     "peak": null,
+     "pin": "1",
+     "quantity": "v_pin_max",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 3.343532182141909e-08,
+     "value": 0.62808212390906,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "SIG2_P",
+     "part": "F2",
+     "peak": null,
+     "pin": "2",
+     "quantity": "v_pin_max",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 3.343532182141909e-08,
+     "value": 0.7506639915358686,
      "violated": false
     },
     {
@@ -156,8 +212,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -170,8 +226,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -184,8 +240,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -198,8 +254,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -212,8 +268,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -226,8 +282,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -240,8 +296,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -254,8 +310,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -268,8 +324,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -282,8 +338,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -296,8 +352,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -310,8 +366,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -324,8 +380,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -338,8 +394,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -352,8 +408,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -366,8 +422,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -380,8 +436,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -394,8 +450,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -408,8 +464,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -422,22 +478,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY11",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1100005112597119,
-     "value": 12.201302496312051,
+     "t_s": 0.03480116148721539,
+     "value": 12.259809922336322,
      "violated": false
     },
     {
@@ -450,22 +506,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN220 (LCSC C513605): 22pF 100V C0G, ESR=60 mOhm, ESL=0.5 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY13",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1100005112597119,
-     "value": 12.201302496312051,
+     "t_s": 0.03480116148721539,
+     "value": 12.259809922336322,
      "violated": false
     },
     {
@@ -478,22 +534,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY12",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.3e-08,
-     "value": 2.5746260747402396,
+     "t_s": 3.343532182141909e-08,
+     "value": 0.7506639915358686,
      "violated": false
     },
     {
@@ -506,22 +562,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN220 (LCSC C513605): 22pF 100V C0G, ESR=60 mOhm, ESL=0.5 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY14",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.3e-08,
-     "value": 2.5746260747402396,
+     "t_s": 3.343532182141909e-08,
+     "value": 0.7506639915358686,
      "violated": false
     },
     {
@@ -534,8 +590,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -548,8 +604,8 @@
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.198955472293516,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.19120914691986,
      "violated": false
     },
     {
@@ -562,8 +618,8 @@
      "pin": "OUT1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0016012422959248165,
-     "value": 24.07485645629767,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.063585387207976,
      "violated": false
     },
     {
@@ -576,8 +632,8 @@
      "pin": "OUT2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0019012725623777096,
-     "value": -0.0815143173023099,
+     "t_s": 0.0013011859926817576,
+     "value": -0.08526335269616639,
      "violated": false
     },
     {
@@ -590,8 +646,8 @@
      "pin": "IN2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -604,8 +660,8 @@
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0016012422959248165,
-     "value": 24.07485645629767,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.063585387207976,
      "violated": false
     },
     {
@@ -618,8 +674,8 @@
      "pin": "IN2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0019012725623777096,
-     "value": -0.0815143173023099,
+     "t_s": 0.0013011859926817576,
+     "value": -0.08526335269616639,
      "violated": false
     },
     {
@@ -632,8 +688,8 @@
      "pin": "OUT1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.06234805151654,
+     "t_s": 0.0015428841478023223,
+     "value": 24.04182450362179,
      "violated": false
     },
     {
@@ -646,8 +702,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.06234805151654,
+     "t_s": 0.0015428841478023223,
+     "value": 24.04182450362179,
      "violated": false
     },
     {
@@ -660,8 +716,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.06234805151654,
+     "t_s": 0.0015428841478023223,
+     "value": 24.04182450362179,
      "violated": false
     },
     {
@@ -674,12 +730,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.06234805151654,
+     "t_s": 0.0015428841478023223,
+     "value": 24.04182450362179,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL6060-103MEC (LCSC C5329540): 10 uH, 27 mOhm, 5.0 A Irms, 7.6 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL6060-472MEC (LCSC C7421717): 4.7 uH, 13.1 mOhm, 8.0 A Irms, 10.5 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "VIN_CM2",
@@ -688,12 +744,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.06234805151654,
+     "t_s": 0.0015428841478023223,
+     "value": 24.04182450362179,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL6060-103MEC (LCSC C5329540): 10 uH, 27 mOhm, 5.0 A Irms, 7.6 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL6060-472MEC (LCSC C7421717): 4.7 uH, 13.1 mOhm, 8.0 A Irms, 10.5 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "VIN_DM",
@@ -702,8 +758,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528662141408372,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602191650229,
      "violated": false
     },
     {
@@ -716,8 +772,8 @@
      "pin": "+",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528662141408372,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602191650229,
      "violated": false
     },
     {
@@ -730,8 +786,8 @@
      "pin": "-",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015205650629154259,
-     "value": 0.44919050788243275,
+     "t_s": 0.0015188152683047232,
+     "value": 0.4033429229579626,
      "violated": false
     },
     {
@@ -744,36 +800,36 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015205650629154259,
-     "value": 0.44919050788243275,
+     "t_s": 0.0015188152683047232,
+     "value": 0.4033429229579626,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Coilank ACM2520T801W2 (LCSC C49073861): 800R @ 100 MHz, 300 mA, 420 mOhm DCR, 50 V)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "L7",
      "peak": null,
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.3e-08,
-     "value": 2.5746260747402396,
+     "t_s": 3.343532182141909e-08,
+     "value": 0.7506639915358686,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Coilank ACM2520T801W2 (LCSC C49073861): 800R @ 100 MHz, 300 mA, 420 mOhm DCR, 50 V)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "L7",
      "peak": null,
      "pin": "IN2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1100005112597119,
-     "value": 12.201302496312051,
+     "t_s": 0.03480116148721539,
+     "value": 12.259809922336322,
      "violated": false
     },
     {
@@ -786,22 +842,22 @@
      "pin": "OUT2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11120036048335742,
-     "value": 13.700908568850322,
+     "t_s": 0.07060033599932457,
+     "value": 16.18717039033488,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Coilank ACM2520T801W2 (LCSC C49073861): 800R @ 100 MHz, 300 mA, 420 mOhm DCR, 50 V)",
-     "limit": 50.0,
+     "limit": -50.0,
      "mode": "switching/behavioral",
      "net": "SIG2_F",
      "part": "L7",
      "peak": null,
      "pin": "OUT1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1489000891878213,
-     "value": 3.8278563200738507,
+     "t_s": 0.0046000649999999995,
+     "value": -6.215518898072159,
      "violated": false
     },
     {
@@ -814,8 +870,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11120036048335742,
-     "value": 13.700908568850322,
+     "t_s": 0.07060033599932457,
+     "value": 16.18717039033488,
      "violated": false
     },
     {
@@ -828,22 +884,22 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN102 (LCSC C113793): 1.0nF 100V C0G, ESR=40 mOhm, ESL=0.6 nH)",
-     "limit": 100.0,
+     "limit": -100.0,
      "mode": "switching/behavioral",
      "net": "SIG2_F",
      "part": "C14",
      "peak": null,
      "pin": "1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1489000891878213,
-     "value": 3.8278563200738507,
+     "t_s": 0.0046000649999999995,
+     "value": -6.215518898072159,
      "violated": false
     },
     {
@@ -856,8 +912,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004101258040115098,
-     "value": -0.21553548090140534,
+     "t_s": 0.0013011859926817576,
+     "value": -0.2263603230373331,
      "violated": false
     },
     {
@@ -870,8 +926,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11120036048335742,
-     "value": 12.845194030003892,
+     "t_s": 0.13360033618762704,
+     "value": 15.317437513164577,
      "violated": false
     },
     {
@@ -884,8 +940,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11120036048335742,
-     "value": 13.700908568850322,
+     "t_s": 0.07060033599932457,
+     "value": 16.18717039033488,
      "violated": false
     },
     {
@@ -898,22 +954,22 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1489000891878213,
-     "value": 3.082145034872142,
+     "t_s": 0.149500065,
+     "value": 5.408729236028198,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Diodes Inc 1N4148WS-7-F DS30097 Rev 28-2 (LCSC C60580): VRRM 75 V, IFM 300 mA)",
-     "limit": 75.0,
+     "limit": -75.0,
      "mode": "switching/behavioral",
      "net": "SIG2_F",
      "part": "D2",
      "peak": null,
      "pin": "A",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1489000891878213,
-     "value": 3.8278563200738507,
+     "t_s": 0.0046000649999999995,
+     "value": -6.215518898072159,
      "violated": false
     },
     {
@@ -926,8 +982,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11120036048335742,
-     "value": 12.845194030003892,
+     "t_s": 0.13360033618762704,
+     "value": 15.317437513164577,
      "violated": false
     },
     {
@@ -940,8 +996,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1364012364341515,
-     "value": 1.328556055192904,
+     "t_s": 0.13840113658817588,
+     "value": 1.3474877419259779,
      "violated": false
     },
     {
@@ -954,8 +1010,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1489000891878213,
-     "value": 3.082145034872142,
+     "t_s": 0.149500065,
+     "value": 5.408729236028198,
      "violated": false
     },
     {
@@ -968,8 +1024,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14970008414851216,
-     "value": 1.1972961729718206,
+     "t_s": 0.149500065,
+     "value": 1.2802288981282026,
      "violated": false
     },
     {
@@ -982,8 +1038,8 @@
      "pin": "C2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001427764795109297,
-     "value": 7.95674734713812,
+     "t_s": 0.0047051593846238375,
+     "value": 7.917403418447484,
      "violated": false
     },
     {
@@ -996,8 +1052,8 @@
      "pin": "C1",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0014271287913762564,
-     "value": 0.0831366523890592,
+     "t_s": 0.001421228044684036,
+     "value": 0.0822263488387716,
      "violated": false
     },
     {
@@ -1010,8 +1066,8 @@
      "pin": "C1-E1",
      "quantity": "vce_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.1e-08,
-     "value": 8.162523480146495,
+     "t_s": 3.343532182141909e-08,
+     "value": 8.162669326947592,
      "violated": false
     },
     {
@@ -1025,7 +1081,7 @@
      "quantity": "vr_max",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.0,
-     "value": -1.4109257419564827e-07,
+     "value": -1.4109529718274016e-07,
      "violated": false
     },
     {
@@ -1038,8 +1094,8 @@
      "pin": "C2-E2",
      "quantity": "vce_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.00033366634085389745,
-     "value": 8.270929964006784,
+     "t_s": 2.329924026186363e-07,
+     "value": 8.162669336013705,
      "violated": false
     },
     {
@@ -1052,8 +1108,8 @@
      "pin": "K2-A2",
      "quantity": "vr_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 1.9011592328322264e-07,
-     "value": 3.4534979033440383e-06,
+     "t_s": 1.841224437104724e-07,
+     "value": 3.3520088773830725e-06,
      "violated": false
     },
     {
@@ -1066,8 +1122,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.1e-08,
-     "value": 8.162523480146495,
+     "t_s": 3.343532182141909e-08,
+     "value": 8.162669326947592,
      "violated": false
     },
     {
@@ -1080,8 +1136,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528662141408372,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602191650229,
      "violated": false
     },
     {
@@ -1094,8 +1150,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.00033366634085389745,
-     "value": 8.270929964006784,
+     "t_s": 2.329924026186363e-07,
+     "value": 8.162669336013705,
      "violated": false
     },
     {
@@ -1108,8 +1164,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528662141408372,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602191650229,
      "violated": false
     },
     {
@@ -1122,8 +1178,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.1e-08,
-     "value": 8.162523480146495,
+     "t_s": 3.343532182141909e-08,
+     "value": 8.162669326947592,
      "violated": false
     },
     {
@@ -1136,8 +1192,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.7e-08,
-     "value": 0.7214284845112637,
+     "t_s": 3.759409575713897e-08,
+     "value": 0.7214289968219463,
      "violated": false
     },
     {
@@ -1150,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.00033366634085389745,
-     "value": 8.270929964006784,
+     "t_s": 2.329924026186363e-07,
+     "value": 8.162669336013705,
      "violated": false
     },
     {
@@ -1164,8 +1220,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015317809764697765,
-     "value": 0.721970152734038,
+     "t_s": 0.001325303824552489,
+     "value": 0.7217226603996051,
      "violated": false
     },
     {
@@ -1178,8 +1234,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.300328179658818e-06,
-     "value": 23.972871697029777,
+     "t_s": 0.0014066296922544586,
+     "value": 23.971232329581067,
      "violated": false
     },
     {
@@ -1192,8 +1248,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528662141408372,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602191650229,
      "violated": false
     },
     {
@@ -1206,8 +1262,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.008709797322885208,
-     "value": 0.07320181904937871,
+     "t_s": 0.003909899609249575,
+     "value": 0.07357183043815281,
      "violated": false
     },
     {
@@ -1220,8 +1276,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528662141408372,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602191650229,
      "violated": false
     },
     {
@@ -1234,8 +1290,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.300328179658818e-06,
-     "value": 23.972871697029777,
+     "t_s": 0.0014066296922544586,
+     "value": 23.971232329581067,
      "violated": false
     },
     {
@@ -1248,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.008709797322885208,
-     "value": 0.07320181904937871,
+     "t_s": 0.003909899609249575,
+     "value": 0.07357183043815281,
      "violated": false
     },
     {
@@ -1262,8 +1318,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.300328179658818e-06,
-     "value": 23.972871697029777,
+     "t_s": 0.0014066296922544586,
+     "value": 23.971232329581067,
      "violated": false
     },
     {
@@ -1276,8 +1332,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0014271287913762564,
-     "value": -0.08313676094931989,
+     "t_s": 0.001421228044684036,
+     "value": -0.0822264583028391,
      "violated": false
     },
     {
@@ -1290,8 +1346,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.008709797322885208,
-     "value": 0.07320181904937871,
+     "t_s": 0.003909899609249575,
+     "value": 0.07357183043815281,
      "violated": false
     },
     {
@@ -1304,8 +1360,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0014275766041358183,
-     "value": -0.7206961294263503,
+     "t_s": 0.003909903714525888,
+     "value": -0.7208694377384858,
      "violated": false
     },
     {
@@ -1318,8 +1374,8 @@
      "pin": "IN",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528662141408372,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602191650229,
      "violated": false
     },
     {
@@ -1332,8 +1388,8 @@
      "pin": "OUT",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1346,8 +1402,8 @@
      "pin": "IN",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.00611166467512428,
-     "value": 24.985410113765923,
+     "t_s": 0.0019127349703344408,
+     "value": 24.7396782171772,
      "violated": false
     },
     {
@@ -1360,8 +1416,8 @@
      "pin": "OUT",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.00611166467512428,
-     "value": 24.987917980623898,
+     "t_s": 0.0019127349703344408,
+     "value": 24.742279136605887,
      "violated": false
     },
     {
@@ -1374,8 +1430,8 @@
      "pin": "IN",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.48867062527433,
+     "t_s": 0.0015237490346110573,
+     "value": 24.353219289351717,
      "violated": false
     },
     {
@@ -1388,8 +1444,8 @@
      "pin": "OUT",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.486276037640405,
+     "t_s": 0.0015237490346110573,
+     "value": 24.350729490547383,
      "violated": false
     },
     {
@@ -1402,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1416,8 +1472,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1430,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1444,8 +1500,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1458,8 +1514,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1472,8 +1528,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1486,8 +1542,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1500,8 +1556,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1514,8 +1570,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1528,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1542,8 +1598,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015308877536626432,
-     "value": 23.76591264083536,
+     "t_s": 0.0015243290558894927,
+     "value": 23.591602502364932,
      "violated": false
     },
     {
@@ -1556,8 +1612,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009098011833796357,
-     "value": 0.7691024921769164,
+     "t_s": 0.010309893907634936,
+     "value": 0.7687070471751721,
      "violated": false
     },
     {
@@ -1570,8 +1626,8 @@
      "pin": "E-C",
      "quantity": "vec_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 6.870321312359727e-06,
-     "value": 23.299697196513833,
+     "t_s": 0.0020066464978441083,
+     "value": 23.297124396482072,
      "violated": false
     },
     {
@@ -1584,8 +1640,8 @@
      "pin": "B-E",
      "quantity": "vbe_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.021403943935059875,
-     "value": 0.7830329386392911,
+     "t_s": 0.002403885191769891,
+     "value": 0.7909115765581731,
      "violated": false
     },
     {
@@ -1598,8 +1654,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 23.777462569903676,
+     "t_s": 0.0015237490346110573,
+     "value": 23.614923419509584,
      "violated": false
     },
     {
@@ -1612,8 +1668,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 0.6785478386380251,
+     "t_s": 0.0015237490346110573,
+     "value": 0.6782406955753776,
      "violated": false
     },
     {
@@ -1626,8 +1682,8 @@
      "pin": "E-C",
      "quantity": "vec_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013289154420144467,
-     "value": 0.7511932672148783,
+     "t_s": 0.0015217333918394792,
+     "value": 0.7511128107434817,
      "violated": false
     },
     {
@@ -1640,8 +1696,8 @@
      "pin": "B-E",
      "quantity": "vbe_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0014275766041358183,
-     "value": -0.6762245256504271,
+     "t_s": 0.001420929114920889,
+     "value": -0.6766128421317318,
      "violated": false
     },
     {
@@ -1654,8 +1710,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864942974458,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011320213445,
      "violated": false
     },
     {
@@ -1668,8 +1724,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -1682,8 +1738,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649500741615,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011448222427,
      "violated": false
     },
     {
@@ -1696,12 +1752,68 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Vishay SQD50P08-25L_GE3 S12-1846-Rev.B (LCSC C5334380): -80V, 25 mOhm max @ -10V, Vth -1.5..-2.5V, Ciss 4279pF, Qgd 24nC, IDM 120A)",
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q7",
+     "peak": null,
+     "pin": "S1",
+     "quantity": "v_pin_min",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.001421228044684036,
+     "value": 23.54197858721594,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q7",
+     "peak": null,
+     "pin": "S2",
+     "quantity": "v_pin_min",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.001421228044684036,
+     "value": 23.54197858721594,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q7",
+     "peak": null,
+     "pin": "S3",
+     "quantity": "v_pin_min",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.001421228044684036,
+     "value": 23.54197858721594,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "GP1",
+     "part": "Q7",
+     "peak": null,
+     "pin": "G",
+     "quantity": "v_pin_min",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.0015669482185481534,
+     "value": 14.005889715027488,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
      "limit": -5.0,
      "mode": "switching/behavioral",
      "net": "SW_OUT1",
@@ -1710,22 +1822,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 9.607354755108256e-06,
-     "value": 2.398282690404391e-05,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: Vishay SQD50P08-25L_GE3 S12-1846-Rev.B (LCSC C5334380): -80V, 25 mOhm max @ -10V, Vth -1.5..-2.5V, Ciss 4279pF, Qgd 24nC, IDM 120A)",
-     "limit": -5.0,
-     "mode": "switching/behavioral",
-     "net": "VIN_CORE",
-     "part": "Q7",
-     "peak": null,
-     "pin": "S",
-     "quantity": "v_pin_min",
-     "scenario": "hf_pwm_5khz",
-     "t_s": 0.001427764795109297,
-     "value": 23.35092196332763,
+     "t_s": 9.07483882999927e-06,
+     "value": -7.56882296400953e-05,
      "violated": false
     },
     {
@@ -1735,29 +1833,85 @@
      "net": "GP1",
      "part": "Q7",
      "peak": null,
-     "pin": "G-S",
+     "pin": "G-S1",
      "quantity": "vgs_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.006523582507070833,
-     "value": -9.962627790254976,
+     "t_s": 0.023532024672313013,
+     "value": -9.956939189480837,
      "violated": false
     },
     {
      "basis": "model.vds_max_v: V(S) - V(D) of a p-channel part (drain-source blocking voltage)",
-     "limit": 80.0,
+     "limit": 60.0,
      "mode": "switching/behavioral",
      "net": "VIN_CORE",
      "part": "Q7",
      "peak": null,
-     "pin": "S-D",
+     "pin": "S1-D",
      "quantity": "vsd_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 1.0247545408335823e-05,
-     "value": 23.982587551792914,
+     "t_s": 1.0668629703100077e-05,
+     "value": 23.983060577489912,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Vishay SQD50P08-25L_GE3 S12-1846-Rev.B (LCSC C5334380): -80V, 25 mOhm max @ -10V, Vth -1.5..-2.5V, Ciss 4279pF, Qgd 24nC, IDM 120A)",
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q8",
+     "peak": null,
+     "pin": "S1",
+     "quantity": "v_pin_min",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.001421228044684036,
+     "value": 23.54197858721594,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q8",
+     "peak": null,
+     "pin": "S2",
+     "quantity": "v_pin_min",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.001421228044684036,
+     "value": 23.54197858721594,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "VIN_CORE",
+     "part": "Q8",
+     "peak": null,
+     "pin": "S3",
+     "quantity": "v_pin_min",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.001421228044684036,
+     "value": 23.54197858721594,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
+     "limit": -5.0,
+     "mode": "switching/behavioral",
+     "net": "GP2",
+     "part": "Q8",
+     "peak": null,
+     "pin": "G",
+     "quantity": "v_pin_min",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.001421228044684036,
+     "value": 13.593609910464709,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF)",
      "limit": -5.0,
      "mode": "switching/behavioral",
      "net": "SW_OUT2",
@@ -1766,22 +1920,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001427764795109297,
-     "value": 23.31855281281745,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: Vishay SQD50P08-25L_GE3 S12-1846-Rev.B (LCSC C5334380): -80V, 25 mOhm max @ -10V, Vth -1.5..-2.5V, Ciss 4279pF, Qgd 24nC, IDM 120A)",
-     "limit": -5.0,
-     "mode": "switching/behavioral",
-     "net": "VIN_CORE",
-     "part": "Q8",
-     "peak": null,
-     "pin": "S",
-     "quantity": "v_pin_min",
-     "scenario": "hf_pwm_5khz",
-     "t_s": 0.001427764795109297,
-     "value": 23.35092196332763,
+     "t_s": 0.001421228044684036,
+     "value": 23.532212324580993,
      "violated": false
     },
     {
@@ -1791,25 +1931,25 @@
      "net": "GP2",
      "part": "Q8",
      "peak": null,
-     "pin": "G-S",
+     "pin": "G-S1",
      "quantity": "vgs_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": -9.953418314612478,
+     "t_s": 0.0015240149043581643,
+     "value": -9.952594007007203,
      "violated": false
     },
     {
      "basis": "model.vds_max_v: V(S) - V(D) of a p-channel part (drain-source blocking voltage)",
-     "limit": 80.0,
+     "limit": 60.0,
      "mode": "switching/behavioral",
      "net": "VIN_CORE",
      "part": "Q8",
      "peak": null,
-     "pin": "S-D",
+     "pin": "S1-D",
      "quantity": "vsd_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009098125258569303,
-     "value": 0.04869392136622608,
+     "t_s": 0.0011099011724191126,
+     "value": 0.01465206834160071,
      "violated": false
     },
     {
@@ -1822,8 +1962,8 @@
      "pin": "G",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912944927266304,
+     "t_s": 0.11242318837035259,
+     "value": 9.913789479011852,
      "violated": false
     },
     {
@@ -1836,8 +1976,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 9.607354755108256e-06,
-     "value": 2.398282690404391e-05,
+     "t_s": 9.07483882999927e-06,
+     "value": -7.56882296400953e-05,
      "violated": false
     },
     {
@@ -1850,8 +1990,8 @@
      "pin": "G-S1",
      "quantity": "vgs_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912944927266304,
+     "t_s": 0.11242318837035259,
+     "value": 9.913789479011852,
      "violated": false
     },
     {
@@ -1864,8 +2004,8 @@
      "pin": "D-S1",
      "quantity": "vds_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.00611166467512428,
-     "value": 24.985410113765923,
+     "t_s": 0.0019127349703344408,
+     "value": 24.7396782171772,
      "violated": false
     },
     {
@@ -1878,8 +2018,8 @@
      "pin": "G",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.70414748272865,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009182491907883,
      "violated": false
     },
     {
@@ -1892,8 +2032,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001427764795109297,
-     "value": 23.31855281281745,
+     "t_s": 0.001421228044684036,
+     "value": 23.532212324580993,
      "violated": false
     },
     {
@@ -1906,8 +2046,8 @@
      "pin": "G-S1",
      "quantity": "vgs_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.70414748272865,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009182491907883,
      "violated": false
     },
     {
@@ -1920,8 +2060,8 @@
      "pin": "D-S1",
      "quantity": "vds_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.48867062527433,
+     "t_s": 0.0015237490346110573,
+     "value": 24.353219289351717,
      "violated": false
     },
     {
@@ -1934,8 +2074,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 6.870321312359727e-06,
-     "value": 23.299697196513833,
+     "t_s": 0.0020066464978441083,
+     "value": 23.297124396482072,
      "violated": false
     },
     {
@@ -1948,8 +2088,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.020709797281698177,
-     "value": 25.368807561553208,
+     "t_s": 0.10690989579566768,
+     "value": 24.37330658400019,
      "violated": false
     },
     {
@@ -1962,8 +2102,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 6.870321312359727e-06,
-     "value": 23.299697196513833,
+     "t_s": 0.0020066464978441083,
+     "value": 23.297124396482072,
      "violated": false
     },
     {
@@ -1976,8 +2116,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912944927266304,
+     "t_s": 0.11242318837035259,
+     "value": 9.913789479011852,
      "violated": false
     },
     {
@@ -1990,8 +2130,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 6.870321312359727e-06,
-     "value": 23.299697196513833,
+     "t_s": 0.0020066464978441083,
+     "value": 23.297124396482072,
      "violated": false
     },
     {
@@ -2004,8 +2144,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 6.870321312359727e-06,
-     "value": 23.298864345229152,
+     "t_s": 0.0020066464978441083,
+     "value": 23.294523238283535,
      "violated": false
     },
     {
@@ -2018,8 +2158,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.020709797281698177,
-     "value": 25.368807561553208,
+     "t_s": 0.10690989579566768,
+     "value": 24.37330658400019,
      "violated": false
     },
     {
@@ -2032,8 +2172,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 6.870321312359727e-06,
-     "value": 23.298864345229152,
+     "t_s": 0.0020066464978441083,
+     "value": 23.294523238283535,
      "violated": false
     },
     {
@@ -2046,8 +2186,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912944927266304,
+     "t_s": 0.11242318837035259,
+     "value": 9.913789479011852,
      "violated": false
     },
     {
@@ -2060,8 +2200,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912946761502788,
+     "t_s": 0.11242318837035259,
+     "value": 9.913791313355759,
      "violated": false
     },
     {
@@ -2074,8 +2214,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 6.870321312359727e-06,
-     "value": 23.299697196513833,
+     "t_s": 0.0020066464978441083,
+     "value": 23.297124396482072,
      "violated": false
     },
     {
@@ -2088,8 +2228,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912946761502788,
+     "t_s": 0.11242318837035259,
+     "value": 9.913791313355759,
      "violated": false
     },
     {
@@ -2102,8 +2242,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.020709797281698177,
-     "value": 25.368807561553208,
+     "t_s": 0.10690989579566768,
+     "value": 24.37330658400019,
      "violated": false
     },
     {
@@ -2116,8 +2256,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -2130,8 +2270,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912944927266304,
+     "t_s": 0.11242318837035259,
+     "value": 9.913789479011852,
      "violated": false
     },
     {
@@ -2144,8 +2284,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.020709797281698177,
-     "value": 25.368807561553208,
+     "t_s": 0.10690989579566768,
+     "value": 24.37330658400019,
      "violated": false
     },
     {
@@ -2158,8 +2298,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -2172,8 +2312,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912944927266304,
+     "t_s": 0.11242318837035259,
+     "value": 9.913789479011852,
      "violated": false
     },
     {
@@ -2186,8 +2326,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013289154420144467,
-     "value": 0.7511932672148783,
+     "t_s": 0.0015217333918394792,
+     "value": 0.7511128107434817,
      "violated": false
     },
     {
@@ -2200,8 +2340,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 14.575231330817184,
+     "t_s": 0.0015237490346110573,
+     "value": 14.41341769919762,
      "violated": false
     },
     {
@@ -2214,8 +2354,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013289154420144467,
-     "value": 0.7511932672148783,
+     "t_s": 0.0015217333918394792,
+     "value": 0.7511128107434817,
      "violated": false
     },
     {
@@ -2228,8 +2368,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.70414748272865,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009182491907883,
      "violated": false
     },
     {
@@ -2242,8 +2382,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013289154420144467,
-     "value": 0.7511932672148783,
+     "t_s": 0.0015217333918394792,
+     "value": 0.7511128107434817,
      "violated": false
     },
     {
@@ -2256,8 +2396,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013289154420144467,
-     "value": 0.7511951012143949,
+     "t_s": 0.0015217333918394792,
+     "value": 0.7511146447430045,
      "violated": false
     },
     {
@@ -2270,8 +2410,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 14.575231330817184,
+     "t_s": 0.0015237490346110573,
+     "value": 14.41341769919762,
      "violated": false
     },
     {
@@ -2284,8 +2424,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013289154420144467,
-     "value": 0.7511951012143949,
+     "t_s": 0.0015217333918394792,
+     "value": 0.7511146447430045,
      "violated": false
     },
     {
@@ -2298,8 +2438,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.70414748272865,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009182491907883,
      "violated": false
     },
     {
@@ -2312,8 +2452,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.7041487590747043,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009195697412374,
      "violated": false
     },
     {
@@ -2326,8 +2466,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013289154420144467,
-     "value": 0.7511932672148783,
+     "t_s": 0.0015217333918394792,
+     "value": 0.7511128107434817,
      "violated": false
     },
     {
@@ -2340,8 +2480,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.7041487590747043,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009195697412374,
      "violated": false
     },
     {
@@ -2354,8 +2494,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 14.575231330817184,
+     "t_s": 0.0015237490346110573,
+     "value": 14.41341769919762,
      "violated": false
     },
     {
@@ -2368,8 +2508,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -2382,8 +2522,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.70414748272865,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009182491907883,
      "violated": false
     },
     {
@@ -2396,8 +2536,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 14.575231330817184,
+     "t_s": 0.0015237490346110573,
+     "value": 14.41341769919762,
      "violated": false
     },
     {
@@ -2410,8 +2550,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -2424,8 +2564,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.70414748272865,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009182491907883,
      "violated": false
     },
     {
@@ -2438,8 +2578,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.00611166467512428,
-     "value": 24.985410113765923,
+     "t_s": 0.0019127349703344408,
+     "value": 24.7396782171772,
      "violated": false
     },
     {
@@ -2452,8 +2592,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.05810992319582453,
-     "value": 25.34714658522893,
+     "t_s": 0.03510998536940042,
+     "value": 24.997757885436712,
      "violated": false
     },
     {
@@ -2466,8 +2606,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.05810992319582453,
-     "value": 25.34714658522893,
+     "t_s": 0.03510998536940042,
+     "value": 24.997757885436712,
      "violated": false
     },
     {
@@ -2480,8 +2620,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.48867062527433,
+     "t_s": 0.0015237490346110573,
+     "value": 24.353219289351717,
      "violated": false
     },
     {
@@ -2494,8 +2634,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.488672696166745,
+     "t_s": 0.0015237490346110573,
+     "value": 24.35321880447954,
      "violated": false
     },
     {
@@ -2508,8 +2648,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.488672696166745,
+     "t_s": 0.0015237490346110573,
+     "value": 24.35321880447954,
      "violated": false
     },
     {
@@ -2522,8 +2662,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -2536,8 +2676,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -2550,8 +2690,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -2564,8 +2704,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.00611166467512428,
-     "value": 24.987917980623898,
+     "t_s": 0.0019127349703344408,
+     "value": 24.742279136605887,
      "violated": false
     },
     {
@@ -2578,12 +2718,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.486276037640405,
+     "t_s": 0.0015237490346110573,
+     "value": 24.350729490547383,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-472MEC (LCSC C7432409): 4.7 uH, 36 mOhm, 5.9 A Irms, 6.7 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-222MEC (LCSC C920280): 2.2 uH, 13.2 mOhm, 9.2 A Irms, 9.7 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "OUT1_FT",
@@ -2592,12 +2732,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.00611166467512428,
-     "value": 24.987917980623898,
+     "t_s": 0.0019127349703344408,
+     "value": 24.742279136605887,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-472MEC (LCSC C7432409): 4.7 uH, 36 mOhm, 5.9 A Irms, 6.7 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-222MEC (LCSC C920280): 2.2 uH, 13.2 mOhm, 9.2 A Irms, 9.7 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "OUT1_LC",
@@ -2606,12 +2746,12 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.01991056819698237,
-     "value": 30.44730442836118,
+     "t_s": 0.06271031092290642,
+     "value": 28.502248371143242,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-472MEC (LCSC C7432409): 4.7 uH, 36 mOhm, 5.9 A Irms, 6.7 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-222MEC (LCSC C920280): 2.2 uH, 13.2 mOhm, 9.2 A Irms, 9.7 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "OUT2_FT",
@@ -2620,12 +2760,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.486276037640405,
+     "t_s": 0.0015237490346110573,
+     "value": 24.350729490547383,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-472MEC (LCSC C7432409): 4.7 uH, 36 mOhm, 5.9 A Irms, 6.7 A Isat, AEC-Q200)",
+     "basis": "pin rating as the model holds it after build (model.src: Coilcraft XAL5030-222MEC (LCSC C920280): 2.2 uH, 13.2 mOhm, 9.2 A Irms, 9.7 A Isat, AEC-Q200)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "OUT2_LC",
@@ -2634,8 +2774,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.07170990713020595,
-     "value": 33.423933924395094,
+     "t_s": 0.02270989378211426,
+     "value": 33.28911250046269,
      "violated": false
     },
     {
@@ -2648,8 +2788,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.01991056819698237,
-     "value": 30.44730442836118,
+     "t_s": 0.06271031092290642,
+     "value": 28.502248371143242,
      "violated": false
     },
     {
@@ -2662,8 +2802,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.06070995659514685,
-     "value": 41.57150454161454,
+     "t_s": 0.06350999754130834,
+     "value": 40.748179105840485,
      "violated": false
     },
     {
@@ -2676,8 +2816,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.06070995659514685,
-     "value": 41.57150454161454,
+     "t_s": 0.06350999754130834,
+     "value": 40.748179105840485,
      "violated": false
     },
     {
@@ -2690,36 +2830,92 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.07170990713020595,
-     "value": 33.423933924395094,
+     "t_s": 0.02270989378211426,
+     "value": 33.28911250046269,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "OUT1_LC",
+     "part": "F3",
+     "peak": null,
+     "pin": "1",
+     "quantity": "v_pin_max",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.06271031092290642,
+     "value": 28.502248371143242,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "OUT1_F",
+     "part": "F3",
+     "peak": null,
+     "pin": "2",
+     "quantity": "v_pin_max",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.03431031251680586,
+     "value": 28.52813511501707,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "OUT2_LC",
+     "part": "F4",
+     "peak": null,
+     "pin": "1",
+     "quantity": "v_pin_max",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.02270989378211426,
+     "value": 33.28911250046269,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm)",
+     "limit": 60.0,
+     "mode": "switching/behavioral",
+     "net": "OUT2_F",
+     "part": "F4",
+     "peak": null,
+     "pin": "2",
+     "quantity": "v_pin_max",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.02270989378211426,
+     "value": 33.25777694550031,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: TDK ACM90V-701-2PL-TL00 (LCSC C87510): 700R @ 100 MHz, 8A@85C/5A@125C, 10 mOhm DCR, 80V AEC-Q200)",
      "limit": 80.0,
      "mode": "switching/behavioral",
-     "net": "OUT1_LC",
+     "net": "OUT1_F",
      "part": "L6",
      "peak": null,
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.01991056819698237,
-     "value": 30.44730442836118,
+     "t_s": 0.03431031251680586,
+     "value": 28.52813511501707,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: TDK ACM90V-701-2PL-TL00 (LCSC C87510): 700R @ 100 MHz, 8A@85C/5A@125C, 10 mOhm DCR, 80V AEC-Q200)",
      "limit": 80.0,
      "mode": "switching/behavioral",
-     "net": "OUT2_LC",
+     "net": "OUT2_F",
      "part": "L6",
      "peak": null,
      "pin": "IN2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.07170990713020595,
-     "value": 33.423933924395094,
+     "t_s": 0.02270989378211426,
+     "value": 33.25777694550031,
      "violated": false
     },
     {
@@ -2732,8 +2928,8 @@
      "pin": "OUT2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.53659904718552,
+     "t_s": 0.0331099911237185,
+     "value": 37.11823201387783,
      "violated": false
     },
     {
@@ -2746,8 +2942,8 @@
      "pin": "OUT1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.68922233919306,
+     "t_s": 0.028310305467800938,
+     "value": 32.608551667789385,
      "violated": false
     },
     {
@@ -2760,8 +2956,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.68922233919306,
+     "t_s": 0.028310305467800938,
+     "value": 32.608551667789385,
      "violated": false
     },
     {
@@ -2774,8 +2970,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -2788,8 +2984,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.68922233919306,
+     "t_s": 0.028310305467800938,
+     "value": 32.608551667789385,
      "violated": false
     },
     {
@@ -2802,8 +2998,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -2816,8 +3012,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.68922233919306,
+     "t_s": 0.028310305467800938,
+     "value": 32.608551667789385,
      "violated": false
     },
     {
@@ -2830,8 +3026,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -2844,8 +3040,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.53659904718552,
+     "t_s": 0.0331099911237185,
+     "value": 37.11823201387783,
      "violated": false
     },
     {
@@ -2858,8 +3054,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -2872,8 +3068,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.53659904718552,
+     "t_s": 0.0331099911237185,
+     "value": 37.11823201387783,
      "violated": false
     },
     {
@@ -2886,8 +3082,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -2900,8 +3096,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.53659904718552,
+     "t_s": 0.0331099911237185,
+     "value": 37.11823201387783,
      "violated": false
     },
     {
@@ -2914,8 +3110,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": -0.04506935478221712,
+     "t_s": 0.0013011859926817576,
+     "value": -0.0455594860229413,
      "violated": false
     },
     {
@@ -2928,8 +3124,8 @@
      "pin": "L1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.68922233919306,
+     "t_s": 0.028310305467800938,
+     "value": 32.608551667789385,
      "violated": false
     },
     {
@@ -2942,8 +3138,8 @@
      "pin": "L2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.68922233919306,
+     "t_s": 0.028310305467800938,
+     "value": 32.608551667789385,
      "violated": false
     },
     {
@@ -2956,8 +3152,8 @@
      "pin": "L3",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.68922233919306,
+     "t_s": 0.028310305467800938,
+     "value": 32.608551667789385,
      "violated": false
     },
     {
@@ -2970,8 +3166,8 @@
      "pin": "L4",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.68922233919306,
+     "t_s": 0.028310305467800938,
+     "value": 32.608551667789385,
      "violated": false
     },
     {
@@ -2984,8 +3180,8 @@
      "pin": "L1",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.53659904718552,
+     "t_s": 0.0331099911237185,
+     "value": 37.11823201387783,
      "violated": false
     },
     {
@@ -2998,8 +3194,8 @@
      "pin": "L2",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.53659904718552,
+     "t_s": 0.0331099911237185,
+     "value": 37.11823201387783,
      "violated": false
     },
     {
@@ -3012,8 +3208,8 @@
      "pin": "L3",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.53659904718552,
+     "t_s": 0.0331099911237185,
+     "value": 37.11823201387783,
      "violated": false
     },
     {
@@ -3026,8 +3222,8 @@
      "pin": "L4",
      "quantity": "v_pin_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.53659904718552,
+     "t_s": 0.0331099911237185,
+     "value": 37.11823201387783,
      "violated": false
     },
     {
@@ -3040,8 +3236,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.17528757128635,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.16703708532783,
      "violated": false
     },
     {
@@ -3054,8 +3250,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.175286452841146,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.16703615037882,
      "violated": false
     },
     {
@@ -3068,8 +3264,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.175285545765856,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.167035393123268,
      "violated": false
     },
     {
@@ -3082,8 +3278,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.175285522124106,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.16703537273512,
      "violated": false
     },
     {
@@ -3096,8 +3292,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.17528551914539,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.167035370134084,
      "violated": false
     },
     {
@@ -3110,8 +3306,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19062213715186777,
+     "t_s": 0.149600053,
+     "value": 0.21457673121377388,
      "violated": false
     },
     {
@@ -3124,8 +3320,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19062056277719874,
+     "t_s": 0.149600057,
+     "value": 0.21334159060198984,
      "violated": false
     },
     {
@@ -3138,8 +3334,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19061933164717282,
+     "t_s": 0.149600057,
+     "value": 0.21395393527098375,
      "violated": false
     },
     {
@@ -3152,8 +3348,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19061926653083336,
+     "t_s": 0.149600057,
+     "value": 0.2138982805423673,
      "violated": false
     },
     {
@@ -3166,64 +3362,64 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19061925669227942,
+     "t_s": 0.149600057,
+     "value": 0.21388781316382519,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY11",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.015400508779993962,
-     "value": 12.188114231829685,
+     "t_s": 0.03480116148721539,
+     "value": 12.23310835532029,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY13",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.015400508779993962,
-     "value": 12.18810984740106,
+     "t_s": 0.03480116148721539,
+     "value": 12.23310782896519,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY12",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.3e-08,
-     "value": 2.5748207792747566,
+     "t_s": 3.343532182141909e-08,
+     "value": 0.7507878673454507,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY14",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.3e-08,
-     "value": 2.5746062962891587,
+     "t_s": 3.343532182141909e-08,
+     "value": 0.7506612838770537,
      "violated": false
     },
     {
@@ -3236,8 +3432,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.062348688699235,
+     "t_s": 0.0015428841478023223,
+     "value": 24.041826631946204,
      "violated": false
     },
     {
@@ -3250,8 +3446,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.062348101594772,
+     "t_s": 0.0015428841478023223,
+     "value": 24.041824546766367,
      "violated": false
     },
     {
@@ -3264,8 +3460,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.062348055570496,
+     "t_s": 0.0015428841478023223,
+     "value": 24.041824511027873,
      "violated": false
     },
     {
@@ -3278,8 +3474,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001548803722790273,
-     "value": 24.350281352829427,
+     "t_s": 0.0015396759936339604,
+     "value": 24.152141351189577,
      "violated": false
     },
     {
@@ -3292,8 +3488,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11120036048335742,
-     "value": 13.839620085646047,
+     "t_s": 0.08320033624709526,
+     "value": 16.327049821804916,
      "violated": false
     },
     {
@@ -3306,8 +3502,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.13530009054279396,
-     "value": 3.6747801977084347,
+     "t_s": 0.053000065000000006,
+     "value": 6.014768294203701,
      "violated": false
     },
     {
@@ -3320,8 +3516,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.300328179658818e-06,
-     "value": 23.972871696717903,
+     "t_s": 0.0014066296922544586,
+     "value": 23.971232372794503,
      "violated": false
     },
     {
@@ -3334,8 +3530,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004309805062913096,
-     "value": 0.07322542852251843,
+     "t_s": 0.003909905434323619,
+     "value": 0.07358993989422465,
      "violated": false
     },
     {
@@ -3348,8 +3544,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528654579050926,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366032075590322,
      "violated": false
     },
     {
@@ -3362,8 +3558,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528654579050926,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366032075590322,
      "violated": false
     },
     {
@@ -3376,8 +3572,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528652429133917,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602148592361,
      "violated": false
     },
     {
@@ -3390,8 +3586,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528652429133917,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602148592361,
      "violated": false
     },
     {
@@ -3404,8 +3600,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864925974733,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011765806444,
      "violated": false
     },
     {
@@ -3418,8 +3614,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864925974733,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011765806444,
      "violated": false
     },
     {
@@ -3432,8 +3628,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864951218464,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011490705848,
      "violated": false
     },
     {
@@ -3446,8 +3642,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864951218464,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011490705848,
      "violated": false
     },
     {
@@ -3460,8 +3656,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864951689035,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450529328,
      "violated": false
     },
     {
@@ -3474,8 +3670,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864951689035,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450529328,
      "violated": false
     },
     {
@@ -3488,8 +3684,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.006523582507070833,
-     "value": 9.962628207668105,
+     "t_s": 0.023532024672313013,
+     "value": 9.95693931892585,
      "violated": false
     },
     {
@@ -3502,8 +3698,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912945148490287,
+     "t_s": 0.11242318837035259,
+     "value": 9.913789726695457,
      "violated": false
     },
     {
@@ -3516,8 +3712,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 9.953418314619233,
+     "t_s": 0.0015240149043581643,
+     "value": 9.952594007017165,
      "violated": false
     },
     {
@@ -3530,8 +3726,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.7041474827536961,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009182491448509,
      "violated": false
     },
     {
@@ -3544,8 +3740,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.05810992319582453,
-     "value": 25.35261050948321,
+     "t_s": 0.03510998536940042,
+     "value": 25.005065031891206,
      "violated": false
     },
     {
@@ -3558,8 +3754,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.488672705447662,
+     "t_s": 0.0015237490346110573,
+     "value": 24.353218804725795,
      "violated": false
     },
     {
@@ -3572,8 +3768,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": 0.04507334019081536,
+     "t_s": 0.0013011859926817576,
+     "value": 0.04556232845805446,
      "violated": false
     },
     {
@@ -3586,8 +3782,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": 0.045070060932568226,
+     "t_s": 0.0013011859926817576,
+     "value": 0.04556014831730739,
      "violated": false
     },
     {
@@ -3600,8 +3796,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004309799869616838,
-     "value": 25.22752422893474,
+     "t_s": 0.003909900246337463,
+     "value": 24.90057926970518,
      "violated": false
     },
     {
@@ -3614,8 +3810,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.48627604718995,
+     "t_s": 0.0015237490346110573,
+     "value": 24.350729491838,
      "violated": false
     },
     {
@@ -3628,8 +3824,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 8.969903909446702e-06,
-     "value": 25.832486809909163,
+     "t_s": 0.1440087510312348,
+     "value": 24.835006917579822,
      "violated": false
     },
     {
@@ -3642,8 +3838,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.69463407719864,
+     "t_s": 0.028310305467800938,
+     "value": 32.60493327584473,
      "violated": false
     },
     {
@@ -3656,8 +3852,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.69457604391708,
+     "t_s": 0.028310305467800938,
+     "value": 32.60483938553489,
      "violated": false
     },
     {
@@ -3670,8 +3866,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.694567359763965,
+     "t_s": 0.028310305467800938,
+     "value": 32.604825539019025,
      "violated": false
     },
     {
@@ -3684,8 +3880,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.5154620374016,
+     "t_s": 0.03290999649531877,
+     "value": 37.09851070857716,
      "violated": false
     },
     {
@@ -3698,8 +3894,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.515329887932815,
+     "t_s": 0.03290999649531877,
+     "value": 37.098342609877626,
      "violated": false
     },
     {
@@ -3712,8 +3908,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.515310374351316,
+     "t_s": 0.03290999649531877,
+     "value": 37.0983177498711,
      "violated": false
     }
    ],
@@ -3733,8 +3929,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 2.657724501477882e-08,
-     "value": 9.374928617980933e-10,
+     "t_s": 0.090200003,
+     "value": 1.1183396392611444e-09,
      "violated": false
     },
     {
@@ -3747,8 +3943,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14770001666833824,
-     "value": 4.931635389374675e-11,
+     "t_s": 0.090200001,
+     "value": 6.418118280242638e-11,
      "violated": false
     },
     {
@@ -3761,8 +3957,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1397005271315383,
-     "value": 0.001389310495227239,
+     "t_s": 5e-08,
+     "value": 4.396215919827012e-10,
      "violated": false
     },
     {
@@ -3775,8 +3971,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.08090052521413352,
-     "value": 0.002199214538849515,
+     "t_s": 0.09710049683538272,
+     "value": 1.3041827318515927e-10,
      "violated": false
     },
     {
@@ -3789,8 +3985,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11630005100000002,
-     "value": 0.051868003857224634,
+     "t_s": 0.12110003653198763,
+     "value": 0.020930536354231952,
      "violated": false
     },
     {
@@ -3803,8 +3999,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11630005100000002,
-     "value": 0.0636919087728875,
+     "t_s": 0.10810003543633477,
+     "value": 0.02758563030320933,
      "violated": false
     },
     {
@@ -3813,13 +4009,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 0.4035167101210967,
+     "peak": 0.3253414577276691,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0013206312375902277,
+     "t_peak_s": 0.001519015683228161,
      "t_s": 0.15,
-     "value": 0.005378078878771826,
+     "value": 0.0018485990259592359,
      "violated": false
     },
     {
@@ -3832,8 +4028,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11120036048335742,
-     "value": 0.011826974655423102,
+     "t_s": 0.002400336198573059,
+     "value": 0.01428573047854763,
      "violated": false
     },
     {
@@ -3846,8 +4042,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.015100090521080996,
-     "value": 0.0018863608949083559,
+     "t_s": 0.096500065,
+     "value": 0.0041285080773488655,
      "violated": false
     },
     {
@@ -3856,13 +4052,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R1",
-     "peak": 0.13969655071235,
+     "peak": 0.20368469344320372,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0772003698729521,
+     "t_peak_s": 0.11580034310312297,
      "t_s": 0.15,
-     "value": 0.0068207116116877995,
+     "value": 0.007433118827465551,
      "violated": false
     },
     {
@@ -3871,13 +4067,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R2",
-     "peak": 0.0035583464061128035,
+     "peak": 0.016336622653422395,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.015100090521080996,
+     "t_peak_s": 0.09650007299999999,
      "t_s": 0.15,
-     "value": 2.629209041729567e-07,
+     "value": 1.6186980439002866e-06,
      "violated": false
     },
     {
@@ -3890,8 +4086,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11120036048335742,
-     "value": 0.011827327215949403,
+     "t_s": 0.002400336198573059,
+     "value": 0.014285796613303406,
      "violated": false
     },
     {
@@ -3900,13 +4096,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "U1",
-     "peak": 0.016090546282401627,
+     "peak": 0.01991294605876589,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.12360222403444626,
+     "t_peak_s": 0.11580034310312297,
      "t_s": 0.15,
-     "value": 0.0012153598481749234,
+     "value": 0.0013093320466858933,
      "violated": false
     },
     {
@@ -3919,8 +4115,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 6.9491626974402394e-06,
-     "value": 0.002391229652130513,
+     "t_s": 0.0014066161220046213,
+     "value": 0.0023914784760472618,
      "violated": false
     },
     {
@@ -3929,13 +4125,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R3",
-     "peak": 0.05717978907817159,
+     "peak": 0.05719166538935057,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 6.954194691359217e-06,
+     "t_peak_s": 0.001606610882415164,
      "t_s": 0.15,
-     "value": 0.02818975208773325,
+     "value": 0.028299642623245747,
      "violated": false
     },
     {
@@ -3944,13 +4140,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R4",
-     "peak": 0.02647797769031522,
+     "peak": 0.026473928158992306,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.00132877063381386,
+     "t_peak_s": 0.0015217333918394792,
      "t_s": 0.15,
-     "value": 0.02501000213814293,
+     "value": 0.025110401517380213,
      "violated": false
     },
     {
@@ -3959,13 +4155,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.011780828666819562,
+     "peak": 0.011781288861846274,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 5.3e-08,
+     "t_peak_s": 3.454391942967011e-08,
      "t_s": 0.15,
-     "value": 0.00357201096166058,
+     "value": 0.0035436707722931644,
      "violated": false
     },
     {
@@ -3974,13 +4170,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.012125132652817526,
+     "peak": 0.011781288890413393,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.00033366634085389745,
+     "t_peak_s": 2.3480962557499525e-07,
      "t_s": 0.15,
-     "value": 0.011709076411074408,
+     "value": 0.011601034798992388,
      "violated": false
     },
     {
@@ -3989,13 +4185,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R7",
-     "peak": 0.2987680485023687,
+     "peak": 0.2946292742440033,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015308877536626432,
+     "t_peak_s": 0.0015243290558894927,
      "t_s": 0.15,
-     "value": 0.13572877444544343,
+     "value": 0.13491500069874457,
      "violated": false
     },
     {
@@ -4004,13 +4200,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R8",
-     "peak": 0.2990478662979786,
+     "peak": 0.29507752028016815,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015307296430158933,
+     "t_peak_s": 0.0015237490346110573,
      "t_s": 0.15,
-     "value": 0.2853318343056806,
+     "value": 0.28545555940063505,
      "violated": false
     },
     {
@@ -4019,13 +4215,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q1",
-     "peak": 0.0877935871437058,
+     "peak": 0.08802810812907041,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.13630887505874548,
+     "t_peak_s": 0.149108929806331,
      "t_s": 0.15,
-     "value": 0.0015221739537009194,
+     "value": 0.0015181784507831949,
      "violated": false
     },
     {
@@ -4038,8 +4234,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.08250980702356006,
-     "value": 0.013714400425086992,
+     "t_s": 0.07230990360423671,
+     "value": 0.0137152420696763,
      "violated": false
     },
     {
@@ -4048,13 +4244,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q2",
-     "peak": 0.002047491716472484,
+     "peak": 0.0020219818468027936,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0011331176406782627,
+     "t_peak_s": 0.001327912977655168,
      "t_s": 0.15,
-     "value": 0.0020016842575926366,
+     "value": 0.001997718387041663,
      "violated": false
     },
     {
@@ -4067,8 +4263,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 0.012242758996409623,
+     "t_s": 0.0015237490346110573,
+     "value": 0.012161160751008624,
      "violated": false
     },
     {
@@ -4077,13 +4273,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q3",
-     "peak": 0.3018124498187512,
+     "peak": 0.3260312609043644,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.10620379297603483,
+     "t_peak_s": 0.1164036576139639,
      "t_s": 0.15,
-     "value": 0.00013221089967887324,
+     "value": 0.00014764949960650823,
      "violated": false
     },
     {
@@ -4096,8 +4292,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14880394728908983,
-     "value": 0.07104059539782209,
+     "t_s": 0.002403885191769891,
+     "value": 0.08596028804303808,
      "violated": false
     },
     {
@@ -4106,13 +4302,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q4",
-     "peak": 0.32743161627033734,
+     "peak": 0.3267557085562066,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.10750937225262151,
+     "t_peak_s": 0.14890945102807038,
      "t_s": 0.15,
-     "value": 0.001823574526160761,
+     "value": 0.001870318357657958,
      "violated": false
     },
     {
@@ -4125,8 +4321,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009098011833796357,
-     "value": 0.07920767059725027,
+     "t_s": 0.010309893907634936,
+     "value": 0.0782060864260282,
      "violated": false
     },
     {
@@ -4135,13 +4331,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q5",
-     "peak": 0.0058053584956885024,
+     "peak": 0.00585242313762142,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0035097995148463254,
+     "t_peak_s": 0.00290988958130553,
      "t_s": 0.15,
-     "value": 2.5401180231995106e-08,
+     "value": 3.069236878790328e-08,
      "violated": false
     },
     {
@@ -4154,8 +4350,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004309798566892022,
-     "value": 0.0002605287518271294,
+     "t_s": 0.003909899004145042,
+     "value": 0.0002612876421200088,
      "violated": false
     },
     {
@@ -4164,13 +4360,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q6",
-     "peak": 0.002204695881042048,
+     "peak": 0.002178456478767459,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015304134217223933,
+     "t_peak_s": 0.0015237490346110573,
      "t_s": 0.15,
-     "value": 0.0021087599232348913,
+     "value": 0.00211002091696424,
      "violated": false
     },
     {
@@ -4183,8 +4379,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 0.0029216265959900027,
+     "t_s": 0.0015237490346110573,
+     "value": 0.0028872356189576535,
      "violated": false
     },
     {
@@ -4193,13 +4389,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.2371170364812472,
+     "peak": 0.34689918986290746,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.14880395426673967,
+     "t_peak_s": 0.021003886558177465,
      "t_s": 0.15,
-     "value": 9.214132298042604e-05,
+     "value": 0.00016089392685070047,
      "violated": false
     },
     {
@@ -4208,18 +4404,18 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 2.8246922420030504e-06,
+     "peak": 2.879956877199108e-06,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0035097995148463254,
+     "t_peak_s": 0.00290988958130553,
      "t_s": 0.15,
-     "value": 5.074999835233486e-13,
+     "value": 6.252567727125875e-13,
      "violated": false
     },
     {
      "basis": "model.i_max_a against the instantaneous current",
-     "limit": 120.0,
+     "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q7",
@@ -4227,13 +4423,13 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015111583171916452,
-     "value": 1.8790030671252165,
+     "t_s": 0.010109899820596355,
+     "value": 2.005042731744351,
      "violated": false
     },
     {
      "basis": "model.i_max_a against the instantaneous current",
-     "limit": 120.0,
+     "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "Q8",
@@ -4241,8 +4437,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009098125258569303,
-     "value": 1.9466233493230136,
+     "t_s": 0.0011099011724191126,
+     "value": 1.9010874480196809,
      "violated": false
     },
     {
@@ -4255,8 +4451,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0014069339441657612,
-     "value": 29.59325731847207,
+     "t_s": 0.0012068294915829334,
+     "value": 29.713297150056086,
      "violated": false
     },
     {
@@ -4269,8 +4465,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001509655008563715,
-     "value": 1.7385029618429932,
+     "t_s": 0.0015097510860074823,
+     "value": 1.7558306884947368,
      "violated": false
     },
     {
@@ -4283,8 +4479,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004309798566892022,
-     "value": 1.0827177225239754e-06,
+     "t_s": 0.00290988949947547,
+     "value": 1.1801849041083698e-06,
      "violated": false
     },
     {
@@ -4297,8 +4493,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.1491336946488215,
-     "value": 4.998364627235541e-16,
+     "t_s": 0.1491243068995485,
+     "value": 4.9976884101378955e-16,
      "violated": false
     },
     {
@@ -4307,13 +4503,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R11",
-     "peak": 0.12705897034870423,
+     "peak": 0.1174336245689333,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0953098142067451,
+     "t_peak_s": 0.10690990165826092,
      "t_s": 0.15,
-     "value": 0.020378991402401778,
+     "value": 0.02146838921436869,
      "violated": false
     },
     {
@@ -4322,13 +4518,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 0.04763633997322514,
+     "peak": 0.04636801911845795,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 4.843821284409407e-06,
+     "t_peak_s": 5.131690718933245e-06,
      "t_s": 0.15,
-     "value": 0.0015605551321090584,
+     "value": 0.0015762560218382541,
      "violated": false
     },
     {
@@ -4337,13 +4533,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R19",
-     "peak": 0.04908143242732281,
+     "peak": 0.07259697030521559,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.05400395918181091,
+     "t_peak_s": 0.12580386955328623,
      "t_s": 0.15,
-     "value": 1.675261628548123e-05,
+     "value": 3.108616099190706e-05,
      "violated": false
     },
     {
@@ -4356,8 +4552,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.13720393494321945,
-     "value": 0.07007104831062301,
+     "t_s": 0.008203853983099776,
+     "value": 0.08523818383107219,
      "violated": false
     },
     {
@@ -4366,13 +4562,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.05605354204398379,
+     "peak": 0.05485417993870624,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0009098004921871113,
+     "t_peak_s": 0.0029098893722559757,
      "t_s": 0.15,
-     "value": 1.0141947328648091e-05,
+     "value": 9.903140670231284e-06,
      "violated": false
     },
     {
@@ -4385,8 +4581,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009098003490175613,
-     "value": 0.07487679610372232,
+     "t_s": 0.006309895065599681,
+     "value": 0.0740762288393782,
      "violated": false
     },
     {
@@ -4395,13 +4591,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.000992059153825523,
+     "peak": 0.0009911528949087254,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.006523979139086111,
+     "t_peak_s": 0.023532417529739693,
      "t_s": 0.15,
-     "value": 0.00042682686417843036,
+     "value": 0.00040196504073051657,
      "violated": false
     },
     {
@@ -4410,13 +4606,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R17",
-     "peak": 0.0009824326807430857,
+     "peak": 0.0009825714181105872,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.12802357110205914,
+     "t_peak_s": 0.14402335418795897,
      "t_s": 0.15,
-     "value": 7.373015415135267e-05,
+     "value": 7.393777408217685e-05,
      "violated": false
     },
     {
@@ -4425,13 +4621,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 0.0406603613663033,
+     "peak": 0.03971435050135634,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015307296430158933,
+     "t_peak_s": 0.0015240149043581643,
      "t_s": 0.15,
-     "value": 0.03741264889581942,
+     "value": 0.03744036698380049,
      "violated": false
     },
     {
@@ -4440,13 +4636,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 6.7468926005046e-07,
+     "peak": 6.18305101097344e-07,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0014187525758321481,
+     "t_peak_s": 0.0014172009116681001,
      "t_s": 0.15,
-     "value": 4.4711477044570485e-07,
+     "value": 4.455078976131016e-07,
      "violated": false
     },
     {
@@ -4455,13 +4651,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 3.3775295732497143e-13,
+     "peak": 3.3775334513458964e-13,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.14830984328954674,
+     "t_peak_s": 0.149309948294214,
      "t_s": 0.15,
-     "value": 3.376909779460673e-13,
+     "value": 3.3769186960581363e-13,
      "violated": false
     },
     {
@@ -4474,8 +4670,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14970972939871793,
-     "value": 1.837794853167616e-07,
+     "t_s": 0.1493099480724607,
+     "value": 1.8377970679363884e-07,
      "violated": false
     },
     {
@@ -4484,13 +4680,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R22",
-     "peak": 2.5785669880681e-13,
+     "peak": 2.510814871749727e-13,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0014187525758321481,
+     "t_peak_s": 0.0014172009116681001,
      "t_s": 0.15,
-     "value": 2.2428958108766044e-13,
+     "value": 2.2435122981491293e-13,
      "violated": false
     },
     {
@@ -4503,8 +4699,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0014187525758321481,
-     "value": 1.6058003386594646e-07,
+     "t_s": 0.0014169262655786205,
+     "value": 1.5845698030218666e-07,
      "violated": false
     },
     {
@@ -4513,13 +4709,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 0.0009907053434647793,
+     "peak": 0.0009905412439375808,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015307296430158933,
+     "t_peak_s": 0.0015240149043581643,
      "t_s": 0.15,
-     "value": 0.0009902322056839716,
+     "value": 0.0009902353951693667,
      "violated": false
     },
     {
@@ -4528,13 +4724,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 4.95821083789158e-06,
+     "peak": 4.912857521205158e-06,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.001322934046866133,
+     "t_peak_s": 0.0015204627483031432,
      "t_s": 0.15,
-     "value": 4.6438514258270896e-06,
+     "value": 4.664068693096906e-06,
      "violated": false
     },
     {
@@ -4543,13 +4739,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R24",
-     "peak": 2.915653428733875,
+     "peak": 2.794628226110234,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.004509796566334059,
+     "t_peak_s": 0.0029098893298494777,
      "t_s": 0.15,
-     "value": 5.147319537674376e-05,
+     "value": 5.3467345425103114e-05,
      "violated": false
     },
     {
@@ -4558,13 +4754,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R25",
-     "peak": 0.0006880602997648596,
+     "peak": 0.0006831980497851008,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0009098017904304336,
+     "t_peak_s": 0.001109890400391727,
      "t_s": 0.15,
-     "value": 5.266872748161729e-10,
+     "value": 5.622929144383917e-10,
      "violated": false
     },
     {
@@ -4573,13 +4769,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R26",
-     "peak": 2.0247191787440033e-09,
+     "peak": 2.0668565997688793e-09,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015012559245139862,
+     "t_peak_s": 0.001501251905197943,
      "t_s": 0.15,
-     "value": 6.230614534043504e-11,
+     "value": 5.824446753067435e-11,
      "violated": false
     },
     {
@@ -4592,8 +4788,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 9.00385478131702e-06,
-     "value": 0.07281059648544995,
+     "t_s": 0.14860855197162232,
+     "value": 0.01250675664334928,
      "violated": false
     },
     {
@@ -4606,8 +4802,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 8.969903909446702e-06,
-     "value": 0.08434599388215654,
+     "t_s": 0.1496085534289098,
+     "value": 0.016900319119338196,
      "violated": false
     },
     {
@@ -4620,8 +4816,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.07090990769267193,
-     "value": 1.0282549870569242,
+     "t_s": 0.02270989378211426,
+     "value": 0.022132733303712307,
      "violated": false
     },
     {
@@ -4634,8 +4830,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.07090990769267193,
-     "value": 0.030765659059068414,
+     "t_s": 0.02270989378211426,
+     "value": 0.0006648892542239615,
      "violated": false
     },
     {
@@ -4644,13 +4840,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "R27",
-     "peak": 5.612622803197755,
+     "peak": 8.521713753280793,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0013101694210654806,
+     "t_peak_s": 0.04231011330025884,
      "t_s": 0.15,
-     "value": 0.0028981993380838298,
+     "value": 0.002824934518878997,
      "violated": false
     },
     {
@@ -4663,8 +4859,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.000909834400925073,
-     "value": 3.436389298771883e-08,
+     "t_s": 0.03290991648087319,
+     "value": 2.7571748603042932e-08,
      "violated": false
     },
     {
@@ -4677,8 +4873,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.000909841206907158,
-     "value": 1.747819121544516e-09,
+     "t_s": 0.012310076147051235,
+     "value": 1.939135864085201e-09,
      "violated": false
     }
    ],
@@ -4698,8 +4894,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.17528757128635,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.16703708532783,
      "violated": false
     },
     {
@@ -4712,8 +4908,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.175286452841146,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.16703615037882,
      "violated": false
     },
     {
@@ -4726,8 +4922,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.175285545765856,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.167035393123268,
      "violated": false
     },
     {
@@ -4740,8 +4936,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.175285522124106,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.16703537273512,
      "violated": false
     },
     {
@@ -4754,8 +4950,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0026012460153631467,
-     "value": 24.17528551914539,
+     "t_s": 1.1952059142549373e-06,
+     "value": 24.167035370134084,
      "violated": false
     },
     {
@@ -4768,8 +4964,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19062213715186777,
+     "t_s": 0.149600053,
+     "value": 0.21457673121377388,
      "violated": false
     },
     {
@@ -4782,8 +4978,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19062056277719874,
+     "t_s": 0.149600057,
+     "value": 0.21334159060198984,
      "violated": false
     },
     {
@@ -4796,8 +4992,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19061933164717282,
+     "t_s": 0.149600057,
+     "value": 0.21395393527098375,
      "violated": false
     },
     {
@@ -4810,8 +5006,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19061926653083336,
+     "t_s": 0.149600057,
+     "value": 0.2138982805423673,
      "violated": false
     },
     {
@@ -4824,64 +5020,64 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.14600241495349456,
-     "value": 0.19061925669227942,
+     "t_s": 0.149600057,
+     "value": 0.21388781316382519,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY11",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.015400508779993962,
-     "value": 12.188114231829685,
+     "t_s": 0.03480116148721539,
+     "value": 12.23310835532029,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG1_EXT",
+     "net": "SIG1_P",
      "part": "CY13",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.015400508779993962,
-     "value": 12.18810984740106,
+     "t_s": 0.03480116148721539,
+     "value": 12.23310782896519,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY12",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.3e-08,
-     "value": 2.5748207792747566,
+     "t_s": 3.343532182141909e-08,
+     "value": 0.7507878673454507,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
      "mode": "switching/behavioral",
-     "net": "SIG2_EXT",
+     "net": "SIG2_P",
      "part": "CY14",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.3e-08,
-     "value": 2.5746062962891587,
+     "t_s": 3.343532182141909e-08,
+     "value": 0.7506612838770537,
      "violated": false
     },
     {
@@ -4894,8 +5090,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.062348688699235,
+     "t_s": 0.0015428841478023223,
+     "value": 24.041826631946204,
      "violated": false
     },
     {
@@ -4908,8 +5104,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.062348101594772,
+     "t_s": 0.0015428841478023223,
+     "value": 24.041824546766367,
      "violated": false
     },
     {
@@ -4922,8 +5118,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001564137139645267,
-     "value": 24.062348055570496,
+     "t_s": 0.0015428841478023223,
+     "value": 24.041824511027873,
      "violated": false
     },
     {
@@ -4936,8 +5132,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001548803722790273,
-     "value": 24.350281352829427,
+     "t_s": 0.0015396759936339604,
+     "value": 24.152141351189577,
      "violated": false
     },
     {
@@ -4950,8 +5146,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11120036048335742,
-     "value": 13.839620085646047,
+     "t_s": 0.08320033624709526,
+     "value": 16.327049821804916,
      "violated": false
     },
     {
@@ -4964,8 +5160,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.13530009054279396,
-     "value": 3.6747801977084347,
+     "t_s": 0.053000065000000006,
+     "value": 6.014768294203701,
      "violated": false
     },
     {
@@ -4978,8 +5174,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 5.300328179658818e-06,
-     "value": 23.972871696717903,
+     "t_s": 0.0014066296922544586,
+     "value": 23.971232372794503,
      "violated": false
     },
     {
@@ -4992,8 +5188,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004309805062913096,
-     "value": 0.07322542852251843,
+     "t_s": 0.003909905434323619,
+     "value": 0.07358993989422465,
      "violated": false
     },
     {
@@ -5006,8 +5202,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528654579050926,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366032075590322,
      "violated": false
     },
     {
@@ -5020,8 +5216,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528654579050926,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366032075590322,
      "violated": false
     },
     {
@@ -5034,8 +5230,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528652429133917,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602148592361,
      "violated": false
     },
     {
@@ -5048,8 +5244,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528652429133917,
+     "t_s": 0.0015237490346110573,
+     "value": 24.36602148592361,
      "violated": false
     },
     {
@@ -5062,8 +5258,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864925974733,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011765806444,
      "violated": false
     },
     {
@@ -5076,8 +5272,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864925974733,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011765806444,
      "violated": false
     },
     {
@@ -5090,8 +5286,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864951218464,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011490705848,
      "violated": false
     },
     {
@@ -5104,8 +5300,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864951218464,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011490705848,
      "violated": false
     },
     {
@@ -5118,8 +5314,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864951689035,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450529328,
      "violated": false
     },
     {
@@ -5132,8 +5328,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.52864951689035,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450529328,
      "violated": false
     },
     {
@@ -5146,8 +5342,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.006523582507070833,
-     "value": 9.962628207668105,
+     "t_s": 0.023532024672313013,
+     "value": 9.95693931892585,
      "violated": false
     },
     {
@@ -5160,8 +5356,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0984233784648772,
-     "value": 9.912945148490287,
+     "t_s": 0.11242318837035259,
+     "value": 9.913789726695457,
      "violated": false
     },
     {
@@ -5174,8 +5370,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 9.953418314619233,
+     "t_s": 0.0015240149043581643,
+     "value": 9.952594007017165,
      "violated": false
     },
     {
@@ -5188,8 +5384,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015229423833087751,
-     "value": 0.7041474827536961,
+     "t_s": 0.0015202991077409918,
+     "value": 0.7009182491448509,
      "violated": false
     },
     {
@@ -5202,8 +5398,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.05810992319582453,
-     "value": 25.35261050948321,
+     "t_s": 0.03510998536940042,
+     "value": 25.005065031891206,
      "violated": false
     },
     {
@@ -5216,8 +5412,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.488672705447662,
+     "t_s": 0.0015237490346110573,
+     "value": 24.353218804725795,
      "violated": false
     },
     {
@@ -5230,8 +5426,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": 0.04507334019081536,
+     "t_s": 0.0013011859926817576,
+     "value": 0.04556232845805446,
      "violated": false
     },
     {
@@ -5244,8 +5440,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0013012498006497405,
-     "value": 0.045070060932568226,
+     "t_s": 0.0013011859926817576,
+     "value": 0.04556014831730739,
      "violated": false
     },
     {
@@ -5258,8 +5454,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004309799869616838,
-     "value": 25.22752422893474,
+     "t_s": 0.003909900246337463,
+     "value": 24.90057926970518,
      "violated": false
     },
     {
@@ -5272,8 +5468,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015307296430158933,
-     "value": 24.48627604718995,
+     "t_s": 0.0015237490346110573,
+     "value": 24.350729491838,
      "violated": false
     },
     {
@@ -5286,8 +5482,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 8.969903909446702e-06,
-     "value": 25.832486809909163,
+     "t_s": 0.1440087510312348,
+     "value": 24.835006917579822,
      "violated": false
     },
     {
@@ -5300,8 +5496,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.69463407719864,
+     "t_s": 0.028310305467800938,
+     "value": 32.60493327584473,
      "violated": false
     },
     {
@@ -5314,8 +5510,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.69457604391708,
+     "t_s": 0.028310305467800938,
+     "value": 32.60483938553489,
      "violated": false
     },
     {
@@ -5328,8 +5524,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.001910582754265195,
-     "value": 32.694567359763965,
+     "t_s": 0.028310305467800938,
+     "value": 32.604825539019025,
      "violated": false
     },
     {
@@ -5342,8 +5538,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.5154620374016,
+     "t_s": 0.03290999649531877,
+     "value": 37.09851070857716,
      "violated": false
     },
     {
@@ -5356,8 +5552,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.515329887932815,
+     "t_s": 0.03290999649531877,
+     "value": 37.098342609877626,
      "violated": false
     },
     {
@@ -5370,8 +5566,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0009099172973159042,
-     "value": 39.515310374351316,
+     "t_s": 0.03290999649531877,
+     "value": 37.0983177498711,
      "violated": false
     }
    ],
@@ -5391,8 +5587,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.0015304134217223933,
-     "value": 24.528649517514918,
+     "t_s": 0.0015237490346110573,
+     "value": 24.366011450128056,
      "violated": false
     },
     {
@@ -5405,8 +5601,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.01002782694107404,
-     "value": 23.410457441962954,
+     "t_s": 0.010021338456897117,
+     "value": 23.58599867210149,
      "violated": false
     }
    ],
@@ -5417,18 +5613,91 @@
    "evaluated": true,
    "findings": [
     {
-     "basis": "model.i_rated_a (contact continuous rating) against the 1 s sliding RMS, normal profiles",
-     "limit": 10.0,
+     "basis": "model.i_hold (ptc continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 0.2,
      "mode": "switching/behavioral",
      "net": "",
-     "part": "FL1",
-     "peak": 1.7069133679801969,
-     "pin": "1",
+     "part": "F1",
+     "peak": 0.202401692483043,
+     "pin": "",
      "quantity": "i_rms",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015082473250079577,
+     "t_peak_s": 0.03300003782788474,
      "t_s": 0.15,
-     "value": 0.24890893352703952,
+     "value": 0.0033283821345078497,
+     "violated": false
+    },
+    {
+     "basis": "model.i_max (instantaneous rating) against the peak current",
+     "limit": 40.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F1",
+     "peak": 0.202401692483043,
+     "pin": "",
+     "quantity": "i_peak",
+     "scenario": "hf_pwm_5khz",
+     "t_peak_s": 0.03300003782788474,
+     "t_s": 0.03300003782788474,
+     "value": 0.202401692483043,
+     "violated": false
+    },
+    {
+     "basis": "a ptc trips only in scenarios declared fault",
+     "limit": 0.0,
+     "mode": "",
+     "net": "",
+     "part": "F1",
+     "peak": null,
+     "pin": "",
+     "quantity": "trips",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "model.i_hold (ptc continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 0.2,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F2",
+     "peak": 0.15412150507316894,
+     "pin": "",
+     "quantity": "i_rms",
+     "scenario": "hf_pwm_5khz",
+     "t_peak_s": 3.559279237424735e-08,
+     "t_s": 0.15,
+     "value": 0.001652430390761611,
+     "violated": false
+    },
+    {
+     "basis": "model.i_max (instantaneous rating) against the peak current",
+     "limit": 40.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F2",
+     "peak": 0.15412150507316894,
+     "pin": "",
+     "quantity": "i_peak",
+     "scenario": "hf_pwm_5khz",
+     "t_peak_s": 3.559279237424735e-08,
+     "t_s": 3.559279237424735e-08,
+     "value": 0.15412150507316894,
+     "violated": false
+    },
+    {
+     "basis": "a ptc trips only in scenarios declared fault",
+     "limit": 0.0,
+     "mode": "",
+     "net": "",
+     "part": "F2",
+     "peak": null,
+     "pin": "",
+     "quantity": "trips",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 0.0,
      "violated": false
     },
     {
@@ -5437,13 +5706,28 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL1",
-     "peak": 1.7069133679801969,
+     "peak": 1.7442493964286616,
+     "pin": "1",
+     "quantity": "i_rms",
+     "scenario": "hf_pwm_5khz",
+     "t_peak_s": 0.0015085404044915263,
+     "t_s": 0.15,
+     "value": 0.2470539088998041,
+     "violated": false
+    },
+    {
+     "basis": "model.i_rated_a (contact continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 10.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "FL1",
+     "peak": 1.7442493964286616,
      "pin": "3",
      "quantity": "i_rms",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015082473250079577,
+     "t_peak_s": 0.0015085404044915263,
      "t_s": 0.15,
-     "value": 0.24890893352703952,
+     "value": 0.2470539088998041,
      "violated": false
     },
     {
@@ -5452,13 +5736,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL2",
-     "peak": 2.11420449174656,
+     "peak": 2.05635165051841,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0009098031397910936,
+     "t_peak_s": 0.0011098918151593686,
      "t_s": 0.15,
-     "value": 0.34009503825222,
+     "value": 0.3421002444256072,
      "violated": false
     },
     {
@@ -5467,13 +5751,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL2",
-     "peak": 2.11420449174656,
+     "peak": 2.05635165051841,
      "pin": "3",
      "quantity": "i_rms",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0009098031397910936,
+     "t_peak_s": 0.0011098918151593686,
      "t_s": 0.15,
-     "value": 0.34009503825222,
+     "value": 0.3421002444256072,
      "violated": false
     },
     {
@@ -5482,13 +5766,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL3",
-     "peak": 1.9404450532801574,
+     "peak": 1.8942448046170712,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0009098125258569303,
+     "t_peak_s": 0.0011099011724191126,
      "t_s": 0.15,
-     "value": 0.3400553050186075,
+     "value": 0.34210687043146876,
      "violated": false
     },
     {
@@ -5497,13 +5781,101 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL3",
-     "peak": 1.9404450532801574,
+     "peak": 1.8942448046170712,
      "pin": "3",
      "quantity": "i_rms",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0009098125258569303,
+     "t_peak_s": 0.0011099011724191126,
      "t_s": 0.15,
-     "value": 0.3400553050186075,
+     "value": 0.34210687043146876,
+     "violated": false
+    },
+    {
+     "basis": "model.i_hold (ptc continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 5.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F3",
+     "peak": 1.7739038182925435,
+     "pin": "",
+     "quantity": "i_rms",
+     "scenario": "hf_pwm_5khz",
+     "t_peak_s": 0.001310078074942122,
+     "t_s": 0.15,
+     "value": 0.3422141677484727,
+     "violated": false
+    },
+    {
+     "basis": "model.i_max (instantaneous rating) against the peak current",
+     "limit": 40.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F3",
+     "peak": 1.7739038182925435,
+     "pin": "",
+     "quantity": "i_peak",
+     "scenario": "hf_pwm_5khz",
+     "t_peak_s": 0.001310078074942122,
+     "t_s": 0.001310078074942122,
+     "value": 1.7739038182925435,
+     "violated": false
+    },
+    {
+     "basis": "a ptc trips only in scenarios declared fault",
+     "limit": 0.0,
+     "mode": "",
+     "net": "",
+     "part": "F3",
+     "peak": null,
+     "pin": "",
+     "quantity": "trips",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "model.i_hold (ptc continuous rating) against the 1 s sliding RMS, normal profiles",
+     "limit": 5.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F4",
+     "peak": 1.779183476432806,
+     "pin": "",
+     "quantity": "i_rms",
+     "scenario": "hf_pwm_5khz",
+     "t_peak_s": 0.001309929838435974,
+     "t_s": 0.15,
+     "value": 0.3422179735427278,
+     "violated": false
+    },
+    {
+     "basis": "model.i_max (instantaneous rating) against the peak current",
+     "limit": 40.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F4",
+     "peak": 1.779183476432806,
+     "pin": "",
+     "quantity": "i_peak",
+     "scenario": "hf_pwm_5khz",
+     "t_peak_s": 0.001309929838435974,
+     "t_s": 0.001309929838435974,
+     "value": 1.779183476432806,
+     "violated": false
+    },
+    {
+     "basis": "a ptc trips only in scenarios declared fault",
+     "limit": 0.0,
+     "mode": "",
+     "net": "",
+     "part": "F4",
+     "peak": null,
+     "pin": "",
+     "quantity": "trips",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 0.0,
      "violated": false
     },
     {
@@ -5512,13 +5884,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "J1",
-     "peak": 1.7419071091867078,
+     "peak": 1.7586956719017925,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015099144927534947,
+     "t_peak_s": 0.0015099062422485028,
      "t_s": 0.15,
-     "value": 0.34015412121382554,
+     "value": 0.3422179577370962,
      "violated": false
     },
     {
@@ -5527,13 +5899,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "J3",
-     "peak": 1.741907110918368,
+     "peak": 1.7586956756501224,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015099144927534947,
+     "t_peak_s": 0.0015099062422485028,
      "t_s": 0.15,
-     "value": 0.34015412126085104,
+     "value": 0.3422179577836179,
      "violated": false
     }
    ],
@@ -5591,13 +5963,13 @@
      "mode": "switching/behavioral",
      "net": "OUT1_EXT",
      "part": "MOTOR_LEAD_1.1",
-     "peak": 1.7419071099515764,
+     "peak": 1.758695673201208,
      "pin": "",
      "quantity": "harness_t",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015099144927534947,
+     "t_peak_s": 0.0015099062422485028,
      "t_s": 0.15,
-     "value": 25.00205716339447,
+     "value": 25.002089133561462,
      "violated": false
     },
     {
@@ -5606,13 +5978,13 @@
      "mode": "switching/behavioral",
      "net": "OUT2_EXT",
      "part": "MOTOR_LEAD_2.1",
-     "peak": 1.7419071108174062,
+     "peak": 1.7586956750753728,
      "pin": "",
      "quantity": "harness_t",
      "scenario": "hf_pwm_5khz",
-     "t_peak_s": 0.0015099144927534947,
+     "t_peak_s": 0.0015099062422485028,
      "t_s": 0.15,
-     "value": 25.00205716339461,
+     "value": 25.002089133561633,
      "violated": false
     },
     {
@@ -5626,7 +5998,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000093887657,
+     "value": 25.000000130002768,
      "violated": false
     },
     {
@@ -5640,7 +6012,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000708472474,
+     "value": 25.000000103678335,
      "violated": false
     },
     {
@@ -5654,7 +6026,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000000676656,
+     "value": 25.000001886397204,
      "violated": false
     },
     {
@@ -5668,7 +6040,35 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000121609317617,
+     "value": 25.00002323678678,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 145 minus margin_c 15",
+     "limit": 130.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F1",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 25.00007213812107,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 145 minus margin_c 15",
+     "limit": 130.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F2",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 25.00001781414204,
      "violated": false
     },
     {
@@ -5682,7 +6082,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000189875443,
+     "value": 25.000011991724747,
      "violated": false
     },
     {
@@ -5696,7 +6096,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000073370478958,
+     "value": 25.00001906859388,
      "violated": false
     },
     {
@@ -5710,7 +6110,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000008530343,
+     "value": 25.0000000108364,
      "violated": false
     },
     {
@@ -5724,7 +6124,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000000473673,
+     "value": 25.000000003366367,
      "violated": false
     },
     {
@@ -5738,7 +6138,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000009976695,
+     "value": 25.00000001273639,
      "violated": false
     },
     {
@@ -5752,7 +6152,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000004084935,
+     "value": 25.00000000503166,
      "violated": false
     },
     {
@@ -5766,7 +6166,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000001328276,
+     "value": 25.00000000306128,
      "violated": false
     },
     {
@@ -5780,7 +6180,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000008892613,
+     "value": 25.000000010261328,
      "violated": false
     },
     {
@@ -5794,7 +6194,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000040776538,
+     "value": 25.00000000873601,
      "violated": false
     },
     {
@@ -5808,7 +6208,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000000980891,
+     "value": 25.00000001214471,
      "violated": false
     },
     {
@@ -5822,7 +6222,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000008317674,
+     "value": 25.00000000545519,
      "violated": false
     },
     {
@@ -5836,7 +6236,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000312534347,
+     "value": 25.000000058258237,
      "violated": false
     },
     {
@@ -5850,7 +6250,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000018632036735,
+     "value": 25.000017845548804,
      "violated": false
     },
     {
@@ -5864,7 +6264,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000800119399,
+     "value": 25.000013855570977,
      "violated": false
     },
     {
@@ -5878,7 +6278,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00196996768538,
+     "value": 25.0018677947948,
      "violated": false
     },
     {
@@ -5892,7 +6292,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000786073532275,
+     "value": 25.00144906476317,
      "violated": false
     },
     {
@@ -5906,7 +6306,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.0033368417116,
+     "value": 25.00056134280986,
      "violated": false
     },
     {
@@ -5920,7 +6320,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.0033368417116,
+     "value": 25.00056134280986,
      "violated": false
     },
     {
@@ -5934,7 +6334,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00547444977729,
+     "value": 25.001141124705992,
      "violated": false
     },
     {
@@ -5948,7 +6348,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000528977225,
+     "value": 25.000000792762897,
      "violated": false
     },
     {
@@ -5962,7 +6362,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000001853941,
+     "value": 25.00000002740742,
      "violated": false
     },
     {
@@ -5976,7 +6376,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000012365966324,
+     "value": 25.000001060202138,
      "violated": false
     },
     {
@@ -5989,8 +6389,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.131,
-     "value": 25.00809307747094,
+     "t_s": 0.15,
+     "value": 25.00098059579582,
      "violated": false
     },
     {
@@ -6003,8 +6403,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.131,
-     "value": 25.00809307747094,
+     "t_s": 0.15,
+     "value": 25.00098059579582,
      "violated": false
     },
     {
@@ -6018,7 +6418,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.009962678920218,
+     "value": 25.005161640349883,
      "violated": false
     },
     {
@@ -6031,8 +6431,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.11900000000000001,
-     "value": 25.028009000077827,
+     "t_s": 0.116,
+     "value": 25.01428322954346,
      "violated": false
     },
     {
@@ -6046,7 +6446,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000210246562975,
+     "value": 25.000571700260185,
      "violated": false
     },
     {
@@ -6060,7 +6460,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.003810758812694,
+     "value": 25.00013714637243,
      "violated": false
     },
     {
@@ -6074,7 +6474,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000004095191933,
+     "value": 25.000007777079926,
      "violated": false
     },
     {
@@ -6088,7 +6488,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.023028545119402,
+     "value": 25.03257195122463,
      "violated": false
     },
     {
@@ -6102,7 +6502,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000008696370486,
+     "value": 25.000019522722816,
      "violated": false
     },
     {
@@ -6116,7 +6516,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.071304909448525,
+     "value": 25.07271893119792,
      "violated": false
     },
     {
@@ -6130,7 +6530,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000003443709343,
+     "value": 25.000020663551815,
      "violated": false
     },
     {
@@ -6144,7 +6544,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.051848836014795,
+     "value": 25.05186717345945,
      "violated": false
     },
     {
@@ -6158,7 +6558,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.236326406433598,
+     "value": 25.236982834018285,
      "violated": false
     },
     {
@@ -6172,7 +6572,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.137902188798922,
+     "value": 25.13855746273432,
      "violated": false
     },
     {
@@ -6186,7 +6586,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.024035208684097,
+     "value": 25.023853173413347,
      "violated": false
     },
     {
@@ -6200,7 +6600,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.07546222245773,
+     "value": 25.074870425691955,
      "violated": false
     },
     {
@@ -6214,7 +6614,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.208885654153594,
+     "value": 25.207569086783913,
      "violated": false
     },
     {
@@ -6228,7 +6628,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.369192047865056,
+     "value": 25.36924230969956,
      "violated": false
     },
     {
@@ -6242,7 +6642,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.011297265598607,
+     "value": 25.01142066875939,
      "violated": false
     },
     {
@@ -6256,7 +6656,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.01392405363717,
+     "value": 25.01398705643297,
      "violated": false
     },
     {
@@ -6270,7 +6670,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.017921715494285,
+     "value": 25.01778400844581,
      "violated": false
     },
     {
@@ -6284,12 +6684,12 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.046013282095682,
+     "value": 25.04598711638716,
      "violated": false
     },
     {
-     "basis": "tc_max_c 105 minus margin_c 20",
-     "limit": 85.0,
+     "basis": "tc_max_c 135 minus margin_c 15",
+     "limit": 120.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL1",
@@ -6298,12 +6698,12 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.003294076594965,
+     "value": 25.00177552729062,
      "violated": false
     },
     {
-     "basis": "tc_max_c 105 minus margin_c 20",
-     "limit": 85.0,
+     "basis": "tc_max_c 135 minus margin_c 15",
+     "limit": 120.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL2",
@@ -6312,12 +6712,12 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.0042313465359,
+     "value": 25.00211375583969,
      "violated": false
     },
     {
-     "basis": "tc_max_c 105 minus margin_c 20",
-     "limit": 85.0,
+     "basis": "tc_max_c 135 minus margin_c 15",
+     "limit": 120.0,
      "mode": "switching/behavioral",
      "net": "",
      "part": "FL3",
@@ -6325,8 +6725,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.15,
-     "value": 25.001509716161827,
+     "t_s": 0.091,
+     "value": 25.00094973207881,
      "violated": false
     },
     {
@@ -6340,7 +6740,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.002260647494353,
+     "value": 25.000248250319746,
      "violated": false
     },
     {
@@ -6354,7 +6754,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00153984117179,
+     "value": 25.00009877551941,
      "violated": false
     },
     {
@@ -6368,7 +6768,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00239476382979,
+     "value": 25.000534971717357,
      "violated": false
     },
     {
@@ -6382,7 +6782,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00155004973341,
+     "value": 25.000271189886277,
      "violated": false
     },
     {
@@ -6396,7 +6796,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000820236872098,
+     "value": 25.000302812189094,
      "violated": false
     },
     {
@@ -6410,7 +6810,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000381360609907,
+     "value": 25.000125426026194,
      "violated": false
     },
     {
@@ -6424,7 +6824,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000439350953418,
+     "value": 25.000338552491,
      "violated": false
     },
     {
@@ -6438,7 +6838,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000091807952355,
+     "value": 25.00002290130253,
      "violated": false
     },
     {
@@ -6452,7 +6852,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000136092283537,
+     "value": 25.000110603712617,
      "violated": false
     },
     {
@@ -6466,7 +6866,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00003789622505,
+     "value": 25.000034158348388,
      "violated": false
     },
     {
@@ -6480,7 +6880,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.003186886904338,
+     "value": 25.00357028847443,
      "violated": false
     },
     {
@@ -6494,7 +6894,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00403568809697,
+     "value": 25.004180907973794,
      "violated": false
     },
     {
@@ -6508,7 +6908,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00158872646922,
+     "value": 25.001596271224667,
      "violated": false
     },
     {
@@ -6522,7 +6922,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00421692004439,
+     "value": 25.00421938305197,
      "violated": false
     },
     {
@@ -6536,7 +6936,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.002682652563273,
+     "value": 25.003514009414403,
      "violated": false
     },
     {
@@ -6550,7 +6950,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.005286614219905,
+     "value": 25.005289568638847,
      "violated": false
     },
     {
@@ -6564,7 +6964,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.002,
-     "value": 25.083121800880285,
+     "value": 25.04872882312113,
      "violated": false
     },
     {
@@ -6578,7 +6978,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.002,
-     "value": 25.073263129468067,
+     "value": 25.021100859192767,
      "violated": false
     },
     {
@@ -6591,8 +6991,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.004,
-     "value": 25.229313379102738,
+     "t_s": 0.002,
+     "value": 25.226550973180547,
      "violated": false
     },
     {
@@ -6606,7 +7006,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.003995039933592,
+     "value": 25.003117277223872,
      "violated": false
     },
     {
@@ -6620,7 +7020,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.033279944209717,
+     "value": 25.034746608497088,
      "violated": false
     },
     {
@@ -6634,7 +7034,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.022821559159432,
+     "value": 25.02295883886652,
      "violated": false
     },
     {
@@ -6648,7 +7048,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.01071826567813,
+     "value": 25.01026475162415,
      "violated": false
     },
     {
@@ -6662,7 +7062,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.015070187074823,
+     "value": 25.015469679768174,
      "violated": false
     },
     {
@@ -6676,7 +7076,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.005714464127113,
+     "value": 25.005681074040467,
      "violated": false
     },
     {
@@ -6690,7 +7090,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.004522337648325,
+     "value": 25.004567753542158,
      "violated": false
     },
     {
@@ -6704,7 +7104,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.030737202835525,
+     "value": 25.027570215320708,
      "violated": false
     },
     {
@@ -6718,7 +7118,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.018063426515774,
+     "value": 25.01820822382237,
      "violated": false
     },
     {
@@ -6732,7 +7132,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.01083516889325,
+     "value": 25.009947017579613,
      "violated": false
     },
     {
@@ -6746,7 +7146,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.001743578700168,
+     "value": 25.001732674580992,
      "violated": false
     },
     {
@@ -6760,7 +7160,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.001314197131457,
+     "value": 25.001181260249616,
      "violated": false
     },
     {
@@ -6774,7 +7174,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.002056848976565,
+     "value": 25.002074046328744,
      "violated": false
     },
     {
@@ -6788,7 +7188,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.092218184338247,
+     "value": 25.092272850118672,
      "violated": false
     },
     {
@@ -6802,7 +7202,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000421181852694,
+     "value": 25.000421692497504,
      "violated": false
     },
     {
@@ -6816,7 +7216,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.020025758264566,
+     "value": 25.02003456276612,
      "violated": false
     },
     {
@@ -6830,7 +7230,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.020583291100188,
+     "value": 25.020596770699235,
      "violated": false
     },
     {
@@ -6844,7 +7244,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000165593314144,
+     "value": 25.00016661893124,
      "violated": false
     },
     {
@@ -6858,7 +7258,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.008621975612108,
+     "value": 25.008627967445257,
      "violated": false
     },
     {
@@ -6872,7 +7272,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.086848066119167,
+     "value": 25.086882244391006,
      "violated": false
     },
     {
@@ -6886,7 +7286,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.002536132143923,
+     "value": 25.00253728156133,
      "violated": false
     },
     {
@@ -6900,7 +7300,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.025136250899713,
+     "value": 25.025146501206883,
      "violated": false
     },
     {
@@ -6914,7 +7314,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000049405905024,
+     "value": 25.00004928121999,
      "violated": false
     },
     {
@@ -6928,7 +7328,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.002400480294252,
+     "value": 25.002377562346027,
      "violated": false
     },
     {
@@ -6942,7 +7342,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000397660177825,
+     "value": 25.00039383735863,
      "violated": false
     },
     {
@@ -6956,7 +7356,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.001734727967563,
+     "value": 25.00095254969892,
      "violated": false
     },
     {
@@ -6970,7 +7370,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.001718160531873,
+     "value": 25.000901619125877,
      "violated": false
     },
     {
@@ -6984,7 +7384,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00077289320011,
+     "value": 25.00011988112929,
      "violated": false
     },
     {
@@ -6998,7 +7398,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000968623406642,
+     "value": 25.000246129339867,
      "violated": false
     },
     {
@@ -7012,7 +7412,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000389560668,
+     "value": 25.000000407437238,
      "violated": false
     },
     {
@@ -7026,7 +7426,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000086666766,
+     "value": 25.000000076280894,
      "violated": false
     },
     {
@@ -7040,7 +7440,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000265355636,
+     "value": 25.000000514577533,
      "violated": false
     },
     {
@@ -7054,7 +7454,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.003876165922243,
+     "value": 25.00053077492966,
      "violated": false
     },
     {
@@ -7068,7 +7468,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.003884060512853,
+     "value": 25.000574497030748,
      "violated": false
     },
     {
@@ -7081,8 +7481,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.109,
-     "value": 25.021969287551276,
+     "t_s": 0.15,
+     "value": 25.00321071827102,
      "violated": false
     },
     {
@@ -7095,8 +7495,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.109,
-     "value": 25.021969287551276,
+     "t_s": 0.15,
+     "value": 25.00321071827102,
      "violated": false
     },
     {
@@ -7109,8 +7509,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.135,
-     "value": 25.02363392494638,
+     "t_s": 0.15,
+     "value": 25.003871736947225,
      "violated": false
     },
     {
@@ -7123,8 +7523,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.135,
-     "value": 25.02363392494638,
+     "t_s": 0.15,
+     "value": 25.003871736947225,
      "violated": false
     },
     {
@@ -7137,8 +7537,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.149,
-     "value": 25.004607790598282,
+     "t_s": 0.15,
+     "value": 25.000368284058744,
      "violated": false
     },
     {
@@ -7151,8 +7551,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
-     "t_s": 0.092,
-     "value": 25.008566778563665,
+     "t_s": 0.15,
+     "value": 25.00005773101655,
      "violated": false
     },
     {
@@ -7166,7 +7566,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.01133642931219,
+     "value": 25.007674575612377,
      "violated": false
     },
     {
@@ -7180,7 +7580,35 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.041934013320336,
+     "value": 25.036181167425628,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 145 minus margin_c 15",
+     "limit": 130.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F3",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 25.001062609618224,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 145 minus margin_c 15",
+     "limit": 130.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "F4",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 25.0010651085617,
      "violated": false
     },
     {
@@ -7194,7 +7622,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00838830593141,
+     "value": 25.00198672534755,
      "violated": false
     },
     {
@@ -7208,7 +7636,7 @@
      "quantity": "tj",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000010930730618,
+     "value": 25.000010873700756,
      "violated": false
     },
     {
@@ -7222,7 +7650,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000074058413,
+     "value": 25.000000090439418,
      "violated": false
     },
     {
@@ -7236,7 +7664,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000015000293,
+     "value": 25.00000001835389,
      "violated": false
     },
     {
@@ -7250,7 +7678,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000019066157,
+     "value": 25.00000001983582,
      "violated": false
     },
     {
@@ -7264,7 +7692,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000052812396,
+     "value": 25.00000005520556,
      "violated": false
     },
     {
@@ -7278,7 +7706,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000000009072764,
+     "value": 25.00000000962702,
      "violated": false
     },
     {
@@ -7292,7 +7720,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.00000000169063,
+     "value": 25.00000000180225,
      "violated": false
     },
     {
@@ -7306,7 +7734,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000660387136524,
+     "value": 25.000670500837607,
      "violated": false
     },
     {
@@ -7320,7 +7748,7 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.000660387136687,
+     "value": 25.000670500837792,
      "violated": false
     },
     {
@@ -7334,7 +7762,7 @@
      "quantity": "tw",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.021624378870154,
+     "value": 25.02196064402774,
      "violated": false
     },
     {
@@ -7348,7 +7776,35 @@
      "quantity": "tc",
      "scenario": "hf_pwm_5khz",
      "t_s": 0.15,
-     "value": 25.010717217337753,
+     "value": 25.01088393937222,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 250 minus margin_c 20",
+     "limit": 230.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "SW1",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 25.000000000086356,
+     "violated": false
+    },
+    {
+     "basis": "tc_max_c 250 minus margin_c 20",
+     "limit": 230.0,
+     "mode": "switching/behavioral",
+     "net": "",
+     "part": "SW2",
+     "peak": null,
+     "pin": "",
+     "quantity": "tc",
+     "scenario": "hf_pwm_5khz",
+     "t_s": 0.15,
+     "value": 25.000000000107114,
      "violated": false
     }
    ],
@@ -7371,7 +7827,7 @@
      "probe": "M1.rpm",
      "resolved": "M1.rpm",
      "step_max_s": 5.000000000005e-07,
-     "value": 3647.6842739025874,
+     "value": 3674.058999957373,
      "window": [
       0.1,
       0.15
@@ -7389,7 +7845,7 @@
      "probe": "Q7.I",
      "resolved": "Q7.I",
      "step_max_s": 5.000000000005e-07,
-     "value": 1.8790030671252165,
+     "value": 2.005042731744351,
      "window": [
       0.0,
       0.15
@@ -7407,7 +7863,7 @@
      "probe": "Q9.I",
      "resolved": "Q9.I",
      "step_max_s": 5.000000000005e-07,
-     "value": 1.7385029618429932,
+     "value": 1.7558306884947368,
      "window": [
       0.0,
       0.15
@@ -7425,7 +7881,7 @@
      "probe": "Q7.vgs",
      "resolved": "Q7.vgs",
      "step_max_s": 5.000000000005e-07,
-     "value": -9.962627790254976,
+     "value": -9.956939189480837,
      "window": [
       0.0,
       0.15
@@ -7443,7 +7899,7 @@
      "probe": "Q9.vgs",
      "resolved": "Q9.vgs",
      "step_max_s": 5.000000000005e-07,
-     "value": 9.912944927266304,
+     "value": 9.913789479011852,
      "window": [
       0.0,
       0.15
@@ -7461,7 +7917,7 @@
      "probe": "VIN_CORE",
      "resolved": "VIN_CORE",
      "step_max_s": 5.000000000005e-07,
-     "value": 23.410457441962954,
+     "value": 23.58599867210149,
      "window": [
       0.01,
       0.15
@@ -7479,7 +7935,79 @@
      "probe": "VIN_CORE",
      "resolved": "VIN_CORE",
      "step_max_s": 5.000000000005e-07,
-     "value": 24.528649517514918,
+     "value": 24.366011450128056,
+     "window": [
+      0.0,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 0.0,
+     "line": 22,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "F1",
+     "resolved": "F1.trips",
+     "step_max_s": 5.000000000005e-07,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 0.0,
+     "line": 23,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "F2",
+     "resolved": "F2.trips",
+     "step_max_s": 5.000000000005e-07,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 0.0,
+     "line": 24,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "F3",
+     "resolved": "F3.trips",
+     "step_max_s": 5.000000000005e-07,
+     "value": 0.0,
+     "window": [
+      0.0,
+      0.15
+     ]
+    },
+    {
+     "fidelity_ok": true,
+     "fidelity_required": "averaged/behavioral",
+     "fidelity_run": "switching/behavioral",
+     "limit": 0.0,
+     "line": 25,
+     "metric": "trips",
+     "op": "==",
+     "pass": true,
+     "probe": "F4",
+     "resolved": "F4.trips",
+     "step_max_s": 5.000000000005e-07,
+     "value": 0.0,
      "window": [
       0.0,
       0.15
@@ -7493,7 +8021,7 @@
    "profile": "normal",
    "seed": 1,
    "start": "dc_op",
-   "steps": 1552756.0,
+   "steps": 1543343.0,
    "tick_overruns": 0.0
   }
  ],

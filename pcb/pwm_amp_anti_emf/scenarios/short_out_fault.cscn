@@ -1,0 +1,22 @@
+# short_out_fault: Hard dead short across motor terminals OUT1_EXT <-> OUT2_EXT at 24 V forward drive (#137).
+# Verifies Littelfuse RKEF500 60V 5A/10A bidirectional output PTC protection trips cleanly in ~2.6 s at ~34 A fault,
+# collapsing motor-harness short current down to ~2 mA while keeping L1-L6, FETs, and #6-32 studs 100% intact!
+name = short_out_fault
+duration_s = 8.0
+profile = fault
+start = dc_op
+
+window 0 0.02 switching behavioral dt_max 1e-5
+trace 0.05 VIN_CORE OUT1_EXT OUT2_EXT F3.i F3.r F4.i F4.r F4.t_element F4.tripped Q8.Tj Q9.Tj
+
+at 0 set VIN_SRC.v 24.0
+at 0 set PWM1.duty 1.0
+at 0 set PWM2.duty 0.0
+at 0.05 set SW1.state 1
+
+accept trips(F4) >= 1
+accept final(F4.tripped) == 1
+accept max_abs(F3.i) <= 0.10 after 6.0
+accept max_abs(F4.i) <= 0.10 after 6.0
+accept trips(F1) == 0
+accept trips(F2) == 0

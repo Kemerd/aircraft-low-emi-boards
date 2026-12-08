@@ -1,0 +1,22 @@
+# short_sig_fault: Dead short on opto PWM control input SIG1_P -> RTN_EXT driven by 12 V / 5 ohm avionics output (#137).
+# Verifies Bourns MF-MSMF020/60-2 (F1, 60V, 200 mA hold / 400 mA trip) self-heats onto its steep polymer flank (R jumps
+# > 100x from 0.8 ohm to ~850 ohm) and collapses the 1.76 A fault down to ~14 mA (<< 500 mA avionics driver limit!).
+name = short_sig_fault
+duration_s = 0.50
+profile = fault
+start = dc_op
+
+window 0 0.50 switching behavioral dt_max 1e-4
+trace 1e-3 SIG1_EXT SIG1_P F1.i F1.r F1.t_element F1.tripped
+
+at 0 set VIN_SRC.v 24.0
+at 0 set PWM1.duty 1.0
+at 0 set PWM2.duty 0.0
+at 0.01 set SW2.state 1
+
+accept max(F1.r) >= 100.0
+accept max(F1.t_element) >= 80.0
+accept max_abs(F1.i) <= 0.10 after 0.30
+accept trips(F2) == 0
+accept trips(F3) == 0
+accept trips(F4) == 0

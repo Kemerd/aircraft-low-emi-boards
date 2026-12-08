@@ -1,0 +1,293 @@
+{
+  "checks": [
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "switching/behavioral",
+      "limit": 100.0,
+      "line": 17,
+      "metric": "max",
+      "op": ">=",
+      "pass": true,
+      "probe": "F1.r",
+      "value": 817.7531927814424,
+      "window": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "switching/behavioral",
+      "limit": 80.0,
+      "line": 18,
+      "metric": "max",
+      "op": ">=",
+      "pass": true,
+      "probe": "F1.t_element",
+      "value": 88.00117547909201,
+      "window": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "after_s": 0.3,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "switching/behavioral",
+      "limit": 0.1,
+      "line": 19,
+      "metric": "max_abs",
+      "op": "<=",
+      "pass": true,
+      "probe": "F1.i",
+      "value": 0.014700558668908372,
+      "window": [
+        0.3,
+        0.5
+      ]
+    },
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "switching/behavioral",
+      "limit": 0.0,
+      "line": 20,
+      "metric": "trips",
+      "op": "==",
+      "pass": true,
+      "probe": "F2",
+      "value": 0.0,
+      "window": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "switching/behavioral",
+      "limit": 0.0,
+      "line": 21,
+      "metric": "trips",
+      "op": "==",
+      "pass": true,
+      "probe": "F3",
+      "value": 0.0,
+      "window": [
+        0.0,
+        0.5
+      ]
+    },
+    {
+      "after_s": 0.0,
+      "fidelity_ok": true,
+      "fidelity_required": "averaged/behavioral",
+      "fidelity_run": "switching/behavioral",
+      "limit": 0.0,
+      "line": 22,
+      "metric": "trips",
+      "op": "==",
+      "pass": true,
+      "probe": "F4",
+      "value": 0.0,
+      "window": [
+        0.0,
+        0.5
+      ]
+    }
+  ],
+  "fidelity_notes": [
+    "the GND copper is lumped (copper.ground: lumped, the default): the return current's trace and plane heat is not simulated; \"split\" models it"
+  ],
+  "heat": {
+    "bench_j": 2.231051955399703,
+    "boards": [
+      {
+        "board": "board",
+        "coupled_j": 1.9489639174936644,
+        "deposited_j": 1.9489639174936648,
+        "in_j": 1.9489639174936648,
+        "out_j": 0.0039436924055683414,
+        "stored_j": 1.9450202250920836,
+        "t_max_c": 27.95455131821091
+      }
+    ],
+    "by_kind": {
+      "C": {
+        "dissipated_j": 8.290413814537294e-07,
+        "n": 49,
+        "to_grid_j": 8.290413814537294e-07,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "L": {
+        "dissipated_j": 0.003039381626239965,
+        "n": 3,
+        "to_grid_j": 0.003039381626239965,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "R": {
+        "dissipated_j": 0.3597340473276052,
+        "n": 27,
+        "to_grid_j": 0.3597340473276052,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "bjt": {
+        "dissipated_j": 0.004055945758263,
+        "n": 6,
+        "to_grid_j": 0.004055945758263,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "cm_choke": {
+        "dissipated_j": 0.004260552093593744,
+        "n": 4,
+        "to_grid_j": 0.004260552093593744,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "connector": {
+        "dissipated_j": 0.0006557009280776091,
+        "n": 8,
+        "to_grid_j": 0.0006557009280776091,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "copper": {
+        "dissipated_j": 0.0,
+        "n": 1,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "dc_source": {
+        "dissipated_j": 0.007506961720415801,
+        "n": 1,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.007506961720415801,
+        "to_own_node_j": 0.0
+      },
+      "diode": {
+        "dissipated_j": 0.00010443677407991849,
+        "n": 6,
+        "to_grid_j": 0.00010443677407991849,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "harness_conductor": {
+        "dissipated_j": 0.0026450588726758565,
+        "n": 2,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0026450588726758565
+      },
+      "mosfet": {
+        "dissipated_j": 0.0009401539450027338,
+        "n": 4,
+        "to_grid_j": 0.0009401539450027338,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "motor": {
+        "dissipated_j": 0.6242021661248746,
+        "n": 1,
+        "to_grid_j": 0.6242021661248746,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "optocoupler": {
+        "dissipated_j": 0.0007043808625391616,
+        "n": 1,
+        "to_grid_j": 0.0007043808625391616,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "plane": {
+        "dissipated_j": 0.0004647685800803103,
+        "n": 309,
+        "to_grid_j": 0.0004647685800803103,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "ptc": {
+        "dissipated_j": 0.477552005565715,
+        "n": 4,
+        "to_grid_j": 0.477552005565715,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "pwm_source": {
+        "dissipated_j": 2.223544993679287,
+        "n": 2,
+        "to_grid_j": 0.0,
+        "to_nothing_j": 2.223544993679287,
+        "to_own_node_j": 0.0
+      },
+      "switch": {
+        "dissipated_j": 0.44460797063319013,
+        "n": 2,
+        "to_grid_j": 0.44460797063319013,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "trace": {
+        "dissipated_j": 0.0015906661508396014,
+        "n": 445,
+        "to_grid_j": 0.0015906661508396014,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "tvs": {
+        "dissipated_j": 6.6865233668416595e-09,
+        "n": 6,
+        "to_grid_j": 6.6865233668416595e-09,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "via": {
+        "dissipated_j": 5.6485061773193276e-05,
+        "n": 144,
+        "to_grid_j": 5.6485061773193276e-05,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      },
+      "zener": {
+        "dissipated_j": 0.026994420333886673,
+        "n": 4,
+        "to_grid_j": 0.026994420333886673,
+        "to_nothing_j": 0.0,
+        "to_own_node_j": 0.0
+      }
+    },
+    "harness_own_node_j": 0.0026450588726758565,
+    "notes": [
+      "the GND copper is lumped (copper.ground: lumped, the default): the return current's trace and plane heat is not simulated; \"split\" models it"
+    ],
+    "schema": "hil-heat/1",
+    "unlocated": [],
+    "unlocated_j": 0.0
+  },
+  "metrics": {
+    "duration_s": 0.5,
+    "steps": 7620,
+    "tick_overruns": 0
+  },
+  "name": "short_sig_fault",
+  "pass": true,
+  "schema": "hil-circuit-result/1",
+  "seed": 1,
+  "solver": {
+    "ringing_rate_abstol": true,
+    "vetted_growth": true
+  },
+  "trace_fnv1a64": "f9fbc48319bb6dda"
+}
