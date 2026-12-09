@@ -350,6 +350,39 @@ def load_fleet_fdtd_spectra() -> dict[str, np.ndarray]:
     return {col: np.asarray([float(r[col]) for r in rows], dtype=np.float64) for col in rows[0].keys()}
 
 
+def load_harness_1_6ghz() -> dict[str, np.ndarray]:
+    """Load verified native Nihil 100 MHz - 6.0 GHz DO-160G Cat M limit and 1.0 - 6.0 GHz 1 m harness-radiated curves."""
+    def read_col(filename: str, col: str) -> tuple[np.ndarray, np.ndarray]:
+        p = EMI_DIR / filename
+        if not p.is_file():
+            raise FileNotFoundError(f"Missing verified harness EMI CSV: {p}")
+        with p.open("r", encoding="utf-8", newline="") as fh:
+            rows = list(csv.DictReader(fh))
+        f = np.asarray([float(r["f_mhz"]) for r in rows], dtype=np.float64)
+        y = np.asarray([float(r[col]) for r in rows], dtype=np.float64)
+        return f, y
+
+    f10, e10 = read_col("emi_spectrum_10a.csv", "e_total_1m_dbuv_m")
+    _, lim_all = read_col("emi_spectrum_10a.csv", "do160g_re_cat_m_dbuv_m")
+    f40, e40 = read_col("emi_spectrum_40a.csv", "e_total_1m_dbuv_m")
+    fusb, eusb14 = read_col("emi_spectrum_usb_qc.csv", "e_14v_1m_dbuv_m")
+
+    m_lim = f10 >= 100.0
+    m10 = f10 >= 1000.0
+    m40 = f40 >= 1000.0
+    musb = fusb >= 1000.0
+    return {
+        "f_lim": f10[m_lim],
+        "lim_cat_m": lim_all[m_lim],
+        "f_10a": f10[m10],
+        "e_10a": e10[m10],
+        "f_40a": f40[m40],
+        "e_40a": e40[m40],
+        "f_usb": fusb[musb],
+        "e_usb": eusb14[musb],
+    }
+
+
 def load_radio_filter_s21() -> dict[str, np.ndarray]:
     """Load committed native Nihil 10 MHz - 6.0 GHz Rev B S21 attenuation curves for Board #4 RF Firewall."""
     csv_path = EMI_DIR / "radio_filter_s21_spectrum.csv"
@@ -736,8 +769,9 @@ def style_dark_spectrum_axes(ax: plt.Axes, f_min_mhz: float, f_max_mhz: float, x
 
 def build_hero_banner() -> None:
     """Generate `docs/assets/hero_fleet_banner.png` from real KiCad 3D PCBs, CAD meshes & Nihil EM spectra."""
-    # 1. Load 100% genuine Rev B post-route RTX 5090 FDTD curves + certified VHF COM margins + Rev B S21
+    # 1. Load 100% genuine Rev B.1/Rev B post-route RTX 5090 FDTD curves + 1-6 GHz harness CSVs + Rev B.1 S21
     fdtd = load_fleet_fdtd_spectra()
+    harness = load_harness_1_6ghz()
     s21 = load_radio_filter_s21()
     rf_metrics = load_json_strict(EMI_DIR / "metrics_radio_filter.json")
 
@@ -748,6 +782,7 @@ def build_hero_banner() -> None:
     m_b5_vhf = band_margin_from_digest(EMI_DIR / "12_pwm_anti_emf_postroute_fields.json", "shielded_band_audit_do160g_cat_m", "VHF COM")
 
     s21_vhf_min = s21_min_from_metrics(rf_metrics, "s21_band_audit_com_10a_cm_composite", "VHF COM")
+    s21_1090_min = s21_min_from_metrics(rf_metrics, "s21_band_audit_com_10a_cm_composite", "ADS-B 1090")
     s21_gps_min = s21_min_from_metrics(rf_metrics, "s21_band_audit_com_10a_cm_composite", "GPS L1")
     s21_24g_min = s21_min_from_metrics(rf_metrics, "s21_band_audit_com_10a_cm_composite", "BT/WiFi 2.4G")
     vhf_mask_s21 = (s21["f_mhz"] >= 118.0) & (s21["f_mhz"] <= 137.0)
@@ -823,8 +858,8 @@ def build_hero_banner() -> None:
             "board": "aircraft_radio_filter",
             "assembly": "aircraft_radio_filter_enclosure",
             "pcba": "radio_filter_pcba",
-            "title": "#4  6-Ch Radio RF (Rev B)",
-            "sub": "96×168 mm • 150 dB VHF • ~505 g",
+            "title": "#4  6-Ch Radio RF (Rev B.1)",
+            "sub": "96×168 mm • 150/161 dB • ~505 g",
             "cogs": "Slim 110 mm Box • $94–$145",
             "badge": "READY TO ORDER • FDTD ✓",
             "trace_col": COL_B4,
@@ -907,108 +942,149 @@ def build_hero_banner() -> None:
     draw_rounded_card(fig, right_x, bot_y, right_w, bot_h, fc=BG_PANEL, ec=BORDER_SUBTLE, lw=1.25, rad=0.012)
 
     # =================================================================================================================
-    # BOTTOM-LEFT PANEL (~58%): All 5 Boards Post-Route RTX 5090 FDTD Radiated Emissions vs. DO-160G Cat M (30M - 1G)
+    # BOTTOM-LEFT PANEL (~58%): All 5 Boards Radiated Emissions vs. DO-160G Cat M (100 MHz - 6.0 GHz, All 10 Bands!)
+    #   100 MHz - 1.0 GHz (Solid):  Verified Post-Route RTX 5090 3-D Yee FDTD (all 5 boards + 2L demo baseline)
+    #   1.0 GHz - 6.0 GHz (Dashed): Verified Native Nihil 1 m Harness-Radiated Model (#1, #2, #3)
     # =================================================================================================================
     fig.text(
         margin_x + 0.013, bot_y + bot_h - 0.021,
-        "All 5 Boards: Post-Route RTX 5090 FDTD Radiated Emissions vs. RTCA DO-160G Cat M",
-        color=TEXT_PRIMARY, fontsize=12.1, fontweight="bold", ha="left", va="center", parse_math=False, zorder=10,
+        "All 5 Boards: Radiated Emissions vs. RTCA DO-160G Cat M (100 MHz – 6.0 GHz, All 10 Bands)",
+        color=TEXT_PRIMARY, fontsize=11.9, fontweight="bold", ha="left", va="center", parse_math=False, zorder=10,
     )
     fig.text(
         margin_x + 0.013, bot_y + bot_h - 0.043,
-        "30 MHz – 1.0 GHz  •  1 m Far-Field Peak (dBµV/m)  •  Actual Routed Copper (Rev B #4 & #5) vs. Unfiltered 2L Demo Baseline",
-        color=TEXT_SECONDARY, fontsize=8.7, ha="left", va="center", parse_math=False, zorder=10,
+        "Solid 100M–1G: RTX 5090 3-D Yee FDTD (Routed Copper, All 5 + Demo)  •  Dashed 1G–6G: Native Nihil 1 m Harness (#1/#2/#3)",
+        color=TEXT_SECONDARY, fontsize=8.5, ha="left", va="center", parse_math=False, zorder=10,
     )
 
     ax_re = fig.add_axes([margin_x + 0.036, bot_y + 0.048, left_w - 0.050, bot_h - 0.152], facecolor=BG_PLOT)
     ax_re.set_zorder(5)
 
-    f_re_mhz = fdtd["f_mhz"]
-    lim_cat_m = eval_do160g_cat_m(f_re_mhz)
-
-    # Shaded aviation bands + dark-slate pill badges
+    # Shade ALL 10 aviation & cockpit bands across 100 MHz - 6.2 GHz with zero pill collisions!
     shade_rf_bands_dark(
-        ax_re, 30.0, 1055.0,
-        stagger_y={"VHF NAV": 0.850, "VHF COM": 0.972, "GS": 0.972, "ADS-B 978": 0.972},
-        fontsize=7.6,
-        x_nudge_mult={"VHF NAV": 0.96, "VHF COM": 1.02, "ADS-B 978": 0.97},
+        ax_re, 100.0, 6250.0,
+        stagger_y={
+            "VHF NAV":      0.880,
+            "VHF COM":      0.978,
+            "GS":           0.978,
+            "ADS-B 978":    0.978,
+            "ADS-B 1090":   0.880,
+            "GPS L5":       0.782,
+            "GPS L2":       0.684,
+            "GPS L1":       0.978,
+            "BT/WiFi 2.4G": 0.880,
+            "WiFi 5G":      0.978,
+        },
+        fontsize=6.9,
+        x_nudge_mult={
+            "VHF NAV":      0.99,
+            "VHF COM":      1.04,
+            "ADS-B 978":    0.93,
+            "ADS-B 1090":   1.01,
+            "GPS L5":       1.03,
+            "GPS L2":       1.07,
+            "GPS L1":       1.03,
+            "BT/WiFi 2.4G": 1.02,
+            "WiFi 5G":      0.97,
+        },
     )
 
-    # Red danger-zone fill above DO-160G Cat M + subtle green pass-zone ribbon below + dashed red limit line
-    valid_lim = np.isfinite(lim_cat_m)
-    ax_re.fill_between(f_re_mhz[valid_lim], lim_cat_m[valid_lim], 78.0, color=COL_LIMIT, alpha=0.08, zorder=2)
-    ax_re.fill_between(f_re_mhz[valid_lim], lim_cat_m[valid_lim] - 11.0, lim_cat_m[valid_lim], color=ACCENT_GREEN, alpha=0.065, zorder=2)
-    ax_re.plot(f_re_mhz, lim_cat_m, color=COL_LIMIT, lw=2.3, ls="--", zorder=7)
+    # Full 100 MHz - 6.0 GHz RTCA DO-160G Sec 21 Cat M limit (showing 34 dBuV/m VHF COM & 48 dBuV/m GPS L1 notches!)
+    f_lim = harness["f_lim"]
+    lim_full = harness["lim_cat_m"]
+    valid_lim = np.isfinite(lim_full)
+    ax_re.fill_between(f_lim[valid_lim], lim_full[valid_lim], 102.0, color=COL_LIMIT, alpha=0.08, zorder=2)
+    ax_re.fill_between(f_lim[valid_lim], lim_full[valid_lim] - 11.0, lim_full[valid_lim], color=ACCENT_GREEN, alpha=0.065, zorder=2)
+    ax_re.plot(f_lim, lim_full, color=COL_LIMIT, lw=2.25, ls="--", zorder=7)
 
-    # Unfiltered 2L demo PWM baseline (dashed coral)
-    ax_re.plot(f_re_mhz, fdtd["demo_pwm"], color=COL_DEMO, lw=1.35, ls="--", alpha=0.82, zorder=3)
+    # Subtle vertical handoff divider at 1.0 GHz separating 3-D Yee FDTD (left) from 1 m Harness Model (right)
+    ax_re.axvline(1000.0, color="#64748B", lw=1.1, ls=":", alpha=0.85, zorder=4)
+    ax_re.text(
+        940.0, -56.5, "← 3-D FDTD (100M–1G)",
+        color="#CBD5E1", fontsize=6.9, fontweight="bold", ha="right", va="bottom", parse_math=False,
+        bbox=dict(boxstyle="round,pad=0.15", facecolor="#0F172A", edgecolor="#475569", lw=0.6, alpha=0.92),
+        zorder=10,
+    )
+    ax_re.text(
+        1060.0, -56.5, "1m Harness (1–6G) →",
+        color="#CBD5E1", fontsize=6.9, fontweight="bold", ha="left", va="bottom", parse_math=False,
+        bbox=dict(boxstyle="round,pad=0.15", facecolor="#0F172A", edgecolor="#475569", lw=0.6, alpha=0.92),
+        zorder=10,
+    )
 
-    # All 5 post-route RTX 5090 CUDA FDTD curves color-matched to Cards #1-#5 above
-    ax_re.plot(f_re_mhz, fdtd["b1_10a"], color=COL_B1, lw=1.85, alpha=0.95, zorder=5)
-    ax_re.plot(f_re_mhz, fdtd["b2_40a"], color=COL_B2, lw=1.85, alpha=0.95, zorder=5)
-    ax_re.plot(f_re_mhz, fdtd["b3_usb"], color=COL_B3, lw=1.80, alpha=0.95, zorder=5)
-    ax_re.plot(f_re_mhz, fdtd["b4_rf"],  color=COL_B4, lw=1.80, alpha=0.95, zorder=5)
-    ax_re.plot(f_re_mhz, fdtd["b5_pwm"], color=COL_B5, lw=1.95, alpha=0.98, zorder=6)
+    # 100 MHz - 1.0 GHz SOLID curves: Verified Post-Route RTX 5090 3-D Yee FDTD (all 5 boards + 2L demo)
+    f_re_mhz = fdtd["f_mhz"]
+    m_re = f_re_mhz >= 100.0
+    ax_re.plot(f_re_mhz[m_re], fdtd["demo_pwm"][m_re], color=COL_DEMO, lw=1.35, ls="--", alpha=0.82, zorder=3)
+    ax_re.plot(f_re_mhz[m_re], fdtd["b1_10a"][m_re], color=COL_B1, lw=1.85, alpha=0.95, zorder=5)
+    ax_re.plot(f_re_mhz[m_re], fdtd["b2_40a"][m_re], color=COL_B2, lw=1.85, alpha=0.95, zorder=5)
+    ax_re.plot(f_re_mhz[m_re], fdtd["b3_usb"][m_re], color=COL_B3, lw=1.80, alpha=0.95, zorder=5)
+    ax_re.plot(f_re_mhz[m_re], fdtd["b4_rf"][m_re],  color=COL_B4, lw=1.80, alpha=0.95, zorder=5)
+    ax_re.plot(f_re_mhz[m_re], fdtd["b5_pwm"][m_re], color=COL_B5, lw=1.95, alpha=0.98, zorder=6)
 
-    # Inline Cat M VHF COM notch & Fleet Pass callouts in clean negative space
+    # 1.0 GHz - 6.0 GHz DASHED curves: Verified Native Nihil 1 m Harness-Radiated Model (#1, #2, #3)
+    ax_re.plot(harness["f_10a"], harness["e_10a"], color=COL_B1, lw=1.65, ls="--", alpha=0.92, zorder=5)
+    ax_re.plot(harness["f_40a"], harness["e_40a"], color=COL_B2, lw=1.65, ls="--", alpha=0.92, zorder=5)
+    ax_re.plot(harness["f_usb"], harness["e_usb"], color=COL_B3, lw=1.65, ls="--", alpha=0.92, zorder=5)
+
+    # Inline Cat M VHF COM & GPS L1 notch callouts + Lower=Quieter direction cue in wide-open pockets
     vhf_margins = [m_b1_vhf, m_b2_vhf, m_b3_vhf, m_b4_vhf, m_b5_vhf]
     ax_re.annotate(
-        "DO-160G Cat M VHF Notch (34 dBµV/m)",
-        xy=(134.0, 34.0), xytext=(162.0, 57.5),
-        color="#FCA5A5", fontsize=7.9, fontweight="bold", ha="left", va="center", parse_math=False,
-        arrowprops=dict(arrowstyle="->", color=COL_LIMIT, lw=1.15, connectionstyle="arc3,rad=0.14"),
-        bbox=dict(boxstyle="round,pad=0.22", facecolor="#1F1215", edgecolor=COL_LIMIT, lw=0.8, alpha=0.95),
+        "Cat M VHF Notch (34 dBµV/m)",
+        xy=(136.0, 34.0), xytext=(155.0, 62.0),
+        color="#FCA5A5", fontsize=7.4, fontweight="bold", ha="left", va="center", parse_math=False,
+        arrowprops=dict(arrowstyle="->", color=COL_LIMIT, lw=1.1, connectionstyle="arc3,rad=0.14"),
+        bbox=dict(boxstyle="round,pad=0.20", facecolor="#1F1215", edgecolor=COL_LIMIT, lw=0.75, alpha=0.95),
         zorder=10,
     )
-    ax_re.text(
-        32.5, 66.5,
-        f"ALL 5/5 PASS DO-160G CAT M\nVHF COM: +{min(vhf_margins):.1f} to +{max(vhf_margins):.1f} dB",
-        color=ACCENT_GREEN, fontsize=7.8, fontweight="bold", ha="left", va="top", parse_math=False,
-        linespacing=1.30,
-        bbox=dict(boxstyle="round,pad=0.28", facecolor="#0C1F17", edgecolor=ACCENT_GREEN, lw=0.85, alpha=0.95),
+    ax_re.annotate(
+        "GPS L1 Notch (48 dBµV/m)",
+        xy=(1610.0, 48.0), xytext=(2280.0, 45.0),
+        color="#FCA5A5", fontsize=7.1, fontweight="bold", ha="left", va="center", parse_math=False,
+        arrowprops=dict(arrowstyle="->", color=COL_LIMIT, lw=1.05, connectionstyle="arc3,rad=-0.10"),
+        bbox=dict(boxstyle="round,pad=0.18", facecolor="#1F1215", edgecolor=COL_LIMIT, lw=0.7, alpha=0.95),
         zorder=10,
     )
-    # Instant at-a-glance direction cue inside the wide-open 155-315 MHz pocket right below the red Cat M line
     ax_re.annotate(
         "",
-        xy=(165.0, 22.0), xytext=(165.0, 42.5),
-        arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.55", color=ACCENT_GREEN, lw=1.7),
+        xy=(155.0, 17.0), xytext=(155.0, 42.0),
+        arrowprops=dict(arrowstyle="-|>,head_width=0.34,head_length=0.52", color=ACCENT_GREEN, lw=1.65),
         zorder=10,
     )
     ax_re.text(
-        174.0, 32.5,
-        "↓ LOWER = QUIETER\n(PASS ZONE)",
-        color="#86EFAC", fontsize=7.6, fontweight="bold", ha="left", va="center", parse_math=False,
+        163.0, 29.5,
+        f"↓ LOWER = QUIETER (PASS)\nVHF COM: +{min(vhf_margins):.1f} to +{max(vhf_margins):.1f} dB",
+        color="#86EFAC", fontsize=7.2, fontweight="bold", ha="left", va="center", parse_math=False,
         linespacing=1.22,
-        bbox=dict(boxstyle="round,pad=0.22", facecolor="#0B1F16", edgecolor=ACCENT_GREEN, lw=0.75, alpha=0.93),
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="#0B1F16", edgecolor=ACCENT_GREEN, lw=0.75, alpha=0.94),
         zorder=10,
     )
 
-    ax_re.set_ylim(-54.0, 74.0)
-    ax_re.set_yticks([-40, -20, 0, 20, 40, 60])
+    ax_re.set_ylim(-60.0, 96.0)
+    ax_re.set_yticks([-40, -20, 0, 20, 40, 60, 80])
     ax_re.set_ylabel("Radiated RF @ 1 m (dBµV/m, Lower = Quieter)", color=TEXT_SECONDARY, fontsize=8.4, fontweight="bold")
-    ax_re.set_xlabel("Frequency (MHz)", color=TEXT_SECONDARY, fontsize=8.6, fontweight="bold", labelpad=3)
-    style_dark_spectrum_axes(ax_re, 30.0, 1055.0, [30, 50, 100, 200, 300, 500, 1000])
+    ax_re.set_xlabel("Frequency (MHz / GHz)", color=TEXT_SECONDARY, fontsize=8.6, fontweight="bold", labelpad=3)
+    style_dark_spectrum_axes(ax_re, 100.0, 6250.0, [100, 200, 300, 500, 1000, 2000, 3000, 6000])
 
     # Compact 2-row header legend positioned strictly ABOVE ax_re
     re_handles = [
         Line2D([0], [0], color=COL_B1, lw=2.2, label=f"#1 10A SC (+{m_b1_vhf:.1f} dB VHF)"),
         Line2D([0], [0], color=COL_B2, lw=2.2, label=f"#2 40A Bus (+{m_b2_vhf:.1f} dB VHF)"),
         Line2D([0], [0], color=COL_B3, lw=2.2, label=f"#3 USB-C (+{m_b3_vhf:.1f} dB VHF)"),
-        Line2D([0], [0], color=COL_B4, lw=2.2, label=f"#4 RF RevB (+{m_b4_vhf:.1f} dB VHF)"),
+        Line2D([0], [0], color=COL_B4, lw=2.2, label=f"#4 RF RevB.1 (+{m_b4_vhf:.1f} dB VHF)"),
         Line2D([0], [0], color=COL_B5, lw=2.2, label=f"#5 PWM RevB (+{m_b5_vhf:.1f} dB VHF)"),
         Line2D([0], [0], color=COL_DEMO, lw=1.6, ls="--", label="Baseline 2L Demo PWM"),
-        Line2D([0], [0], color=COL_LIMIT, lw=2.2, ls="--", label="DO-160G Cat M Limit"),
+        Line2D([0], [0], color=COL_LIMIT, lw=2.2, ls="--", label="DO-160G Cat M (100M–6G)"),
     ]
     leg_re = ax_re.legend(
         handles=re_handles, loc="lower center", bbox_to_anchor=(0.5, 1.015),
         ncol=4, frameon=True, facecolor="#131B2A", edgecolor="#253247",
-        fontsize=7.6, labelcolor=TEXT_PRIMARY, borderpad=0.35, columnspacing=0.95, handlelength=1.65,
+        fontsize=7.5, labelcolor=TEXT_PRIMARY, borderpad=0.35, columnspacing=0.90, handlelength=1.60,
     )
     leg_re.set_zorder(12)
 
     # =================================================================================================================
-    # BOTTOM-RIGHT PANEL (~42%): 10 MHz - 6.0 GHz Full 10-Band |S21| Attenuation (Board #4 Rev B VHF COM Bullseye!)
+    # BOTTOM-RIGHT PANEL (~42%): 10 MHz - 6.0 GHz Full 10-Band |S21| Attenuation (Board #4 Rev B.1 5-Band Bullseye!)
     # =================================================================================================================
     fig.text(
         right_x + 0.013, bot_y + bot_h - 0.021,
@@ -1017,8 +1093,8 @@ def build_hero_banner() -> None:
     )
     fig.text(
         right_x + 0.013, bot_y + bot_h - 0.043,
-        "Board #4 Rev B RF Firewall (10 nF // 1.5 nF Retune, 3 nH Composite Strap)  •  All 10 Bands",
-        color=TEXT_SECONDARY, fontsize=8.7, ha="left", va="center", parse_math=False, zorder=10,
+        "Board #4 Rev B.1 RF Firewall (10n/1.5n/33p/15p/8.2p, 3 nH Composite)  •  All 10 Bands",
+        color=TEXT_SECONDARY, fontsize=8.5, ha="left", va="center", parse_math=False, zorder=10,
     )
 
     ax_s21 = fig.add_axes([right_x + 0.038, bot_y + 0.048, right_w - 0.052, bot_h - 0.152], facecolor=BG_PLOT)
@@ -1077,9 +1153,9 @@ def build_hero_banner() -> None:
         zorder=10,
     )
 
-    # Highlight Rev B 185.9 dB VHF COM dead-center SRF bullseye peak cleanly in wide-open 165-305 MHz void!
+    # Highlight Rev B.1 185.9 dB VHF COM dead-center SRF bullseye peak cleanly in wide-open 165-305 MHz void!
     ax_s21.annotate(
-        f"Rev B Bullseye\n{s21_vhf_pk:.1f} dB @ {s21_vhf_pk_f:.0f}M",
+        f"5-Band Bullseye\n{s21_vhf_pk:.1f} dB @ {s21_vhf_pk_f:.0f}M",
         xy=(s21_vhf_pk_f, min(s21_vhf_pk, 188.0)), xytext=(178.0, 168.0),
         color="#BAE6FD", fontsize=7.2, fontweight="bold", ha="left", va="center", parse_math=False,
         linespacing=1.18,
@@ -1088,12 +1164,12 @@ def build_hero_banner() -> None:
         zorder=10,
     )
 
-    # Clean highlight badge in open lower-left pocket
+    # Clean highlight badge in open lower-left pocket showcasing Rev B.1's 4 marquee aviation/cockpit bands!
     ax_s21.text(
         11.6, 11.5,
-        f"VHF COM: {s21_vhf_min:.1f} dB min  •  GPS L1: {s21_gps_min:.1f} dB  •  2.4G: {s21_24g_min:.1f} dB",
-        color=ACCENT_CYAN, fontsize=7.3, fontweight="bold", ha="left", va="bottom", parse_math=False,
-        bbox=dict(boxstyle="round,pad=0.22", facecolor="#0B1929", edgecolor=ACCENT_CYAN, lw=0.8, alpha=0.95),
+        f"VHF COM: {s21_vhf_min:.1f} dB • 1090: {s21_1090_min:.1f} dB • GPS L1: {s21_gps_min:.1f} dB • 2.4G: {s21_24g_min:.1f} dB",
+        color=ACCENT_CYAN, fontsize=6.9, fontweight="bold", ha="left", va="bottom", parse_math=False,
+        bbox=dict(boxstyle="round,pad=0.20", facecolor="#0B1929", edgecolor=ACCENT_CYAN, lw=0.8, alpha=0.95),
         zorder=10,
     )
 
