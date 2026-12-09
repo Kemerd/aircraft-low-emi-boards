@@ -731,7 +731,12 @@ def plot_pdn_tlm_resonances(
     ax.set_title(title, pad=10)
     ax.set_ylabel("PDN Plane Impedance |Z11| (Ω)")
     _format_log_freq_axis(ax, f_lo_mhz, f_hi_mhz)
-    ax.legend(loc="lower right", framealpha=0.93)
+    if c_idx > 5:
+        ax.legend(
+            loc="upper center", bbox_to_anchor=(0.5, -0.14), ncol=3, framealpha=0.95, fontsize=7.8
+        )
+    else:
+        ax.legend(loc="lower right", framealpha=0.93)
 
     out_png.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_png)

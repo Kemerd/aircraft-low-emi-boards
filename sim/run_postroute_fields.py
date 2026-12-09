@@ -59,6 +59,7 @@ def run_postroute_em_and_pdn(
     dominant: int = 0,
     shield_label: Optional[str] = "Laird Shield Can (2.5 mm via pitch, 32 slots)",
     shield_aperture_mm: Optional[float] = 2.5,
+    shield_slot_count: int = 32,
     warmup_us: float = 50.0,
     dt_max_rec: float = 1.0e-8,
     reuse_pdn: bool = False,
@@ -226,7 +227,7 @@ def run_postroute_em_and_pdn(
         print(f"[{board_name}] Running native Nihil 3-D Yee FDTD Radiated Emissions (`--re`, GPU={use_gpu})...", flush=True)
         re_run = run_nihil_fields_re(
             run_netlist_path, scn_path, actual_cur, re_report_path,
-            use_gpu=use_gpu, f_rep_hz=f_rep_hz, dominant=dominant, timeout_s=1200,
+            use_gpu=use_gpu, f_rep_hz=f_rep_hz, dominant=dominant, timeout_s=3600,
         )
         print(re_run["stdout"].strip(), flush=True)
         if re_run["stderr"].strip():
@@ -245,6 +246,7 @@ def run_postroute_em_and_pdn(
                     f"Post-Route 3-D Yee FDTD Radiated Emissions @ 1 m (RTX 5090 CUDA) — {board_name}",
                     f_re, e_re_1m_dbuv_m, shield_label=shield_label,
                     shield_aperture_mm=shield_aperture_mm,
+                    shield_slot_count=shield_slot_count,
                 )
                 re_summary = {
                     "evaluated": True,
@@ -308,6 +310,7 @@ def main() -> None:
     parser.add_argument("--dominant", type=int, default=0, help="Number of dominant radiators to attribute (--dominant N)")
     parser.add_argument("--shield-label", default="Laird BMI-S-206 Shield Can (2.4 mm via pitch, 32 slots)", help="Shield label for overlay")
     parser.add_argument("--shield-aperture-mm", type=float, default=2.5, help="Shield via/slot pitch mm (<=0 omits shield projection)")
+    parser.add_argument("--shield-slots", type=int, default=32, help="Actual perimeter GND via fence slot count around SH1")
     parser.add_argument("--warmup-us", type=float, default=50.0, help="Pre-record high-res switching warmup window in us")
     parser.add_argument("--dt-max-rec", type=float, default=1.0e-8, help="Max timestep (s) during switching/record window")
     parser.add_argument("--reuse-pdn", action="store_true", help="Reuse existing TLM PDN report if newer than netlist")
@@ -328,6 +331,7 @@ def main() -> None:
         dominant=args.dominant,
         shield_label=args.shield_label if args.shield_aperture_mm > 0.0 else None,
         shield_aperture_mm=args.shield_aperture_mm if args.shield_aperture_mm > 0.0 else None,
+        shield_slot_count=args.shield_slots,
         warmup_us=args.warmup_us,
         dt_max_rec=args.dt_max_rec,
         reuse_pdn=args.reuse_pdn,

@@ -96,13 +96,15 @@ def load_baseline_demo_fdtd() -> Dict[str, Any]:
 def audit_dominant_radiators_inside_shield(
     dominant_list: List[Dict[str, Any]],
     cad_fit_path: Path,
+    netlist_path: Optional[Path] = None,
     shield_ref: str = "SH1",
 ) -> Dict[str, Any]:
     """
     Cross-check every dominant radiator reported by `hil_circuit_fields --dominant N`
     against the physical placed `SH1` (`BMI-S-230-F`) bounding box in `cad_fit.json`.
-    Returns strict spatial containment proof so core-shielded SE is NEVER applied
-    blindly to radiators sitting outside the metal RF can!
+    Handles both `part.<REF>.<PIN>` components AND `cu.<NET>.<IDX>` routed copper
+    tracks/zones (verified against `netlist['copper']`). Returns strict spatial
+    containment proof so core-shielded SE is NEVER applied to out-of-can radiators!
     """
     if not cad_fit_path.is_file():
         return {"verified": False, "reason": f"Missing cad_fit.json: {cad_fit_path}", "items": []}
@@ -113,6 +115,14 @@ def audit_dominant_radiators_inside_shield(
     if not sh_body or "box_mm" not in sh_body:
         return {"verified": False, "reason": f"Shield {shield_ref} bbox missing in cad_fit.json", "items": []}
 
+    # Optionally load routed copper geometry to check `cu.<NET>.<IDX>` net bounding boxes.
+    copper_tracks: List[Dict[str, Any]] = []
+    copper_zones: List[Dict[str, Any]] = []
+    if netlist_path is not None and netlist_path.is_file():
+        nl_cu = json.loads(netlist_path.read_text(encoding="utf-8")).get("copper", {})
+        copper_tracks = nl_cu.get("tracks", [])
+        copper_zones = nl_cu.get("zones", [])
+
     # Extract [x_min, y_min, x_max, y_max] in cad_fit coordinates (x right, y_up negative).
     sx0, sy0, sx1, sy1 = [float(v) for v in sh_body["box_mm"]]
     sh_x_lo, sh_x_hi = min(sx0, sx1), max(sx0, sx1)
@@ -121,24 +131,57 @@ def audit_dominant_radiators_inside_shield(
     items: List[Dict[str, Any]] = []
     all_inside = bool(dominant_list)
     for entry in dominant_list:
-        # Dominant entry typically names a pin/element like "Q7.1", "C26.2", or net/part id.
-        elem_id = str(entry.get("element") or entry.get("name") or entry.get("id") or "")
-        ref = elem_id.split(".")[0].strip() if "." in elem_id else elem_id.strip()
-        body = bodies.get(ref)
+        elem_id = str(entry.get("element") or entry.get("name") or entry.get("id") or "").strip()
+        toks = elem_id.split(".")
         inside = False
-        coord_mm: Optional[Tuple[float, float]] = None
-        if body is not None and "x" in body and "y_up" in body:
-            px, py = float(body["x"]), float(body["y_up"])
-            coord_mm = (px, py)
-            # Allow 1.0 mm tolerance for perimeter feedthroughs (`FL1..FL3`) straddling the can wall.
-            inside = (sh_x_lo - 1.0 <= px <= sh_x_hi + 1.0) and (sh_y_lo - 1.0 <= py <= sh_y_hi + 1.0)
+        coord_info: Any = None
+        ref_or_net = elem_id
+
+        # Case 1: Nihil component pin format `part.<REF>.<PIN>` (or bare `<REF>.<PIN>`).
+        if len(toks) >= 2 and toks[0] == "part":
+            ref_or_net = toks[1]
+            body = bodies.get(ref_or_net)
+            if body is not None and "x" in body and "y_up" in body:
+                px, py = float(body["x"]), float(body["y_up"])
+                coord_info = [px, py]
+                inside = (sh_x_lo - 1.0 <= px <= sh_x_hi + 1.0) and (sh_y_lo - 1.0 <= py <= sh_y_hi + 1.0)
+        # Case 2: Nihil copper element format `cu.<NET>.<IDX>` — verify full net bbox inside SH1!
+        elif len(toks) >= 2 and toks[0] == "cu":
+            ref_or_net = toks[1]
+            xs: List[float] = []
+            ys: List[float] = []
+            for tr in copper_tracks:
+                if tr.get("net") == ref_or_net and "a" in tr and "b" in tr:
+                    xs.extend([float(tr["a"][0]), float(tr["b"][0])])
+                    ys.extend([float(tr["a"][1]), float(tr["b"][1])])
+            for zn in copper_zones:
+                if zn.get("net") == ref_or_net:
+                    for pg in zn.get("polygons", []):
+                        for pt in pg.get("outline", []):
+                            xs.append(float(pt[0]))
+                            ys.append(float(pt[1]))
+            if xs and ys:
+                nx0, nx1, ny0, ny1 = min(xs), max(xs), min(ys), max(ys)
+                coord_info = [round(nx0, 2), round(ny0, 2), round(nx1, 2), round(ny1, 2)]
+                inside = (
+                    nx0 >= sh_x_lo - 1.0 and nx1 <= sh_x_hi + 1.0
+                    and ny0 >= sh_y_lo - 1.0 and ny1 <= sh_y_hi + 1.0
+                )
+        else:
+            ref_or_net = toks[0]
+            body = bodies.get(ref_or_net)
+            if body is not None and "x" in body and "y_up" in body:
+                px, py = float(body["x"]), float(body["y_up"])
+                coord_info = [px, py]
+                inside = (sh_x_lo - 1.0 <= px <= sh_x_hi + 1.0) and (sh_y_lo - 1.0 <= py <= sh_y_hi + 1.0)
+
         if not inside:
             all_inside = False
         items.append({
             "element": elem_id,
-            "ref": ref,
+            "ref_or_net": ref_or_net,
             "delta_db": entry.get("delta_db", entry.get("drop_db")),
-            "coord_mm": coord_mm,
+            "coord_or_bbox_mm": coord_info,
             "inside_shield": inside,
         })
 
@@ -190,7 +233,7 @@ def plot_before_after_comparison(
     """
     apply_apple_plot_style()
     fig, (ax1, ax2) = plt.subplots(
-        2, 1, figsize=(12.2, 8.6), sharex=True, gridspec_kw={"height_ratios": [1.45, 1.0], "hspace": 0.14}
+        2, 1, figsize=(12.2, 9.4), sharex=True, gridspec_kw={"height_ratios": [1.45, 1.0], "hspace": 0.14}
     )
 
     f_demo_mhz = f_demo_hz / 1.0e6
@@ -226,11 +269,13 @@ def plot_before_after_comparison(
     y_lo = max(-115.0, min(-55.0, math.floor((y_floor - 8.0) / 10.0) * 10.0))
     ax1.set_ylim(y_lo, 82.0)
     ax1.set_ylabel("Radiated E-Field @ 1 m (dBµV/m Peak)")
-    ax1.set_title(
-        f"Before vs. After Native Nihil RTX 5090 3-D Yee FDTD Radiated Emissions @ 1 m (f_rep = {f_rep_hz/1e3:g} kHz)",
-        pad=11,
+    fig.suptitle(
+        f"Before vs. After Native Nihil RTX 5090 3-D Yee FDTD Radiated Emissions @ 1 m (H-Bridge Rising Edge, f_rep = {f_rep_hz/1e3:g} kHz)",
+        fontsize=12.4, fontweight="bold", color=APPLE_PALETTE["slate"], y=0.985,
     )
-    ax1.legend(loc="lower left", ncol=1, framealpha=0.94, fontsize=8.3)
+    ax1.legend(
+        loc="lower center", bbox_to_anchor=(0.5, 1.02), ncol=2, framealpha=0.96, fontsize=8.0
+    )
     ax1.grid(True, which="both", alpha=0.55)
 
     # ---- Bottom Panel: Broadband EMI Reduction Delta-E (Baseline - Upgraded, dB) ----
@@ -318,13 +363,15 @@ def main() -> None:
         description="Run Board #5 (`pwm_amp_anti_emf`) RTX 5090 FDTD & TLM PDN vs Demo Baseline."
     )
     parser.add_argument("--prefix", default="12_pwm_anti_emf", help="Output prefix in docs/data/emi_sim/")
-    parser.add_argument("--t0", type=float, default=0.00249, help="Record start (s) matching emissions.cscn")
-    parser.add_argument("--t1", type=float, default=0.00251, help="Record stop (s) matching emissions.cscn")
-    parser.add_argument("--dur", type=float, default=0.00252, help="Scenario duration (s)")
+    parser.add_argument("--t0", type=float, default=0.002508, help="Record start (s) capturing H-bridge rising edge")
+    parser.add_argument("--t1", type=float, default=0.002525, help="Record stop (s) capturing H-bridge rising edge")
+    parser.add_argument("--dur", type=float, default=0.002530, help="Scenario duration (s)")
     parser.add_argument("--f-rep", type=float, default=1000.0, help="PWM repetition rate Hz (default 1000 Hz = demo)")
     parser.add_argument("--dominant", type=int, default=5, help="Dominant radiator attribution count")
     parser.add_argument("--dt-max-rec", type=float, default=2.0e-8, help="Max timestep (s) around switching edge")
     parser.add_argument("--warmup-us", type=float, default=10.0, help="Pre-record high-res warmup (us)")
+    parser.add_argument("--shield-aperture-mm", type=float, default=4.4, help="Worst-case measured SH1 perimeter via gap mm")
+    parser.add_argument("--shield-slots", type=int, default=76, help="Actual SH1 BMI-S-230 perimeter GND via fence slot count")
     parser.add_argument("--reuse-pdn", action="store_true", help="Reuse up-to-date TLM PDN report")
     parser.add_argument("--cpu", action="store_true", help="Force CPU FDTD instead of RTX 5090 GPU")
     args = parser.parse_args()
@@ -334,7 +381,7 @@ def main() -> None:
     demo = load_baseline_demo_fdtd()
 
     # 2. Execute full post-route 2.6 GHz TLM PDN + RTX 5090 CUDA FDTD on upgraded board.
-    shield_label = "Laird BMI-S-230 (2.4 mm via fence)"
+    shield_label = f"Laird BMI-S-230 ({args.shield_aperture_mm:g} mm max wall gap, {args.shield_slots} slots)"
     upg_digest = run_postroute_em_and_pdn(
         board_name="pwm_amp_anti_emf",
         netlist_path=UPGRADED_NETLIST,
@@ -347,7 +394,8 @@ def main() -> None:
         f_rep_hz=args.f_rep,
         dominant=args.dominant,
         shield_label=shield_label,
-        shield_aperture_mm=2.4,
+        shield_aperture_mm=args.shield_aperture_mm,
+        shield_slot_count=args.shield_slots,
         warmup_us=args.warmup_us,
         dt_max_rec=args.dt_max_rec,
         reuse_pdn=args.reuse_pdn,
@@ -363,13 +411,13 @@ def main() -> None:
     e_upg_bare_1m = e_upg_3m + float(20.0 * math.log10(max(upg_dist_m, 0.1) / 1.0))
 
     dom_audit = audit_dominant_radiators_inside_shield(
-        upg_re_blk.get("dominant", []), UPGRADED_CAD_FIT, shield_ref="SH1"
+        upg_re_blk.get("dominant", []), UPGRADED_CAD_FIT, netlist_path=UPGRADED_NETLIST, shield_ref="SH1"
     )
 
     # Only project BMI-S-230 core shielding when dominant radiators are spatially confirmed inside SH1!
     e_upg_shield_1m: Optional[np.ndarray] = None
     if dom_audit.get("verified"):
-        se_db = compute_aperture_se_db(f_upg_hz, aperture_mm=2.4, slot_count=32)
+        se_db = compute_aperture_se_db(f_upg_hz, aperture_mm=args.shield_aperture_mm, slot_count=args.shield_slots)
         e_upg_shield_1m = e_upg_bare_1m - se_db
 
     # 4. Generate Apple-HIG Before-vs-After comparison plot and complete JSON digest.
