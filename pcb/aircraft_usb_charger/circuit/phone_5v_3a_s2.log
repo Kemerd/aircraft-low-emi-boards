@@ -1,9 +1,10 @@
-### C:\Users\Donny\AppData\Local\Programs\Nihil-Dev\.tmp\build\engine-clang\circuit\hil_circuit_run.exe L:\Dev\emf_volt\pcb\aircraft_usb_charger\aircraft_usb_charger_netlist.json L:\Dev\emf_volt\pcb\aircraft_usb_charger\scenarios\phone_5v_3a.cscn --seed 2 --out L:\Dev\emf_volt\pcb\aircraft_usb_charger\circuit --no-trace --snapshot-dir L:\Dev\emf_volt\pcb\aircraft_usb_charger\scenarios --module C:\Users\Donny\AppData\Roaming\Nihil\modules\4f8bddd336a18726\03c6458e594e26a5\nihil_module.dll
-[circuit] module C:\Users\Donny\AppData\Roaming\Nihil\modules\4f8bddd336a18726\03c6458e594e26a5\nihil_module.dll: 2 registered
+### C:\Users\Donny\AppData\Local\Programs\Nihil-Dev\.tmp\build\engine-clang\circuit\hil_circuit_run.exe L:\Dev\emf_volt\pcb\aircraft_usb_charger\aircraft_usb_charger_netlist.json L:\Dev\emf_volt\pcb\aircraft_usb_charger\scenarios\phone_5v_3a.cscn --seed 2 --out L:\Dev\emf_volt\pcb\aircraft_usb_charger\circuit --no-trace --snapshot-dir L:\Dev\emf_volt\pcb\aircraft_usb_charger\scenarios --module C:\Users\Donny\AppData\Roaming\Nihil\modules\4f8bddd336a18726\1274bd0696e5a018\nihil_module.dll
+[circuit] module C:\Users\Donny\AppData\Roaming\Nihil\modules\4f8bddd336a18726\1274bd0696e5a018\nihil_module.dll: 2 registered
 [circuit] U2: model key 'r_pg_ohm' absent, using 100 (design value, BENCH B-RF-47 (PG open-drain on resistance))
 [circuit] U2: model key 'fidelity' absent, using "averaged" (the averaged model)
 [circuit] U2: model key 'slope_comp_a_per_s' absent: slope compensation equal to the measured inductor down-slope (design value, BENCH B-RF-68)
-[circuit] phone_5v_3a netlist fnv1a64=157912c6a43801bf tick_s=0.001
+[circuit] U2: model keys t_rise_s, t_fall_s, t_dead_s, c_oss_hs_f, c_oss_ls_f absent: the switch edges are instantaneous (the model as before 0.7.8), so its switching spectrum above a few MHz is an upper envelope
+[circuit] phone_5v_3a netlist fnv1a64=034ff7e7ee4ca64a tick_s=0.001
 [circuit] phone_5v_3a seed 2: PASS max(USB_VBUS)=2.99834e-287 min(VBUS_SW)=5.05217 max(VBUS_SW)=5.05217 min(USB_VBUS)=4.90312 max(USB_VBUS)=4.90314 trips(U1)=0
 [circuit] phone_5v_3a seed 2 trace fnv1a64=58bb7749d534836a steps=1588
 

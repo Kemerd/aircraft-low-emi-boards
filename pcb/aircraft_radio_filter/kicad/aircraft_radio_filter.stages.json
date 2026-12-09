@@ -4,7 +4,7 @@
   "title": 1.0,
   "marks": [
     {
-      "text": "6-CH AVIONICS RF FIREWALL REV B",
+      "text": "AC 6-CH RF FILTER REV B",
       "face": "B",
       "x": 48.0,
       "y": 84.0,
@@ -22,8 +22,8 @@
   },
   "stages": [
     {
-      "name": "CH1-COM1-10A",
-      "job": "GTN 650/650Xi COM1 10A/12A pk bidirectional 5th-order Pi-T-Pi CM + 1.0uH damped DM RF firewall",
+      "name": "CH1-10A",
+      "job": "Channel 1 10A/12A pk bidirectional 5th-order Pi-T-Pi CM + 1.0uH damped DM RF filter",
       "parts": [
         "J101", "J102", "J103", "J104", "D1",
         "C101", "C102", "C103", "C104", "C105", "C106", "C107", "C108", "C109", "C110",
@@ -40,8 +40,8 @@
       "title_edge": "N"
     },
     {
-      "name": "CH2-COM2-10A",
-      "job": "GTR 205/205X COM2 10A/12A pk bidirectional 5th-order Pi-T-Pi CM + 1.0uH damped DM RF firewall",
+      "name": "CH2-10A",
+      "job": "Channel 2 10A/12A pk bidirectional 5th-order Pi-T-Pi CM + 1.0uH damped DM RF filter",
       "parts": [
         "J201", "J202", "J203", "J204", "D2",
         "C201", "C202", "C203", "C204", "C205", "C206", "C207", "C208", "C209", "C210",
@@ -58,8 +58,8 @@
       "title_edge": "N"
     },
     {
-      "name": "CH3-GPS-8A",
-      "job": "GTN 650/650Xi MAIN/WAAS GPS 8A high-Z 950R CM + 2.2uH damped DM RF firewall",
+      "name": "CH3-8A",
+      "job": "Channel 3 8A high-Z 950R CM + 2.2uH damped DM RF filter",
       "parts": [
         "J301", "J302", "J303", "J304", "D3",
         "C301", "C302", "C303", "C304", "C305", "C306", "C307", "C308", "C309", "C310",
@@ -76,8 +76,8 @@
       "title_edge": "N"
     },
     {
-      "name": "CH4-VLOC-8A",
-      "job": "GTN 650/650Xi VLOC/NAV 8A high-Z 950R CM + 2.2uH damped DM RF firewall",
+      "name": "CH4-8A",
+      "job": "Channel 4 8A high-Z 950R CM + 2.2uH damped DM RF filter",
       "parts": [
         "J401", "J402", "J403", "J404", "D4",
         "C401", "C402", "C403", "C404", "C405", "C406", "C407", "C408", "C409", "C410",
@@ -94,8 +94,8 @@
       "title_edge": "N"
     },
     {
-      "name": "CH5-ADSB-8A",
-      "job": "ADS-B In/Out Transponder (GTX 345/GNX 375) 8A/10A TX-pulse high-Z RF firewall",
+      "name": "CH5-8A",
+      "job": "Channel 5 8A/10A pulse high-Z 950R CM + 2.2uH damped DM RF filter",
       "parts": [
         "J501", "J502", "J503", "J504", "D5",
         "C501", "C502", "C503", "C504", "C505", "C506", "C507", "C508", "C509", "C510",
@@ -112,8 +112,8 @@
       "title_edge": "N"
     },
     {
-      "name": "CH6-AUX-8A",
-      "job": "Dedicated GPS/Audio Panel/Aux (GPS 175/GMA 245/G3X) 8A high-Z RF firewall",
+      "name": "CH6-8A",
+      "job": "Channel 6 8A high-Z 950R CM + 2.2uH damped DM RF filter",
       "parts": [
         "J601", "J602", "J603", "J604", "D6",
         "C601", "C602", "C603", "C604", "C605", "C606", "C607", "C608", "C609", "C610",

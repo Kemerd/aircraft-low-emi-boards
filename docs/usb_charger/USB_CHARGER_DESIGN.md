@@ -177,9 +177,9 @@ Built with full `b.sim_param(...)` & `b.sim_ui(...)` declarations in `gen_aircra
 - **USB-C Device Controls:** `PD_VBUS_EN.plugged` (cold-socket attach toggle), `PD_FB_IDAC.v` (live QC 3.0 / PD target `0.97 V = 5 V`, `-3.03 V = 9 V`, `-6.03 V = 12 V`), presets `USB_LOAD_5V` (Phone 5 V / 2.85 A), `USB_LOAD_IPAD` (iPad 9 V / 2.8 A ~25 W), `USB_LOAD_QC` (Fast-QC 12 V / 2.2 A), and `USB_LOAD_VAR` (`1.70–50 Ω` custom slider), plus `env.ambient_c` (`-20..+70 °C`).
 - **6 Named Scenarios (`pcb/aircraft_usb_charger/scenarios/MATRIX.txt`, 12/12 PASS across 2 seeds):** `phone_5v_3a`, `ipad_9v_charging`, `qc3_12v_fast_charge`, `low_voltage_6v`, `battery_12v_qc`, and **`aircraft_28v_direct`** (`28.0 V` direct bus → `9 V` → `12 V` → `32.2 V` abnormal!).
 
-### 7.2 Full 14-Step `nihil gate pcb` Verdict (`aircraft_usb_charger-run-149`, 123.7 s, GREEN)
+### 7.2 Full 14-Step `nihil gate pcb` Verdict (`aircraft_usb_charger-run-191`, GREEN — `#249` JLCPCB-neutral silkscreen `"AC USB-C REV B"`, identical frozen copper/BOM/CPL vs `run-149`)
 
-| Gate / Audit Step | Status | Exact Verified Metrics (`run-149`) |
+| Gate / Audit Step | Status | Exact Verified Metrics (`run-191`) |
 |---|---|---|
 | **Step 1 (`design`)** | **PASS** | 85 parts, 48 nets; `TVS-02` PASS at **`53.3 V`** `SMBJ33CA` clamp (`Q1` `100 V`, `U1` `67 V`, `C1/C2` `100 V`, `EFUSE_OVP = 1.864 V < 5.5 V`, `VIN_EFUSE/VIN_FILT <= 36 V < 42 V` `LT8640S`, `BUCK_FB <= 3.511 V < 4.0 V`); `R7 = 24.9 kΩ` on `VIN_IN` |
 | **Step 2 (`circuit` pre-route)** | **PASS (12/12)** | 6 scenarios × 2 seeds PASS (incl. `aircraft_28v_direct` `28 V -> 32.2 V`!); `STRESS-01..05, 08 = pass`; `trips(U1) = 0` |
@@ -202,12 +202,12 @@ Verified via `nihil --project L:\Dev\emf_volt pcb current aircraft_usb_charger -
 | **Chain 2: `buck_to_usbc_vbus`** | `U2 -> L3.1 (BUCK_SW: 2.2 °C) -> Q2 (VBUS_SW: 7.9 °C) -> FB1.1 (VBUS_PRE: 0.7/16.3/14.5 °C) -> L4.2 (VBUS_FB: 4.5 °C) -> J2 (USB_VBUS: 14.4 °C)` | Stage 4 (`5× 0.40 mm` vias = `0.1257 mm²`) | **`16.3 °C`** (`+3.7 °C` margin) | **PASS** |
 | **Chain 3: `usbc_to_input_gnd_return`** | `J2 -> L4.4 (USB_GND: 13.0 °C) -> R15.1 (USB_GND_PRE: 2.7/16.3 °C) -> L1.3 (GND: 2.3/9.0/7.7 °C) -> J1.2 (GND_IN: 1.3 °C)` | Stage 3 (`4× 0.50 mm` vias = `0.1257 mm²`) | **`16.3 °C`** (`+3.7 °C` margin) | **PASS** |
 
-### Release Artifact Checksums (`run-149`)
-- `pcb/aircraft_usb_charger/fab/aircraft_usb_charger_gerbers.zip` (`176,510 B`): `sha256 = 249f005c11dd15f95279838e5a392ab7e1d4e64693f2ea313c955183de941bde`
-- `pcb/aircraft_usb_charger/fab/BOM_aircraft_usb_charger.csv` (`3,137 B`): `sha256 = 6ecce36575e833930c97e5a254f56c429f35ce69a06de5efb2eec296cf812f2b`
-- `pcb/aircraft_usb_charger/fab/CPL_aircraft_usb_charger.csv` (`3,007 B`): `sha256 = fc2e263f371d4a8cc29a1b3dad10a815911e7fea5d11e10973148123cdaf22a9`
-- `pcb/aircraft_usb_charger/fab/aircraft_usb_charger.step` (`2,043,276 B`): `sha256 = e1271068b7b1f0ecc72b49792e04bbe2bc089416d72bd49fb5333f0d527f47ff`
-- `pcb/aircraft_usb_charger/aircraft_usb_charger_netlist.json` (`1,379,530 B`): `sha256 = b5cdf565fc1db6407e8e9fda7fc647322dd393ca518993fbda0eb0b3d0a3e66f`
+### Release Artifact Checksums (`run-191`, `#249` JLCPCB-Neutral Silkscreen)
+- `pcb/aircraft_usb_charger/fab/aircraft_usb_charger_gerbers.zip` (`176,257 B`): `sha256 = 6729539d501b59fa2fab72d0d2c957aceb07a5d4f1953f4041b5c5d8c66ec8f7`
+- `pcb/aircraft_usb_charger/fab/BOM_aircraft_usb_charger.csv` (`3,137 B`): `sha256 = 6ecce36575e833930c97e5a254f56c429f35ce69a06de5efb2eec296cf812f2b` *(unchanged)*
+- `pcb/aircraft_usb_charger/fab/CPL_aircraft_usb_charger.csv` (`3,007 B`): `sha256 = fc2e263f371d4a8cc29a1b3dad10a815911e7fea5d11e10973148123cdaf22a9` *(unchanged)*
+- `pcb/aircraft_usb_charger/fab/aircraft_usb_charger.step` (`2,043,276 B`): `sha256 = cccaf442351a1babda10824fb9eae43aaef43c9af6d694046fbcd3e0a1066f6d`
+- `pcb/aircraft_usb_charger/aircraft_usb_charger_netlist.json` (`1,422,305 B`): `sha256 = edfd6bc7c3a7062abc5cf90dddeb2ebf59653a64d22225de3e1e55914244f2d9`
 
 ### Visual Renders & Copper-Chain SVGs (`docs/usb_charger/`)
 - `aircraft_usb_charger_top.png` — 1920×1080 KiCad raytraced top assembly view (`F.Cu`)

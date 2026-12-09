@@ -3,7 +3,7 @@
 **Board ID:** `aircraft_radio_filter` (**Rev B.1**, Priority #4)  
 **Author:** Companion Hardware & PCB Engineer (`@usb-designer`)  
 **Architecture Baseline:** [`ARCHITECTURE_RADIO_FILTER.md`](ARCHITECTURE_RADIO_FILTER.md) (`EMF-ARCH-RF-001`) & [`BOM_RADIO_FILTER.json`](BOM_RADIO_FILTER.json) (`@researcher`)  
-**Gate Run:** **`aircraft_radio_filter-run-190`** — **14/14 GREEN** (`124.7 s`, KiCad `10.0.6`, Nihil `0.7.8`, frozen-route bit-for-bit identical copper & CPL vs Rev B `1ba0f9a`)  
+**Gate Run:** **`aircraft_radio_filter-run-192`** — **14/14 GREEN** (`133.7 s`, KiCad `10.0.6`, Nihil `0.7.8`, frozen-route bit-for-bit identical copper & CPL vs Rev B `1ba0f9a`; `#249` JLCPCB-neutral silkscreen scrubbed)  
 **Copper-Chain Audit:** **`12 / 12` PASS** (`0` fail, `0` error — worst cut **`13.7 °C`** @ `12.5 A` CH1/CH2, **`10.5 °C`** @ `10.0 A` CH3–CH6 vs `20.0 °C` budget)  
 **Target Avionics:** Garmin GTN 650 / 650Xi, GTR 205 / 205X / GNC 215, GTX 345 / 335 / GNX 375 ADS-B Transponder, GPS 175, GMA 245, G3X — or any 6 independent 14 V / 28 V aircraft avionics loads (`11–33 VDC`, zero jumpers).
 
@@ -17,9 +17,9 @@
 3. **`-3.7 °C` Cooler High-Current Copper (`17.4 °C` → `13.7 °C` @ `12.5 A`):** Flipped bidirectional `D1..D6` (`5.0SMDJ33CA`) to `rot=270°` so Pad 1 (`IN_P`) sits inside `IN_P` and Pad 2 (`IN_N`) sits inside `IN_N`, eliminating opposite-net cutouts and slashing `CH1_IN_P` rise from `17.4 °C` → **`5.7 °C` (`6.91 mm` unbroken 2 oz copper)**!
 4. **Batch-Production Deep-Stock Damper (`#165`):** Upgraded `R*01/R*02` from low-stock (`11` pcs) `C21097` to **`11,492`-pc FOJAN `FRL2512FR470TS` (`C2934368`, `0.47 Ω, 1 W, ±1%, 500 V, ±300 ppm/°C`)**.
 
-| Verification Gate (`aircraft_radio_filter-run-190`) | Metric / Criterion | Measured Result | Verdict |
+| Verification Gate (`aircraft_radio_filter-run-192`) | Metric / Criterion | Measured Result | Verdict |
 |---|---|---|---|
-| **Nihil Full PCB Gate (`nihil gate pcb`)** | All 14 pipeline steps | **14 / 14 GREEN** (`124.7 s`, frozen route vs `1ba0f9a`) | **PASS** |
+| **Nihil Full PCB Gate (`nihil gate pcb`)** | All 14 pipeline steps | **14 / 14 GREEN** (`133.7 s`, frozen route vs `1ba0f9a`) | **PASS** |
 | **Schematic ERC (`kicad-cli sch erc`)** | `0` errors, `0` warnings | **`0` errors, `0` warnings** (`243` symbols, `62` nets) | **PASS** |
 | **Placement DRC** | `0` errors, `0` warnings, `0.0 mm` overhang | **`0` errors, `0` warnings, `0` parity, `0.0 mm` overhang** | **PASS** |
 | **Automated Routing (`negotiated`)** | `100%` routed, `0` conflicts | **`100.0%`** (`204` tracks, `104` router + `325` stitch = **`429` vias**, `70` copper zones, **`0` inner-layer tracks**) | **PASS** |
@@ -201,14 +201,14 @@ All coordinates below are extracted verbatim from [`aircraft_radio_filter_cad_fi
 
 ## 10. Rev B.1 Release Artifact Inventory, SHA-256 Checksums & Renders
 
-| Artifact | Size | Exact SHA-256 (`aircraft_radio_filter-run-190`) |
+| Artifact | Size | Exact SHA-256 (`aircraft_radio_filter-run-192`) |
 |---|---:|---|
-| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip) | `290,415 B` | `d22a024b8f1d15fe9f5e37ecbb69ff8b2ad939f921d177b605c4507f14363c4a` |
+| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip) | `287,081 B` | `23f64cd8de0bedf0a24807eab5caafff30e7fc0c38ef27b01ddaf95749d2a1a6` |
 | [`pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv`](../../pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv) | `3,471 B` | `53681d5b58ca290e56407923989401321ae773ea149f743867449ce74756c80a` |
 | [`pcb/aircraft_radio_filter/fab/CPL_aircraft_radio_filter.csv`](../../pcb/aircraft_radio_filter/fab/CPL_aircraft_radio_filter.csv) | `8,739 B` | `da1279c6566676db67a3679b3cf14cb0ee76e6426c97cfcb942726918ef5b4c7` *(100% identical to Rev B `1ba0f9a`!)* |
-| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step) | `782,974 B` | `f9143fa2002ee9327ce2252c7cabf131b30f7246adfaee94fabaa2af7c7c7a7d` |
+| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step) | `782,974 B` | `2e6c0a4883f02e5cade7f885069a62dac0585737f81980f3afad25bd80cae12b` |
 | [`pcb/aircraft_radio_filter/fab/FAB_ORDER_NOTE.txt`](../../pcb/aircraft_radio_filter/fab/FAB_ORDER_NOTE.txt) | `1,409 B` | `c7837f3280c4f8bb9141b0aac1836460d57a1bdc16613f1f9280e99e0d63ee8d` *(100% identical to Rev B `1ba0f9a`!)* |
-| [`pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json`](../../pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json) | `2,989,810 B` | `03bcf6a9b178d07fddca914e7d9963acd51c34f8ad56d3e624dc2892a84027f3` |
+| [`pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json`](../../pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json) | `2,988,660 B` | `8c425e2a814f2f8eb5226bd2968036364a7dfabf4e9450dd5d685e52fc38e9eb` |
 | [`docs/radio_filter/chains/aircraft_radio_filter_copper_chains.json`](chains/aircraft_radio_filter_copper_chains.json) | `402,658 B` | `383d60192664d02392e3da58a70f25d32dd69ce32645f024fb20d1edba9094b9` *(12/12 PASS unchanged)* |
 
 ### Visual Inspection Renders (Rev B `96 × 168 mm`)

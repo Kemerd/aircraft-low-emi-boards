@@ -218,7 +218,7 @@ def build(out: str) -> bp.Board:
     # 4-layer 1.6 mm FR-4 board routed with the negotiated router to preserve unbroken internal GND/USB_GND planes.
     b = bp.Board(
         BOARD,
-        "Ultra-Compact Avionics DO-160G QC 3.0 / USB-PD 3.0 Companion Charger",
+        "Ultra-Compact Low-EMI 6-33V QC 3.0 / USB-PD 3.0 Companion Charger",
         "B.1",
         out,
         layers=4,

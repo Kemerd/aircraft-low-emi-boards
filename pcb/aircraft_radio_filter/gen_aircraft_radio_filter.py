@@ -87,17 +87,17 @@ GUARD_YS = [round(10.50 + i * LANE_PITCH, 2) for i in range(7)]  # 10.50, 35.00,
 # Per-channel configuration table matching ARCHITECTURE_RADIO_FILTER.md & BOM_RADIO_FILTER.json 1:1
 CHANNELS: list[dict[str, object]] = [
     {"k": 1, "tier": "com_10a", "yc": round(LANE_Y0 + 0 * LANE_PITCH, 2), "i_cont": 10.0, "r_nom_14v": 2.47,
-     "in_lbl": "CH1 BUS 10A", "out_lbl": "CH1 GTN650 COM1", "short": "COM1"},
+     "in_lbl": "CH1 BUS 10A", "out_lbl": "CH1 OUT 10A", "short": "CH1"},
     {"k": 2, "tier": "com_10a", "yc": round(LANE_Y0 + 1 * LANE_PITCH, 2), "i_cont": 10.0, "r_nom_14v": 2.81,
-     "in_lbl": "CH2 BUS 10A", "out_lbl": "CH2 GTR205 COM2", "short": "COM2"},
+     "in_lbl": "CH2 BUS 10A", "out_lbl": "CH2 OUT 10A", "short": "CH2"},
     {"k": 3, "tier": "nav_8a",  "yc": round(LANE_Y0 + 2 * LANE_PITCH, 2), "i_cont":  8.0, "r_nom_14v": 5.00,
-     "in_lbl": "CH3 BUS 8A",  "out_lbl": "CH3 GTN650 GPS",  "short": "GPS"},
+     "in_lbl": "CH3 BUS 8A",  "out_lbl": "CH3 OUT 8A",  "short": "CH3"},
     {"k": 4, "tier": "nav_8a",  "yc": round(LANE_Y0 + 3 * LANE_PITCH, 2), "i_cont":  8.0, "r_nom_14v": 12.0,
-     "in_lbl": "CH4 BUS 8A",  "out_lbl": "CH4 GTN650 VLOC", "short": "VLOC"},
+     "in_lbl": "CH4 BUS 8A",  "out_lbl": "CH4 OUT 8A",  "short": "CH4"},
     {"k": 5, "tier": "nav_8a",  "yc": round(LANE_Y0 + 4 * LANE_PITCH, 2), "i_cont":  8.0, "r_nom_14v": 7.80,
-     "in_lbl": "CH5 BUS 8A",  "out_lbl": "CH5 ADS-B XPDR",  "short": "ADSB"},
+     "in_lbl": "CH5 BUS 8A",  "out_lbl": "CH5 OUT 8A",  "short": "CH5"},
     {"k": 6, "tier": "nav_8a",  "yc": round(LANE_Y0 + 5 * LANE_PITCH, 2), "i_cont":  8.0, "r_nom_14v": 6.06,
-     "in_lbl": "CH6 BUS 8A",  "out_lbl": "CH6 GPS/AUDIO",   "short": "AUX"},
+     "in_lbl": "CH6 BUS 8A",  "out_lbl": "CH6 OUT 8A",  "short": "CH6"},
 ]
 
 # =====================================================================================================================
@@ -250,7 +250,7 @@ def build(out: str) -> bp.Board:
 
     b = bp.Board(
         BOARD,
-        "Universal 11-33VDC 6-Channel Avionics Radio, GPS & ADS-B RF Firewall",
+        "Universal 11-33VDC 6-Channel Passive DC Power/Ground RF Filter",
         "B",
         out,
         layers=4,
@@ -258,7 +258,7 @@ def build(out: str) -> bp.Board:
         router="negotiated",
         router_config=route_cfg,
         router_timeout_s=1200,
-        company="emf_volt Avionics",
+        company="emf_volt Electronics",
         keep_polarity_marks=True,
     )
 
@@ -645,8 +645,8 @@ def build(out: str) -> bp.Board:
     # =================================================================================================================
     b.outline([(0.0, 0.0), (BOARD_W, 0.0), (BOARD_W, BOARD_H), (0.0, BOARD_H)])
 
-    # Top/bottom commercial legend silkscreen (1.0 mm text height -> zero KiCad DRC warnings, cleanly clear of H1..H6 & J100!)
-    b.silk_text("EMF-VOLT 6-CH RF FIREWALL 11-33V", 26.7, 4.8, h=1.0)
+    # Top/bottom commercial legend silkscreen (1.0 mm text height -> zero KiCad DRC warnings, JLCPCB-neutral wording!)
+    b.silk_text("EMF-VOLT 6-CH RF FILTER 11-33V", 26.7, 4.8, h=1.0)
     b.silk_text("REV B - ZERO DC LOOP", 69.3, 4.8, h=1.0)
     b.silk_text("RF #6-32", 38.0, 162.8, h=1.0)
     b.silk_text("ISOLATED CH1-CH6 14V/28V", 69.3, 162.8, h=1.0)

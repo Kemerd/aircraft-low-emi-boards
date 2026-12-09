@@ -1,7 +1,7 @@
 {
     "$schema": "https://schemas.kicad.org/drc.v1.json",
     "coordinate_units": "mm",
-    "date": "2026-12-08T18:31:18",
+    "date": "2026-12-08T18:40:53",
     "ignored_checks": [
         {
             "description": "Footprint has no courtyard defined",
@@ -5005,20 +5005,20 @@
             "description": "Missing connection between items",
             "items": [
                 {
-                    "description": "Pad 2 [/CHASSIS_RF] of FL401 on F.Cu",
+                    "description": "Via [/CHASSIS_RF] on F.Cu - B.Cu",
                     "pos": {
                         "x": 27.9,
                         "y": 91.3
                     },
-                    "uuid": "54cf2229-3a79-45ea-a570-3cb0bab6c7cc"
+                    "uuid": "647f7e95-f72a-4d5f-a1cd-7897a6686162"
                 },
                 {
-                    "description": "Pad 2 [/CHASSIS_RF] of FL401 on F.Cu",
+                    "description": "Via [/CHASSIS_RF] on F.Cu - B.Cu",
                     "pos": {
                         "x": 27.9,
                         "y": 89.2
                     },
-                    "uuid": "fc11d2a6-5fac-4a04-bdd0-3c7470ec39a0"
+                    "uuid": "cd2cfbdf-d811-4635-82fe-40bea378b7da"
                 }
             ],
             "severity": "error",
@@ -5404,12 +5404,12 @@
                     "uuid": "f763942b-5519-462e-acff-423663e1d704"
                 },
                 {
-                    "description": "Pad 2 [/CHASSIS_RF] of FL401 on F.Cu",
+                    "description": "Via [/CHASSIS_RF] on F.Cu - B.Cu",
                     "pos": {
                         "x": 27.9,
                         "y": 89.2
                     },
-                    "uuid": "fc11d2a6-5fac-4a04-bdd0-3c7470ec39a0"
+                    "uuid": "cd2cfbdf-d811-4635-82fe-40bea378b7da"
                 }
             ],
             "severity": "error",
@@ -14616,135 +14616,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of C406",
+                    "description": "Reference field of R101",
                     "pos": {
-                        "x": 17.8,
-                        "y": 104.35
+                        "x": 51.7,
+                        "y": 24.52
                     },
-                    "uuid": "91d02ce6-61bd-414b-9503-2d5132b8e55d"
+                    "uuid": "5c0581a7-50d1-491c-bb79-d92613b1f47d"
                 },
                 {
-                    "description": "Pad 4 [/CH4_IN_N] of L401 on F.Cu",
+                    "description": "Pad 2 [/CH1_DAMP] of C128 on F.Cu",
                     "pos": {
-                        "x": 18.95,
-                        "y": 102.25
+                        "x": 51.7,
+                        "y": 22.45
                     },
-                    "uuid": "5825fe4b-cafe-4002-b9ed-e38acba19741"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C421",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 97.35
-                    },
-                    "uuid": "81268aa6-4fff-44b7-affd-1f7ed86ba5aa"
-                },
-                {
-                    "description": "Pad 1 [/CH4_FTP] of C422 on F.Cu",
-                    "pos": {
-                        "x": 34.575,
-                        "y": 98.85
-                    },
-                    "uuid": "93c89838-a2d2-4a81-aa39-20a4a038e837"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C421",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 97.35
-                    },
-                    "uuid": "81268aa6-4fff-44b7-affd-1f7ed86ba5aa"
-                },
-                {
-                    "description": "Pad 2 [/CH4_FTN] of C422 on F.Cu",
-                    "pos": {
-                        "x": 31.625,
-                        "y": 98.85
-                    },
-                    "uuid": "816d596f-e215-4095-a74b-d7a075719f43"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C306",
-                    "pos": {
-                        "x": 17.8,
-                        "y": 79.85
-                    },
-                    "uuid": "048272e0-ca25-4375-91d7-68703375e708"
-                },
-                {
-                    "description": "Pad 4 [/CH3_IN_N] of L301 on F.Cu",
-                    "pos": {
-                        "x": 18.95,
-                        "y": 77.75
-                    },
-                    "uuid": "0b215f69-456e-4c92-a44c-0a9170f4afe8"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C321",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 72.85
-                    },
-                    "uuid": "b15ee6b4-0830-4312-baa9-0325d42ddebd"
-                },
-                {
-                    "description": "Pad 2 [/CH3_FTN] of C322 on F.Cu",
-                    "pos": {
-                        "x": 31.625,
-                        "y": 74.35
-                    },
-                    "uuid": "c5c829a6-eb04-42e4-8349-635e95b95c22"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C321",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 72.85
-                    },
-                    "uuid": "b15ee6b4-0830-4312-baa9-0325d42ddebd"
-                },
-                {
-                    "description": "Pad 1 [/CH3_FTP] of C322 on F.Cu",
-                    "pos": {
-                        "x": 34.575,
-                        "y": 74.35
-                    },
-                    "uuid": "3484ee8f-0f93-4e6e-805f-ec6e5adf1b3b"
+                    "uuid": "d0d31a02-50ff-4687-9d29-f4cbbc31686e"
                 }
             ],
             "severity": "warning",
@@ -14846,480 +14731,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of FL104",
-                    "pos": {
-                        "x": 27.9,
-                        "y": 28.15
-                    },
-                    "uuid": "f87d1722-1bde-479e-a166-492d353670a9"
-                },
-                {
-                    "description": "Pad 3 [/CH1_FTN] of FL103 on F.Cu",
-                    "pos": {
-                        "x": 29.625,
-                        "y": 27.05
-                    },
-                    "uuid": "d5a181e1-129a-4eec-8731-091e4f512029"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of FL104",
-                    "pos": {
-                        "x": 27.9,
-                        "y": 28.15
-                    },
-                    "uuid": "f87d1722-1bde-479e-a166-492d353670a9"
-                },
-                {
-                    "description": "Pad 2 [/CHASSIS_RF] of FL103 on F.Cu",
-                    "pos": {
-                        "x": 27.9,
-                        "y": 28.1
-                    },
-                    "uuid": "3305173c-54b3-41cd-9197-61877a4929d2"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C106",
-                    "pos": {
-                        "x": 17.8,
-                        "y": 30.85
-                    },
-                    "uuid": "3a6ff492-4c6b-474c-8fb2-c4f1c193953e"
-                },
-                {
-                    "description": "Pad 4 [/CH1_IN_N] of L101 on F.Cu",
-                    "pos": {
-                        "x": 18.95,
-                        "y": 28.75
-                    },
-                    "uuid": "aba64a7b-b4ef-474a-8dbe-bcd212e810c9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of FL104",
-                    "pos": {
-                        "x": 27.9,
-                        "y": 28.15
-                    },
-                    "uuid": "f87d1722-1bde-479e-a166-492d353670a9"
-                },
-                {
-                    "description": "Pad 1 [/CH1_S1N] of FL103 on F.Cu",
-                    "pos": {
-                        "x": 26.175,
-                        "y": 27.05
-                    },
-                    "uuid": "9598241b-f72a-40a2-b37b-15a11bb89df0"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of FL102",
-                    "pos": {
-                        "x": 27.9,
-                        "y": 15.65
-                    },
-                    "uuid": "6857e4d4-0c7b-44a5-ba21-d917555de2ca"
-                },
-                {
-                    "description": "Pad 2 [/CHASSIS_RF] of FL101 on F.Cu",
-                    "pos": {
-                        "x": 27.9,
-                        "y": 15.6
-                    },
-                    "uuid": "ea5c3315-fb46-420b-8c06-688599b73b76"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of FL102",
-                    "pos": {
-                        "x": 27.9,
-                        "y": 15.65
-                    },
-                    "uuid": "6857e4d4-0c7b-44a5-ba21-d917555de2ca"
-                },
-                {
-                    "description": "Pad 3 [/CH1_FTP] of FL101 on F.Cu",
-                    "pos": {
-                        "x": 29.625,
-                        "y": 14.55
-                    },
-                    "uuid": "08ec271f-ecb5-4d8a-af15-f3a7e19860ff"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of FL102",
-                    "pos": {
-                        "x": 27.9,
-                        "y": 15.65
-                    },
-                    "uuid": "6857e4d4-0c7b-44a5-ba21-d917555de2ca"
-                },
-                {
-                    "description": "Pad 1 [/CH1_S1P] of FL101 on F.Cu",
-                    "pos": {
-                        "x": 26.175,
-                        "y": 14.55
-                    },
-                    "uuid": "f8363e25-2b51-4502-bac5-e45f2fbe4bd4"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of R101",
+                    "description": "Reference field of R201",
                     "pos": {
                         "x": 51.7,
-                        "y": 24.52
+                        "y": 49.02
                     },
-                    "uuid": "5c0581a7-50d1-491c-bb79-d92613b1f47d"
+                    "uuid": "ba9bfab0-a52c-4389-858d-22c793ad85bd"
                 },
                 {
-                    "description": "Pad 2 [/CH1_DAMP] of C128 on F.Cu",
+                    "description": "Pad 2 [/CH2_DAMP] of C228 on F.Cu",
                     "pos": {
                         "x": 51.7,
-                        "y": 22.45
+                        "y": 46.95
                     },
-                    "uuid": "d0d31a02-50ff-4687-9d29-f4cbbc31686e"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C625",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 143.95
-                    },
-                    "uuid": "74421801-f841-42b9-b1cb-724f0f4981d5"
-                },
-                {
-                    "description": "Pad 1 [/CH6_DMP] of C624 on F.Cu",
-                    "pos": {
-                        "x": 66.825,
-                        "y": 142.25
-                    },
-                    "uuid": "4172fdfb-b460-48b9-97c3-21d6af1e2a95"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C627",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 147.9
-                    },
-                    "uuid": "e83c7b00-11ef-41e6-86f7-11eecbd753e1"
-                },
-                {
-                    "description": "Pad 1 [/CH6_DMP] of C625 on F.Cu",
-                    "pos": {
-                        "x": 66.825,
-                        "y": 146.25
-                    },
-                    "uuid": "ba8647e8-f0f9-482b-834f-b1e4ff042315"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C627",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 147.9
-                    },
-                    "uuid": "e83c7b00-11ef-41e6-86f7-11eecbd753e1"
-                },
-                {
-                    "description": "Pad 2 [/CH6_FTN] of C625 on F.Cu",
-                    "pos": {
-                        "x": 69.775,
-                        "y": 146.25
-                    },
-                    "uuid": "7bdf1434-0be3-4075-ae54-c43e133ebe10"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C625",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 143.95
-                    },
-                    "uuid": "74421801-f841-42b9-b1cb-724f0f4981d5"
-                },
-                {
-                    "description": "Pad 2 [/CH6_FTN] of C624 on F.Cu",
-                    "pos": {
-                        "x": 69.775,
-                        "y": 142.25
-                    },
-                    "uuid": "06ab36fb-80f2-47ba-9032-eed1f6e06879"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C611",
-                    "pos": {
-                        "x": 78.2,
-                        "y": 137.15
-                    },
-                    "uuid": "467c786e-54d2-4f5b-b268-c1c95167401c"
-                },
-                {
-                    "description": "Pad 2 [/CH6_OUT_P] of L602 on F.Cu",
-                    "pos": {
-                        "x": 77.05,
-                        "y": 139.25
-                    },
-                    "uuid": "3d923c0d-6c71-4eff-824c-81371ca9e370"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of L602",
-                    "pos": {
-                        "x": 74.8,
-                        "y": 135.85
-                    },
-                    "uuid": "b5a4d341-a1fa-4738-a0c7-03d1861d3bd0"
-                },
-                {
-                    "description": "Pad 2 [/CHASSIS_RF] of C611 on F.Cu",
-                    "pos": {
-                        "x": 76.725,
-                        "y": 135.3
-                    },
-                    "uuid": "f2ba8167-931c-46ba-af26-c233a266e65d"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of R601",
-                    "pos": {
-                        "x": 53.5,
-                        "y": 147.02
-                    },
-                    "uuid": "97b35147-fa53-48a3-8d6d-66375698a02d"
-                },
-                {
-                    "description": "Pad 2 [/CH6_DAMP] of C628 on F.Cu",
-                    "pos": {
-                        "x": 53.5,
-                        "y": 144.95
-                    },
-                    "uuid": "f2024b29-132a-4450-9681-dd6cc513cd2b"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C527",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 123.4
-                    },
-                    "uuid": "caf6a824-56b8-4376-8b30-c891801af03c"
-                },
-                {
-                    "description": "Pad 1 [/CH5_DMP] of C525 on F.Cu",
-                    "pos": {
-                        "x": 66.825,
-                        "y": 121.75
-                    },
-                    "uuid": "aff1c1b9-f3e0-4b9e-a561-77633b4a0b51"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C527",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 123.4
-                    },
-                    "uuid": "caf6a824-56b8-4376-8b30-c891801af03c"
-                },
-                {
-                    "description": "Pad 2 [/CH5_FTN] of C525 on F.Cu",
-                    "pos": {
-                        "x": 69.775,
-                        "y": 121.75
-                    },
-                    "uuid": "e3747a54-4d9f-4439-bc75-c2d2880fb301"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of R501",
-                    "pos": {
-                        "x": 53.5,
-                        "y": 122.52
-                    },
-                    "uuid": "eda88bbb-ac96-4202-bb9e-704bd6f266e5"
-                },
-                {
-                    "description": "Pad 2 [/CH5_DAMP] of C528 on F.Cu",
-                    "pos": {
-                        "x": 53.5,
-                        "y": 120.45
-                    },
-                    "uuid": "948d7b2c-bb4e-469f-9643-c1f8fb88b016"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of L102",
-                    "pos": {
-                        "x": 74.8,
-                        "y": 13.35
-                    },
-                    "uuid": "99f430f5-3865-4a2b-a7e5-6a0003da473c"
-                },
-                {
-                    "description": "Pad 2 [/CHASSIS_RF] of C111 on F.Cu",
-                    "pos": {
-                        "x": 76.725,
-                        "y": 12.8
-                    },
-                    "uuid": "0c85f0e7-4146-4561-9e3b-465b3646115f"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C111",
-                    "pos": {
-                        "x": 78.2,
-                        "y": 14.65
-                    },
-                    "uuid": "6a588ca1-4c7b-47eb-8ace-f869c55aaa7b"
-                },
-                {
-                    "description": "Pad 2 [/CH1_OUT_P] of L102 on F.Cu",
-                    "pos": {
-                        "x": 77.05,
-                        "y": 16.75
-                    },
-                    "uuid": "c2417105-c3e4-4dd2-a2f3-3af715f90e56"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C129",
-                    "pos": {
-                        "x": 66.4,
-                        "y": 18.75
-                    },
-                    "uuid": "ae460a4b-c213-4269-9d55-77d9e51c519e"
-                },
-                {
-                    "description": "Pad 1 [/CH1_DMP] of C124 on F.Cu",
-                    "pos": {
-                        "x": 66.825,
-                        "y": 18.15
-                    },
-                    "uuid": "640f2dad-3f2f-4b31-9a82-381f20575824"
+                    "uuid": "c8b56497-45f0-457c-90c0-593a04ef2c26"
                 }
             ],
             "severity": "warning",
@@ -15375,29 +14800,6 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of R102",
-                    "pos": {
-                        "x": 61.1,
-                        "y": 24.52
-                    },
-                    "uuid": "95e7bb44-880f-414b-8f6b-2481a3ad796c"
-                },
-                {
-                    "description": "Pad 2 [/CH1_DAMP] of C129 on F.Cu",
-                    "pos": {
-                        "x": 61.1,
-                        "y": 22.45
-                    },
-                    "uuid": "66083ca6-5893-412d-93f6-4bd083e6c5c6"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
                     "description": "Reference field of C126",
                     "pos": {
                         "x": 68.3,
@@ -15412,6 +14814,29 @@
                         "y": 21.65
                     },
                     "uuid": "c99f34c3-ad3a-402f-822a-d0e7f0a22a69"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C125",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 19.35
+                    },
+                    "uuid": "31be9b49-309f-469e-ad06-09e42bb413cc"
+                },
+                {
+                    "description": "Pad 1 [/CH1_DMP] of C124 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 18.15
+                    },
+                    "uuid": "640f2dad-3f2f-4b31-9a82-381f20575824"
                 }
             ],
             "severity": "warning",
@@ -15444,12 +14869,12 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of C125",
+                    "description": "Reference field of C129",
                     "pos": {
-                        "x": 68.3,
-                        "y": 19.35
+                        "x": 66.4,
+                        "y": 18.75
                     },
-                    "uuid": "31be9b49-309f-469e-ad06-09e42bb413cc"
+                    "uuid": "ae460a4b-c213-4269-9d55-77d9e51c519e"
                 },
                 {
                     "description": "Pad 1 [/CH1_DMP] of C124 on F.Cu",
@@ -15513,457 +14938,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of C525",
+                    "description": "Reference field of R102",
                     "pos": {
-                        "x": 68.3,
-                        "y": 119.45
+                        "x": 61.1,
+                        "y": 24.52
                     },
-                    "uuid": "f231e573-a626-4db6-950e-99e21c292422"
+                    "uuid": "95e7bb44-880f-414b-8f6b-2481a3ad796c"
                 },
                 {
-                    "description": "Pad 1 [/CH5_DMP] of C524 on F.Cu",
+                    "description": "Pad 2 [/CH1_DAMP] of C129 on F.Cu",
                     "pos": {
-                        "x": 66.825,
-                        "y": 117.75
+                        "x": 61.1,
+                        "y": 22.45
                     },
-                    "uuid": "cd53cee4-feb9-4800-9af2-f98e6e57e7ab"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C525",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 119.45
-                    },
-                    "uuid": "f231e573-a626-4db6-950e-99e21c292422"
-                },
-                {
-                    "description": "Pad 2 [/CH5_FTN] of C524 on F.Cu",
-                    "pos": {
-                        "x": 69.775,
-                        "y": 117.75
-                    },
-                    "uuid": "e0842272-2d8b-4989-b72c-a1a784a21678"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C511",
-                    "pos": {
-                        "x": 78.2,
-                        "y": 112.65
-                    },
-                    "uuid": "0ae7c157-f81d-40ff-82ea-2a8110e4b14c"
-                },
-                {
-                    "description": "Pad 2 [/CH5_OUT_P] of L502 on F.Cu",
-                    "pos": {
-                        "x": 77.05,
-                        "y": 114.75
-                    },
-                    "uuid": "74758b3e-d535-4a8d-b8ac-84037d800980"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of L502",
-                    "pos": {
-                        "x": 74.8,
-                        "y": 111.35
-                    },
-                    "uuid": "889d6c02-2218-4a90-8bb9-1be2b606903c"
-                },
-                {
-                    "description": "Pad 2 [/CHASSIS_RF] of C511 on F.Cu",
-                    "pos": {
-                        "x": 76.725,
-                        "y": 110.8
-                    },
-                    "uuid": "0680977b-7f23-4c92-be89-b535ff5fb840"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C327",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 74.4
-                    },
-                    "uuid": "c8ef8d83-db4f-48df-928b-eee4177b05d3"
-                },
-                {
-                    "description": "Pad 1 [/CH3_DMP] of C325 on F.Cu",
-                    "pos": {
-                        "x": 66.825,
-                        "y": 72.75
-                    },
-                    "uuid": "301c4b48-599f-4918-b3f7-5424e1a5d723"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C327",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 74.4
-                    },
-                    "uuid": "c8ef8d83-db4f-48df-928b-eee4177b05d3"
-                },
-                {
-                    "description": "Pad 2 [/CH3_FTN] of C325 on F.Cu",
-                    "pos": {
-                        "x": 69.775,
-                        "y": 72.75
-                    },
-                    "uuid": "74e3f8a6-57a8-4f3d-baba-7458c254f6f4"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of R301",
-                    "pos": {
-                        "x": 53.5,
-                        "y": 73.52
-                    },
-                    "uuid": "b90f9421-d5af-404d-8e7f-a2926e40b723"
-                },
-                {
-                    "description": "Pad 2 [/CH3_DAMP] of C328 on F.Cu",
-                    "pos": {
-                        "x": 53.5,
-                        "y": 71.45
-                    },
-                    "uuid": "c5d64261-b9c0-433e-89fd-a1dc08db9667"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of L402",
-                    "pos": {
-                        "x": 74.8,
-                        "y": 86.85
-                    },
-                    "uuid": "f04e728b-dcf2-4c4d-8c38-f965205dc148"
-                },
-                {
-                    "description": "Pad 2 [/CHASSIS_RF] of C411 on F.Cu",
-                    "pos": {
-                        "x": 76.725,
-                        "y": 86.3
-                    },
-                    "uuid": "a8215142-e626-4e5f-821b-47d9ed8446e4"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C411",
-                    "pos": {
-                        "x": 78.2,
-                        "y": 88.15
-                    },
-                    "uuid": "f245a1e8-c208-4ed0-9814-fe407302f75a"
-                },
-                {
-                    "description": "Pad 2 [/CH4_OUT_P] of L402 on F.Cu",
-                    "pos": {
-                        "x": 77.05,
-                        "y": 90.25
-                    },
-                    "uuid": "249f4faf-0990-40c2-807f-7b50e3e01f30"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of R401",
-                    "pos": {
-                        "x": 53.5,
-                        "y": 98.02
-                    },
-                    "uuid": "7d0c1d2d-af72-4aa8-852e-f0fa3064d098"
-                },
-                {
-                    "description": "Pad 2 [/CH4_DAMP] of C428 on F.Cu",
-                    "pos": {
-                        "x": 53.5,
-                        "y": 95.95
-                    },
-                    "uuid": "fd9ad339-c623-4bc0-b67a-cd5e623fd3c8"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C427",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 98.9
-                    },
-                    "uuid": "46953d7c-3637-491c-9396-3f181cd5dad2"
-                },
-                {
-                    "description": "Pad 1 [/CH4_DMP] of C425 on F.Cu",
-                    "pos": {
-                        "x": 66.825,
-                        "y": 97.25
-                    },
-                    "uuid": "7b6aca52-683c-4e11-9b21-c721aff03eac"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C427",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 98.9
-                    },
-                    "uuid": "46953d7c-3637-491c-9396-3f181cd5dad2"
-                },
-                {
-                    "description": "Pad 2 [/CH4_FTN] of C425 on F.Cu",
-                    "pos": {
-                        "x": 69.775,
-                        "y": 97.25
-                    },
-                    "uuid": "fe73099b-a742-413b-aace-611d5146b9c1"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C425",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 94.95
-                    },
-                    "uuid": "1d9b3275-ed05-4ff4-8cff-51a53e69a621"
-                },
-                {
-                    "description": "Pad 1 [/CH4_DMP] of C424 on F.Cu",
-                    "pos": {
-                        "x": 66.825,
-                        "y": 93.25
-                    },
-                    "uuid": "0850142c-1357-4291-a951-e2e2e6ca2437"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C425",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 94.95
-                    },
-                    "uuid": "1d9b3275-ed05-4ff4-8cff-51a53e69a621"
-                },
-                {
-                    "description": "Pad 2 [/CH4_FTN] of C424 on F.Cu",
-                    "pos": {
-                        "x": 69.775,
-                        "y": 93.25
-                    },
-                    "uuid": "0fd1e248-6a7f-416b-94ff-93e72e00e0fa"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C621",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 146.35
-                    },
-                    "uuid": "0562ff08-1885-4b01-a516-279bba78dc20"
-                },
-                {
-                    "description": "Pad 2 [/CH6_FTN] of C622 on F.Cu",
-                    "pos": {
-                        "x": 31.625,
-                        "y": 147.85
-                    },
-                    "uuid": "8d4688c7-c9ae-4c47-82f0-764d61673ff9"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C621",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 146.35
-                    },
-                    "uuid": "0562ff08-1885-4b01-a516-279bba78dc20"
-                },
-                {
-                    "description": "Pad 1 [/CH6_FTP] of C622 on F.Cu",
-                    "pos": {
-                        "x": 34.575,
-                        "y": 147.85
-                    },
-                    "uuid": "45c37a30-606a-4be7-bd29-f01acafb34e5"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C506",
-                    "pos": {
-                        "x": 17.8,
-                        "y": 128.849999
-                    },
-                    "uuid": "322bd0d6-59b8-41bc-863a-274a403ae353"
-                },
-                {
-                    "description": "Pad 4 [/CH5_IN_N] of L501 on F.Cu",
-                    "pos": {
-                        "x": 18.95,
-                        "y": 126.75
-                    },
-                    "uuid": "b46b7185-b23d-4f75-ae9f-ffde5a118e48"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C521",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 121.85
-                    },
-                    "uuid": "29dbe4ab-119b-435e-91fd-4b62861ff95d"
-                },
-                {
-                    "description": "Pad 2 [/CH5_FTN] of C522 on F.Cu",
-                    "pos": {
-                        "x": 31.625,
-                        "y": 123.35
-                    },
-                    "uuid": "f36a9ffd-5fa7-4d56-b908-779cbcaa4d9d"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C521",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 121.85
-                    },
-                    "uuid": "29dbe4ab-119b-435e-91fd-4b62861ff95d"
-                },
-                {
-                    "description": "Pad 1 [/CH5_FTP] of C522 on F.Cu",
-                    "pos": {
-                        "x": 34.575,
-                        "y": 123.35
-                    },
-                    "uuid": "8acaea69-a204-4c07-9091-3ff0be29c377"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C606",
-                    "pos": {
-                        "x": 17.8,
-                        "y": 153.35
-                    },
-                    "uuid": "29c0fd0f-b952-44eb-9ce1-c70efe44ff0c"
-                },
-                {
-                    "description": "Pad 4 [/CH6_IN_N] of L601 on F.Cu",
-                    "pos": {
-                        "x": 18.95,
-                        "y": 151.25
-                    },
-                    "uuid": "cbb94fa6-57d0-406b-95dd-7b8b6b03217a"
+                    "uuid": "66083ca6-5893-412d-93f6-4bd083e6c5c6"
                 }
             ],
             "severity": "warning",
@@ -16111,20 +15099,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of C227",
+                    "description": "Reference field of L102",
                     "pos": {
-                        "x": 68.3,
-                        "y": 50.9
+                        "x": 74.8,
+                        "y": 13.35
                     },
-                    "uuid": "8a3679d0-b326-4eea-9243-1fd65f13d0d5"
+                    "uuid": "99f430f5-3865-4a2b-a7e5-6a0003da473c"
                 },
                 {
-                    "description": "Pad 1 [/CH2_DMP] of C226 on F.Cu",
+                    "description": "Pad 2 [/CHASSIS_RF] of C111 on F.Cu",
                     "pos": {
-                        "x": 66.825,
-                        "y": 49.65
+                        "x": 76.725,
+                        "y": 12.8
                     },
-                    "uuid": "8f9b5192-491f-40c3-9800-28180799b88e"
+                    "uuid": "0c85f0e7-4146-4561-9e3b-465b3646115f"
                 }
             ],
             "severity": "warning",
@@ -16134,43 +15122,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of C227",
+                    "description": "Reference field of C111",
                     "pos": {
-                        "x": 68.3,
-                        "y": 50.9
+                        "x": 78.2,
+                        "y": 14.65
                     },
-                    "uuid": "8a3679d0-b326-4eea-9243-1fd65f13d0d5"
+                    "uuid": "6a588ca1-4c7b-47eb-8ace-f869c55aaa7b"
                 },
                 {
-                    "description": "Pad 2 [/CH2_FTN] of C226 on F.Cu",
+                    "description": "Pad 2 [/CH1_OUT_P] of L102 on F.Cu",
                     "pos": {
-                        "x": 69.775,
-                        "y": 49.65
+                        "x": 77.05,
+                        "y": 16.75
                     },
-                    "uuid": "15d81907-2eea-4674-b26c-db011fd90928"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C325",
-                    "pos": {
-                        "x": 68.3,
-                        "y": 70.45
-                    },
-                    "uuid": "3fdfcd5e-78ec-4f71-bacb-9999a3db1866"
-                },
-                {
-                    "description": "Pad 1 [/CH3_DMP] of C324 on F.Cu",
-                    "pos": {
-                        "x": 66.825,
-                        "y": 68.75
-                    },
-                    "uuid": "f06f7049-7f4c-410d-8c52-1ce066c99bd5"
+                    "uuid": "c2417105-c3e4-4dd2-a2f3-3af715f90e56"
                 }
             ],
             "severity": "warning",
@@ -16226,20 +15191,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of C325",
+                    "description": "Reference field of C306",
                     "pos": {
-                        "x": 68.3,
-                        "y": 70.45
+                        "x": 17.8,
+                        "y": 79.85
                     },
-                    "uuid": "3fdfcd5e-78ec-4f71-bacb-9999a3db1866"
+                    "uuid": "048272e0-ca25-4375-91d7-68703375e708"
                 },
                 {
-                    "description": "Pad 2 [/CH3_FTN] of C324 on F.Cu",
+                    "description": "Pad 4 [/CH3_IN_N] of L301 on F.Cu",
                     "pos": {
-                        "x": 69.775,
-                        "y": 68.75
+                        "x": 18.95,
+                        "y": 77.75
                     },
-                    "uuid": "4004828c-c899-463a-9021-c7c64f91b606"
+                    "uuid": "0b215f69-456e-4c92-a44c-0a9170f4afe8"
                 }
             ],
             "severity": "warning",
@@ -16249,20 +15214,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of L302",
+                    "description": "Reference field of C421",
                     "pos": {
-                        "x": 74.8,
-                        "y": 62.35
+                        "x": 33.1,
+                        "y": 97.35
                     },
-                    "uuid": "9d49226c-2ae4-485c-9104-4c1a95539d18"
+                    "uuid": "81268aa6-4fff-44b7-affd-1f7ed86ba5aa"
                 },
                 {
-                    "description": "Pad 2 [/CHASSIS_RF] of C311 on F.Cu",
+                    "description": "Pad 2 [/CH4_FTN] of C422 on F.Cu",
                     "pos": {
-                        "x": 76.725,
-                        "y": 61.8
+                        "x": 31.625,
+                        "y": 98.85
                     },
-                    "uuid": "bfbd5185-618f-4054-9d01-0f957a0233fa"
+                    "uuid": "816d596f-e215-4095-a74b-d7a075719f43"
                 }
             ],
             "severity": "warning",
@@ -16272,43 +15237,20 @@
             "description": "Silkscreen clipped by solder mask",
             "items": [
                 {
-                    "description": "Reference field of C311",
+                    "description": "Reference field of C421",
                     "pos": {
-                        "x": 78.2,
-                        "y": 63.65
+                        "x": 33.1,
+                        "y": 97.35
                     },
-                    "uuid": "5a9a9647-da4e-4a2b-bd78-ea7aa303896c"
+                    "uuid": "81268aa6-4fff-44b7-affd-1f7ed86ba5aa"
                 },
                 {
-                    "description": "Pad 2 [/CH3_OUT_P] of L302 on F.Cu",
+                    "description": "Pad 1 [/CH4_FTP] of C422 on F.Cu",
                     "pos": {
-                        "x": 77.05,
-                        "y": 65.75
+                        "x": 34.575,
+                        "y": 98.85
                     },
-                    "uuid": "777f62d2-15f9-42e7-a6e7-37d3e428cafd"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of R202",
-                    "pos": {
-                        "x": 61.1,
-                        "y": 49.02
-                    },
-                    "uuid": "879369d9-d8f8-4cdc-9246-ca0970cb2441"
-                },
-                {
-                    "description": "Pad 2 [/CH2_DAMP] of C229 on F.Cu",
-                    "pos": {
-                        "x": 61.1,
-                        "y": 46.95
-                    },
-                    "uuid": "f7b4e3bd-8527-4fae-b54e-bf74810e0075"
+                    "uuid": "93c89838-a2d2-4a81-aa39-20a4a038e837"
                 }
             ],
             "severity": "warning",
@@ -16332,6 +15274,98 @@
                         "y": 53.25
                     },
                     "uuid": "39576154-ba07-4826-8fc2-aeb8c9938f69"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C321",
+                    "pos": {
+                        "x": 33.1,
+                        "y": 72.85
+                    },
+                    "uuid": "b15ee6b4-0830-4312-baa9-0325d42ddebd"
+                },
+                {
+                    "description": "Pad 2 [/CH3_FTN] of C322 on F.Cu",
+                    "pos": {
+                        "x": 31.625,
+                        "y": 74.35
+                    },
+                    "uuid": "c5c829a6-eb04-42e4-8349-635e95b95c22"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C321",
+                    "pos": {
+                        "x": 33.1,
+                        "y": 72.85
+                    },
+                    "uuid": "b15ee6b4-0830-4312-baa9-0325d42ddebd"
+                },
+                {
+                    "description": "Pad 1 [/CH3_FTP] of C322 on F.Cu",
+                    "pos": {
+                        "x": 34.575,
+                        "y": 74.35
+                    },
+                    "uuid": "3484ee8f-0f93-4e6e-805f-ec6e5adf1b3b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C222",
+                    "pos": {
+                        "x": 33.1,
+                        "y": 50.65
+                    },
+                    "uuid": "2a97ed71-3af3-4645-bc1f-2c2e2e483b98"
+                },
+                {
+                    "description": "Pad 2 [/CH2_FTN] of C223 on F.Cu",
+                    "pos": {
+                        "x": 31.625,
+                        "y": 51.85
+                    },
+                    "uuid": "90e8327d-5664-40a5-95a8-f8456b5e13bc"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C222",
+                    "pos": {
+                        "x": 33.1,
+                        "y": 50.65
+                    },
+                    "uuid": "2a97ed71-3af3-4645-bc1f-2c2e2e483b98"
+                },
+                {
+                    "description": "Pad 1 [/CH2_FTP] of C223 on F.Cu",
+                    "pos": {
+                        "x": 34.575,
+                        "y": 51.85
+                    },
+                    "uuid": "47145ac6-2063-452a-9e7b-e0b158f444f7"
                 }
             ],
             "severity": "warning",
@@ -16401,75 +15435,6 @@
                         "y": 51.55
                     },
                     "uuid": "4d96fd4d-4244-4088-9a18-cce910e286b3"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C222",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 50.65
-                    },
-                    "uuid": "2a97ed71-3af3-4645-bc1f-2c2e2e483b98"
-                },
-                {
-                    "description": "Pad 2 [/CH2_FTN] of C223 on F.Cu",
-                    "pos": {
-                        "x": 31.625,
-                        "y": 51.85
-                    },
-                    "uuid": "90e8327d-5664-40a5-95a8-f8456b5e13bc"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of C222",
-                    "pos": {
-                        "x": 33.1,
-                        "y": 50.65
-                    },
-                    "uuid": "2a97ed71-3af3-4645-bc1f-2c2e2e483b98"
-                },
-                {
-                    "description": "Pad 1 [/CH2_FTP] of C223 on F.Cu",
-                    "pos": {
-                        "x": 34.575,
-                        "y": 51.85
-                    },
-                    "uuid": "47145ac6-2063-452a-9e7b-e0b158f444f7"
-                }
-            ],
-            "severity": "warning",
-            "type": "silk_over_copper"
-        },
-        {
-            "description": "Silkscreen clipped by solder mask",
-            "items": [
-                {
-                    "description": "Reference field of R201",
-                    "pos": {
-                        "x": 51.7,
-                        "y": 49.02
-                    },
-                    "uuid": "ba9bfab0-a52c-4389-858d-22c793ad85bd"
-                },
-                {
-                    "description": "Pad 2 [/CH2_DAMP] of C228 on F.Cu",
-                    "pos": {
-                        "x": 51.7,
-                        "y": 46.95
-                    },
-                    "uuid": "c8b56497-45f0-457c-90c0-593a04ef2c26"
                 }
             ],
             "severity": "warning",
@@ -16585,6 +15550,1041 @@
                         "y": 39.05
                     },
                     "uuid": "5d79f294-b1d5-4339-b824-d7dc17aac8b3"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C106",
+                    "pos": {
+                        "x": 17.8,
+                        "y": 30.85
+                    },
+                    "uuid": "3a6ff492-4c6b-474c-8fb2-c4f1c193953e"
+                },
+                {
+                    "description": "Pad 4 [/CH1_IN_N] of L101 on F.Cu",
+                    "pos": {
+                        "x": 18.95,
+                        "y": 28.75
+                    },
+                    "uuid": "aba64a7b-b4ef-474a-8dbe-bcd212e810c9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of FL104",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 28.15
+                    },
+                    "uuid": "f87d1722-1bde-479e-a166-492d353670a9"
+                },
+                {
+                    "description": "Pad 2 [/CHASSIS_RF] of FL103 on F.Cu",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 28.1
+                    },
+                    "uuid": "3305173c-54b3-41cd-9197-61877a4929d2"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of FL104",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 28.15
+                    },
+                    "uuid": "f87d1722-1bde-479e-a166-492d353670a9"
+                },
+                {
+                    "description": "Pad 1 [/CH1_S1N] of FL103 on F.Cu",
+                    "pos": {
+                        "x": 26.175,
+                        "y": 27.05
+                    },
+                    "uuid": "9598241b-f72a-40a2-b37b-15a11bb89df0"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of FL104",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 28.15
+                    },
+                    "uuid": "f87d1722-1bde-479e-a166-492d353670a9"
+                },
+                {
+                    "description": "Pad 3 [/CH1_FTN] of FL103 on F.Cu",
+                    "pos": {
+                        "x": 29.625,
+                        "y": 27.05
+                    },
+                    "uuid": "d5a181e1-129a-4eec-8731-091e4f512029"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R202",
+                    "pos": {
+                        "x": 61.1,
+                        "y": 49.02
+                    },
+                    "uuid": "879369d9-d8f8-4cdc-9246-ca0970cb2441"
+                },
+                {
+                    "description": "Pad 2 [/CH2_DAMP] of C229 on F.Cu",
+                    "pos": {
+                        "x": 61.1,
+                        "y": 46.95
+                    },
+                    "uuid": "f7b4e3bd-8527-4fae-b54e-bf74810e0075"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C227",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 50.9
+                    },
+                    "uuid": "8a3679d0-b326-4eea-9243-1fd65f13d0d5"
+                },
+                {
+                    "description": "Pad 1 [/CH2_DMP] of C226 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 49.65
+                    },
+                    "uuid": "8f9b5192-491f-40c3-9800-28180799b88e"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C227",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 50.9
+                    },
+                    "uuid": "8a3679d0-b326-4eea-9243-1fd65f13d0d5"
+                },
+                {
+                    "description": "Pad 2 [/CH2_FTN] of C226 on F.Cu",
+                    "pos": {
+                        "x": 69.775,
+                        "y": 49.65
+                    },
+                    "uuid": "15d81907-2eea-4674-b26c-db011fd90928"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of L302",
+                    "pos": {
+                        "x": 74.8,
+                        "y": 62.35
+                    },
+                    "uuid": "9d49226c-2ae4-485c-9104-4c1a95539d18"
+                },
+                {
+                    "description": "Pad 2 [/CHASSIS_RF] of C311 on F.Cu",
+                    "pos": {
+                        "x": 76.725,
+                        "y": 61.8
+                    },
+                    "uuid": "bfbd5185-618f-4054-9d01-0f957a0233fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C311",
+                    "pos": {
+                        "x": 78.2,
+                        "y": 63.65
+                    },
+                    "uuid": "5a9a9647-da4e-4a2b-bd78-ea7aa303896c"
+                },
+                {
+                    "description": "Pad 2 [/CH3_OUT_P] of L302 on F.Cu",
+                    "pos": {
+                        "x": 77.05,
+                        "y": 65.75
+                    },
+                    "uuid": "777f62d2-15f9-42e7-a6e7-37d3e428cafd"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of FL102",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 15.65
+                    },
+                    "uuid": "6857e4d4-0c7b-44a5-ba21-d917555de2ca"
+                },
+                {
+                    "description": "Pad 2 [/CHASSIS_RF] of FL101 on F.Cu",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 15.6
+                    },
+                    "uuid": "ea5c3315-fb46-420b-8c06-688599b73b76"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of FL102",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 15.65
+                    },
+                    "uuid": "6857e4d4-0c7b-44a5-ba21-d917555de2ca"
+                },
+                {
+                    "description": "Pad 3 [/CH1_FTP] of FL101 on F.Cu",
+                    "pos": {
+                        "x": 29.625,
+                        "y": 14.55
+                    },
+                    "uuid": "08ec271f-ecb5-4d8a-af15-f3a7e19860ff"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of FL102",
+                    "pos": {
+                        "x": 27.9,
+                        "y": 15.65
+                    },
+                    "uuid": "6857e4d4-0c7b-44a5-ba21-d917555de2ca"
+                },
+                {
+                    "description": "Pad 1 [/CH1_S1P] of FL101 on F.Cu",
+                    "pos": {
+                        "x": 26.175,
+                        "y": 14.55
+                    },
+                    "uuid": "f8363e25-2b51-4502-bac5-e45f2fbe4bd4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C327",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 74.4
+                    },
+                    "uuid": "c8ef8d83-db4f-48df-928b-eee4177b05d3"
+                },
+                {
+                    "description": "Pad 2 [/CH3_FTN] of C325 on F.Cu",
+                    "pos": {
+                        "x": 69.775,
+                        "y": 72.75
+                    },
+                    "uuid": "74e3f8a6-57a8-4f3d-baba-7458c254f6f4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C327",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 74.4
+                    },
+                    "uuid": "c8ef8d83-db4f-48df-928b-eee4177b05d3"
+                },
+                {
+                    "description": "Pad 1 [/CH3_DMP] of C325 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 72.75
+                    },
+                    "uuid": "301c4b48-599f-4918-b3f7-5424e1a5d723"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C325",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 70.45
+                    },
+                    "uuid": "3fdfcd5e-78ec-4f71-bacb-9999a3db1866"
+                },
+                {
+                    "description": "Pad 1 [/CH3_DMP] of C324 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 68.75
+                    },
+                    "uuid": "f06f7049-7f4c-410d-8c52-1ce066c99bd5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C325",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 70.45
+                    },
+                    "uuid": "3fdfcd5e-78ec-4f71-bacb-9999a3db1866"
+                },
+                {
+                    "description": "Pad 2 [/CH3_FTN] of C324 on F.Cu",
+                    "pos": {
+                        "x": 69.775,
+                        "y": 68.75
+                    },
+                    "uuid": "4004828c-c899-463a-9021-c7c64f91b606"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of L402",
+                    "pos": {
+                        "x": 74.8,
+                        "y": 86.85
+                    },
+                    "uuid": "f04e728b-dcf2-4c4d-8c38-f965205dc148"
+                },
+                {
+                    "description": "Pad 2 [/CHASSIS_RF] of C411 on F.Cu",
+                    "pos": {
+                        "x": 76.725,
+                        "y": 86.3
+                    },
+                    "uuid": "a8215142-e626-4e5f-821b-47d9ed8446e4"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C411",
+                    "pos": {
+                        "x": 78.2,
+                        "y": 88.15
+                    },
+                    "uuid": "f245a1e8-c208-4ed0-9814-fe407302f75a"
+                },
+                {
+                    "description": "Pad 2 [/CH4_OUT_P] of L402 on F.Cu",
+                    "pos": {
+                        "x": 77.05,
+                        "y": 90.25
+                    },
+                    "uuid": "249f4faf-0990-40c2-807f-7b50e3e01f30"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R301",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 73.52
+                    },
+                    "uuid": "b90f9421-d5af-404d-8e7f-a2926e40b723"
+                },
+                {
+                    "description": "Pad 2 [/CH3_DAMP] of C328 on F.Cu",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 71.45
+                    },
+                    "uuid": "c5d64261-b9c0-433e-89fd-a1dc08db9667"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R401",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 98.02
+                    },
+                    "uuid": "7d0c1d2d-af72-4aa8-852e-f0fa3064d098"
+                },
+                {
+                    "description": "Pad 2 [/CH4_DAMP] of C428 on F.Cu",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 95.95
+                    },
+                    "uuid": "fd9ad339-c623-4bc0-b67a-cd5e623fd3c8"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C425",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 94.95
+                    },
+                    "uuid": "1d9b3275-ed05-4ff4-8cff-51a53e69a621"
+                },
+                {
+                    "description": "Pad 1 [/CH4_DMP] of C424 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 93.25
+                    },
+                    "uuid": "0850142c-1357-4291-a951-e2e2e6ca2437"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C425",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 94.95
+                    },
+                    "uuid": "1d9b3275-ed05-4ff4-8cff-51a53e69a621"
+                },
+                {
+                    "description": "Pad 2 [/CH4_FTN] of C424 on F.Cu",
+                    "pos": {
+                        "x": 69.775,
+                        "y": 93.25
+                    },
+                    "uuid": "0fd1e248-6a7f-416b-94ff-93e72e00e0fa"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C427",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 98.9
+                    },
+                    "uuid": "46953d7c-3637-491c-9396-3f181cd5dad2"
+                },
+                {
+                    "description": "Pad 1 [/CH4_DMP] of C425 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 97.25
+                    },
+                    "uuid": "7b6aca52-683c-4e11-9b21-c721aff03eac"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C427",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 98.9
+                    },
+                    "uuid": "46953d7c-3637-491c-9396-3f181cd5dad2"
+                },
+                {
+                    "description": "Pad 2 [/CH4_FTN] of C425 on F.Cu",
+                    "pos": {
+                        "x": 69.775,
+                        "y": 97.25
+                    },
+                    "uuid": "fe73099b-a742-413b-aace-611d5146b9c1"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C521",
+                    "pos": {
+                        "x": 33.1,
+                        "y": 121.85
+                    },
+                    "uuid": "29dbe4ab-119b-435e-91fd-4b62861ff95d"
+                },
+                {
+                    "description": "Pad 2 [/CH5_FTN] of C522 on F.Cu",
+                    "pos": {
+                        "x": 31.625,
+                        "y": 123.35
+                    },
+                    "uuid": "f36a9ffd-5fa7-4d56-b908-779cbcaa4d9d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C521",
+                    "pos": {
+                        "x": 33.1,
+                        "y": 121.85
+                    },
+                    "uuid": "29dbe4ab-119b-435e-91fd-4b62861ff95d"
+                },
+                {
+                    "description": "Pad 1 [/CH5_FTP] of C522 on F.Cu",
+                    "pos": {
+                        "x": 34.575,
+                        "y": 123.35
+                    },
+                    "uuid": "8acaea69-a204-4c07-9091-3ff0be29c377"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C406",
+                    "pos": {
+                        "x": 17.8,
+                        "y": 104.35
+                    },
+                    "uuid": "91d02ce6-61bd-414b-9503-2d5132b8e55d"
+                },
+                {
+                    "description": "Pad 4 [/CH4_IN_N] of L401 on F.Cu",
+                    "pos": {
+                        "x": 18.95,
+                        "y": 102.25
+                    },
+                    "uuid": "5825fe4b-cafe-4002-b9ed-e38acba19741"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C625",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 143.95
+                    },
+                    "uuid": "74421801-f841-42b9-b1cb-724f0f4981d5"
+                },
+                {
+                    "description": "Pad 1 [/CH6_DMP] of C624 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 142.25
+                    },
+                    "uuid": "4172fdfb-b460-48b9-97c3-21d6af1e2a95"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C625",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 143.95
+                    },
+                    "uuid": "74421801-f841-42b9-b1cb-724f0f4981d5"
+                },
+                {
+                    "description": "Pad 2 [/CH6_FTN] of C624 on F.Cu",
+                    "pos": {
+                        "x": 69.775,
+                        "y": 142.25
+                    },
+                    "uuid": "06ab36fb-80f2-47ba-9032-eed1f6e06879"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C627",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 147.9
+                    },
+                    "uuid": "e83c7b00-11ef-41e6-86f7-11eecbd753e1"
+                },
+                {
+                    "description": "Pad 1 [/CH6_DMP] of C625 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 146.25
+                    },
+                    "uuid": "ba8647e8-f0f9-482b-834f-b1e4ff042315"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C627",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 147.9
+                    },
+                    "uuid": "e83c7b00-11ef-41e6-86f7-11eecbd753e1"
+                },
+                {
+                    "description": "Pad 2 [/CH6_FTN] of C625 on F.Cu",
+                    "pos": {
+                        "x": 69.775,
+                        "y": 146.25
+                    },
+                    "uuid": "7bdf1434-0be3-4075-ae54-c43e133ebe10"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R601",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 147.02
+                    },
+                    "uuid": "97b35147-fa53-48a3-8d6d-66375698a02d"
+                },
+                {
+                    "description": "Pad 2 [/CH6_DAMP] of C628 on F.Cu",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 144.95
+                    },
+                    "uuid": "f2024b29-132a-4450-9681-dd6cc513cd2b"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C525",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 119.45
+                    },
+                    "uuid": "f231e573-a626-4db6-950e-99e21c292422"
+                },
+                {
+                    "description": "Pad 1 [/CH5_DMP] of C524 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 117.75
+                    },
+                    "uuid": "cd53cee4-feb9-4800-9af2-f98e6e57e7ab"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C527",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 123.4
+                    },
+                    "uuid": "caf6a824-56b8-4376-8b30-c891801af03c"
+                },
+                {
+                    "description": "Pad 1 [/CH5_DMP] of C525 on F.Cu",
+                    "pos": {
+                        "x": 66.825,
+                        "y": 121.75
+                    },
+                    "uuid": "aff1c1b9-f3e0-4b9e-a561-77633b4a0b51"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C527",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 123.4
+                    },
+                    "uuid": "caf6a824-56b8-4376-8b30-c891801af03c"
+                },
+                {
+                    "description": "Pad 2 [/CH5_FTN] of C525 on F.Cu",
+                    "pos": {
+                        "x": 69.775,
+                        "y": 121.75
+                    },
+                    "uuid": "e3747a54-4d9f-4439-bc75-c2d2880fb301"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C525",
+                    "pos": {
+                        "x": 68.3,
+                        "y": 119.45
+                    },
+                    "uuid": "f231e573-a626-4db6-950e-99e21c292422"
+                },
+                {
+                    "description": "Pad 2 [/CH5_FTN] of C524 on F.Cu",
+                    "pos": {
+                        "x": 69.775,
+                        "y": 117.75
+                    },
+                    "uuid": "e0842272-2d8b-4989-b72c-a1a784a21678"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C611",
+                    "pos": {
+                        "x": 78.2,
+                        "y": 137.15
+                    },
+                    "uuid": "467c786e-54d2-4f5b-b268-c1c95167401c"
+                },
+                {
+                    "description": "Pad 2 [/CH6_OUT_P] of L602 on F.Cu",
+                    "pos": {
+                        "x": 77.05,
+                        "y": 139.25
+                    },
+                    "uuid": "3d923c0d-6c71-4eff-824c-81371ca9e370"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of R501",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 122.52
+                    },
+                    "uuid": "eda88bbb-ac96-4202-bb9e-704bd6f266e5"
+                },
+                {
+                    "description": "Pad 2 [/CH5_DAMP] of C528 on F.Cu",
+                    "pos": {
+                        "x": 53.5,
+                        "y": 120.45
+                    },
+                    "uuid": "948d7b2c-bb4e-469f-9643-c1f8fb88b016"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of L602",
+                    "pos": {
+                        "x": 74.8,
+                        "y": 135.85
+                    },
+                    "uuid": "b5a4d341-a1fa-4738-a0c7-03d1861d3bd0"
+                },
+                {
+                    "description": "Pad 2 [/CHASSIS_RF] of C611 on F.Cu",
+                    "pos": {
+                        "x": 76.725,
+                        "y": 135.3
+                    },
+                    "uuid": "f2ba8167-931c-46ba-af26-c233a266e65d"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C511",
+                    "pos": {
+                        "x": 78.2,
+                        "y": 112.65
+                    },
+                    "uuid": "0ae7c157-f81d-40ff-82ea-2a8110e4b14c"
+                },
+                {
+                    "description": "Pad 2 [/CH5_OUT_P] of L502 on F.Cu",
+                    "pos": {
+                        "x": 77.05,
+                        "y": 114.75
+                    },
+                    "uuid": "74758b3e-d535-4a8d-b8ac-84037d800980"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of L502",
+                    "pos": {
+                        "x": 74.8,
+                        "y": 111.35
+                    },
+                    "uuid": "889d6c02-2218-4a90-8bb9-1be2b606903c"
+                },
+                {
+                    "description": "Pad 2 [/CHASSIS_RF] of C511 on F.Cu",
+                    "pos": {
+                        "x": 76.725,
+                        "y": 110.8
+                    },
+                    "uuid": "0680977b-7f23-4c92-be89-b535ff5fb840"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C621",
+                    "pos": {
+                        "x": 33.1,
+                        "y": 146.35
+                    },
+                    "uuid": "0562ff08-1885-4b01-a516-279bba78dc20"
+                },
+                {
+                    "description": "Pad 2 [/CH6_FTN] of C622 on F.Cu",
+                    "pos": {
+                        "x": 31.625,
+                        "y": 147.85
+                    },
+                    "uuid": "8d4688c7-c9ae-4c47-82f0-764d61673ff9"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C621",
+                    "pos": {
+                        "x": 33.1,
+                        "y": 146.35
+                    },
+                    "uuid": "0562ff08-1885-4b01-a516-279bba78dc20"
+                },
+                {
+                    "description": "Pad 1 [/CH6_FTP] of C622 on F.Cu",
+                    "pos": {
+                        "x": 34.575,
+                        "y": 147.85
+                    },
+                    "uuid": "45c37a30-606a-4be7-bd29-f01acafb34e5"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C506",
+                    "pos": {
+                        "x": 17.8,
+                        "y": 128.849999
+                    },
+                    "uuid": "322bd0d6-59b8-41bc-863a-274a403ae353"
+                },
+                {
+                    "description": "Pad 4 [/CH5_IN_N] of L501 on F.Cu",
+                    "pos": {
+                        "x": 18.95,
+                        "y": 126.75
+                    },
+                    "uuid": "b46b7185-b23d-4f75-ae9f-ffde5a118e48"
+                }
+            ],
+            "severity": "warning",
+            "type": "silk_over_copper"
+        },
+        {
+            "description": "Silkscreen clipped by solder mask",
+            "items": [
+                {
+                    "description": "Reference field of C606",
+                    "pos": {
+                        "x": 17.8,
+                        "y": 153.35
+                    },
+                    "uuid": "29c0fd0f-b952-44eb-9ce1-c70efe44ff0c"
+                },
+                {
+                    "description": "Pad 4 [/CH6_IN_N] of L601 on F.Cu",
+                    "pos": {
+                        "x": 18.95,
+                        "y": 151.25
+                    },
+                    "uuid": "cbb94fa6-57d0-406b-95dd-7b8b6b03217a"
                 }
             ],
             "severity": "warning",
