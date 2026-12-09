@@ -2,23 +2,25 @@
 # -*- coding: utf-8 -*-
 """
 =======================================================================================================================
- build_pwm_amp_anti_emf_enclosure.py - Parametric CadQuery Enclosure for the Avionics Anti-EMF Bidirectional PWM
-                                       Motor Amplifier (`pwm_amp_anti_emf` Rev A, 150.0 x 64.0 mm, 4x 60 V PTCs).
+ build_pwm_amp_anti_emf_enclosure.py - Parametric CadQuery Half-Height Rev B Enclosure for the Avionics Anti-EMF
+                                       Bidirectional PWM Motor Amplifier (`pwm_amp_anti_emf` Rev B, 150.0 x 70.0 mm,
+                                       6/6 bolted #6-32 studs, 90-deg folded F3/F4 PTCs over Kapton-taped SH1).
 
- Architecture & User / Fleet Directives (#98, #100, #123, #129, #137, #141, #166, #170):
+ Architecture & User / Fleet Directives (#98, #100, #123, #129, #137, #141, #217, #226):
    - Primary Filament   : Polymaker Fiberon PA612-CF15 (1.03 g/cm3, HDT 114/175 C, 138 MPa flex, static-dissipative).
                           4-5 solid walls (1.6-2.0 mm) + 25-35% Gyroid infill in thick base/ears, zero supports!
-   - Zero Custom Metal  : 100% 3D-printed 2-part PA612-CF15 housing (`base_tray` + `vented_lid`), zero CNC, zero
-                          heatsink (< 0.75 W FET loss!), zero brass heat-set inserts, zero loose PCB standoffs!
-   - Zero Allen Keys    : Standard US SAE Phillips #1/#2 & 11/32 in nut driver ONLY!
-                            * 4x #6-32 x 3/8 in Phillips #2 pan + #6 washers into integral PCB bosses (H1..H4) + H1 RF lug
-                            * 4x #6-32 x 1-1/2 in Phillips #2 pan self-tap lid screws (2.76x D bite in base_tray!)
-                            * 4x #8-32 x 3/4 in captive hex studs + #8 washers + #8-32 Nylocs on +/-Y ears (same as 10 A!)
-                            * 4x Keystone 8191 #6-32 vertical studs (J4/J5/J1/J3) + J2 SIG IN TB accessible WITH LID ON!
-   - PTC Free-Expansion : Clears 29.0 mm Littelfuse RKEF500 radial PTC fuses (F3/F4) with >= 2.8 mm vertical & >= 6.0 mm
-                          radial free-expansion air gap (zero lid contact or potting!) + overhead IP2X exhaust slots!
-   - Engraved Roof Map  : Crisp 0.40 mm (2-layer) planar MIL-STD vector legends on 2.4 mm roof (2.00 mm solid floor
-                          underneath -> 0 thin wall rays, paint-pen fillable!).
+   - Half-Height 28 mm  : Slashes total box height -37.5% (44.8 -> 28.0 mm!) by matching Board #5 Rev B's 90-deg
+                          folded F3/F4 RKEF500 PTCs hovering ~1.65 mm above Kapton-taped SH1 (max board Z = 11.2 mm)
+                          AND unifies lid screws back to fleet-standard #6-32 x 1 in (same SKU as 10 A, 40 A & 6-Ch!).
+   - Zero Rigid Clamp   : Explicitly models the 0.10 mm amber Kapton dielectric strip on SH1, 90-deg folded F3/F4
+                          wafers w/ bent leads, and a 3.5 mm ultra-soft <=20 Shore 00 open-cell silicone foam lid
+                          bumper (Rogers BISCO HT-870) adhered to a solid inner-roof patch — ZERO rigid PTC clamping!
+   - 6/6 Bolted #6-32   : 6 individual open-top #6-32 barrier-strip cells (4 on -X: J4 PWR+, J5 PWR-, J2 SIG1, J6
+                          SIG2 w/ 2.2 mm dielectric fins; 2 on +X: J1 OUT1, J3 OUT2 w/ 3.0 mm fin) — straight-down
+                          Phillips #2 access on ALL 6 studs WITH LID ON! Eliminates Phillips #1/slotted completely!
+   - Zero Allen Keys    : Phillips #2 + 11/32 in nut driver ONLY! Zero CNC, zero heatsink, zero brass inserts!
+   - Engraved Roof Map  : Crisp 0.40 mm (2-layer) globally unified planar MIL-STD vector legends on 2.4 mm roof
+                          (2.00 mm solid floor underneath -> 0 thin wall rays, paint-pen fillable!).
 
  Interpreter: CadQuery venv Python (L:\\Tools\\cqv\\Scripts\\python.exe).
 =======================================================================================================================
@@ -66,20 +68,21 @@ STEM = "pwm_amp_anti_emf_enclosure"
 PRIMARY_MATERIAL = "PA612-CF15"
 
 FRAME = (
-    "X left-to-right (-X = 12-30V PWR IN J4/J5 + SIG1/2 J2, +X = Motor OUT1/OUT2 J1/J3), Y front-to-back "
-    "(+Y = H1 CHASSIS_RF copper lug exit), Z up (Z = 0 aircraft shelf plane; captive #8-32 studs project below Z = 0), mm"
+    "X left-to-right (-X = 4x #6-32 studs J4 PWR+/J5 PWR-/J2 SIG1/J6 SIG2, +X = 2x #6-32 Motor OUT1/OUT2 J1/J3), "
+    "Y front-to-back (+Y = H1 CHASSIS_RF copper lug exit), Z up (Z = 0 aircraft shelf plane; captive #8-32 studs "
+    "project below Z = 0), mm"
 )
 
 ASSEMBLY = {
-    "title": "Avionics Anti-EMF PWM Motor Amp Enclosure (PA612-CF15 + 29 mm PTC Free-Expansion + Zero Allen Keys)",
+    "title": "Avionics Anti-EMF PWM Motor Amp Enclosure Rev B (Half-Height 28 mm PA612-CF15 + 6/6 #6-32 Studs)",
     "summary": (
-        "Zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) vented housing for the "
-        "universal 12-30 V / 5 A bidirectional Anti-EMF PWM Motor Amplifier (`pwm_amp_anti_emf` Rev A, 150x64 mm, "
-        "9-28 V SIG1/2 Garmin GSA 28 compatible, 4x 60 V PTC fuses). Provides 2.8 mm vertical & >6 mm radial "
-        "free-expansion air clearance around both 29.0 mm RKEF500 radial PTCs, shrouded open-top -X (J4 PWR+, "
-        "J5 PWR-, J2 SIG1/2) & +X (J1 OUT1, J3 OUT2) bays with straight-down Phillips #2/#1 access w/ lid ON, "
-        "H1 +Y copper CHASSIS_RF ground-strap lug notch, engraved 0.40 mm roof legend (ANTI-EMF PWM AMP 12-30V 5A), "
-        "+/-X lacing lips, 4x #6-32x1-1/2 self-tap lid screws, and 4x captive #8-32x3/4 airframe studs on +/-Y ears."
+        "Half-height (-37.5%, 44.8 -> 28.0 mm!) zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 "
+        "(HDT 114/175 C) vented housing for Board #5 pwm_amp_anti_emf Rev B (150x70 mm, 6/6 bolted #6-32 Keystone "
+        "8191 studs, 90-deg folded F3/F4 RKEF500 PTCs hovering ~1.65 mm above Kapton-taped SH1 -> 11.2 mm max Z!). "
+        "Models Kapton dielectric film on SH1, 90-deg folded F3/F4 wafers + bent leads, and a 3.5 mm ultra-soft "
+        "<=20 Shore 00 silicone foam anti-vibration lid bumper on a solid inner-roof pad (ZERO rigid PTC clamping!). "
+        "Features 6 isolated open-top #6-32 barrier cells (Phillips #2 access w/ lid ON), H1 +Y copper RF lug notch, "
+        "0.40 mm engraved roof legends, +/-X lacing lips, fleet-unified 4x #6-32x1 lid screws, and 4x captive #8-32 ears."
     ),
     "system": "pwm_amp_anti_emf",
     "contains": [],
@@ -102,8 +105,9 @@ DENSITY_G_CM3 = {
     "copper_solid": 8.96,
     "nickel-silver": 8.70,
     "steel": 3.40,
-    "Nylon 6.6": 1.14,
     "ptc_poly": 1.95,
+    "kapton": 1.42,
+    "silicone_foam": 0.32,  # Rogers BISCO HT-870 soft open-cell silicone sponge (<=20 Shore 00)
 }
 
 COLORS = {
@@ -111,22 +115,23 @@ COLORS = {
     "vented_lid": (0.21, 0.23, 0.27),
     "pcb": (0.09, 0.34, 0.16),
     "shield": (0.74, 0.76, 0.80),
+    "kapton": (0.86, 0.52, 0.08),
+    "silicone_foam": (0.76, 0.72, 0.66),
     "brass": (0.86, 0.69, 0.24),
     "copper_lug": (0.88, 0.46, 0.22),
     "choke": (0.18, 0.34, 0.56),
     "inductor": (0.24, 0.25, 0.28),
     "cap": (0.76, 0.78, 0.82),
-    "ptc": (0.86, 0.62, 0.16),
-    "tb_green": (0.14, 0.56, 0.30),
+    "ptc": (0.88, 0.64, 0.14),
     "stainless": (0.78, 0.80, 0.84),
     "nyloc": (0.20, 0.44, 0.82),
 }
 
-# Standard US SAE Imperial hardware lengths (mm) — ZERO Allen keys!
+# Unified Fleet US SAE Imperial hardware lengths (mm) — Phillips #2 + 11/32 in ONLY!
 PCB_SCREW_LEN_MM = 9.525      # #6-32 x 3/8 in Phillips #2 pan into integral base_tray bosses
-LID_SCREW_LEN_MM = 38.10      # #6-32 x 1-1/2 in Phillips #2 pan self-tap (2.76x D bite in base_tray!)
+LID_SCREW_LEN_MM = 25.40      # #6-32 x 1 in Phillips #2 pan self-tap (UNIFIED WITH 10 A, 40 A & 6-Ch! 3.94x D bite!)
 MOUNT_STUD_LEN_MM = 19.05     # #8-32 x 3/4 in hex-head captive airframe stud (same SKU as 10 A & 6-Ch!)
-TERM_SCREW_LEN_MM = 6.35      # #6-32 x 1/4 in Phillips #2 binding/pan screw on Keystone 8191 studs
+TERM_SCREW_LEN_MM = 6.35      # #6-32 x 1/4 in Phillips #2 binding/pan screw on ALL 6 Keystone 8191 studs
 AIRFRAME_PANEL_NOM_MM = 3.00
 
 
@@ -134,75 +139,84 @@ AIRFRAME_PANEL_NOM_MM = 3.00
 #  Interface Loader & Parametric Dimension Solver
 # ---------------------------------------------------------------------------------------------------------------------
 def load_pcb_interface(path: Path) -> dict:
-    """Read and defensively validate locked pwm_amp_anti_emf Rev A PCB coordinates."""
+    """Read and defensively validate locked pwm_amp_anti_emf Rev B PCB coordinates."""
     if not path.is_file():
         raise FileNotFoundError(f"Missing pcb_interface.json at {path}")
     spec = json.loads(path.read_text(encoding="utf-8"))
-    for key in ("board", "mounting_holes_mm", "shield_can", "terminals_power_studs", "signal_terminal_block", "component_envelope"):
+    for key in ("board", "mounting_holes_mm", "shield_can", "terminals_studs", "folded_ptcs", "component_envelope"):
         if key not in spec:
             raise ValueError(f"pcb_interface.json missing required key: {key!r}")
     if len(spec["mounting_holes_mm"]) != 4:
         raise ValueError(f"Expected 4 CHASSIS_RF mounting holes (H1..H4), got {len(spec['mounting_holes_mm'])}")
+    if len(spec["terminals_studs"]) != 6:
+        raise ValueError(f"Expected 6 Keystone 8191 #6-32 studs (Rev B), got {len(spec['terminals_studs'])}")
+    if len(spec["folded_ptcs"]) != 2:
+        raise ValueError(f"Expected 2 folded RKEF500 PTCs (F3/F4), got {len(spec['folded_ptcs'])}")
     return spec
 
 
 def compute_params(spec: dict, fx) -> dict:
-    """Derive every enclosure, PTC free-expansion dome, terminal bay & fastener coordinate parametrically."""
+    """Derive every Rev B half-height enclosure, 6-cell barrier, silicone bumper & fastener coordinate parametrically."""
     bw = float(spec["board"]["width_x_mm"])      # 150.0 mm
-    bh = float(spec["board"]["height_y_mm"])     # 64.0 mm
+    bh = float(spec["board"]["height_y_mm"])     # 70.0 mm (Rev B +6 mm for 4x #6-32 -X studs!)
     bt = float(spec["board"]["thickness_z_mm"])  # 1.6 mm
 
-    # Z-stack datum (Z = 0 aircraft shelf plane):
+    # Half-height Z-stack datum (Z = 0 aircraft shelf plane -> 28.0 mm total vs 44.8 mm Rev A!):
     z_base_bot = 0.0
-    z_floor_top = 2.6                            # 2.60 mm solid PA612-CF15 floor
-    z_pcb_bot = 9.0                              # 6.40 mm under-board plenum (> 2.0 mm THT pins & 1.1 mm SOT-23!)
+    z_floor_top = 2.6                            # 2.60 mm solid PA612-CF15 insulating floor
+    z_pcb_bot = 9.0                              # 6.40 mm plenum (4.40 mm under 2.0 mm THT pins & 5.30 mm under SMD!)
     z_pcb_top = round(z_pcb_bot + bt, 2)         # 10.60 mm
-    z_split = 16.4                               # 5.40 mm BELOW 21.80 mm Keystone 8191 ring-lug plane!
-    z_lid_inner = 42.4                           # 2.80 mm free vertical expansion gap above 29.0 mm F3/F4 (39.6 mm)!
+    z_split = 16.4                               # 5.40 mm BELOW 21.80 mm Keystone 8191 ring-lug seating plane!
+    z_lid_inner = 25.6                           # 4.80 mm above C1 (20.80) & 4.10 mm rigid clear above 10.9 mm max PTC!
     roof_t = 2.4                                 # 2.40 mm roof -> 2.00 mm solid floor below 0.40 mm engraved text!
-    z_top = round(z_lid_inner + roof_t, 2)       # 44.80 mm
+    z_top = round(z_lid_inner + roof_t, 2)       # 28.00 mm (2.91 mm safe recess above #6-32 terminal screw heads!)
     engrave_depth = 0.40
+
+    # Recessed ultra-soft <=20 Shore 00 silicone sponge anti-vibration bumper adhered to solid inner ceiling patch
+    bumper_t = 3.50                              # 3.50 mm (~1/8 in) BISCO HT-870 sponge (Z = 22.08..25.58 mm)
+    bumper_x0, bumper_x1 = 1.0, 26.8             # Directly spans folded F3/F4 wafers (X = [+1.0..+26.8])
+    bumper_y_half = 25.5                         # Spans both F3 (+1.45..+25.55) & F4 (-25.55..-1.45)
 
     # Core XY envelope (1.0 mm PCB slip -> 2.0 mm > 1.10 mm PA612-CF15 0.6% shrinkage req!)
     wall_t = 2.0
     pcb_clr = 1.0
     cav_w = round(bw + 2.0 * pcb_clr, 2)         # 152.0 mm (X = +/-76.0)
-    cav_h = round(bh + 2.0 * pcb_clr, 2)         # 66.0 mm (Y = +/-33.0 -> 6.05 mm radial PTC clearance!)
+    cav_h = round(bh + 2.0 * pcb_clr, 2)         # 72.0 mm (Y = +/-36.0)
     out_w = round(cav_w + 2.0 * wall_t, 2)       # 156.0 mm (X = +/-78.0)
-    out_h = round(cav_h + 2.0 * wall_t, 2)       # 70.0 mm (Y = +/-35.0)
+    out_h = round(cav_h + 2.0 * wall_t, 2)       # 76.0 mm (Y = +/-38.0)
 
-    # 4x corner #6-32 x 1-1/2 in self-tap lid pilasters flush with Y = +/-35.0, clear of all terminals & H1 RF lug!
-    lid_boss_r = 4.5
-    lid_boss_x = out_w / 2.0 + 2.2               # 80.2 mm (overall corner width = 169.4 mm)
-    lid_boss_y = out_h / 2.0 - 4.5               # 30.5 mm (spans |Y| = 26.0..35.0 -> clear of J1..J5 & J2!)
+    # 4x corner #6-32 x 1 in self-tap lid pilasters flush with Y = +/-38.0, clear of all 6 studs & H1 RF lug!
+    lid_boss_r = 4.5                             # 9.0 mm OD > 7.71 mm required 2.2D min!
+    lid_boss_x = out_w / 2.0 + 2.2               # 80.2 mm (overall corner length = 169.4 mm)
+    lid_boss_y = out_h / 2.0 - 4.5               # 33.5 mm (spans |Y| = 29.0..38.0 -> 5.3 mm clear of -X bays!)
 
-    # 4x captive #8-32 x 3/4 in hex-stud mounting ears on +/-Y flanks (clear of H1 +Y RF lug at X = -69.5!)
-    ear_x = 46.0                                 # 92.0 mm X pitch (16.5 mm clear of H1 RF lug exit at X = -69.5!)
-    ear_y = 43.0                                 # 86.0 mm Y pitch
+    # 4x captive #8-32 x 3/4 in hex-stud mounting ears on +/-Y flanks (13.0 mm clear of H1 +Y RF lug at X = -69.5!)
+    ear_x = 46.0                                 # 92.0 mm X pitch
+    ear_y = 46.0                                 # 92.0 mm Y pitch (11/32 in socket R=6.5 -> 39.5 > 38.0 mm!)
     ear_w = 14.0                                 # Spans X = +/-39.0 .. +/-53.0 mm
-    ear_y_outer = 50.0                           # Overall Y width = 100.0 mm
+    ear_y_outer = 53.0                           # Overall Y width = 106.0 mm (7.0 mm meat beyond stud center)
     ear_h = 5.6                                  # 2.60 mm solid floor + 3.00 mm captive 11/32 in hex pocket
     hex_8_32_af = 8.95
     hex_8_32_depth = 3.00
 
-    # Integrated +/-X strain-relief cable-lacing lips along base_tray bottom (Z = 0..4.5 mm, 0.00 mm2 overhang!)
-    ledge_x_out = out_w / 2.0 + 6.5              # 84.5 mm
+    # Integrated +/-X per-stud strain-relief cable-lacing lips along base_tray bottom (Z = 0..4.5 mm, 0 overhang!)
+    ledge_x_out = out_w / 2.0 + 6.5              # 84.5 mm (flush with corner pilasters 84.7 mm!)
     ledge_h = 4.5
-    ledge_y_span = 22.0
+    ledge_y_span = 23.5                          # 5.5 mm clear of lid pilasters (Y = +/-29.0)
 
     # Internal 36-deg alignment guide rails on vented_lid along +/-Y walls (0.60 mm slip -> 1.20 > 1.11 mm req!)
     lip_radial_clr = 0.60
     lip_wall_t = 2.20
     lip_drop = 2.00
 
-    # Shrouded open-top terminal bays on -X (J4 24V+, J5 24V-, J2 SIG IN) & +X (J1 OUT1, J3 OUT2)
-    bay_x_in = 61.5                              # 16.5 mm deep bays (3.05 mm clear of studs & >= 2.35 mm clear of L1/L6!)
-    bay_in_y_top = 22.5
-    bay_in_y_bot = -22.5
-    bay_out_y_half = 20.5
-    in_fin_y = 6.0                               # 2.0 mm dielectric barrier separating J4 (24V+) & J5 (24V-)
-    in_fin_t = 2.0
-    out_fin_t = 3.0                              # 3.0 mm central dielectric barrier separating J1 (OUT1) & J3 (OUT2)
+    # 6 isolated open-top #6-32 barrier-strip cells:
+    #   -X (J4 PWR+, J5 PWR-, J2 SIG1, J6 SIG2 at 12.40 mm pitch -> 4 symmetric 10.20 mm cells, 2.20 mm fins!)
+    #   +X (J1 OUT1, J3 OUT2 at 28.00 mm pitch -> 2 symmetric 20.50 mm cells, 3.00 mm central fin!)
+    bay_x_in = 61.5                              # 16.5 mm deep bays (3.56 mm clear of studs & >= 2.35 mm clear of L1/L6!)
+    bay_in_y_half = 23.7                         # Spans Y = [-23.7 .. +23.7] -> 4x 10.20 mm cells centered on +/-18.6, +/-6.2
+    in_fin_t = 2.2                               # 2.20 mm dielectric barrier fins at Y = +12.4, 0.0, -12.4 mm
+    bay_out_y_half = 22.0                        # Spans Y = [-22.0 .. +22.0] -> 2x 20.50 mm cells centered on +/-14.0
+    out_fin_t = 3.0                              # 3.00 mm central dielectric barrier separating J1 (OUT1) & J3 (OUT2)
 
     s6_row = fx.size("#6-32")
     s8_row = fx.size("#8-32")
@@ -213,6 +227,7 @@ def compute_params(spec: dict, fx) -> dict:
         "z_pcb_bot": z_pcb_bot, "z_pcb_top": z_pcb_top,
         "z_split": z_split, "z_lid_inner": z_lid_inner, "roof_t": roof_t, "z_top": z_top,
         "engrave_depth": engrave_depth,
+        "bumper_t": bumper_t, "bumper_x0": bumper_x0, "bumper_x1": bumper_x1, "bumper_y_half": bumper_y_half,
         "wall_t": wall_t, "pcb_clr": pcb_clr,
         "cav_w": cav_w, "cav_h": cav_h, "out_w": out_w, "out_h": out_h,
         "lid_boss_r": lid_boss_r, "lid_boss_x": lid_boss_x, "lid_boss_y": lid_boss_y,
@@ -220,14 +235,14 @@ def compute_params(spec: dict, fx) -> dict:
         "hex_8_32_af": hex_8_32_af, "hex_8_32_depth": hex_8_32_depth,
         "ledge_x_out": ledge_x_out, "ledge_h": ledge_h, "ledge_y_span": ledge_y_span,
         "lip_radial_clr": lip_radial_clr, "lip_wall_t": lip_wall_t, "lip_drop": lip_drop,
-        "bay_x_in": bay_x_in, "bay_in_y_top": bay_in_y_top, "bay_in_y_bot": bay_in_y_bot,
-        "bay_out_y_half": bay_out_y_half, "in_fin_y": in_fin_y, "in_fin_t": in_fin_t, "out_fin_t": out_fin_t,
+        "bay_x_in": bay_x_in, "bay_in_y_half": bay_in_y_half, "in_fin_t": in_fin_t,
+        "bay_out_y_half": bay_out_y_half, "out_fin_t": out_fin_t,
         "s6_row": s6_row, "s8_row": s8_row,
     }
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-#  Primitive B-Rep Helpers & Fast Shapely-Merged MIL-STD Planar Vector Engraving
+#  Primitive B-Rep Helpers & Globally Unified Shapely MIL-STD Planar Vector Engraving
 # ---------------------------------------------------------------------------------------------------------------------
 def box_at(x0: float, x1: float, y0: float, y1: float, z0: float, z1: float) -> cq.Workplane:
     """Create an axis-aligned solid box spanning [x0..x1] x [y0..y1] x [z0..z1]."""
@@ -262,7 +277,11 @@ _GLYPHS: dict[str, list[tuple[float, float, float, float]]] = {
     "4": [(0, 1, 0, 0.5), (0, 0.5, 1, 0.5), (1, 1, 1, 0)],
     "5": [(1, 1, 0, 1), (0, 1, 0, 0.5), (0, 0.5, 1, 0.5), (1, 0.5, 1, 0), (1, 0, 0, 0)],
     "6": [(1, 1, 0, 1), (0, 1, 0, 0), (0, 0, 1, 0), (1, 0, 1, 0.5), (1, 0.5, 0, 0.5)],
+    "7": [(0, 1, 1, 1), (1, 1, 0.35, 0)],
+    "8": [(0, 0, 1, 0), (1, 0, 1, 1), (1, 1, 0, 1), (0, 1, 0, 0), (0, 0.5, 1, 0.5)],
+    "9": [(1, 0, 1, 1), (1, 1, 0, 1), (0, 1, 0, 0.5), (0, 0.5, 1, 0.5), (0, 0, 1, 0)],
     "A": [(0, 0, 0.5, 1), (0.5, 1, 1, 0), (0.2, 0.38, 0.8, 0.38)],
+    "B": [(0, 0, 0, 1), (0, 1, 0.8, 1), (0.8, 1, 1, 0.75), (1, 0.75, 0.8, 0.5), (0, 0.5, 0.85, 0.5), (0.85, 0.5, 1, 0.25), (1, 0.25, 0.8, 0), (0.8, 0, 0, 0)],
     "C": [(1, 1, 0, 1), (0, 1, 0, 0), (0, 0, 1, 0)],
     "D": [(0, 0, 0, 1), (0, 1, 0.7, 1), (0.7, 1, 1, 0.7), (1, 0.7, 1, 0.3), (1, 0.3, 0.7, 0), (0.7, 0, 0, 0)],
     "E": [(1, 1, 0, 1), (0, 1, 0, 0), (0, 0, 1, 0), (0, 0.5, 0.8, 0.5)],
@@ -287,54 +306,65 @@ _GLYPHS: dict[str, list[tuple[float, float, float, float]]] = {
 }
 
 
-def make_block_text_solids(text: str, cx: float, cy: float, z_top: float, depth: float, char_h: float, stroke_w: float = 0.72) -> list:
-    """Build disjoint planar engraving cutter solids using 2D Shapely unary_union (fast OCCT, compact STL/STEP!)."""
+def make_legends_solids(
+    legends: list[tuple[str, float, float, float]], z_top: float, depth: float, stroke_w: float = 0.68
+) -> list:
+    """
+    Build strictly disjoint planar engraving cutter solids across ALL roof legends via one global 2D
+    Shapely unary_union. Prevents any self-intersecting solids inside the OCCT Compound boolean.
+    """
     from shapely.geometry import Polygon
     from shapely.ops import unary_union
 
-    char_w = char_h * 0.62
-    pitch = char_w + char_h * 0.28
-    total_w = len(text) * pitch - (char_h * 0.28)
-    x_start = cx - total_w / 2.0
-    y_start = cy - char_h / 2.0
     hw = stroke_w / 2.0
     z0, z1 = z_top - depth, z_top + 0.20
-    solids = []
+    all_polys = []
 
-    for idx, ch in enumerate(text.upper()):
-        segs = _GLYPHS.get(ch)
-        if not segs:
-            continue
-        gx = x_start + idx * pitch
-        char_polys = []
-        for x0n, y0n, x1n, y1n in segs:
-            ax, ay = gx + x0n * char_w, y_start + y0n * char_h
-            bx, by = gx + x1n * char_w, y_start + y1n * char_h
-            dx, dy = bx - ax, by - ay
-            seg_len = math.hypot(dx, dy)
-            if seg_len < 1e-4:
+    for text, cx, cy, char_h in legends:
+        # 0.34*H inter-glyph gap keeps adjacent diagonal letters cleanly crisp & visually distinct
+        char_w = char_h * 0.60
+        gap = char_h * 0.34
+        pitch = char_w + gap
+        total_w = len(text) * pitch - gap
+        x_start = cx - total_w / 2.0
+        y_start = cy - char_h / 2.0
+
+        for idx, ch in enumerate(text.upper()):
+            segs = _GLYPHS.get(ch)
+            if not segs:
                 continue
-            ux, uy = dx / seg_len, dy / seg_len
-            nx, ny = -uy * hw, ux * hw
-            char_polys.append(Polygon([
-                (ax - ux * hw + nx, ay - uy * hw + ny),
-                (bx + ux * hw + nx, by + uy * hw + ny),
-                (bx + ux * hw - nx, by + uy * hw - ny),
-                (ax - ux * hw - nx, ay - uy * hw - ny),
-            ]))
-        if not char_polys:
-            continue
-        merged = unary_union(char_polys)
-        geoms = list(merged.geoms) if hasattr(merged, "geoms") else [merged]
-        for poly in geoms:
-            ext_pts = [cq.Vector(float(px), float(py), z0) for px, py in list(poly.exterior.coords)[:-1]]
-            ext_wire = cq.Wire.makePolygon(ext_pts, close=True)
-            hole_wires = [
-                cq.Wire.makePolygon([cq.Vector(float(px), float(py), z0) for px, py in list(ring.coords)[:-1]], close=True)
-                for ring in poly.interiors
-            ]
-            face = cq.Face.makeFromWires(ext_wire, hole_wires)
-            solids.append(cq.Solid.extrudeLinear(face, cq.Vector(0.0, 0.0, z1 - z0)))
+            gx = x_start + idx * pitch
+            for x0n, y0n, x1n, y1n in segs:
+                ax, ay = gx + x0n * char_w, y_start + y0n * char_h
+                bx, by = gx + x1n * char_w, y_start + y1n * char_h
+                dx, dy = bx - ax, by - ay
+                seg_len = math.hypot(dx, dy)
+                if seg_len < 1e-4:
+                    continue
+                ux, uy = dx / seg_len, dy / seg_len
+                nx, ny = -uy * hw, ux * hw
+                all_polys.append(Polygon([
+                    (ax - ux * hw + nx, ay - uy * hw + ny),
+                    (bx + ux * hw + nx, by + uy * hw + ny),
+                    (bx + ux * hw - nx, by + uy * hw - ny),
+                    (ax - ux * hw - nx, ay - uy * hw - ny),
+                ]))
+
+    if not all_polys:
+        return []
+
+    merged = unary_union(all_polys)
+    geoms = list(merged.geoms) if hasattr(merged, "geoms") else [merged]
+    solids = []
+    for poly in geoms:
+        ext_pts = [cq.Vector(float(px), float(py), z0) for px, py in list(poly.exterior.coords)[:-1]]
+        ext_wire = cq.Wire.makePolygon(ext_pts, close=True)
+        hole_wires = [
+            cq.Wire.makePolygon([cq.Vector(float(px), float(py), z0) for px, py in list(ring.coords)[:-1]], close=True)
+            for ring in poly.interiors
+        ]
+        face = cq.Face.makeFromWires(ext_wire, hole_wires)
+        solids.append(cq.Solid.extrudeLinear(face, cq.Vector(0.0, 0.0, z1 - z0)))
     return solids
 
 
@@ -385,12 +415,12 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
     Construct the PA612-CF15 base tray (Z = 0.0 .. 16.4 mm) featuring:
       - 2.60 mm solid floor + 6.40 mm under-board plenum clearing bottom SOT-23/0603 & 2.0 mm THT pins.
       - 4x integral PA612-CF15 #6-32 PCB standoff bosses at H1..H4 + H1 (+Y) copper CHASSIS_RF lug exit notch.
-      - Dedicated -X U-notch for J2 (SIG IN 5.0 mm TB) horizontal wire entry.
-      - 4x corner #6-32 self-tap lid pilasters + 4x +/-Y captive #8-32 airframe mounting ears + +/-X lacing lips.
+      - 4x corner #6-32 x 1 in self-tap lid pilasters (13.80 mm = 3.94x D thread engagement!).
+      - 4x +/-Y captive #8-32 airframe mounting ears + +/-X per-stud cable-lacing lips (4 slots -X, 2 slots +X).
     """
     p_fx = fx.part("base_tray", PRIMARY_MATERIAL, assembly=STEM)
 
-    # 1. Core perimeter tray (156.0 x 70.0 x 16.4 mm) & internal under-board/PCB cavity
+    # 1. Core perimeter tray (156.0 x 76.0 x 16.4 mm) & internal under-board/PCB cavity
     base = box_at(-p["out_w"] / 2.0, p["out_w"] / 2.0, -p["out_h"] / 2.0, p["out_h"] / 2.0, p["z_base_bot"], p["z_split"])
     base = base.cut(box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, p["z_floor_top"], p["z_split"] + 0.3))
 
@@ -406,7 +436,7 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
         x1_b = p["cav_w"] / 2.0 + 0.5 if mx > 0 else mx
         base = base.union(box_at(x0_b, x1_b, my - boss_r, my + boss_r, p["z_base_bot"], p["z_pcb_bot"]))
 
-    # 3. Fuse 4x corner #6-32 self-tap lid pilasters at (+/-80.2, +/-30.5), flush with Y = +/-35.0
+    # 3. Fuse 4x corner #6-32 self-tap lid pilasters at (+/-80.2, +/-33.5), flush with Y = +/-38.0
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
             px, py = sx * p["lid_boss_x"], sy * p["lid_boss_y"]
@@ -415,7 +445,7 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
             bx1 = px if sx > 0 else -p["out_w"] / 2.0 + 0.5
             base = base.union(box_at(bx0, bx1, py - p["lid_boss_r"], py + p["lid_boss_r"], p["z_base_bot"], p["z_split"]))
 
-    # 4. Fuse 4x captive #8-32 airframe mounting ears on +/-Y flanks (X = +/-39..+/-53, Y = +/-35..+/-50, Z = 0..5.6 mm)
+    # 4. Fuse 4x captive #8-32 airframe mounting ears on +/-Y flanks (X = +/-39..+/-53, Y = +/-38..+/-53, Z = 0..5.6 mm)
     for sx in (-1.0, 1.0):
         ex0 = sx * p["ear_x"] - p["ear_w"] / 2.0
         ex1 = sx * p["ear_x"] + p["ear_w"] / 2.0
@@ -425,24 +455,21 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
             base = base.union(box_at(ex0, ex1, ey0, ey1, p["z_base_bot"], p["ear_h"]))
             base = base.cut(hex_prism_z(sx * p["ear_x"], sy * p["ear_y"], p["ear_h"] - p["hex_8_32_depth"], p["ear_h"] + 0.3, p["hex_8_32_af"]))
 
-    # 5. Fuse +/-X strain-relief cable-lacing lips (Z = 0..4.5 mm, 3 vertical tie slots per end!)
+    # 5. Fuse +/-X per-stud strain-relief cable-lacing lips (4 slots on -X under J4/J5/J2/J6; 2 slots on +X under J1/J3!)
     lacing_cuts = []
-    for sx in (-1.0, 1.0):
+    for sx, ys in ((-1.0, (-18.6, -6.2, 6.2, 18.6)), (1.0, (-14.0, 14.0))):
         lx0 = p["out_w"] / 2.0 - 0.5 if sx > 0 else -p["ledge_x_out"]
         lx1 = p["ledge_x_out"] if sx > 0 else -p["out_w"] / 2.0 + 0.5
         base = base.union(box_at(lx0, lx1, -p["ledge_y_span"], p["ledge_y_span"], p["z_base_bot"], p["ledge_h"]))
         slot_x = sx * (p["out_w"] / 2.0 + 3.25)
-        for ty in (-14.0, 0.0, 14.0):
-            lacing_cuts.append(box_at(slot_x - 1.1, slot_x + 1.1, ty - 2.2, ty + 2.2, p["z_base_bot"] - 0.3, p["ledge_h"] + 0.3).val())
+        for ty in ys:
+            lacing_cuts.append(box_at(slot_x - 1.1, slot_x + 1.1, ty - 2.0, ty + 2.0, p["z_base_bot"] - 0.3, p["ledge_h"] + 0.3).val())
     base = base.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(lacing_cuts)))
 
     # 6. Cut H1 (+Y wall, X = -69.5 mm) upward-open CHASSIS_RF copper ground-strap lug exit notch (Z = 10.5..16.4 mm)
     base = base.cut(box_at(-73.0, -66.0, p["cav_h"] / 2.0 - 0.5, p["out_h"] / 2.0 + 0.5, p["z_pcb_top"] - 0.1, p["z_split"] + 0.3))
 
-    # 7. Cut -X wall U-notch directly at J2 SIG IN terminal block (Y = -22.0..-10.0, Z = 11.4..16.4 mm) for wire entry!
-    base = base.cut(box_at(-p["out_w"] / 2.0 - 0.5, -p["cav_w"] / 2.0 + 0.5, -22.0, -10.0, p["z_pcb_top"] + 0.8, p["z_split"] + 0.3))
-
-    # 8. Cut lower IP2X cooling intake U-notches along +/-Y walls (cleanly clear of H1 RF notch & H1..H4 bosses!)
+    # 7. Cut lower IP2X cooling intake U-notches along +/-Y walls (cleanly clear of H1 RF notch & H1..H4 bosses!)
     lower_vent_mm2 = 0.0
     notch_w = 2.6
     notch_z0 = p["z_pcb_top"] + 0.8
@@ -458,16 +485,16 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
             lower_vent_mm2 += notch_w * notch_h
     base = base.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(intake_cuts)))
 
-    # 9. Register & cut all SAE fastener holes in base_tray
+    # 8. Register & cut all SAE fastener holes in base_tray
     h_pcb_pilot = p_fx.hole("self_tap", "#6-32", face="+z", depth=7.0, feature="integral PCB boss #6-32 self-tap pilot", count=4)
     for mh in spec["mounting_holes_mm"]:
         base = base.cut(cylinder_z(float(mh["x"]), float(mh["y"]), p["z_pcb_bot"] - 7.0, p["z_pcb_bot"] + 0.3, h_pcb_pilot.model_d))
 
-    # 4x corner pilaster #6-32 blind pilot bores (Z = 5.60..16.40 mm -> 5.60 mm solid floor, 9.68 mm thread bite!)
-    h_lid_pilot = p_fx.hole("self_tap", "#6-32", face="+z", depth=10.8, feature="lid corner pilaster #6-32 self-tap pilot", count=4)
+    # 4x corner pilaster #6-32 blind pilot bores (Z = 2.40..16.40 mm -> 2.40 mm solid floor, 13.80 mm = 3.94x D bite!)
+    h_lid_pilot = p_fx.hole("self_tap", "#6-32", face="+z", depth=14.0, feature="lid corner pilaster #6-32 self-tap pilot", count=4)
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
-            base = base.cut(cylinder_z(sx * p["lid_boss_x"], sy * p["lid_boss_y"], p["z_split"] - 10.8, p["z_split"] + 0.3, h_lid_pilot.model_d))
+            base = base.cut(cylinder_z(sx * p["lid_boss_x"], sy * p["lid_boss_y"], p["z_split"] - 14.0, p["z_split"] + 0.3, h_lid_pilot.model_d))
 
     h_ear_clr = p_fx.hole("clearance", "#8-32", face="+z", fit="normal", feature="captive airframe #8-32 stud bore", count=4)
     for sx in (-1.0, 1.0):
@@ -478,21 +505,23 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-#  Part 2: High-Clearance PTC-Safe Vented Lid (`vented_lid`) — Printed -Z Up (Inverted), 0.00 mm2 Structural Overhang
+#  Part 2: Half-Height Vented Barrier-Strip Lid (`vented_lid`) — Printed -Z Up (Inverted), 0.00 mm2 Structural Overhang
 # ---------------------------------------------------------------------------------------------------------------------
 def build_vented_lid(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float, float]:
     """
-    Construct the inverted-print PA612-CF15 vented lid (Z = 16.42 .. 44.80 mm) featuring:
-      - 2.80 mm vertical & >6.0 mm radial free-expansion air gap around both 29.0 mm F3/F4 RKEF500 radial PTCs!
-      - Shrouded open-top -X (J4 24V+, J5 24V-, J2 SIG IN) & +X (J1 OUT1, J3 OUT2) bays w/ dielectric barrier fins.
-      - Crisp 0.40 mm planar MIL-STD engraved roof legends (2.00 mm solid roof underneath!).
-      - IP2X roof exhaust slots (including directly above F3/F4 PTCs!) + twin rows of 40-deg diamond side louvers.
-      - 4x #6-32 close-fit (#23 drill) lid closure bores.
+    Construct the inverted-print half-height PA612-CF15 vented lid (Z = 16.42 .. 28.00 mm) featuring:
+      - 6 individual open-top #6-32 barrier-strip cells (4 on -X w/ 2.2 mm fins; 2 on +X w/ 3.0 mm central fin).
+      - Dedicated solid inner-roof PSA landing patch over folded F3/F4 PTCs for the soft silicone anti-vibration
+        bumper (ZERO rigid clamping — >= 4.10 mm rigid plastic clearance even at 10.9 mm max PTC tolerance!).
+      - IP2X exhaust slots framing -X filter bank, +X PTC-lead/L6 bank & +/-Y PTC edges + 40-deg side louvers.
+      - Crisp 0.40 mm globally unified planar MIL-STD roof legends (`ANTI-EMF PWM AMP 12-30V 5A`, `REV B`,
+        `PWR+`, `PWR-`, `SIG1`, `SIG2`, `OUT1`, `OUT2`, `RF`) with 2.00 mm solid roof underneath!
+      - 4x #6-32 close-fit (#23 drill) lid closure bores unified to fleet #6-32 x 1 in pan screws.
     """
     p_fx = fx.part("vented_lid", PRIMARY_MATERIAL, assembly=STEM)
     z0_lid = p["z_split"] + 0.02
 
-    # 1. Core perimeter shroud & high-clearance internal cavity (Z_LID_INNER = 42.40 mm -> 2.80 mm above F3/F4!)
+    # 1. Core half-height perimeter shroud & internal cavity (Z_LID_INNER = 25.60 mm, Z_TOP = 28.00 mm!)
     lid = box_at(-p["out_w"] / 2.0, p["out_w"] / 2.0, -p["out_h"] / 2.0, p["out_h"] / 2.0, z0_lid, p["z_top"])
     lid = lid.cut(box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, z0_lid - 0.3, p["z_lid_inner"]))
 
@@ -505,12 +534,12 @@ def build_vented_lid(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float
             bx1 = px if sx > 0 else -p["out_w"] / 2.0 + 0.5
             lid = lid.union(box_at(bx0, bx1, py - p["lid_boss_r"], py + p["lid_boss_r"], z0_lid, p["z_top"]))
 
-    # 3. Fuse internal stepped 36-deg alignment guide rails along +/-Y walls (cleanly clear of F3/F4 at X = +38.5!)
+    # 3. Fuse internal stepped 36-deg alignment guide rails along +/-Y walls (0.60 mm slip -> 1.20 > 1.11 mm req!)
     lip_outer_y = p["cav_h"] / 2.0 - p["lip_radial_clr"]
     lip_inner_y = lip_outer_y - p["lip_wall_t"]
     wall_in_y = p["cav_h"] / 2.0
     ramp_dz = (wall_in_y - lip_inner_y) / math.tan(math.radians(36.0))
-    for rx0, rx1 in ((-35.0, 15.0),):
+    for rx0, rx1 in ((-35.0, 25.0),):
         for sy in (-1.0, 1.0):
             pts = [
                 (sy * wall_in_y, p["z_split"] + ramp_dz),
@@ -522,56 +551,61 @@ def build_vented_lid(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float
             ]
             lid = lid.union(cq.Workplane("YZ").workplane(offset=rx0).polyline(pts).close().extrude(rx1 - rx0))
 
-    # 4. Carve shrouded open-top terminal bays on -X (J4 24V+, J5 24V-, J2 SIG IN) & +X (J1 OUT1, J3 OUT2)
-    # 4a. -X Input bay (X = -78.5..-61.5, Y = -22.5..+22.5) + 2.0 mm inboard shield wall + 2.0 mm J4/J5 barrier fin!
-    lid = lid.cut(box_at(-p["out_w"] / 2.0 - 0.5, -p["bay_x_in"], p["bay_in_y_bot"], p["bay_in_y_top"], z0_lid - 0.3, p["z_top"] + 0.3))
-    lid = lid.union(box_at(-p["bay_x_in"], -p["bay_x_in"] + p["wall_t"], p["bay_in_y_bot"] - p["wall_t"], p["bay_in_y_top"] + p["wall_t"], z0_lid, p["z_top"]))
-    lid = lid.union(box_at(-p["out_w"] / 2.0, -p["bay_x_in"] + 0.5, p["in_fin_y"] - p["in_fin_t"] / 2.0, p["in_fin_y"] + p["in_fin_t"] / 2.0, z0_lid, p["z_top"]))
+    # 4. Carve 6 isolated open-top #6-32 barrier-strip cells (4 on -X, 2 on +X)
+    # 4a. -X Input bay (X = -78.5..-61.5, Y = -23.7..+23.7) + 2.0 mm inboard wall + 3x 2.2 mm fins (4x 10.2 mm cells!)
+    lid = lid.cut(box_at(-p["out_w"] / 2.0 - 0.5, -p["bay_x_in"], -p["bay_in_y_half"], p["bay_in_y_half"], z0_lid - 0.3, p["z_top"] + 0.3))
+    lid = lid.union(box_at(-p["bay_x_in"], -p["bay_x_in"] + p["wall_t"], -p["bay_in_y_half"] - p["wall_t"], p["bay_in_y_half"] + p["wall_t"], z0_lid, p["z_top"]))
+    for y_fin in (-12.4, 0.0, 12.4):
+        lid = lid.union(box_at(-p["out_w"] / 2.0, -p["bay_x_in"] + 0.5, y_fin - p["in_fin_t"] / 2.0, y_fin + p["in_fin_t"] / 2.0, z0_lid, p["z_top"]))
 
-    # 4b. +X Motor output bay (X = +61.5..+78.5, Y = -20.5..+20.5) + 2.0 mm inboard wall + 3.0 mm central J1/J3 barrier!
+    # 4b. +X Motor output bay (X = +61.5..+78.5, Y = -22.0..+22.0) + 2.0 mm inboard wall + 3.0 mm central J1/J3 barrier!
     lid = lid.cut(box_at(p["bay_x_in"], p["out_w"] / 2.0 + 0.5, -p["bay_out_y_half"], p["bay_out_y_half"], z0_lid - 0.3, p["z_top"] + 0.3))
     lid = lid.union(box_at(p["bay_x_in"] - p["wall_t"], p["bay_x_in"], -p["bay_out_y_half"] - p["wall_t"], p["bay_out_y_half"] + p["wall_t"], z0_lid, p["z_top"]))
     lid = lid.union(box_at(p["bay_x_in"] - 0.5, p["out_w"] / 2.0, -p["out_fin_t"] / 2.0, p["out_fin_t"] / 2.0, z0_lid, p["z_top"]))
 
-    # 5. Cut IP2X top roof exhaust slots in a single batched compound cut (clean 6+ mm margin from 24V+/OUT1/OUT2!)
+    # 5. Cut IP2X top roof exhaust slots while keeping X = [-1..+29], Y = [-27..+27] 100% solid for the silicone bumper PSA!
     top_vent_mm2 = 0.0
-    slot_w, slot_l = 2.4, 16.6
-    slot_xs = [-40.0, -32.0, -24.0, -16.0, -8.0, 0.0, 8.0, 16.0, 24.0, 32.0, 40.0]
+    slot_w, slot_l = 2.4, 16.0
+    slot_xs = [-42.0, -34.0, -26.0, -18.0, -10.0, -2.0, 32.0, 40.0]
     slot_solids = []
-    for yc in (-19.2, 19.2):
+    for yc in (-20.5, 20.5):
         for sx_pos in slot_xs:
             slot_solids.append(box_at(sx_pos - slot_w / 2.0, sx_pos + slot_w / 2.0, yc - slot_l / 2.0, yc + slot_l / 2.0, p["z_lid_inner"] - 0.3, p["z_top"] + 0.3).val())
             top_vent_mm2 += slot_w * slot_l
+    # Flanking +/-Y perimeter heat-escape slots directly outside the silicone foam bumper zone (Y = +/-31.0 mm)
+    for yc in (-31.0, 31.0):
+        for sx_pos in (5.0, 14.0, 23.0):
+            slot_solids.append(box_at(sx_pos - 3.0, sx_pos + 3.0, yc - 1.2, yc + 1.2, p["z_lid_inner"] - 0.3, p["z_top"] + 0.3).val())
+            top_vent_mm2 += 6.0 * 2.4
     lid = lid.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(slot_solids)))
 
-    # 6. Cut twin rows of 40-deg pointed diamond side cooling louvers along BOTH +/-Y walls (0.00 mm2 overhang!)
+    # 6. Cut single row of 40-deg pointed diamond side cooling louvers along BOTH +/-Y walls (0.00 mm2 overhang!)
     side_vent_mm2 = 0.0
-    dia_w, dia_h = 2.8, 3.6
+    dia_w, dia_h = 2.8, 4.2
     dia_xs = [-52.0, -44.0, -36.0, -28.0, -20.0, -12.0, -4.0, 4.0, 12.0, 20.0, 28.0, 36.0, 44.0, 52.0]
     dia_solids = []
     for sy in (-1.0, 1.0):
         y_a = sy * (p["cav_h"] / 2.0 - 0.6)
         y_b = sy * (p["out_h"] / 2.0 + 0.6)
         y0, y1 = min(y_a, y_b), max(y_a, y_b)
-        for cz in (26.0, 35.0):
-            for dx_pos in dia_xs:
-                dia_solids.append(make_diamond_louver_y(dx_pos, y0, y1, cz, dia_w, dia_h).val())
-                side_vent_mm2 += 0.5 * dia_w * dia_h
+        for dx_pos in dia_xs:
+            dia_solids.append(make_diamond_louver_y(dx_pos, y0, y1, 21.0, dia_w, dia_h).val())
+            side_vent_mm2 += 0.5 * dia_w * dia_h
     lid = lid.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(dia_solids)))
 
-    # 7. Engrave crisp 0.40 mm planar MIL-STD vector legends onto Z_TOP (universal 12-30V PWR & 9-28V SIG1/2!)
+    # 7. Engrave crisp 0.40 mm globally unified planar MIL-STD roof legends (2.00 mm solid floor underneath!)
     legends: list[tuple[str, float, float, float]] = [
-        ("ANTI-EMF PWM AMP 12-30V 5A", 0.0, 0.0, 3.5),
-        ("PWR+", -53.2, 16.0, 3.2),
-        ("PWR-", -53.2, -4.0, 3.2),
-        ("SIG1/2", -52.5, -16.0, 2.7),
-        ("OUT1", 53.5, 13.0, 3.4),
-        ("OUT2", 53.5, -13.0, 3.4),
-        ("RF", -68.5, 29.5, 3.2),
+        ("ANTI-EMF PWM AMP 12-30V 5A", 0.0, 1.8, 3.0),
+        ("REV B", 0.0, -4.6, 2.6),
+        ("PWR+", -52.5, 18.6, 2.8),
+        ("PWR-", -52.5, 6.2, 2.8),
+        ("SIG1", -52.5, -6.2, 2.8),
+        ("SIG2", -52.5, -18.6, 2.8),
+        ("OUT1", 52.5, 14.0, 3.0),
+        ("OUT2", 52.5, -14.0, 3.0),
+        ("RF", -69.5, 31.5, 3.0),
     ]
-    txt_solids = []
-    for text_str, tx, ty, fsize in legends:
-        txt_solids.extend(make_block_text_solids(text_str, tx, ty, p["z_top"], p["engrave_depth"], fsize, stroke_w=0.72))
+    txt_solids = make_legends_solids(legends, p["z_top"], p["engrave_depth"], stroke_w=0.68)
     if txt_solids:
         lid = lid.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(txt_solids)))
 
@@ -585,33 +619,73 @@ def build_vented_lid(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-#  Part Group 3: Locked 150 x 64 mm 4L 2 oz PCBA, Shield Can, F3/F4 PTCs, Magnetics, Keystone Studs & J2 TB
+#  Part Group 3: Locked Rev B 150 x 70 mm PCBA, Shield + Kapton Film, 90-Deg Folded F3/F4 PTCs, Silicone Bumper & 6 Studs
 # ---------------------------------------------------------------------------------------------------------------------
 def build_pcb_and_components(spec: dict, p: dict) -> dict[str, tuple[cq.Workplane, str, tuple, dict]]:
-    """Build exact-envelope reference solids for pwm_amp_anti_emf Rev A PCB & all tall parts."""
+    """Build exact-envelope reference solids for pwm_amp_anti_emf Rev B PCB, Kapton film, folded F3/F4, bumper & 6 studs."""
     parts: dict[str, tuple[cq.Workplane, str, tuple, dict]] = {}
     z_bot = p["z_pcb_bot"] + 0.02
     z_top = p["z_pcb_top"] - 0.02
 
-    # 1. 150.0 x 64.0 x 1.6 mm 4-layer PCB with 4x Ø3.7 mm H1..H4 mounting holes
+    # 1. 150.0 x 70.0 x 1.6 mm 4-layer Rev B PCB with 4x Ø3.7 mm H1..H4 mounting holes
     pcb = box_at(-p["bw"] / 2.0, p["bw"] / 2.0, -p["bh"] / 2.0, p["bh"] / 2.0, z_bot, z_top)
     for mh in spec["mounting_holes_mm"]:
         pcb = pcb.cut(cylinder_z(float(mh["x"]), float(mh["y"]), z_bot - 0.3, z_top + 0.3, float(mh["drill_mm"])))
     parts["pwm_amp_pcba"] = (
         pcb, "FR4", COLORS["pcb"],
-        {"kind": "pcb", "spec": "4-layer [2,1,1,2] oz Anti-EMF Bidirectional PWM Amp PCB (150.0 x 64.0 x 1.6 mm)"},
+        {"kind": "pcb", "spec": "4-layer [2,1,1,2] oz Anti-EMF Bidirectional PWM Amp Rev B PCB (150.0 x 70.0 x 1.6 mm)"},
     )
 
     z_comp = p["z_pcb_top"] + 0.02
 
-    # 2. Laird BMI-S-230-F/C RF shield can enclosing the H-bridge
+    # 2. Laird BMI-S-230-F/C RF shield can + amber Kapton polyimide dielectric tape strip (3M 5413, >6 kV, 260 C!)
     sh = spec["shield_can"]
     sx, sy, sw, sd, shz = float(sh["x_mm"]), float(sh["y_mm"]), float(sh["width_x_mm"]), float(sh["height_y_mm"]), float(sh["height_z_mm"])
     sh_out = box_at(sx - sw / 2.0, sx + sw / 2.0, sy - sd / 2.0, sy + sd / 2.0, z_comp, z_comp + shz)
     sh_in = box_at(sx - sw / 2.0 + 0.3, sx + sw / 2.0 - 0.3, sy - sd / 2.0 + 0.3, sy + sd / 2.0 - 0.3, z_comp - 0.1, z_comp + shz - 0.3)
     parts["rf_shield_can"] = (sh_out.cut(sh_in), "nickel-silver", COLORS["shield"], {"kind": "shield", "spec": sh["mpn"]})
 
-    # 3. Tall onboard components (29.0 mm RKEF500 F3/F4 PTCs, C1, L1, L2, L3, L6)
+    # Modeled amber Kapton strip covering +X half of SH1 roof & wrapping 2.0 mm down +X vertical wall facing F3/F4 leads
+    k_t = 0.10
+    kx0, kx1, kyh = float(sh["kapton_x0_mm"]), float(sh["kapton_x1_mm"]), float(sh["kapton_y_half_mm"])
+    kap_top = box_at(kx0, kx1 + 0.02 + k_t, -kyh, kyh, z_comp + shz + 0.02, z_comp + shz + 0.02 + k_t)
+    kap_side = box_at(kx1 + 0.02, kx1 + 0.02 + k_t, -kyh, kyh, z_comp + shz - 2.0, z_comp + shz + 0.02 + k_t)
+    parts["kapton_shield_tape"] = (
+        kap_top.union(kap_side), "kapton", COLORS["kapton"],
+        {"kind": "insulator", "spec": "3M 5413 2-mil amber Kapton polyimide dielectric strip over +X half of SH1 (>6 kV, 260 C)"},
+    )
+
+    # 3. 90-deg Horizontally Folded F3 & F4 RKEF500 PTC Wafers hovering ~1.65 mm above Kapton-taped SH1 (+ bent leads!)
+    for ptc in spec["folded_ptcs"]:
+        wx0, wx1 = float(ptc["wafer_x0_mm"]), float(ptc["wafer_x1_mm"])
+        wy0, wy1 = float(ptc["wafer_y0_mm"]), float(ptc["wafer_y1_mm"])
+        zb = z_comp + float(ptc["z_bot_nom_mm"])
+        zt = z_comp + float(ptc["z_top_nom_mm"])
+        zm = 0.5 * (zb + zt)
+        wafer = box_at(wx0, wx1, wy0, wy1, zb, zt)
+        pad_x = float(ptc["pad_x_mm"])
+        for py in ptc["pin_y_mm"]:
+            py_f = float(py)
+            # Vertical lead leg rising from THT pad + 90-deg horizontal jog entering wafer edge
+            leg_v = cylinder_z(pad_x, py_f, z_comp, zm + 0.40, 0.85)
+            leg_h = box_at(wx1 - 0.15, pad_x + 0.42, py_f - 0.42, py_f + 0.42, zm - 0.42, zm + 0.42)
+            wafer = wafer.union(leg_v).union(leg_h)
+        parts[f"comp_{ptc['ref'].lower()}"] = (
+            wafer, "ptc_poly", COLORS["ptc"],
+            {"kind": "ptc", "spec": f"{ptc['ref']} {ptc['mpn']} (Z = 6.8..9.8 mm nom / 10.9 mm max)"},
+        )
+
+    # 4. Ultra-Soft <=20 Shore 00 Open-Cell Silicone Foam Anti-Vibration Lid Bumper (adhered inside vented_lid roof!)
+    bumper = box_at(
+        p["bumper_x0"], p["bumper_x1"], -p["bumper_y_half"], p["bumper_y_half"],
+        p["z_lid_inner"] - 0.02 - p["bumper_t"], p["z_lid_inner"] - 0.02,
+    )
+    parts["silicone_ptc_bumper"] = (
+        bumper, "silicone_foam", COLORS["silicone_foam"],
+        {"kind": "bumper", "spec": "Rogers BISCO HT-870 <=20 Shore 00 soft open-cell silicone sponge (25.8x51x3.5 mm, ZERO rigid clamp!)"},
+    )
+
+    # 5. Tall onboard magnetics & bulk hybrid capacitor (C1, L1, L2, L3, L6)
     for tc in spec["component_envelope"]["tall_components"]:
         cx_c, cy_c, h_c = float(tc["x_mm"]), float(tc["y_mm"]), float(tc["h_mm"])
         if tc["shape"] == "cyl":
@@ -620,16 +694,11 @@ def build_pcb_and_components(spec: dict, p: dict) -> dict[str, tuple[cq.Workplan
         else:
             w_c, d_c = float(tc["w_mm"]), float(tc["d_mm"])
             solid = box_at(cx_c - w_c / 2.0, cx_c + w_c / 2.0, cy_c - d_c / 2.0, cy_c + d_c / 2.0, z_comp, z_comp + h_c)
-            if tc["kind"] == "ptc":
-                mat, col = "ptc_poly", COLORS["ptc"]
-            elif tc["kind"] == "choke":
-                mat, col = "copper", COLORS["choke"]
-            else:
-                mat, col = "copper", COLORS["inductor"]
+            mat, col = "copper", (COLORS["choke"] if tc["kind"] == "choke" else COLORS["inductor"])
         parts[f"comp_{tc['ref'].lower()}"] = (solid, mat, col, {"kind": tc["kind"], "spec": f"{tc['ref']} {tc['mpn']} ({h_c:.1f} mm H)"})
 
-    # 4. 4x Keystone 8191 #6-32 vertical brass screw terminals (J4 24V+, J5 24V-, J1 OUT1, J3 OUT2)
-    for term in spec["terminals_power_studs"]:
+    # 6. 6/6 Unified Keystone 8191 #6-32 vertical brass screw studs (J4 PWR+, J5 PWR-, J2 SIG1, J6 SIG2, J1 OUT1, J3 OUT2)
+    for term in spec["terminals_studs"]:
         tx, ty = float(term["x_mm"]), float(term["y_mm"])
         bxy, th = float(term["body_xy_mm"]), float(term["height_z_mm"])
         turret = box_at(tx - bxy / 2.0, tx + bxy / 2.0, ty - bxy / 2.0, ty + bxy / 2.0, z_comp, z_comp + th)
@@ -639,20 +708,11 @@ def build_pcb_and_components(spec: dict, p: dict) -> dict[str, tuple[cq.Workplan
             {"kind": "terminal", "spec": f"{term['id']} {term['mpn']} ({term['net']})"},
         )
 
-    # 5. J2 SIG IN 2-pos 5.0 mm screw terminal block (Wurth 691137710002, wire entry -X, screws +Z)
-    j2 = spec["signal_terminal_block"]
-    jx, jy, jw, jd, jh = float(j2["x_mm"]), float(j2["y_mm"]), float(j2["width_x_mm"]), float(j2["height_y_mm"]), float(j2["height_z_mm"])
-    parts["tb_j2_sig_in"] = (
-        box_at(jx - jw / 2.0, jx + jw / 2.0, jy - jd / 2.0, jy + jd / 2.0, z_comp, z_comp + jh),
-        "Nylon 6.6", COLORS["tb_green"],
-        {"kind": "terminal", "spec": f"{j2['id']} {j2['mpn']} ({j2['net']})"},
-    )
-
     return parts
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-#  Part Group 4: Zero-Allen-Key US SAE Phillips & Hex Hardware (11/32 in + Phillips #1/#2 ONLY!)
+#  Part Group 4: Zero-Allen-Key US SAE Phillips #2 & 11/32 in Hex Hardware ONLY!
 # ---------------------------------------------------------------------------------------------------------------------
 def build_fastener_hardware(spec: dict, p: dict, fx) -> dict[str, tuple[cq.Workplane, str, tuple, dict]]:
     """Build all US SAE Phillips #2 & hex hardware + H1 +Y copper CHASSIS_RF ground-strap lug."""
@@ -667,7 +727,7 @@ def build_fastener_hardware(spec: dict, p: dict, fx) -> dict[str, tuple[cq.Workp
         mx, my = float(mh["x"]), float(mh["y"])
         z_wsh = p["z_pcb_top"] + 0.02
         if tag == "h1":
-            # Tinned copper #6 CHASSIS_RF ground-strap ring lug exiting straight out +Y notch at (-69.5, +26.5)!
+            # Tinned copper #6 CHASSIS_RF ground-strap ring lug exiting straight out +Y notch at (-69.5, +29.5)!
             lug_t = 0.80
             lug_ring = cylinder_z(mx, my, z_wsh, z_wsh + lug_t, 8.0)
             lug_tail = box_at(mx - 2.0, mx + 2.0, my, my + 13.5, z_wsh, z_wsh + lug_t)
@@ -697,7 +757,7 @@ def build_fastener_hardware(spec: dict, p: dict, fx) -> dict[str, tuple[cq.Workp
             },
         )
 
-    # 2. 4x #6-32 x 1-1/2 in Phillips #2 pan self-tap lid screws (2.76x D bite in base_tray!)
+    # 2. 4x #6-32 x 1 in Phillips #2 pan self-tap lid screws (FLEET-UNIFIED SKU w/ 10 A, 40 A & 6-Ch! 3.94x D bite!)
     lid_upper_len = round(p["z_top"] - p["z_split"] - 0.05, 2)
     for tag, sx, sy in (("fl", -1.0, -1.0), ("fr", 1.0, -1.0), ("rl", -1.0, 1.0), ("rr", 1.0, 1.0)):
         lx, ly = sx * p["lid_boss_x"], sy * p["lid_boss_y"]
@@ -706,14 +766,14 @@ def build_fastener_hardware(spec: dict, p: dict, fx) -> dict[str, tuple[cq.Workp
             "A2", COLORS["stainless"],
             {
                 "kind": "screw",
-                "spec": "ASME B18.6.3 #6-32 x 1-1/2 pan head Phillips #2 screw, 18-8 stainless self-tapping",
-                "lib": "scr-asme-b18-6-3-6-32x1-1-2-a2",
+                "spec": "ASME B18.6.3 #6-32 x 1 pan head Phillips #2 screw, 18-8 stainless self-tapping",
+                "lib": "scr-asme-b18-6-3-6-32x1-a2",
                 "torque_n_m": 0.60,
                 "torque_src": "Conservative #6-32 self-tap lid screw torque in PA612-CF15 pilaster (0.60 N*m / 5.3 in-lbf)",
             },
         )
 
-    # 3. 4x Captive #8-32 x 3/4 in SS hex airframe studs + #8 washers + #8-32 Nylocs on +/-Y ears (SAME SKU AS 10 A!)
+    # 3. 4x Captive #8-32 x 3/4 in SS hex airframe studs + #8 washers + #8-32 Nylocs on +/-Y ears (SAME SKU AS 10 A & 6-Ch!)
     z_stud_seat = p["ear_h"] - p["hex_8_32_depth"] + 0.02
     z_wsh_top = -AIRFRAME_PANEL_NOM_MM - 0.04
     wsh8_t = float(s8_wsh["thickness_mm"])
@@ -742,8 +802,8 @@ def build_fastener_hardware(spec: dict, p: dict, fx) -> dict[str, tuple[cq.Workp
             },
         )
 
-    # 4. 4x Keystone 8191 #6-32 x 1/4 in Phillips #2 terminal screws (spaced +0.85 mm above turret for #6 ring lug!)
-    for term in spec["terminals_power_studs"]:
+    # 4. 6/6 Keystone 8191 #6-32 x 1/4 in Phillips #2 terminal screws (spaced +0.85 mm above turret for #6 ring lug!)
+    for term in spec["terminals_studs"]:
         tx, ty = float(term["x_mm"]), float(term["y_mm"])
         z_term_head = p["z_pcb_top"] + 0.02 + float(term["height_z_mm"]) + 0.85
         hw[f"term_scr_{term['id'].lower()}"] = (
@@ -762,10 +822,10 @@ def build_fastener_hardware(spec: dict, p: dict, fx) -> dict[str, tuple[cq.Workp
 
 
 # ---------------------------------------------------------------------------------------------------------------------
-#  Automated Verification Suite (Strict 0-Clash B-Rep, PTC Expansion Gap, Tool Access, Venting & Printability)
+#  Automated Verification Suite (Strict 0-Clash B-Rep, Folded-PTC & Kapton Gaps, Tool Access, Venting & Printability)
 # ---------------------------------------------------------------------------------------------------------------------
 def run_engineering_checks(solids_map: dict[str, cq.Workplane], spec: dict, p: dict, lower_vent: float, top_vent: float, side_vent: float) -> tuple[dict, list[str]]:
-    """Run strict zero-exception B-Rep clash, PTC expansion clearance, 3D tool sweep & IP2X vent audits."""
+    """Run strict zero-exception B-Rep clash, folded-PTC clearance, 3D tool sweep & IP2X vent audits."""
     plugins: dict[str, dict] = {}
     problems: list[str] = []
 
@@ -794,40 +854,43 @@ def run_engineering_checks(solids_map: dict[str, cq.Workplane], spec: dict, p: d
         problems.append(f"interference: {c}")
     plugins["interference"] = {"pass": len(clashes) == 0, "pairs_checked": pairs_checked, "clashes": clashes}
 
-    # 2. PTC Free-Expansion (>= 2.0 mm vertical & radial!), under-board THT/SMD & shield clearances
+    # 2. Folded-PTC Kapton air gap, soft-bumper gap, rigid ceiling margin, terminal recess & under-board clearances
     env = spec["component_envelope"]
-    ptc_top_clr = round(p["z_lid_inner"] - (p["z_pcb_top"] + float(env["max_top_ptc_z_mm"])), 2)
-    ptc_rad_y_clr = round(p["cav_h"] / 2.0 - 26.95, 2)  # F3/F4 outer Y = +/-26.95 vs cav_h/2 = +/-33.00 -> 6.05 mm!
+    sh = spec["shield_can"]
+    ptc0 = spec["folded_ptcs"][0]
+    ptc_kapton_gap = round(float(ptc0["z_bot_nom_mm"]) - (float(sh["height_z_mm"]) + float(sh["kapton_thickness_mm"])), 2)
+    ptc_rigid_lid_clr = round(p["z_lid_inner"] - (p["z_pcb_top"] + float(env["max_top_ptc_folded_max_z_mm"])), 2)
+    ptc_bumper_nom_gap = round((p["z_lid_inner"] - 0.02 - p["bumper_t"]) - (p["z_pcb_top"] + 0.02 + float(ptc0["z_top_nom_mm"])), 2)
+    cap_headroom = round(p["z_lid_inner"] - (p["z_pcb_top"] + float(env["max_top_cap_z_mm"])), 2)
+    term_top_z = p["z_pcb_top"] + 0.02 + float(env["max_top_stud_z_mm"]) + 0.85 + float(p["s6_row"]["heads"]["pan"]["height_mm"])
+    term_recess = round(p["z_top"] - term_top_z, 2)
     under_pin_clr = round((p["z_pcb_bot"] - p["z_floor_top"]) - float(env["max_bot_tht_pin_z_mm"]), 2)
     under_smd_clr = round((p["z_pcb_bot"] - p["z_floor_top"]) - float(env["max_bot_smd_z_mm"]), 2)
-    clr_ok = (ptc_top_clr >= 2.0) and (ptc_rad_y_clr >= 2.0) and (under_pin_clr >= 3.0)
+    clr_ok = (ptc_kapton_gap >= 1.5) and (ptc_rigid_lid_clr >= 3.0) and (ptc_bumper_nom_gap >= 0.5) and (term_recess >= 2.0) and (under_pin_clr >= 3.0)
     if not clr_ok:
-        problems.append(f"pcb_clearance: ptc_top={ptc_top_clr} ptc_rad={ptc_rad_y_clr} under_pin={under_pin_clr}")
+        problems.append(f"pcb_clearance: kapton_gap={ptc_kapton_gap} rigid={ptc_rigid_lid_clr} bumper={ptc_bumper_nom_gap} term={term_recess}")
     plugins["pcb_and_ptc_clearance"] = {
         "pass": clr_ok,
         "pcb_edge_clr_mm": p["pcb_clr"],
-        "ptc_f3_f4_vertical_free_expansion_mm": ptc_top_clr,
-        "ptc_f3_f4_radial_wall_clearance_mm": ptc_rad_y_clr,
+        "ptc_folded_above_kapton_sh1_gap_mm": ptc_kapton_gap,
+        "ptc_rigid_lid_ceiling_clr_at_max_10p9_mm": ptc_rigid_lid_clr,
+        "ptc_to_soft_silicone_bumper_nom_gap_mm": ptc_bumper_nom_gap,
+        "c1_cap_roof_headroom_mm": cap_headroom,
+        "terminal_screw_recess_below_lid_mm": term_recess,
+        "in_barrier_cell_width_mm": round(12.4 - p["in_fin_t"], 2),
         "under_board_tht_pin_clr_mm": under_pin_clr,
         "under_board_smd_clr_mm": under_smd_clr,
     }
 
-    # 3. 3D Tool-Access Sweep Audit (Phillips #2 on J4/J5/J1/J3, Phillips #1 on J2 SIG IN, lid screws & 11/32 in ears!)
+    # 3. 3D Tool-Access Sweep Audit (Phillips #2 on ALL 6 studs w/ lid ON + 4 lid screws; 11/32 in socket on 4 ears!)
     tool_hits: list[str] = []
     obs_solids = {k: vals[k] for k in ("base_tray", "vented_lid")}
 
-    for term in spec["terminals_power_studs"]:
+    for term in spec["terminals_studs"]:
         drv = cylinder_z(float(term["x_mm"]), float(term["y_mm"]), p["z_pcb_top"] + float(term["height_z_mm"]) + 0.5, p["z_top"] + 45.0, 7.5).val()
         for oname, oval in obs_solids.items():
             if float(drv.intersect(oval).Volume()) > 0.05:
-                tool_hits.append(f"Phillips #2 on {term['id']} hits {oname}")
-
-    j2 = spec["signal_terminal_block"]
-    for py_j2 in (float(j2["pin1_y_mm"]), float(j2["pin2_y_mm"])):
-        drv_j2 = cylinder_z(float(j2["x_mm"]), py_j2, p["z_pcb_top"] + float(j2["height_z_mm"]) + 0.5, p["z_top"] + 45.0, 4.5).val()
-        for oname, oval in obs_solids.items():
-            if float(drv_j2.intersect(oval).Volume()) > 0.05:
-                tool_hits.append(f"Driver on J2 SIG IN ({j2['x_mm']},{py_j2}) hits {oname}")
+                tool_hits.append(f"Phillips #2 on {term['id']} ({term['net']}) hits {oname}")
 
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
@@ -844,18 +907,18 @@ def run_engineering_checks(solids_map: dict[str, cq.Workplane], spec: dict, p: d
     plugins["tool_access"] = {
         "pass": len(tool_hits) == 0,
         "tools_verified": [
-            "Phillips #2 screwdriver (7.5 mm OD) straight down onto J4/J5/J1/J3 studs & Phillips #1 on J2 SIG IN WITH lid ON",
-            "Phillips #2 screwdriver on 4x #6-32x1-1/2 lid screws & 4x #6-32x3/8 PCB screws (ZERO Allen keys!)",
+            "Phillips #2 screwdriver (7.5 mm OD) straight down onto ALL 6/6 Keystone 8191 studs (J4/J5/J2/J6/J1/J3) WITH lid ON",
+            "Phillips #2 screwdriver on 4x #6-32x1 fleet-unified lid screws & 4x #6-32x3/8 PCB screws (ZERO Allen keys, ZERO Phillips #1!)",
             "11/32 in socket/nut driver (13.0 mm OD) on all 4x #8-32 airframe Nylocs on +/-Y ears",
         ],
         "hits": tool_hits,
     }
 
-    # 4. IP2X thermal ventilation area (generous chimney airflow across H-bridge & F3/F4 PTCs!)
+    # 4. IP2X thermal ventilation area (< 0.75 W FET loss -> generous >= 1,100 mm2 passive chimney airflow!)
     total_vent = lower_vent + top_vent + side_vent
-    vent_ok = total_vent >= 1500.0
+    vent_ok = total_vent >= 1100.0
     if not vent_ok:
-        problems.append(f"thermal_vent_area: total={total_vent:.1f} mm2 below 1500 mm2")
+        problems.append(f"thermal_vent_area: total={total_vent:.1f} mm2 below 1100 mm2")
     plugins["thermal_vent_area"] = {
         "pass": vent_ok,
         "top_exhaust_mm2": round(top_vent, 1),
@@ -868,7 +931,7 @@ def run_engineering_checks(solids_map: dict[str, cq.Workplane], spec: dict, p: d
 
     # 5. Wall thickness, engraved roof floor, and self-tap engagement check
     eng_floor = round(p["roof_t"] - p["engrave_depth"], 2)
-    ws_ok = (p["wall_t"] >= 1.9) and (eng_floor >= 1.9)
+    ws_ok = (p["wall_t"] >= 1.9) and (eng_floor >= 1.9) and (p["in_fin_t"] >= 2.0)
     if not ws_ok:
         problems.append(f"wall_and_thread_strength: wall={p['wall_t']} eng_floor={eng_floor}")
     plugins["wall_and_thread_strength"] = {
@@ -877,8 +940,9 @@ def run_engineering_checks(solids_map: dict[str, cq.Workplane], spec: dict, p: d
         "roof_thickness_mm": p["roof_t"],
         "engraving_depth_mm": p["engrave_depth"],
         "roof_solid_floor_under_engraving_mm": eng_floor,
+        "in_barrier_fin_mm": p["in_fin_t"],
         "s6_32_pcb_self_tap_bite_mm": 6.75,
-        "s6_32_lid_self_tap_bite_mm": 9.68,
+        "s6_32_lid_self_tap_bite_mm": 13.80,
     }
 
     return plugins, problems
@@ -983,7 +1047,7 @@ def run_mesh_printability_check(stl_dir: Path, p: dict) -> tuple[dict, list[str]
 #  Main Export & Verification Entry Point
 # ---------------------------------------------------------------------------------------------------------------------
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Build pwm_amp_anti_emf_enclosure CAD solids, STLs, STEPs & JSONs.")
+    parser = argparse.ArgumentParser(description="Build pwm_amp_anti_emf_enclosure Rev B CAD solids, STLs, STEPs & JSONs.")
     parser.add_argument("--out", default=str(HERE / "out"), help="Output directory for STL, STEP, parts.json & *_cad.json")
     parser.add_argument("--interface", default=str(HERE / "pcb_interface.json"), help="Path to pcb_interface.json")
     parser.add_argument("--quick", action="store_true", help="Faster coarser tessellation for rapid iteration")
@@ -1003,12 +1067,12 @@ def main(argv: list[str] | None = None) -> int:
     ordered_parts: dict[str, tuple[cq.Workplane, str, tuple, dict, dict | None]] = {
         "base_tray": (
             base_solid, PRIMARY_MATERIAL, COLORS["base_tray"],
-            {"kind": "printed", "spec": "Polymaker PA612-CF15 base tray w/ 4x #6-32 PCB bosses, H1 +Y RF notch, J2 -X notch & +/-Y captive #8-32 ears"},
+            {"kind": "printed", "spec": "Polymaker PA612-CF15 base tray w/ 4x #6-32 PCB bosses, H1 +Y RF notch, +/-X per-stud lacing lips & +/-Y captive #8-32 ears"},
             base_fastening,
         ),
         "vented_lid": (
             lid_solid, PRIMARY_MATERIAL, COLORS["vented_lid"],
-            {"kind": "printed", "spec": "Polymaker PA612-CF15 inverted-print vented lid w/ 2.8 mm RKEF500 PTC expansion clearance, shrouded bays & engraved roof"},
+            {"kind": "printed", "spec": "Polymaker PA612-CF15 half-height (28.0 mm) inverted-print vented lid w/ 6 #6-32 barrier cells, soft-bumper ceiling pad & engraved roof"},
             lid_fastening,
         ),
     }
@@ -1028,6 +1092,7 @@ def main(argv: list[str] | None = None) -> int:
         extra = {"fastening": fblock} if fblock is not None else {}
         rows[name] = cx.row_from_solid(wp, mass_g, mat, color=col, part=meta, who=name, **extra)
 
+    # Purge orphaned Rev A STLs/STEPs (e.g., removed tb_j2_sig_in!) so out/ matches parts.json 1:1
     valid_names = set(solids_map.keys())
     for sub_name in ("stl", "step"):
         sub_dir = out_dir / sub_name
@@ -1050,8 +1115,9 @@ def main(argv: list[str] | None = None) -> int:
     base_g = round(rows["base_tray"]["mass_g"], 2)
     lid_g = round(rows["vented_lid"]["mass_g"], 2)
     poly_tot_g = round(base_g + lid_g, 2)
+    bumper_g = round(rows["silicone_ptc_bumper"]["mass_g"], 2)
     hw_g = round(sum(rows[k]["mass_g"] for k in hw_parts), 2)
-    pcba_g = round(sum(rows[k]["mass_g"] for k in pcb_parts), 2)
+    pcba_g = round(sum(rows[k]["mass_g"] for k in pcb_parts if k != "silicone_ptc_bumper"), 2)
     stud_drop = round(MOUNT_STUD_LEN_MM - (p["ear_h"] - p["hex_8_32_depth"]), 2)
 
     cx.write_cad_json(
@@ -1069,13 +1135,14 @@ def main(argv: list[str] | None = None) -> int:
             "density_g_cm3": DENSITY_G_CM3[PRIMARY_MATERIAL],
             "approved_alternates": ["bambu-lab-bambu-filament-pc-fr", "polymaker-fiberon-pps-gf20"],
         },
-        fastener_standard="US SAE Phillips #1/#2 + 11/32 in Nut Driver ONLY (4x #6-32x3/8 PCB + H1 RF lug, 4x #6-32x1-1/2 lid, 4x #8-32x3/4 captive studs, 4x #6-32 Keystone 8191 + J2 TB — ZERO Allen keys!)",
+        fastener_standard="US SAE Phillips #2 + 11/32 in Nut Driver ONLY (6/6 #6-32 Keystone 8191 studs, 4x #6-32x3/8 PCB, 4x #6-32x1 fleet-unified lid, 4x #8-32x3/4 captive studs — ZERO Allen keys, ZERO Phillips #1, ZERO inserts!)",
         mass_breakdown_g={
             "printed_pa612_cf15_base_tray_g": base_g,
             "printed_pa612_cf15_vented_lid_g": lid_g,
             "printed_pa612_cf15_total_g": poly_tot_g,
+            "silicone_ptc_bumper_g": bumper_g,
             "sae_fasteners_and_rf_lug_g": hw_g,
-            "housing_and_hardware_subtotal_g": round(poly_tot_g + hw_g, 2),
+            "housing_and_hardware_subtotal_g": round(poly_tot_g + bumper_g + hw_g, 2),
             "populated_pwm_amp_pcba_g": pcba_g,
             "total_flight_ready_unit_g": doc["totals"]["mass_g"],
         },

@@ -1,20 +1,20 @@
-# Avionics Anti-EMF PWM Motor Amplifier Enclosure Specification (`PA612-CF15` • `29 mm` PTC Free-Expansion • Zero Allen Keys)
+# Avionics Anti-EMF PWM Motor Amplifier Enclosure Rev B Specification (Half-Height `28 mm` `PA612-CF15` • `6/6` `#6-32` Studs • Folded `F3`/`F4`)
 
 **Assembly ID:** `pwm_amp_anti_emf_enclosure`  
-**Target PCB:** [`pcb/pwm_amp_anti_emf/`](../../pcb/pwm_amp_anti_emf/gen_pwm_amp_anti_emf.py) (`150.0 × 64.0 × 1.6 mm`, 4L `[2,1,1,2]` oz, `4× 60 V` PTCs, `< 0.75 W` FET loss — zero heatsink needed!, locked `#166` & `#170`)  
+**Target PCB:** [`pcb/pwm_amp_anti_emf/`](../../pcb/pwm_amp_anti_emf/gen_pwm_amp_anti_emf.py) (`150.0 × 70.0 × 1.6 mm` Rev B, 4L `[2,1,1,2]` oz, `6/6` bolted `#6-32` Keystone `8191` studs, 90°-folded `F3`/`F4` `RKEF500` PTCs over Kapton-taped `SH1` -> `11.2 mm` max Z, `< 0.75 W` FET loss — zero heatsink needed!, locked `#226`)  
 **CAD Builder:** [`cad/pwm_amp_anti_emf_enclosure/build_pwm_amp_anti_emf_enclosure.py`](../../cad/pwm_amp_anti_emf_enclosure/build_pwm_amp_anti_emf_enclosure.py)  
 **Hangar Print, Assembly & Wiring Guide:** [`BUILD_GUIDE.md`](BUILD_GUIDE.md)  
-**Verification Status:** **PASS** — `45` parts, **ZERO CNC machining, ZERO heatsink, ZERO brass heat-set inserts, ZERO loose PCB spacers, ZERO Allen/hex keys**, **`~91 g`** sliced `PA612-CF15` (`106.18 g` 100%-solid CAD upper bound), **`~232 g` (`8.2 oz`)** sliced / **`247.2 g` (`8.7 oz`)** solid flight-ready total, **`0 / 990`** strict B-Rep clashes (`nihil render --clash`: `clash: none among 45 parts`), **`0`** tool-access hits across all `5` terminals + `4` lid screws + `4` airframe mounts, **`0.00 mm²`** structural overhang (`min_wall = 2.00 / 1.97 mm`, `0` thin / `2,775` rays), `nihil guide build --check` **`18 steps, 44 paths cast, 0 problems`**
+**Verification Status:** **PASS** — `50` parts, **height slashed `-37.5%` (`44.8 -> 28.0 mm`!)**, **fleet-unified `#6-32 × 1"` lid screws & `Phillips #2` + `11/32"` tools ONLY** (ZERO CNC machining, ZERO heatsink, ZERO brass heat-set inserts, ZERO loose PCB spacers, ZERO Phillips `#1`, ZERO Allen/hex keys!), **`~78.8 g` (`~3.6 h`)** sliced `PA612-CF15` (`93.43 g` 100%-solid CAD upper bound), **`~228 g` (`8.0 oz`)** sliced / **`242.3 g` (`8.5 oz`)** solid flight-ready total, **`0 / 1,225`** strict B-Rep clashes (`nihil render --clash`: `clash: none among 50 parts`), **`0`** tool-access hits across all `6/6` studs + `4` lid screws + `4` airframe mounts, **`0.00 mm²`** structural overhang (`min_wall = 2.00 / 1.82 mm`, `0` thin / `2,770` rays), `nihil guide build --check` **`21 steps, 50 paths cast, 0 problems`**
 
 ---
 
 ## 1. Visual Verification Renders
 
-| 3/4 Isometric Hero (PTC-Safe Shroud, Twin Louvers & `H1` RF Lug) | 3D Clash-Check Verification (`0 / 990` Clashes) |
+| 3/4 Isometric Hero (Half-Height `28 mm`, `6/6` Barrier Cells & `H1` RF Lug) | 3D Clash-Check Verification (`0 / 1,225` Clashes) |
 |---|---|
 | ![Anti-EMF PWM Amp Hero](enclosure_pwm_iso_hero.png) | ![Anti-EMF PWM Amp Clash Check](enclosure_pwm_clash_check.png) |
 
-| Top Plan — Engraved Roof, IP2X Exhaust & Shrouded Bays | Underside View — `±X` Lacing Lips & `±Y` `#8-32` Captive Studs |
+| Top Plan — Engraved Roof, Solid Bumper Pad & `6/6` `#6-32` Bays | Underside View — Per-Stud `±X` Lacing Lips & `±Y` `#8-32` Studs |
 |---|---|
 | ![Anti-EMF PWM Amp Top Vents](enclosure_pwm_top_vents.png) | ![Anti-EMF PWM Amp Bottom Mounts](enclosure_pwm_bottom_mounts.png) |
 
@@ -22,22 +22,23 @@
 
 ---
 
-## 2. PTC Free-Expansion, Shrouded Terminal & Zero-Allen-Key Architecture
+## 2. Half-Height Folded-PTC Retention, `6/6` Barrier-Strip & Zero-Allen-Key Architecture
 
-1. **Free-Expansion Clearance for Both `29.0 mm` Littelfuse `RKEF500` Radial PTC Fuses (`F3` & `F4`):**
-   - Polymeric PTC resettable fuses physically expand when tripping under a motor short-circuit (`24 V -> 64 mA` clamp!) and MUST NEVER touch a lid wall or potting compound.
-   - `vented_lid`'s `Z_LID_INNER = 42.40 mm` roof provides **`2.80 mm` vertical free-expansion air gap** directly above `F3`/`F4` (`39.60 mm` tip) and **`6.05 mm` radial free-expansion air gap** to the `±Y` sidewalls — backed by overhead `2.4 × 16.6 mm` IP2X exhaust slots and twin rows of `40°` pointed diamond side louvers (`1,522.7 mm²` total IP2X open chimney area!).
-2. **Shrouded Open-Top Input (`-X`) & Motor Output (`+X`) Terminal Bays (Lid Stays ON!):**
-   - **`-X` Input Bay:** Houses `J4` (`PWR+` universal `12–30 V` Keystone `8191`), `J5` (`PWR-` Keystone `8191`), and `J2` (`SIG1/2` `9–28 V` Garmin GSA 28-compatible 2-pos `5.0 mm` Würth `691137710002` terminal block). A solid `2.0 mm` dielectric barrier fin separates `J4 (PWR+)` from `J5 (PWR-)`, while `base_tray` provides a dedicated `-X` wire-entry U-notch right at `J2` (`Y ∈ [-22..-10]`) so `22 AWG` twisted control leads enter horizontally!
-   - **`+X` Motor Output Bay:** Houses `J1` (`OUT1`) and `J3` (`OUT2`) Keystone `8191` `#6-32` studs separated by a `3.0 mm` central dielectric divider wall.
-   - All `5` terminal positions accept straight-down `Phillips #2` (`J1/J3/J4/J5`) and `Phillips #1` / slotted (`J2`) screwdrivers **WITH `vented_lid` INSTALLED**, flanked below by integrated `±X` 3-slot strain-relief cable-lacing lips.
+1. **Half-Height `28.0 mm` Envelope (`-37.5%` Shorter vs. Rev A!) with Folded `F3`/`F4` `RKEF500` PTCs & Soft Silicone Lid Bumper (ZERO Rigid Clamping!):**
+   - Board #5 Rev B folds both `Littelfuse RKEF500` PTC wafers (`F3`/`F4`) **90° horizontally (`-X`) over Kapton-taped `SH1`** (`5.08 mm` shield + `0.07 mm` `3M 5413` amber Kapton strip = `5.15 mm`), hovering with a **`1.65 mm` open air gap** (`Z = 6.8..9.8 mm` nom / `10.9 mm` worst-case max above PCB), cutting overall enclosure height from `44.8 mm` down to **`28.0 mm`** (`-16.8 mm`)!
+   - Polymeric PTC fuses expand slightly in thickness (`+0.3–0.5 mm`) during a fault trip and **MUST NEVER be rigidly clamped**. `vented_lid` provides **`4.10 mm` rigid `PA612-CF15` ceiling clearance** even at `10.9 mm` worst-case PTC tolerance (`5.20 mm` nominal), with a dedicated **solid inner-roof PSA landing patch** directly above `F3`/`F4` carrying a **`3.5 mm` (`~1/8"`) ultra-soft `<= 20 Shore 00` open-cell silicone foam anti-vibration bumper** (Rogers BISCO `HT-870`, `25.8 × 51.0 mm`, `1.47 g`, `1.66 mm` modeled nominal free gap — zero rigid compression!).
+   - Both the `3M 5413` amber Kapton strip (`kapton_shield_tape`) and the soft silicone foam bumper (`silicone_ptc_bumper`) are explicitly modeled 3D parts verified in Nihil's automatic assembly guide (`Step 5: kapton_shield_tape -> Steps 6–7: F3/F4 -> Step 14: silicone_ptc_bumper on vented_lid -> Step 15: vented_lid`).
+2. **`6/6` Individual Open-Top `#6-32` Barrier-Strip Terminal Cells (Lid Stays ON!):**
+   - **`-X` Input Bank (`4` Cells, `12.40 mm` Uniform Pitch):** Houses `J4 (PWR+)`, `J5 (PWR-)`, `J2 (SIG1)`, and `J6 (SIG2)` — all unified bolted `Keystone 8191` `#6-32` studs centered inside four symmetric **`10.20 mm (Y) × 16.5 mm (X)`** open-top barrier cells separated by three **`2.20 mm`** `PA612-CF15` dielectric fins! Eliminates the Rev A rising-cage `J2` block and its `-X` wall notch completely.
+   - **`+X` Motor Output Bank (`2` Cells, `28.00 mm` Pitch):** Houses `J1 (OUT1)` and `J3 (OUT2)` `Keystone 8191` `#6-32` studs inside two **`20.50 mm`** barrier cells separated by a `3.00 mm` central dielectric fin.
+   - All `6/6` terminal screws stay recessed **`2.71 mm`** below `Z_TOP`, accept a straight-down **`Phillips #2` screwdriver (`Ø7.5 mm` OD) WITH `vented_lid` INSTALLED**, and exit above integrated `±X` per-stud strain-relief lacing lips (`4` slots on `-X` + `2` slots on `+X` directly below every stud!).
 3. **`H1` `+Y` Copper `CHASSIS_RF` Ground-Strap Lug & Engraved `0.40 mm` Roof Legends:**
-   - A tinned copper `#6` ring lug bolts directly onto bare `H1 (-69.5, +26.5)` and exits straight out a molded `+Y` wall notch (`16.5 mm` clear of the `-X/+Y` mounting ear!) for a `<= 4"` flat braided copper RF ground strap to the airframe avionics ground bus.
-   - `0.40 mm` planar MIL-STD vector legends on the `2.40 mm` roof (`2.00 mm` solid roof underneath -> `0` thin rays!) clearly mark **`ANTI-EMF PWM AMP 12-30V 5A`**, **`PWR+`**, **`PWR-`**, **`SIG1/2`**, **`OUT1`**, **`OUT2`**, and **`RF`**.
-4. **Zero-Allen-Key Fleet Hardware (`Phillips #1/#2` + `11/32"` ONLY):**
-   - `4× #6-32 × 3/8"` Phillips #2 pan + `#6` narrow SS washers into integral `PA612-CF15` corner bosses (`6.75 mm` bite; `4.40 mm` clear air beneath THT pins & `5.30 mm` beneath bottom `SOT-23`!).
-   - `4× #6-32 × 1-1/2"` Phillips #2 pan self-tap lid screws (`9.68 mm = 2.76× D` bite).
-   - `4× #8-32 × 3/4"` captive SS hex airframe studs + `#8` washers + `#8-32` Nylocs on `±Y` mounting ears (`92.0 × 86.0 mm` pattern — **same SKU as 10 A & 6-Ch Filter!**).
+   - A tinned copper `#6` ring lug bolts onto bare `H1 (-69.5, +29.5)` and exits straight out a molded `+Y` wall notch (`13.0 mm` clear of the `-X/+Y` mounting ear!) for a `<= 4"` flat copper RF ground braid.
+   - Globally Shapely-unified `0.40 mm` planar MIL-STD vector legends on the `2.40 mm` roof (`2.00 mm` solid roof underneath -> `0` thin rays!) clearly mark **`ANTI-EMF PWM AMP 12-30V 5A`**, **`REV B`**, **`PWR+`**, **`PWR-`**, **`SIG1`**, **`SIG2`**, **`OUT1`**, **`OUT2`**, and **`RF`**.
+4. **Fleet-Unified Hardware (`Phillips #2` + `11/32"` ONLY — Zero Allen Keys, Zero Phillips `#1`!):**
+   - `4× #6-32 × 3/8"` Phillips #2 pan + `#6` narrow SS washers into integral `PA612-CF15` corner bosses (`6.75 mm` bite; `4.40 mm` under THT pins & `5.30 mm` under bottom `SOT-23`!).
+   - **`4× #6-32 × 1"` Phillips #2 pan self-tap lid screws** (`13.80 mm = 3.94× D` bite — **now unified with Enclosures #1, #2, and #5!** Eliminates the one-off `#6-32 × 1-1/2"` SKU!).
+   - `4× #8-32 × 3/4"` captive SS hex airframe studs + `#8` washers + `#8-32` Nylocs on `±Y` mounting ears (`92.0 × 92.0 mm` square pattern — **same SKU as 10 A & 6-Ch Filter!**).
 
 ---
 
@@ -57,18 +58,20 @@ Every figure below is read directly from [`pwm_amp_anti_emf_enclosure_cad.json`]
 
 | Parameter | Verified Value | Notes / Limit |
 |---|---:|---|
-| **Core Shroud Envelope** | **`156.0 × 70.0 × 44.8 mm`** | Lean `2.0 mm` walls + `2.4 mm` engraved roof clearing `29.0 mm` `RKEF500` PTCs |
-| **Overall Footprint (w/ Ears & Ledges)** | **`169.4 × 100.0 × 44.8 mm`** | `61.25 mm` total Z including `16.45 mm` captive `#8-32` stud drop below `Z = 0` |
-| **Airframe `#8-32` Mounting Pattern** | **`92.0 × 86.0 mm`** | `4×` captive `#8-32 × 3/4"` SS hex studs + `#8` washers + `#8-32` Nylocs on `±Y` flanks |
-| **Printed `PA612-CF15` (`2` STLs)** | **`~91 g` sliced / `106.18 g` solid** | `base_tray` (`~41 g` / `53.10 g`) + `vented_lid` (`~50 g` / `53.08 g`) @ `4–5` walls + `25–35%` Gyroid |
-| **SAE Hardware & `H1` Copper RF Lug** | **`50.74 g`** | `4×` `#6-32` PCB + `4×` `#6-32×1-1/2"` lid + `4×` `#8-32` airframe + `4×` terminal screws + copper lug |
-| **Populated Anti-EMF PWM PCBA (Ref.)** | **`90.28 g`** | `150 × 64 × 1.6 mm` + `BMI-S-230` + `F3/F4` `RKEF500` + `L1/L2/L3/L6` + `C1` + `J1..J5` |
-| **Total Flight-Ready Unit Mass** | **`~232 g` sliced / `247.2 g` solid** | **`8.2 oz` sliced (`8.7 oz` solid)** · CG `[-0.59, +0.99, +15.64] mm` |
-| **3D B-Rep Interference Audit** | **`0 / 990` clashes** | **PASS** across all `45` solid parts (`nihil render --clash`: `clash: none among 45 parts`) |
-| **Tool Access (3D Sweep)** | **`0` hits** | **PASS** — `Phillips #2` on `J1/J3/J4/J5` & lid, `Phillips #1` on `J2` w/ lid ON, `11/32"` on ears |
-| **PTC Free-Expansion Clearance** | **`2.80 mm` top / `6.05 mm` radial** | **PASS** (`>= 2.0 mm` required around `F3/F4` `RKEF500` wafers — zero lid contact!) |
-| **Under-Board Clearances** | **`4.40 mm` THT / `5.30 mm` SMD** | **PASS** (`>= 3.0 mm` required beneath `2.0 mm` THT pins & `1.1 mm` bottom `SOT-23`) |
-| **IP2X Chimney Ventilation** | **`1,522.7 mm²`** | Roof `876.5` + twin `40°` side louvers `282.2` + lower intake `364.0 mm²` (`<= 2.8 mm` IP2X) |
-| **FDM Support-Free Printability** | **`0.00 mm²` structural overhang** | Watertight `2/2`; `min_wall = 2.00 / 1.97 mm` (`0` thin / `2,775` rays) |
+| **Core Shroud Envelope** | **`156.0 × 76.0 × 28.0 mm`** | **`-16.8 mm` (`-37.5%`) shorter than Rev A!** `2.0 mm` walls + `2.4 mm` engraved roof |
+| **Overall Footprint (w/ Ears & Ledges)** | **`169.4 × 106.0 × 28.0 mm`** | `44.45 mm` total Z including `16.45 mm` captive `#8-32` stud drop below `Z = 0` |
+| **Airframe `#8-32` Mounting Pattern** | **`92.0 × 92.0 mm`** | `4×` captive `#8-32 × 3/4"` SS hex studs + `#8` washers + `#8-32` Nylocs on `±Y` flanks |
+| **Printed `PA612-CF15` (`2` STLs)** | **`~78.8 g` sliced / `93.43 g` solid** | `base_tray` (`~43.8 g` / `56.19 g`) + `vented_lid` (`~35.0 g` / `37.24 g`) @ `4–5` walls + `25–35%` Gyroid (`~3.6 h`) |
+| **DIY Self-Print Cost (`PA612-CF15` + Power)** | **`~$8.75` (1 kg) / `~$9.54` (500 g)** | `$0.11/g` (1 kg) or `$0.12/g` (500 g) Polymaker Fiberon spool + `140 W × 3.6 h × $0.16/kWh` (`$0.08`) |
+| **Soft Silicone Lid Bumper (`HT-870`)** | **`1.47 g`** | `25.8 × 51.0 × 3.5 mm` `<= 20 Shore 00` open-cell silicone sponge adhered inside lid roof |
+| **SAE Hardware & `H1` Copper RF Lug** | **`48.60 g`** | `4×` `#6-32` PCB + `4×` `#6-32×1"` lid + `4×` `#8-32` airframe + `6×` terminal screws + copper lug |
+| **Populated Anti-EMF PWM Rev B PCBA** | **`98.84 g`** | `150 × 70 × 1.6 mm` + `BMI-S-230` + Kapton + folded `F3/F4` + `L1/L2/L3/L6` + `C1` + `6×` Keystone `8191` |
+| **Total Flight-Ready Unit Mass** | **`~228 g` sliced / `242.3 g` solid** | **`8.0 oz` sliced (`8.5 oz` solid)** · CG `[-5.55, +0.75, +11.66] mm` |
+| **3D B-Rep Interference Audit** | **`0 / 1,225` clashes** | **PASS** across all `50` solid parts (`nihil render --clash`: `clash: none among 50 parts`) |
+| **Tool Access (3D Sweep)** | **`0` hits** | **PASS** — `Phillips #2` on ALL `6/6` studs w/ lid ON + `4` lid screws; `11/32"` on `4` ears |
+| **Folded-PTC & Soft Bumper Margins** | **`1.65 / 4.10 / 1.66 mm`** | `1.65 mm` above Kapton `SH1`, `4.10 mm` rigid ceiling @ `10.9 mm` max, `1.66 mm` soft bumper gap |
+| **Under-Board & Terminal Clearances** | **`4.40 / 5.30 / 2.71 mm`** | `4.40 mm` under THT pins, `5.30 mm` under SMD, `4.80 mm` `C1` room, `2.71 mm` screw recess |
+| **IP2X Chimney Ventilation** | **`1,229.4 mm²`** | Roof `700.8` + `40°` side louvers `164.6` + lower intake `364.0 mm²` (`<= 2.8 mm` IP2X) |
+| **FDM Support-Free Printability** | **`0.00 mm²` structural overhang** | Watertight `2/2`; `min_wall = 2.00 / 1.82 mm` (`0` thin / `2,770` rays) |
 | **`PA612-CF15` `0.6%` Shrinkage Fits** | **`1.20 mm` / `2.00 mm`** | Required `1.112 mm` (`lid/base`) & `1.100 mm` (`base/PCB`) — **PASS** |
-| **Nihil Assembly Guide (`--check`)** | **`18 steps, 44 paths, 0 problems`** | `0` forced paths — exit 0 |
+| **Nihil Assembly Guide (`--check`)** | **`21 steps, 50 paths, 0 problems`** | `0` forced paths — auto-orders Kapton -> folded `F3`/`F4` -> lid bumper -> lid! |

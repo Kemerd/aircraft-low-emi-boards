@@ -1,7 +1,7 @@
 {
  "assembly": {
-  "title": "Avionics Anti-EMF PWM Motor Amp Enclosure (PA612-CF15 + 29 mm PTC Free-Expansion + Zero Allen Keys)",
-  "summary": "Zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) vented housing for the universal 12-30 V / 5 A bidirectional Anti-EMF PWM Motor Amplifier (`pwm_amp_anti_emf` Rev A, 150x64 mm, 9-28 V SIG1/2 Garmin GSA 28 compatible, 4x 60 V PTC fuses). Provides 2.8 mm vertical & >6 mm radial free-expansion air clearance around both 29.0 mm RKEF500 radial PTCs, shrouded open-top -X (J4 PWR+, J5 PWR-, J2 SIG1/2) & +X (J1 OUT1, J3 OUT2) bays with straight-down Phillips #2/#1 access w/ lid ON, H1 +Y copper CHASSIS_RF ground-strap lug notch, engraved 0.40 mm roof legend (ANTI-EMF PWM AMP 12-30V 5A), +/-X lacing lips, 4x #6-32x1-1/2 self-tap lid screws, and 4x captive #8-32x3/4 airframe studs on +/-Y ears.",
+  "title": "Avionics Anti-EMF PWM Motor Amp Enclosure Rev B (Half-Height 28 mm PA612-CF15 + 6/6 #6-32 Studs)",
+  "summary": "Half-height (-37.5%, 44.8 -> 28.0 mm!) zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) vented housing for Board #5 pwm_amp_anti_emf Rev B (150x70 mm, 6/6 bolted #6-32 Keystone 8191 studs, 90-deg folded F3/F4 RKEF500 PTCs hovering ~1.65 mm above Kapton-taped SH1 -> 11.2 mm max Z!). Models Kapton dielectric film on SH1, 90-deg folded F3/F4 wafers + bent leads, and a 3.5 mm ultra-soft <=20 Shore 00 silicone foam anti-vibration lid bumper on a solid inner-roof pad (ZERO rigid PTC clamping!). Features 6 isolated open-top #6-32 barrier cells (Phillips #2 access w/ lid ON), H1 +Y copper RF lug notch, 0.40 mm engraved roof legends, +/-X lacing lips, fleet-unified 4x #6-32x1 lid screws, and 4x captive #8-32 ears.",
   "system": "pwm_amp_anti_emf",
   "contains": [],
   "build_base": "base_tray",
@@ -12,7 +12,7 @@
    "cad/filaments/print_choice.json"
   ]
  },
- "pcb_interface_status": "locked_to_pwm_emi_166",
+ "pcb_interface_status": "locked_to_pwm_emi_226_rev_b",
  "material_primary": {
   "material": "PA612-CF15",
   "catalog_id": "polymaker-fiberon-pa612-cf15",
@@ -25,26 +25,27 @@
    "polymaker-fiberon-pps-gf20"
   ]
  },
- "fastener_standard": "US SAE Phillips #1/#2 + 11/32 in Nut Driver ONLY (4x #6-32x3/8 PCB + H1 RF lug, 4x #6-32x1-1/2 lid, 4x #8-32x3/4 captive studs, 4x #6-32 Keystone 8191 + J2 TB \u2014 ZERO Allen keys!)",
+ "fastener_standard": "US SAE Phillips #2 + 11/32 in Nut Driver ONLY (6/6 #6-32 Keystone 8191 studs, 4x #6-32x3/8 PCB, 4x #6-32x1 fleet-unified lid, 4x #8-32x3/4 captive studs \u2014 ZERO Allen keys, ZERO Phillips #1, ZERO inserts!)",
  "mass_breakdown_g": {
-  "printed_pa612_cf15_base_tray_g": 53.1,
-  "printed_pa612_cf15_vented_lid_g": 53.07,
-  "printed_pa612_cf15_total_g": 106.17,
-  "sae_fasteners_and_rf_lug_g": 50.74,
-  "housing_and_hardware_subtotal_g": 156.91,
-  "populated_pwm_amp_pcba_g": 90.28,
-  "total_flight_ready_unit_g": 247.199
+  "printed_pa612_cf15_base_tray_g": 56.19,
+  "printed_pa612_cf15_vented_lid_g": 37.24,
+  "printed_pa612_cf15_total_g": 93.43,
+  "silicone_ptc_bumper_g": 1.47,
+  "sae_fasteners_and_rf_lug_g": 48.6,
+  "housing_and_hardware_subtotal_g": 143.5,
+  "populated_pwm_amp_pcba_g": 98.84,
+  "total_flight_ready_unit_g": 242.336
  },
  "outline_mm": {
   "core_shroud_x_mm": 156.0,
-  "core_shroud_y_mm": 70.0,
+  "core_shroud_y_mm": 76.0,
   "overall_x_with_pilasters_and_ledges_mm": 169.4,
-  "overall_y_with_mounting_ears_mm": 100.0,
-  "height_above_shelf_z_mm": 44.8,
+  "overall_y_with_mounting_ears_mm": 106.0,
+  "height_above_shelf_z_mm": 28.0,
   "mounting_stud_protrusion_below_z0_mm": 16.45,
-  "total_z_with_studs_mm": 61.25,
+  "total_z_with_studs_mm": 44.45,
   "mounting_stud_pattern_x_mm": 92.0,
-  "mounting_stud_pattern_y_mm": 86.0
+  "mounting_stud_pattern_y_mm": 92.0
  },
  "checks": {
   "pass": true,
@@ -52,32 +53,36 @@
   "plugins": {
    "interference": {
     "pass": true,
-    "pairs_checked": 990,
+    "pairs_checked": 1225,
     "clashes": []
    },
    "pcb_and_ptc_clearance": {
     "pass": true,
     "pcb_edge_clr_mm": 1.0,
-    "ptc_f3_f4_vertical_free_expansion_mm": 2.8,
-    "ptc_f3_f4_radial_wall_clearance_mm": 6.05,
+    "ptc_folded_above_kapton_sh1_gap_mm": 1.65,
+    "ptc_rigid_lid_ceiling_clr_at_max_10p9_mm": 4.1,
+    "ptc_to_soft_silicone_bumper_nom_gap_mm": 1.66,
+    "c1_cap_roof_headroom_mm": 4.8,
+    "terminal_screw_recess_below_lid_mm": 2.71,
+    "in_barrier_cell_width_mm": 10.2,
     "under_board_tht_pin_clr_mm": 4.4,
     "under_board_smd_clr_mm": 5.3
    },
    "tool_access": {
     "pass": true,
     "tools_verified": [
-     "Phillips #2 screwdriver (7.5 mm OD) straight down onto J4/J5/J1/J3 studs & Phillips #1 on J2 SIG IN WITH lid ON",
-     "Phillips #2 screwdriver on 4x #6-32x1-1/2 lid screws & 4x #6-32x3/8 PCB screws (ZERO Allen keys!)",
+     "Phillips #2 screwdriver (7.5 mm OD) straight down onto ALL 6/6 Keystone 8191 studs (J4/J5/J2/J6/J1/J3) WITH lid ON",
+     "Phillips #2 screwdriver on 4x #6-32x1 fleet-unified lid screws & 4x #6-32x3/8 PCB screws (ZERO Allen keys, ZERO Phillips #1!)",
      "11/32 in socket/nut driver (13.0 mm OD) on all 4x #8-32 airframe Nylocs on +/-Y ears"
     ],
     "hits": []
    },
    "thermal_vent_area": {
     "pass": true,
-    "top_exhaust_mm2": 876.5,
-    "side_louvers_mm2": 282.2,
+    "top_exhaust_mm2": 700.8,
+    "side_louvers_mm2": 164.6,
     "lower_intake_mm2": 364.0,
-    "total_open_mm2": 1522.7,
+    "total_open_mm2": 1229.4,
     "max_slot_width_mm": 2.8,
     "ip2x_finger_safe": true
    },
@@ -87,8 +92,9 @@
     "roof_thickness_mm": 2.4,
     "engraving_depth_mm": 0.4,
     "roof_solid_floor_under_engraving_mm": 2.0,
+    "in_barrier_fin_mm": 2.2,
     "s6_32_pcb_self_tap_bite_mm": 6.75,
-    "s6_32_lid_self_tap_bite_mm": 9.68
+    "s6_32_lid_self_tap_bite_mm": 13.8
    },
    "printability_mesh": {
     "pass": true,
@@ -112,12 +118,12 @@
       "orientation": "-z",
       "watertight": true,
       "unsupported_mm2": 0.0,
-      "bed_engraving_microbridge_mm2": 282.75,
+      "bed_engraving_microbridge_mm2": 268.48,
       "worst_overhang_deg": 0.0,
       "min_wall_required_mm": 1.8,
-      "min_wall_measured_mm": 1.972,
+      "min_wall_measured_mm": 1.817,
       "thin_samples": 0,
-      "wall_samples": 1377
+      "wall_samples": 1370
      }
     },
     "fits": [
