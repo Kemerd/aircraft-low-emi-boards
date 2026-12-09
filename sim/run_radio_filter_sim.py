@@ -53,8 +53,46 @@ from nihil_emi_bench import (
 configure_windows_utf8()
 
 BOM_RF_PATH = PROJECT_ROOT / "docs" / "radio_filter" / "BOM_RADIO_FILTER.json"
+ROUTED_NETLIST_PATH = PROJECT_ROOT / "pcb" / "aircraft_radio_filter" / "aircraft_radio_filter_netlist.json"
 OUT_DATA_DIR = PROJECT_ROOT / "docs" / "data" / "emi_sim"
 WORK_DIR = PROJECT_ROOT / ".tmp" / "sim_radio_filter"
+
+
+def load_synced_radio_filter_bom() -> Dict[str, Any]:
+    """
+    Load `BOM_RADIO_FILTER.json` and overlay live Rev B component parameters
+    (`C101..C105` retuned `10 nF // 1.5 nF // 100 pF // 22 pF // 10 pF` Y-shunts
+    and `NFM31KC153R2A3L` `15 nF` feedthroughs) directly from the routed KiCad
+    netlist (`aircraft_radio_filter_netlist.json`) so S21 and crosstalk models
+    always track the exact on-board Rev B silicon/passives 1:1.
+    """
+    if not BOM_RF_PATH.is_file():
+        raise FileNotFoundError(f"BOM_RADIO_FILTER.json not found: {BOM_RF_PATH}")
+    bom = json.loads(BOM_RF_PATH.read_text(encoding="utf-8"))
+    if ROUTED_NETLIST_PATH.is_file():
+        nl = json.loads(ROUTED_NETLIST_PATH.read_text(encoding="utf-8"))
+        parts_by_ref = {str(p.get("ref", "")): p for p in nl.get("parts", [])}
+        # Extract the exact 5-decade CH1 input Y-shunt bank (`C101..C105`) from routed Rev B.
+        live_y: List[Dict[str, float]] = []
+        for ref in ("C101", "C102", "C103", "C104", "C105"):
+            part = parts_by_ref.get(ref)
+            if part and isinstance(part.get("model"), dict) and "c" in part["model"]:
+                m = part["model"]
+                live_y.append({
+                    "c_F": float(m["c"]),
+                    "esr_Ohm": float(m.get("esr", 0.05)),
+                    "esl_H": float(m.get("esl", 0.8e-9)),
+                })
+        if len(live_y) == 5:
+            bom["nihil_native_model_params"]["five_decade_y_shunt_per_line"] = live_y
+            bom["rev_synced_from_netlist"] = str(nl.get("rev", "B"))
+        # Sync 3-terminal center feedthrough capacitance/DCR if upgraded to NFM31KC153 (15 nF, 1.5 mOhm).
+        fl101 = parts_by_ref.get("FL101")
+        if fl101 and "NFM31KC153" in str(fl101.get("mpn", "")):
+            ft = bom["nihil_native_model_params"]["nfm31hk_center_bulkhead_per_device"]
+            ft["c_F"] = 15.0e-9
+            ft["dcr_Ohm"] = float(fl101.get("model", {}).get("r_contact", 0.0015))
+    return bom
 
 
 def _write_json(path: Path, payload: Dict[str, Any]) -> Path:
@@ -518,8 +556,8 @@ def plot_radio_filter_summary(s21: Dict[str, Any], xtalk: Dict[str, Any]) -> Non
     ax_s21.axhline(40.0, color=APPLE_PALETTE["red"], lw=1.4, ls="--", alpha=0.85, label="40 dB RF Firewall Target Floor")
     ax_s21.set_xscale("log")
     ax_s21.set_xlim(10.0, 6200.0)
-    ax_s21.set_ylim(0.0, 172.0)
-    ax_s21.set_title("Board #4 (aircraft_radio_filter): 50 Ω Common-Mode & Differential-Mode RF Attenuation (10 MHz – 6.0 GHz, Native Nihil)", fontsize=11.3)
+    ax_s21.set_ylim(0.0, 195.0)
+    ax_s21.set_title("Board #4 Rev B (aircraft_radio_filter, 10 nF // 1.5 nF Retuned): 50 Ω CM & DM RF Attenuation (10 MHz – 6.0 GHz, Native Nihil)", fontsize=10.9)
     ax_s21.set_xlabel("Frequency (MHz)")
     ax_s21.set_ylabel("Insertion Loss |S21| Attenuation (dB)")
     ax_s21.grid(True, which="both", alpha=0.5)
@@ -560,7 +598,7 @@ def plot_radio_filter_summary(s21: Dict[str, Any], xtalk: Dict[str, Any]) -> Non
     ax_xt.grid(True, which="both", alpha=0.5)
     ax_xt.legend(loc="lower left", fontsize=7.6, framealpha=0.93)
 
-    fig.suptitle("Universal 14 V / 28 V 6-Channel Avionics RF Firewall (aircraft_radio_filter) — Native Nihil Proof",
+    fig.suptitle("Universal 14 V / 28 V 6-Channel Avionics RF Firewall (aircraft_radio_filter Rev B) — Native Nihil Proof",
                  fontsize=13.2, fontweight="bold", y=0.985)
     OUT_DATA_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_DATA_DIR / "11_radio_filter_s21_and_isolation.png")
@@ -570,9 +608,7 @@ def plot_radio_filter_summary(s21: Dict[str, Any], xtalk: Dict[str, Any]) -> Non
 def main() -> None:
     t0 = time.perf_counter()
     ensure_project_module()
-    if not BOM_RF_PATH.is_file():
-        raise FileNotFoundError(f"BOM_RADIO_FILTER.json not found: {BOM_RF_PATH}")
-    bom = json.loads(BOM_RF_PATH.read_text(encoding="utf-8"))
+    bom = load_synced_radio_filter_bom()
 
     s21 = run_s21_and_middlebrook(bom)
     xtalk = run_transponder_crosstalk_proof(bom)

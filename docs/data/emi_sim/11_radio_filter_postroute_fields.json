@@ -10,29 +10,24 @@
         "nets": "CHASSIS_RF/CHASSIS_RF",
         "resonances": [
           {
-            "f_hz": 96747643.20585509,
+            "f_hz": 255605973.7555651,
             "port": "P1",
-            "z_ohm": 10.078519595589773
+            "z_ohm": 26.545861174517178
           },
           {
-            "f_hz": 319029116.5460071,
+            "f_hz": 766737812.7974752,
             "port": "P1",
-            "z_ohm": 21.77023055201245
+            "z_ohm": 68.96830988050998
           },
           {
-            "f_hz": 918683579.6431293,
+            "f_hz": 1415200339.064324,
             "port": "P1",
-            "z_ohm": 53.06279579354669
+            "z_ohm": 117.66831899086306
           },
           {
-            "f_hz": 1483549682.187087,
+            "f_hz": 2133554716.257071,
             "port": "P1",
-            "z_ohm": 170.6618434355106
-          },
-          {
-            "f_hz": 1812560713.991711,
-            "port": "P1",
-            "z_ohm": 859.738108147744
+            "z_ohm": 868.0381780825446
           }
         ]
       },
@@ -52,20 +47,20 @@
     "evaluated": true,
     "backend": "gpu",
     "backend_why": "CUDA on NVIDIA GeForce RTX 5090",
-    "runtime_s": 52.4,
+    "runtime_s": 23.8,
     "cells": [
-      156,
+      132,
       204,
       41
     ],
-    "steps": 740116,
+    "steps": 295828,
     "simulated_distance_m": 3.0,
     "distance_correction_to_1m_db": 9.54,
     "fcc_15_109_b_3m_pass": true,
-    "fcc_15_109_b_3m_worst_dbuv_m": -10.84,
-    "fcc_15_109_b_3m_worst_freq_mhz": 271.5,
-    "worst_fdtd_1m_bare_dbuv_m": -1.29,
-    "worst_fdtd_freq_mhz": 271.5,
+    "fcc_15_109_b_3m_worst_dbuv_m": -8.48,
+    "fcc_15_109_b_3m_worst_freq_mhz": 294.8,
+    "worst_fdtd_1m_bare_dbuv_m": 1.06,
+    "worst_fdtd_freq_mhz": 294.8,
     "shield_se_137mhz_db": 0.0,
     "bare_band_audit_do160g_cat_m": [
       {
@@ -73,12 +68,12 @@
         "short_label": "VHF NAV",
         "f_start_mhz": 108.0,
         "f_stop_mhz": 117.95,
-        "peak_level_db": -15.930214000069313,
-        "peak_freq_mhz": 115.93626975757225,
-        "worst_margin_db": 49.93021400006931,
-        "worst_margin_freq_mhz": 115.93626975757225,
+        "peak_level_db": -6.2334306164780475,
+        "peak_freq_mhz": 112.7972599315369,
+        "worst_margin_db": 40.233430616478046,
+        "worst_margin_freq_mhz": 112.7972599315369,
         "limit_at_worst_db": 34.0,
-        "level_at_worst_db": -15.930214000069313,
+        "level_at_worst_db": -6.2334306164780475,
         "pass": true
       },
       {
@@ -86,12 +81,12 @@
         "short_label": "VHF COM",
         "f_start_mhz": 118.0,
         "f_stop_mhz": 137.0,
-        "peak_level_db": -10.82514352600359,
-        "peak_freq_mhz": 119.98315814316078,
-        "worst_margin_db": 44.825143526003586,
-        "worst_margin_freq_mhz": 119.98315814316078,
+        "peak_level_db": -9.000073054876292,
+        "peak_freq_mhz": 125.02632001873567,
+        "worst_margin_db": 43.000073054876296,
+        "worst_margin_freq_mhz": 125.02632001873567,
         "limit_at_worst_db": 34.0,
-        "level_at_worst_db": -10.82514352600359,
+        "level_at_worst_db": -9.000073054876292,
         "pass": true
       },
       {
@@ -99,12 +94,12 @@
         "short_label": "GS",
         "f_start_mhz": 328.6,
         "f_stop_mhz": 335.4,
-        "peak_level_db": -20.01146009002726,
+        "peak_level_db": -11.384094536354478,
         "peak_freq_mhz": 329.0096947317077,
-        "worst_margin_db": 60.011460090027256,
+        "worst_margin_db": 51.38409453635448,
         "worst_margin_freq_mhz": 329.0096947317077,
         "limit_at_worst_db": 40.0,
-        "level_at_worst_db": -20.01146009002726,
+        "level_at_worst_db": -11.384094536354478,
         "pass": true
       },
       {
@@ -112,12 +107,12 @@
         "short_label": "ADS-B 978",
         "f_start_mhz": 975.0,
         "f_stop_mhz": 981.0,
-        "peak_level_db": -11.517415076500132,
+        "peak_level_db": -7.6074462210818865,
         "peak_freq_mhz": 979.6240086474049,
-        "worst_margin_db": 65.81569592168597,
+        "worst_margin_db": 61.90572706626772,
         "worst_margin_freq_mhz": 979.6240086474049,
         "limit_at_worst_db": 54.298280845185836,
-        "level_at_worst_db": -11.517415076500132,
+        "level_at_worst_db": -7.6074462210818865,
         "pass": true
       }
     ],
@@ -125,24 +120,24 @@
     "all_shielded_bands_pass_cat_m": true,
     "dominant_radiators": [
       {
-        "delta_db": 2.4385684318668304,
+        "delta_db": 2.693760628244817,
+        "element": "part.C511.1"
+      },
+      {
+        "delta_db": 1.165194455880318,
         "element": "part.J504.1"
       },
       {
-        "delta_db": -0.9966151709223787,
-        "element": "part.L502.3"
-      },
-      {
-        "delta_db": -3.4340231220095383,
-        "element": "part.J503.1"
-      },
-      {
-        "delta_db": -5.146451546581079,
+        "delta_db": -0.6727936658070188,
         "element": "part.L502.1"
       },
       {
-        "delta_db": -10.982860584980235,
-        "element": "part.L502.4"
+        "delta_db": -1.4600734214051183,
+        "element": "part.C516.1"
+      },
+      {
+        "delta_db": -3.6981550175416453,
+        "element": "part.J503.1"
       }
     ]
   }
