@@ -822,9 +822,9 @@ def build_hero_banner() -> None:
             "board": "aircraft_28v_14v_sc",
             "assembly": "aircraft_28v_14v_enclosure",
             "pcba": "converter_pcba",
-            "title": "#1  10 A 28V→14V (Rev B.1)",
-            "sub": "118×56 mm • 4× ACM12V • ~188 g",
-            "cogs": "98.5% Core • $54–$85 COGS",
+            "title": "#1  10 A 28V→14V (Rev B.2 4L)",
+            "sub": "118×56 mm • 4L • 4× ACM12V",
+            "cogs": "98.5% Core • $50–$78 COGS",
             "badge": "READY TO ORDER • FDTD ✓",
             "trace_col": COL_B1,
             "azim_deg": -135.0,
@@ -1068,7 +1068,7 @@ def build_hero_banner() -> None:
 
     # Compact 2-row header legend positioned strictly ABOVE ax_re
     re_handles = [
-        Line2D([0], [0], color=COL_B1, lw=2.2, label=f"#1 10A RevB.1 (+{m_b1_vhf:.1f} dB VHF)"),
+        Line2D([0], [0], color=COL_B1, lw=2.2, label=f"#1 10A 4L RevB.2 (+{m_b1_vhf:.1f} dB VHF)"),
         Line2D([0], [0], color=COL_B2, lw=2.2, label=f"#2 40A RevA.1 (+{m_b2_vhf:.1f} dB VHF)"),
         Line2D([0], [0], color=COL_B3, lw=2.2, label=f"#3 USB RevB.4 (+{m_b3_vhf:.1f} dB VHF)"),
         Line2D([0], [0], color=COL_B4, lw=2.2, label=f"#4 RF RevB.3 (+{m_b4_vhf:.1f} dB VHF)"),
