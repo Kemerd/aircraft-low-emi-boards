@@ -523,15 +523,15 @@ def build_pcb_and_components(spec: dict, p: dict) -> dict[str, tuple[cq.Workplan
         {"kind": "shield", "spec": sh["mpn"]},
     )
 
-    # 3. Amphenol 124019772112A IPX8 USB-C receptacle (flush at X = +29.0 mm, 8.94 x 9.0 x 3.55 mm)
+    # 3. Korean Hroparts TYPE-C-31-M-12 (LCSC C165948) 5 A USB-C receptacle (front face X = +28.45 mm, 8.94 x 7.35 x 3.26 mm)
     j2 = spec["usbc_receptacle_j2"]
     j2_x1 = float(j2["front_edge_x_mm"])
     j2_x0 = j2_x1 - float(j2["shell_depth_x_mm"])
     j2_hw = float(j2["shell_width_y_mm"]) / 2.0
     j2_h = float(j2["shell_height_z_mm"])
     usbc_body = box_at(j2_x0, j2_x1, -j2_hw, j2_hw, z_comp, z_comp + j2_h)
-    usbc_mouth = box_at(j2_x1 - 5.5, j2_x1 + 0.2, -j2_hw + 0.55, j2_hw - 0.55, z_comp + 0.50, z_comp + j2_h - 0.50)
-    usbc_tongue = box_at(j2_x1 - 5.6, j2_x1 - 0.8, -3.3, 3.3, z_comp + 1.40, z_comp + 2.05)
+    usbc_mouth = box_at(j2_x1 - 5.5, j2_x1 + 0.2, -j2_hw + 0.55, j2_hw - 0.55, z_comp + 0.45, z_comp + j2_h - 0.45)
+    usbc_tongue = box_at(j2_x1 - 5.6, j2_x1 - 0.8, -3.3, 3.3, z_comp + j2_h * 0.5 - 0.30, z_comp + j2_h * 0.5 + 0.30)
     parts["conn_j2_usbc"] = (
         usbc_body.cut(usbc_mouth).union(usbc_tongue), "steel", COLORS["usbc"],
         {"kind": "connector", "spec": j2["mpn"]},
@@ -708,8 +708,8 @@ def run_engineering_checks(solids_map: dict[str, cq.Workplane], spec: dict, p: d
     tool_hits: list[str] = []
     base_val, lid_val = vals["base_tray"], vals["vented_lid"]
 
-    # 3a. USB-C rugged plug overmold (12.6 x 7.0 mm) inserting straight along -X right onto J2 face (X = +29.0 mm!)
-    plug_sweep = box_at(29.1, p["tray_w"] / 2.0 + 18.0, -6.3, 6.3, 5.6, 12.6).val()
+    # 3a. USB-C rugged plug overmold (12.6 x 7.0 mm) inserting straight along -X right up to PCB edge / J2 (X = +29.0 mm!)
+    plug_sweep = box_at(29.05, p["tray_w"] / 2.0 + 18.0, -6.3, 6.3, 5.6, 12.6).val()
     for sh_name, sh_val in (("base_tray", base_val), ("vented_lid", lid_val)):
         if float(plug_sweep.intersect(sh_val).Volume()) > 0.05:
             tool_hits.append(f"USB-C 12.6x7.0 mm plug overmold hits {sh_name}")

@@ -1,10 +1,10 @@
 # Aircraft Ultra-Low-EMI USB-C QC 3.0 / PD 3.0 Charger Enclosure (PA612-CF15 + US SAE Phillips) — Mechanical & Material Spec
 
 **Assembly ID:** `aircraft_usb_charger_enclosure`  
-**Target PCB:** [`pcb/aircraft_usb_charger/`](../../pcb/aircraft_usb_charger/) (`58.0 × 26.0 × 1.6 mm`, 4-layer `[2,1,1,2]` oz ENIG, locked to `usb-designer` `#115` & `verifier` `#120`)  
+**Target PCB:** [`pcb/aircraft_usb_charger/`](../../pcb/aircraft_usb_charger/) (`58.0 × 26.0 × 1.6 mm` Rev B.2 `caf49f3`, 4-layer `[2,1,1,2]` oz ENIG, JLCPCB-native `HRO TYPE-C-31-M-12` `C165948` USB-C, locked to `usb-designer` `#279`)  
 **CAD Builder:** [`cad/aircraft_usb_charger_enclosure/build_aircraft_usb_charger_enclosure.py`](../../cad/aircraft_usb_charger_enclosure/build_aircraft_usb_charger_enclosure.py)  
 **Hangar Build & Installation Guide:** [`BUILD_GUIDE.md`](BUILD_GUIDE.md)  
-**Verification Status:** **PASS** — `28` parts, **`16.79 g`** printed `PA612-CF15` (`~$1.18` filament) / **`31.72 g`** housing + all 14 US SAE Phillips fasteners / **`41.33 g` (`1.46 oz`)** flight-ready w/ populated 4L PCBA, **`0 / 378`** strict zero-exception B-Rep clashes (`clash: none among 28 parts`), **`0`** tool/plug-access hits, **`0.00 mm²`** overhang on both printed STLs, `nihil guide build --check` **`0 problems` (`15 steps, 27 paths cast`)**
+**Verification Status:** **PASS** — `28` parts, **`16.80 g`** solid / **`~14.9 g`** sliced `PA612-CF15` / **`31.73 g`** housing + all 14 US SAE Phillips fasteners / **`40.84 g` (`1.44 oz`)** solid (`~38.9 g` sliced) flight-ready w/ populated 4L Rev B.2 PCBA, **`0 / 378`** strict zero-exception B-Rep clashes (`clash: none among 28 parts`), **`0`** tool/plug-access hits, **`0.00 mm²`** overhang on both printed STLs (`R1.2 mm` ear & `R1.0 mm` tie-lip 3D root fillets), `nihil guide build --check` **`0 problems` (`15 steps, 27 paths cast`)**
 
 ---
 
@@ -24,14 +24,14 @@
 
 ## 2. Design Objectives & Avionics Environment
 
-- **Target hardware:** Ultra-compact `58.0 × 26.0 × 1.6 mm` (`1,508 mm²`) thumb-drive 27 W QC 3.0 / USB-PD 3.0 / PPS aircraft charger designed for wingtip camera bays, overhead cockpit camera consoles, and panel-edge charging mounts (`~2.1 W` continuous dissipation, `Laird BMI-S-202` `3.60 mm` RF shield can, flush `Amphenol 124019772112A` IPX8 USB-C receptacle, optional `BOOMELE PHD-2*4A` `6.6 / 11.4 mm` panel breakout `J3` and `HCTL PZ200` ON/OFF `J4`, bottom SMD max height `2.65 mm`).
+- **Target hardware:** Ultra-compact `58.0 × 26.0 × 1.6 mm` (`1,508 mm²`) thumb-drive 27 W QC 3.0 / USB-PD 3.0 / PPS aircraft charger designed for wingtip camera bays, overhead cockpit camera consoles, and panel-edge charging mounts (`~2.1 W` continuous dissipation, `Laird BMI-S-202` `3.60 mm` RF shield can, JLCPCB-native `Korean Hroparts TYPE-C-31-M-12` `C165948` `5 A` USB-C receptacle [`8.94 × 7.35 × 3.26 mm`, front face `X = +28.45 mm` / `0.55 mm` inside edge], optional `BOOMELE PHD-2*4A` `6.6 / 11.4 mm` panel breakout `J3` and `HCTL PZ200` ON/OFF `J4`, bottom SMD max height `2.65 mm`).
 - **Operating environment:** Experimental **composite or metal** aircraft wing/cockpit bays, **-20 °C to +70 °C** ambient, continuous engine/airframe vibration (RTCA DO-160G Section 8).
 - **Zero Allen/Hex Keys, Zero Brass Inserts, Zero CNC Metal:** Standardized on **Phillips pan-head stainless screws** (`#2-56` & `#6-32`) + `#6-32` Nylocs — only a **Phillips screwdriver (`#1/#2`) and `5/16"` nut driver** are required for complete bench assembly and aircraft installation!
 - **Thumb-drive featherweight envelope (`out/aircraft_usb_charger_enclosure_cad.json`):**
   - Core vented shroud (`X × Y × Z`): **`63.6 × 31.6 × 17.2 mm`** (`2.50" × 1.24" × 0.68"`) with lean `2.0 mm` `PA612-CF15` walls.
   - Overall footprint across `#6-32` ears & `-X` 18 AWG lacing lip: **`74.6 × 54.4 × 17.2 mm`** (`28.48 mm` total Z including `11.28 mm` `#6-32 × 5/8"` stud drop below `Z = 0`).
   - `#6-32` airframe mounting hole pitch: **`42.8 mm` (`1.685"`)** centered at `X = 0` (`2×` holes — installs effortlessly onto ribs, cockpit rails, or panel lips!).
-  - Mass breakdown: **`16.79 g`** printed `PA612-CF15` (`base_tray` `10.22 g` + `vented_lid` `6.57 g`, **`~$1.18`** filament), **`31.72 g`** complete housing + all 14 SAE stainless fasteners, **`41.33 g` (`1.46 oz`)** flight-ready w/ populated 4L PCBA (`CG = [+0.53, +0.06, +6.87] mm`).
+  - Mass breakdown: **`16.80 g`** printed `PA612-CF15` (`base_tray` `10.23 g` + `vented_lid` `6.57 g`, **`~14.9 g`** sliced), **`31.73 g`** complete housing + all 14 SAE stainless fasteners, **`40.84 g` (`1.44 oz`)** flight-ready w/ populated 4L Rev B.2 PCBA (`CG = [+0.25, +0.06, +6.83] mm`).
 
 ---
 
@@ -49,12 +49,12 @@
 
 1. **Base Tray (`base_tray`, `10.22 g`) — Printed `+Z` up, `0.00 mm²` overhang, `min_wall = 1.799 mm` (`0 / 1,200` thin):**
    - **Integral wall-fused corner PCB bosses:** Four `R = 2.85 mm` bosses fused straight into the `2.0 mm` inner corners elevate `B.Cu` (`max 2.65 mm`) by **`3.80 mm`** (`1.15 mm` air clearance!) and accept **4× `#2-56 × 1/4"` Phillips #1 pan-head screws** (`Ø4.24 mm` head clears `C36` & `J4`; `4.75 mm = 2.18× D` self-tap bite; tips stop `1.05 mm` above `Z = 0` inside clean through-bores). *(Note: the USB-C charger PCB intentionally isolates `GND_IN`, `GND`, and `USB_GND` across dual EMI moats with NPTH corner holes — zero chassis ground strap is bonded at the corners!)*
-   - **Integrated `-X` `J1` 18 AWG flying-lead strain-relief lip:** `6.2 mm` end lip with twin vertical `2.2 × 3.2 mm` lacing/zip-tie slots right behind an `8.4 × 5.2 mm` exit U-slot so zero harness tug reaches the direct-soldered 18 AWG Tefzel pads.
-   - **2× Center-Flank Sturdy `#6-32` Mounting Ears:** `4.6 mm` thick ears (`3.64 mm` radial wall around normal `#6-32` bore) at `(0.0, ±21.4 mm)` (`42.8 mm` pitch) using the **exact same `#6-32 × 5/8"` Phillips #2 pan-head screw SKU** as the lid (`+ #6` narrow washers + `#6-32` Nylocs -> **`> 10,000 G`** static margin on the `42.9 g` unit!).
+   - **Integrated `-X` `J1` 18 AWG flying-lead strain-relief lip:** `6.2 mm` end lip with `R1.0 mm` continuous 3D root fillet and twin vertical `2.2 × 3.2 mm` lacing/zip-tie slots right behind an `8.4 × 5.2 mm` exit U-slot so zero harness tug reaches the direct-soldered 18 AWG Tefzel pads.
+   - **2× Center-Flank Sturdy `#6-32` Mounting Ears:** `4.6 mm` thick ears with `R1.2 mm` continuous 3D support-free root fillets (top + vertical seams, `0.97 mm` flat margin around pan head; `3.64 mm` radial wall around normal `#6-32` bore) at `(0.0, ±21.4 mm)` (`42.8 mm` pitch) using the **exact same `#6-32 × 5/8"` Phillips #2 pan-head screw SKU** as the lid (`+ #6` narrow washers + `#6-32` Nylocs -> **`> 10,000 G`** static margin on the `~39–41 g` unit!).
    - **Lower IP2X Intake U-Notches & Lower USB-C Relief:** 12 `2.4 mm`-wide intake U-notches (`201.6 mm²`) along `±Y` plus the lower half (`Z = 5.2 .. 10.4 mm`) of the `13.4 mm`-wide `+X` USB-C plug bay.
 
 2. **Vented Protective Lid (`vented_lid`, `6.57 g`) — Printed `-Z` up (inverted), `0.00 mm²` overhang, `min_wall = 1.861 mm` (`0 / 1,200` thin):**
-   - **Full-seating `13.4 × 7.8 mm` USB-C plug overmold bay (`+X`):** Split across `base_tray` (`Z = 5.2..10.4`) and `vented_lid` (`Z = 10.4..13.0`) with literal **`0.00 mm²` overhang** — verified in 3D against a rugged `12.6 × 7.0 mm` braided USB-C cable overmold seating 100% flush to `J2` (`X = +29.0 mm`)!
+   - **Full-seating `13.4 × 7.8 mm` USB-C plug overmold bay (`+X`):** Split across `base_tray` (`Z = 5.2..10.4`) and `vented_lid` (`Z = 10.4..13.0`, centered `0.05 mm` on `TYPE-C-31-M-12`'s `Z_mid = 9.05 mm`!) with literal **`0.00 mm²` overhang** — verified in 3D against a rugged `12.6 × 7.0 mm` braided USB-C cable overmold seating straight through the wall right up to `J2` (`X = +28.45 mm`, full plug engagement)!
    - **Dual-Mode `J3` (`PHD-2*4A`) & `J4` (ON/OFF) Vertical Plug Bays:** Roof inner face (`Z = 15.2 mm`) clears unmated `6.6 mm` `J3` by **`1.20 mm`** and `SH1` (`3.60 mm`) by **`4.20 mm`**, while dedicated filleted roof access bays (`10.4 × 6.2 mm` over `J3`, `6.2 × 4.2 mm` over `J4`) allow `11.4 mm` mated panel-breakout & remote-switch plugs to click straight down vertically with zero interference!
    - **Status LED Ports & IP2X Cooling:** Dedicated `Ø1.8 mm` roof viewing ports dead-on `D3` (Red `/FLT`) and `D4` (Green `PG`), plus **`442.8 mm²`** total IP2X open cooling area (`212.4` top + `28.8` 40° diamond side louvers + `201.6` lower intake; max slot `2.4 mm`).
    - **Zero-Insert Lid Closure:** **4× `#6-32 × 5/8"` Phillips #2 pan-head self-tapping screws** (`#23` close-fit `3.91 mm` drilled lid bores -> **`9.26 mm = 2.64× D`** bite into `base_tray`'s `Ø8.4 mm` corner pilasters).
