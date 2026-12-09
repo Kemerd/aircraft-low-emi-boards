@@ -20,8 +20,8 @@
     }
    },
    "models_3d": {
-    "parts_with_model": 138,
-    "parts_found": 136,
+    "parts_with_model": 142,
+    "parts_found": 140,
     "hidden_lines": 0,
     "missing": [
      {
@@ -71,14 +71,6 @@
       "footprint": "@Keystone_8199_6-32_30A_THT"
      },
      {
-      "ref": "L1",
-      "footprint": "@Murata_PLT10HH_CMChoke"
-     },
-     {
-      "ref": "L2",
-      "footprint": "@Murata_PLT10HH_CMChoke"
-     },
-     {
       "ref": "FL1",
       "footprint": "@Murata_NFM31HK_1206_3Term"
      },
@@ -93,14 +85,6 @@
      {
       "ref": "U3",
       "footprint": "@TI_TPS25982_RGE0024M_2EP"
-     },
-     {
-      "ref": "L5",
-      "footprint": "@Murata_PLT10HH_CMChoke"
-     },
-     {
-      "ref": "L6",
-      "footprint": "@Murata_PLT10HH_CMChoke"
      }
     ]
    }
@@ -115,7 +99,7 @@
      "basis": "D2 clamp 27.6 V",
      "rated_pins": [
       "J4.1 250 V",
-      "L6.3 300 V",
+      "L6.3 80 V",
       "CY6.1 500 V",
       "CY8.1 500 V",
       "CY15.1 100 V",
@@ -127,8 +111,8 @@
      "worst_v": 27.6,
      "basis": "D2 clamp 27.6 V",
      "rated_pins": [
-      "L5.3 300 V",
-      "L6.4 300 V"
+      "L5.4 80 V",
+      "L6.2 80 V"
      ]
     },
     {
@@ -141,7 +125,7 @@
       "CY4.1 500 V",
       "CY11.1 100 V",
       "CY12.1 100 V",
-      "L1.4 100 V"
+      "L1.2 80 V"
      ]
     },
     {
@@ -149,8 +133,8 @@
      "worst_v": 53.3,
      "basis": "D1 clamp 53.3 V",
      "rated_pins": [
-      "L1.3 100 V",
-      "L2.4 100 V"
+      "L1.3 80 V",
+      "L2.1 80 V"
      ]
     },
     {
@@ -224,8 +208,8 @@
      "worst_v": 27.6,
      "basis": "D2 clamp 27.6 V",
      "rated_pins": [
-      "L5.2 300 V",
-      "L6.1 300 V"
+      "L5.3 80 V",
+      "L6.1 80 V"
      ]
     },
     {
@@ -242,7 +226,7 @@
       "C50.1 50 V",
       "C51.1 100 V",
       "C52.1 100 V",
-      "L5.1 300 V"
+      "L5.2 80 V"
      ]
     },
     {
@@ -271,7 +255,7 @@
      "basis": "D2 clamp 27.6 V",
      "rated_pins": [
       "J3.1 250 V",
-      "L6.2 300 V",
+      "L6.4 80 V",
       "CY5.1 500 V",
       "CY7.1 500 V",
       "CY13.1 100 V",
@@ -297,8 +281,8 @@
      "worst_v": 53.3,
      "basis": "D1 clamp 53.3 V",
      "rated_pins": [
-      "L1.2 100 V",
-      "L2.1 100 V"
+      "L1.4 80 V",
+      "L2.2 80 V"
      ]
     },
     {
@@ -306,7 +290,7 @@
      "worst_v": 53.3,
      "basis": "D1 clamp 53.3 V",
      "rated_pins": [
-      "L2.2 100 V",
+      "L2.3 80 V",
       "C1.1 100 V",
       "C2.1 100 V",
       "C55.1 100 V",
@@ -333,7 +317,7 @@
       "CY3.1 500 V",
       "CY9.1 100 V",
       "CY10.1 100 V",
-      "L1.1 100 V"
+      "L1.1 80 V"
      ]
     },
     {
@@ -354,8 +338,8 @@
      "basis": "Downstream of LT4363 33.79V active surge clamp",
      "rated_pins": [
       "L3.2 100 V",
-      "C6.1 80 V",
-      "C7.1 80 V",
+      "C6.1 63 V",
+      "C7.1 63 V",
       "FL1.1 100 V"
      ]
     },
@@ -609,7 +593,7 @@
    "seconds": 4.0,
    "report": "aircraft_28v_14v_sc_circuit_report.json",
    "netlist": "aircraft_28v_14v_sc_netlist.json",
-   "netlist_sha256": "8865af489195172124be579ff4f7c5db847453739630c779283fdb13c31fe5a4"
+   "netlist_sha256": "d51d14236d593cae64e4d63be2baa5da1a0052f7dc57b3c1f2a85464bc7aadc5"
   },
   "schematic": {
    "symbols": 154,
@@ -624,8 +608,487 @@
   "board": {
    "footprints": 154,
    "holes": 0,
-   "stitching_vias": 275,
-   "silk_texts": 5
+   "stitching_vias": 318,
+   "silk_texts": 5,
+   "polarity_signs": {
+    "signs": 30,
+    "parts": {
+     "D3": {
+      "footprint": "Diode_SMD:D_SOD-323",
+      "side": "bottom",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.5,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        38.17,
+        41.2
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        34.23,
+        41.2
+       ],
+       "tier": "out"
+      }
+     },
+     "D4": {
+      "footprint": "Diode_SMD:D_SOD-323",
+      "side": "bottom",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.5,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        38.17,
+        44.0
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        34.23,
+        44.0
+       ],
+       "tier": "out"
+      }
+     },
+     "C6": {
+      "footprint": "Capacitor_SMD:CP_Elec_8x10.5",
+      "side": "top",
+      "kind": "polarised capacitor",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "1"
+      ],
+      "minus_pads": [
+       "2"
+      ],
+      "size_mm": 1.0,
+      "stroke_mm": 0.15,
+      "+": "footprint",
+      "-": {
+       "at": [
+        24.1,
+        52.62
+       ],
+       "tier": "side"
+      }
+     },
+     "C7": {
+      "footprint": "Capacitor_SMD:CP_Elec_8x10.5",
+      "side": "top",
+      "kind": "polarised capacitor",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "1"
+      ],
+      "minus_pads": [
+       "2"
+      ],
+      "size_mm": 1.0,
+      "stroke_mm": 0.15,
+      "+": "footprint",
+      "-": {
+       "at": [
+        40.07,
+        48.0
+       ],
+       "tier": "out"
+      }
+     },
+     "D5": {
+      "footprint": "Diode_SMD:D_SOD-323",
+      "side": "bottom",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.5,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        50.97,
+        17.5
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        47.03,
+        17.5
+       ],
+       "tier": "out"
+      }
+     },
+     "D6": {
+      "footprint": "Diode_SMD:D_SOD-323",
+      "side": "bottom",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.5,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        55.47,
+        16.3
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        51.53,
+        16.3
+       ],
+       "tier": "out"
+      }
+     },
+     "D7": {
+      "footprint": "Diode_SMD:D_SOD-323",
+      "side": "bottom",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.5,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        61.1,
+        14.53
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        61.1,
+        18.22
+       ],
+       "tier": "out"
+      }
+     },
+     "D8": {
+      "footprint": "Diode_SMD:D_SOD-323",
+      "side": "bottom",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.5,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        66.97,
+        20.5
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        63.03,
+        20.5
+       ],
+       "tier": "out"
+      }
+     },
+     "D9": {
+      "footprint": "Diode_SMD:D_SOD-323",
+      "side": "bottom",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.5,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        72.47,
+        20.5
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        68.53,
+        20.5
+       ],
+       "tier": "out"
+      }
+     },
+     "D10": {
+      "footprint": "Diode_SMD:D_SOD-323",
+      "side": "bottom",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.5,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        58.47,
+        43.4
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        54.53,
+        43.4
+       ],
+       "tier": "out"
+      }
+     },
+     "D11": {
+      "footprint": "Diode_SMD:D_SOD-323",
+      "side": "bottom",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.5,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        66.97,
+        43.4
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        63.03,
+        43.4
+       ],
+       "tier": "out"
+      }
+     },
+     "D12": {
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "side": "top",
+      "kind": "LED",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.7,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        54.95,
+        6.8
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        51.05,
+        6.8
+       ],
+       "tier": "out"
+      }
+     },
+     "D13": {
+      "footprint": "LED_SMD:LED_0603_1608Metric",
+      "side": "top",
+      "kind": "LED",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 0.7,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        66.95,
+        6.8
+       ],
+       "tier": "out"
+      },
+      "-": {
+       "at": [
+        63.05,
+        6.8
+       ],
+       "tier": "out"
+      }
+     },
+     "D14": {
+      "footprint": "Diode_SMD:D_SMA",
+      "side": "top",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 1.0,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        85.0,
+        22.97
+       ],
+       "tier": "side"
+      },
+      "-": {
+       "at": [
+        78.88,
+        20.6
+       ],
+       "tier": "out"
+      }
+     },
+     "C45": {
+      "footprint": "Capacitor_SMD:CP_Elec_10x10.5",
+      "side": "top",
+      "kind": "polarised capacitor",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "1"
+      ],
+      "minus_pads": [
+       "2"
+      ],
+      "size_mm": 1.0,
+      "stroke_mm": 0.15,
+      "+": "footprint",
+      "-": {
+       "at": [
+        84.8,
+        41.43
+       ],
+       "tier": "out"
+      }
+     },
+     "C46": {
+      "footprint": "Capacitor_SMD:CP_Elec_10x10.5",
+      "side": "top",
+      "kind": "polarised capacitor",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "1"
+      ],
+      "minus_pads": [
+       "2"
+      ],
+      "size_mm": 1.0,
+      "stroke_mm": 0.15,
+      "+": "footprint",
+      "-": {
+       "at": [
+        96.8,
+        41.43
+       ],
+       "tier": "out"
+      }
+     },
+     "D2": {
+      "footprint": "Diode_SMD:D_SMC",
+      "side": "top",
+      "kind": "diode",
+      "by": "pin names",
+      "rule": "pins named + / - or A / K, as the circuit engine reads them",
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "size_mm": 1.0,
+      "stroke_mm": 0.15,
+      "+": {
+       "at": [
+        115.47,
+        24.6
+       ],
+       "tier": "side"
+      },
+      "-": {
+       "at": [
+        111.5,
+        33.02
+       ],
+       "tier": "out"
+      }
+     }
+    },
+    "left_out": [],
+    "ambiguous": {},
+    "not_polarised": {
+     "D1": "a bidirectional TVS (its model says so): two equal ends"
+    }
+   }
   },
   "placement_drc": {
    "errors": 0,
@@ -764,7 +1227,28 @@
      "via_dangling",
      "Via is not connected or connected on only one layer",
      [
-      "Via [/RTN_14V] on F.Cu - B.Cu"
+      "Via [/V14_OUT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V14_OUT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V14_OUT] on F.Cu - B.Cu"
+     ]
+    ],
+    [
+     "via_dangling",
+     "Via is not connected or connected on only one layer",
+     [
+      "Via [/V14_OUT] on F.Cu - B.Cu"
      ]
     ],
     [
@@ -806,42 +1290,21 @@
      "via_dangling",
      "Via is not connected or connected on only one layer",
      [
-      "Via [/V28_CM2] on F.Cu - B.Cu"
+      "Via [/RTN_14V] on F.Cu - B.Cu"
      ]
     ],
     [
      "via_dangling",
      "Via is not connected or connected on only one layer",
      [
-      "Via [/V28_CM2] on F.Cu - B.Cu"
+      "Via [/RTN_14V] on F.Cu - B.Cu"
      ]
     ],
     [
      "via_dangling",
      "Via is not connected or connected on only one layer",
      [
-      "Via [/V28_CM2] on F.Cu - B.Cu"
-     ]
-    ],
-    [
-     "via_dangling",
-     "Via is not connected or connected on only one layer",
-     [
-      "Via [/V28_CM2] on F.Cu - B.Cu"
-     ]
-    ],
-    [
-     "via_dangling",
-     "Via is not connected or connected on only one layer",
-     [
-      "Via [/V28_CM2] on F.Cu - B.Cu"
-     ]
-    ],
-    [
-     "via_dangling",
-     "Via is not connected or connected on only one layer",
-     [
-      "Via [/V28_CM2] on F.Cu - B.Cu"
+      "Via [/RTN_14V] on F.Cu - B.Cu"
      ]
     ]
    ],
@@ -864,11 +1327,11 @@
   "route": {
    "router": "frozen route JSON (no router run)",
    "route": "aircraft_28v_14v_sc_route.json",
-   "route_sha256": "8eda2c4a7a3912e2a8ee4cf8bf4d671e2418ad065d9767f468b7be879c6df99e"
+   "route_sha256": "6c228810870eb5e6e2bed71fe1b5619a17a3c9d5ad3a628b835f26502c33a979"
   },
   "cleanup": {
    "removed_remnants": 0,
-   "pours": 49
+   "pours": 52
   },
   "circuit_post_route": {
    "scenarios": 8,
@@ -884,18 +1347,18 @@
     "STRESS-07": "not_evaluated",
     "STRESS-08": "pass"
    },
-   "seconds": 40.5,
+   "seconds": 28.1,
    "report": "aircraft_28v_14v_sc_circuit_post_route_report.json",
    "netlist": "aircraft_28v_14v_sc_netlist.json",
-   "netlist_sha256": "48b91a2a3d971e24ec0c3695dc7092be8b1a31fa33f8e4532f5b267fedc95368",
+   "netlist_sha256": "087faf63db6290932f657254adc156081d440f4064196db20700c56829517fad",
    "copper": {
     "pads": 465,
-    "tracks": 1321,
-    "vias": 388,
-    "zones": 49,
-    "zone_polygons": 68,
+    "tracks": 1312,
+    "vias": 437,
+    "zones": 52,
+    "zone_polygons": 72,
     "nets": 71,
-    "netlist_sha256": "48b91a2a3d971e24ec0c3695dc7092be8b1a31fa33f8e4532f5b267fedc95368"
+    "netlist_sha256": "087faf63db6290932f657254adc156081d440f4064196db20700c56829517fad"
    }
   },
   "labels": {
@@ -916,16 +1379,15 @@
    "routed_pct": 100.0
   },
   "distributor": {
-   "verified": 55,
+   "verified": 54,
    "mismatch": 0,
    "failed": 0,
    "unverified": 0,
    "warnings": [
-    "U2: C690243 LTC7820IUFD#PBF has stock 0 in JLCPCB's parts list, the stock its assembly places from (LCSC's shop lists 0)",
-    "L5,L6: C668492 PLT10HH101150PNL has stock 0 in JLCPCB's parts list, the stock its assembly places from (LCSC's shop lists 0)"
+    "U2: C690243 LTC7820IUFD#PBF has stock 0 in JLCPCB's parts list, the stock its assembly places from (LCSC's shop lists 0)"
    ],
    "pass": true,
-   "date": "2026-12-08T15:45:16-08:00",
+   "date": "2026-12-08T22:01:32-08:00",
    "lines": [
     {
      "refs": "CY10,CY12,CY14,CY16",
@@ -936,8 +1398,9 @@
      "brand": "FH",
      "package": "0603",
      "stock": 16800,
-     "assembly_stock": 16949,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 16949
     },
     {
      "refs": "R34",
@@ -947,9 +1410,10 @@
      "distributor_mpn": "0603WAF1000T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 4299500,
-     "assembly_stock": 12858607,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 4274300,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 12747671
     },
     {
      "refs": "R29,R31",
@@ -959,9 +1423,10 @@
      "distributor_mpn": "0603WAF1001T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 13329000,
-     "assembly_stock": 38207782,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 13280600,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 37935004
     },
     {
      "refs": "R4,R6,R14,R16,R17,R28,R32",
@@ -971,9 +1436,10 @@
      "distributor_mpn": "0603WAF1002T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 6362600,
-     "assembly_stock": 45945629,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 10226000,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 49464271
     },
     {
      "refs": "R7,R8,R12",
@@ -983,9 +1449,10 @@
      "distributor_mpn": "0603WAF1003T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 10298800,
-     "assembly_stock": 19075140,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 10263700,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 18963147
     },
     {
      "refs": "R35,R36,R15,R38",
@@ -995,9 +1462,10 @@
      "distributor_mpn": "0603WAF100JT5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 232840,
-     "assembly_stock": 4665091,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 198360,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 4588548
     },
     {
      "refs": "R5,R13",
@@ -1007,9 +1475,10 @@
      "distributor_mpn": "0603WAF1103T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 43100,
-     "assembly_stock": 146025,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 42900,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 144395
     },
     {
      "refs": "R30",
@@ -1020,8 +1489,9 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 4800,
-     "assembly_stock": 4838,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 4838
     },
     {
      "refs": "R39,R40",
@@ -1031,9 +1501,10 @@
      "distributor_mpn": "0603WAF220JT5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 2423100,
-     "assembly_stock": 5924139,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 2410800,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 5869777
     },
     {
      "refs": "R20,R22,R24,R26",
@@ -1044,8 +1515,9 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 0,
-     "assembly_stock": 132559,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 123826
     },
     {
      "refs": "R3",
@@ -1056,8 +1528,9 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 11100,
-     "assembly_stock": 12708,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 12708
     },
     {
      "refs": "R18",
@@ -1067,9 +1540,10 @@
      "distributor_mpn": "0603WAF3922T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 37700,
-     "assembly_stock": 53033,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 37400,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 52691
     },
     {
      "refs": "R19,R21,R23,R25",
@@ -1079,9 +1553,10 @@
      "distributor_mpn": "0603WAF470KT5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 224800,
-     "assembly_stock": 629563,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 224300,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 627995
     },
     {
      "refs": "R11",
@@ -1092,8 +1567,9 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 137200,
-     "assembly_stock": 140034,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 139969
     },
     {
      "refs": "R37",
@@ -1103,9 +1579,10 @@
      "distributor_mpn": "1206W4F1002T5E",
      "brand": "UNI-ROYAL",
      "package": "1206",
-     "stock": 700000,
-     "assembly_stock": 2003409,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 694200,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 1985133
     },
     {
      "refs": "R1,R27",
@@ -1115,21 +1592,23 @@
      "distributor_mpn": "1206W4F1004T5E",
      "brand": "UNI-ROYAL",
      "package": "1206",
-     "stock": 917100,
-     "assembly_stock": 2057558,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 915900,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 2052693
     },
     {
-     "refs": "D5,D6,D7",
+     "refs": "D5,D6,D7,D8,D9,D10,D11",
      "mpn": "1N5819WS",
      "code": "C191023",
      "status": "verified",
      "distributor_mpn": "1N5819WS",
      "brand": "Guangdong Hottech",
      "package": "SOD-323",
-     "stock": 3869250,
-     "assembly_stock": 4911314,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 3863150,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 4890601
     },
     {
      "refs": "R9",
@@ -1139,27 +1618,55 @@
      "distributor_mpn": "25121WF390LT4E",
      "brand": "UNI-ROYAL",
      "package": "2512",
-     "stock": 4490,
-     "assembly_stock": 4493,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 3990,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 3993
     },
     {
      "refs": "D1",
-     "mpn": "5.0SMDJ33CA",
-     "code": "C113666",
+     "mpn": "5.0SMDJ33CA/TR13",
+     "code": "C112941",
      "status": "verified",
-     "distributor_mpn": "5.0SMDJ33CA",
-     "brand": "RUILON",
+     "distributor_mpn": "5.0SMDJ33CA/TR13",
+     "brand": "Brightking",
      "package": "SMC(DO-214AB)",
-     "stock": 1921,
-     "assembly_stock": 1921,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 13926,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 16625
     },
     {
      "refs": "J1,J2,J3,J4",
      "mpn": "8199",
      "code": "",
      "status": "not_purchased_here"
+    },
+    {
+     "refs": "L5,L6",
+     "mpn": "ACM12V-351-2PL-TL00",
+     "code": "C24009256",
+     "status": "verified",
+     "distributor_mpn": "ACM12V-351-2PL-TL00",
+     "brand": "TDK",
+     "package": "SMD-4P,12x11mm",
+     "stock": 2769,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 2769
+    },
+    {
+     "refs": "L1,L2",
+     "mpn": "ACM12V-701-2PL-TL00",
+     "code": "C136497",
+     "status": "verified",
+     "distributor_mpn": "ACM12V-701-2PL-TL00",
+     "brand": "TDK",
+     "package": "SMD,12x11mm",
+     "stock": 3312,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 4623
     },
     {
      "refs": "D3,D4",
@@ -1170,38 +1677,15 @@
      "brand": "onsemi",
      "package": "SOD-323",
      "stock": 310600,
-     "assembly_stock": 310606,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 310606
     },
     {
      "refs": "SH1",
      "mpn": "BMI-S-206-F",
      "code": "",
      "status": "not_purchased_here"
-    },
-    {
-     "refs": "Q1,Q2,Q3,Q4",
-     "mpn": "BSC027N06LS5ATMA1",
-     "code": "C2802513",
-     "status": "verified",
-     "distributor_mpn": "BSC027N06LS5ATMA1",
-     "brand": "Infineon",
-     "package": "TDSON-8",
-     "stock": 1483,
-     "assembly_stock": 1483,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "Q6",
-     "mpn": "BSC040N10NS5",
-     "code": "C534334",
-     "status": "verified",
-     "distributor_mpn": "BSC040N10NS5",
-     "brand": "Infineon",
-     "package": "TDSON-8(5x6)",
-     "stock": 25306,
-     "assembly_stock": 25306,
-     "assembly_stock_at": "JLCPCB"
     },
     {
      "refs": "C16,C19,C53,C21,C22,C44",
@@ -1211,9 +1695,10 @@
      "distributor_mpn": "C0603C104K5RACAUTO",
      "brand": "KEMET",
      "package": "0603",
-     "stock": 1010340,
-     "assembly_stock": 1026206,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 1010320,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 1022322
     },
     {
      "refs": "C3,C4,C41,C51,C52",
@@ -1224,8 +1709,9 @@
      "brand": "IHHEC",
      "package": "1206",
      "stock": 857,
-     "assembly_stock": 857,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 857
     },
     {
      "refs": "C17",
@@ -1235,9 +1721,10 @@
      "distributor_mpn": "CC1206KKX7R0BB105",
      "brand": "YAGEO",
      "package": "1206",
-     "stock": 28830,
-     "assembly_stock": 39868,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 28850,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 39888
     },
     {
      "refs": "C42",
@@ -1247,9 +1734,10 @@
      "distributor_mpn": "CL10B102KB8NNNC",
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
-     "stock": 1501500,
-     "assembly_stock": 6281583,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 1450650,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 6158178
     },
     {
      "refs": "C43",
@@ -1259,9 +1747,10 @@
      "distributor_mpn": "CL10B103KB8NNNC",
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
-     "stock": 1468050,
-     "assembly_stock": 1706713,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 1445900,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 1682304
     },
     {
      "refs": "CY9,CY11,CY13,CY15",
@@ -1271,9 +1760,10 @@
      "distributor_mpn": "CL10C101JC8NNNC",
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
-     "stock": 72400,
-     "assembly_stock": 80980,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 72300,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 80840
     },
     {
      "refs": "C18",
@@ -1283,9 +1773,10 @@
      "distributor_mpn": "CL21B475KAFNNNE",
      "brand": "Samsung Electro-Mechanics",
      "package": "0805",
-     "stock": 41940,
-     "assembly_stock": 61497,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 39200,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 58616
     },
     {
      "refs": "CY3,CY4,CY7,CY8",
@@ -1296,32 +1787,48 @@
      "brand": "Samsung Electro-Mechanics",
      "package": "1206",
      "stock": 5200,
-     "assembly_stock": 17809,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 17800
     },
     {
-     "refs": "C45,C46",
-     "mpn": "EEHZA1H101P",
-     "code": "C109086",
+     "refs": "C23,C24,C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C37,C38,C39,C40,C54,C47,C48,C49,C50",
+     "mpn": "CL32B106KBJNNNE",
+     "code": "C138687",
      "status": "verified",
-     "distributor_mpn": "EEHZA1H101P",
-     "brand": "PANASONIC",
-     "package": "SMD,D10xL10.2mm",
-     "stock": 2813,
-     "assembly_stock": 2849,
-     "assembly_stock_at": "JLCPCB"
+     "distributor_mpn": "CL32B106KBJNNNE",
+     "brand": "Samsung Electro-Mechanics",
+     "package": "1210",
+     "stock": 0,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 49185
     },
     {
-     "refs": "C6,C7",
-     "mpn": "EEHZA1K330P",
-     "code": "C128469",
+     "refs": "Q1,Q2,Q3,Q4",
+     "mpn": "CRSM034N06L2",
+     "code": "C467174",
      "status": "verified",
-     "distributor_mpn": "EEHZA1K330P",
-     "brand": "PANASONIC",
-     "package": "SMD,D10xL10.2mm",
-     "stock": 673,
-     "assembly_stock": 673,
-     "assembly_stock_at": "JLCPCB"
+     "distributor_mpn": "CRSM034N06L2",
+     "brand": "CRMICRO",
+     "package": "DFN-8(5x6)",
+     "stock": 22996,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 22996
+    },
+    {
+     "refs": "Q6",
+     "mpn": "FH3210GS",
+     "code": "C5453915",
+     "status": "verified",
+     "distributor_mpn": "FH3210GS",
+     "brand": "XIN FEI HONG",
+     "package": "PDFN5x6-8L",
+     "stock": 4805,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 4805
     },
     {
      "refs": "C5,C20",
@@ -1331,9 +1838,10 @@
      "distributor_mpn": "GCM188R71H224KA64D",
      "brand": "muRata",
      "package": "0603",
-     "stock": 30460,
-     "assembly_stock": 37637,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 26420,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 33385
     },
     {
      "refs": "CY1,CY2,CY5,CY6",
@@ -1344,20 +1852,9 @@
      "brand": "muRata",
      "package": "1206",
      "stock": 2540,
-     "assembly_stock": 2550,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "C23,C24,C25,C26,C27,C28,C29,C30,C31,C32,C33,C34,C35,C36,C37,C38,C39,C40,C54,C47,C48,C49,C50",
-     "mpn": "GRM32ER71H106KA12L",
-     "code": "C77102",
-     "status": "verified",
-     "distributor_mpn": "GRM32ER71H106KA12L",
-     "brand": "muRata",
-     "package": "1210",
-     "stock": 82210,
-     "assembly_stock": 122763,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 2550
     },
     {
      "refs": "C14,C15",
@@ -1367,9 +1864,36 @@
      "distributor_mpn": "GRM32ER72A225KA35L",
      "brand": "muRata",
      "package": "1210",
-     "stock": 66550,
-     "assembly_stock": 76995,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 66545,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 77017
+    },
+    {
+     "refs": "C45,C46",
+     "mpn": "HBW101M1HTR-1010",
+     "code": "C2902973",
+     "status": "verified",
+     "distributor_mpn": "HBW101M1HTR-1010",
+     "brand": "Lelon",
+     "package": "SMD,D10xL10mm",
+     "stock": 1909,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 1909
+    },
+    {
+     "refs": "C6,C7",
+     "mpn": "HBW330M1JTR-0810",
+     "code": "C3031615",
+     "status": "verified",
+     "distributor_mpn": "HBW330M1JTR-0810",
+     "brand": "Lelon",
+     "package": "SMD,D8xL10mm",
+     "stock": 485,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 513
     },
     {
      "refs": "Q5",
@@ -1380,8 +1904,9 @@
      "brand": "Infineon",
      "package": "TO-263-3",
      "stock": 399,
-     "assembly_stock": 399,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 399
     },
     {
      "refs": "D12",
@@ -1391,9 +1916,10 @@
      "distributor_mpn": "KT-0603G",
      "brand": "Hubei KENTO Elec",
      "package": "0603",
-     "stock": 41950,
-     "assembly_stock": 53496,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 41200,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 46914
     },
     {
      "refs": "D13",
@@ -1403,21 +1929,49 @@
      "distributor_mpn": "KT-0603R",
      "brand": "Hubei KENTO Elec",
      "package": "0603",
-     "stock": 7485900,
-     "assembly_stock": 10080809,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 7483100,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 10032503
+    },
+    {
+     "refs": "R2",
+     "mpn": "LR2512-22R006F4",
+     "code": "C323799",
+     "status": "verified",
+     "distributor_mpn": "LR2512-22R006F4",
+     "brand": "RALEC",
+     "package": "2512",
+     "stock": 7900,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 7901
+    },
+    {
+     "refs": "R10",
+     "mpn": "LR2512-23R003F4",
+     "code": "C154686",
+     "status": "verified",
+     "distributor_mpn": "LR2512-23R003F4",
+     "brand": "RALEC",
+     "package": "2512",
+     "stock": 6655,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 6659
     },
     {
      "refs": "U1",
-     "mpn": "LT4363HMS-2#TRPBF",
-     "code": "C672544",
+     "mpn": "LT4363IMS-2#TRPBF",
+     "code": "C118131",
      "status": "verified",
-     "distributor_mpn": "LT4363HMS-2#TRPBF",
+     "distributor_mpn": "LT4363IMS-2#TRPBF",
      "brand": "ADI",
      "package": "MSOP-12",
-     "stock": 118,
-     "assembly_stock": 187,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 2549,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 2549
     },
     {
      "refs": "U2",
@@ -1428,8 +1982,9 @@
      "brand": "ADI",
      "package": "QFN-28-EP(4x5)",
      "stock": 0,
-     "assembly_stock": 0,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 0
     },
     {
      "refs": "Q7",
@@ -1439,57 +1994,10 @@
      "distributor_mpn": "MMBT5551LT1G",
      "brand": "onsemi",
      "package": "SOT-23",
-     "stock": 930860,
-     "assembly_stock": 933106,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "FL1,FL2,FL3",
-     "mpn": "NFM31KC223R2A3L",
-     "code": "C2661369",
-     "status": "verified",
-     "distributor_mpn": "NFM31KC223R2A3L",
-     "brand": "muRata",
-     "package": "SMD-4P,3.2x1.6mm",
-     "stock": 2842,
-     "assembly_stock": 2842,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "D8,D9,D10,D11",
-     "mpn": "NSR0340HT1G",
-     "code": "C90392",
-     "status": "verified",
-     "distributor_mpn": "NSR0340HT1G",
-     "brand": "onsemi",
-     "package": "SOD-323",
-     "stock": 53155,
-     "assembly_stock": 53158,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "L5,L6",
-     "mpn": "PLT10HH101150PNL",
-     "code": "C668492",
-     "status": "verified",
-     "distributor_mpn": "PLT10HH101150PNL",
-     "brand": "muRata",
-     "package": "SMD",
-     "stock": 0,
-     "assembly_stock": 0,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "L1,L2",
-     "mpn": "PLT10HH401100PNL",
-     "code": "C907935",
-     "status": "verified",
-     "distributor_mpn": "PLT10HH401100PNL",
-     "brand": "muRata",
-     "package": "SMD",
-     "stock": 25,
-     "assembly_stock": 25,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 930820,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 930836
     },
     {
      "refs": "D2",
@@ -1500,8 +2008,9 @@
      "brand": "Brightking",
      "package": "SMC(DO-214AB)",
      "stock": 2995,
-     "assembly_stock": 2997,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 2997
     },
     {
      "refs": "R33",
@@ -1512,8 +2021,9 @@
      "brand": "KOA",
      "package": "2512",
      "stock": 2385,
-     "assembly_stock": 2389,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 2389
     },
     {
      "refs": "D14",
@@ -1523,9 +2033,10 @@
      "distributor_mpn": "SS34",
      "brand": "MDD(Microdiode Semiconductor)",
      "package": "SMA(DO-214AC)",
-     "stock": 877800,
-     "assembly_stock": 1728283,
-     "assembly_stock_at": "JLCPCB"
+     "stock": 861420,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 1694143
     },
     {
      "refs": "C1,C2,C55,C56,C8,C9,C10,C11,C12,C13",
@@ -1536,8 +2047,9 @@
      "brand": "CCTC",
      "package": "1210",
      "stock": 1985,
-     "assembly_stock": 4764,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 4714
     },
     {
      "refs": "U3",
@@ -1548,58 +2060,4818 @@
      "brand": "TI",
      "package": "VQFN-24(4x4)",
      "stock": 2135,
-     "assembly_stock": 2135,
-     "assembly_stock_at": "JLCPCB"
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 2130
     },
     {
-     "refs": "R10",
-     "mpn": "WSL25123L000FEA18",
-     "code": "C499490",
+     "refs": "FL1,FL2,FL3",
+     "mpn": "YFF31AH2A104MT0Y0N",
+     "code": "C433069",
      "status": "verified",
-     "distributor_mpn": "WSL25123L000FEA18",
-     "brand": "VISHAY",
-     "package": "2512",
-     "stock": 3360,
-     "assembly_stock": 3372,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "R2",
-     "mpn": "WSL25126L000FEA",
-     "code": "C843882",
-     "status": "verified",
-     "distributor_mpn": "WSL25126L000FEA",
-     "brand": "VISHAY",
-     "package": "2512",
-     "stock": 8094,
-     "assembly_stock": 8094,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "L4",
-     "mpn": "XAL1010-102MED",
-     "code": "C3911537",
-     "status": "verified",
-     "distributor_mpn": "XAL1010-102MED",
-     "brand": "Coilcraft",
-     "package": "SMD,11.3x10mm",
-     "stock": 308,
-     "assembly_stock": 315,
-     "assembly_stock_at": "JLCPCB"
+     "distributor_mpn": "YFF31AH2A104MT0Y0N",
+     "brand": "TDK",
+     "package": "SMD-4P,3.2x1.6mm",
+     "stock": 3852,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 3852
     },
     {
      "refs": "L3",
-     "mpn": "XAL7070-682MEC",
-     "code": "C3911753",
+     "mpn": "YSPIT0770A-6R8M",
+     "code": "C19188698",
      "status": "verified",
-     "distributor_mpn": "XAL7070-682MEC",
-     "brand": "Coilcraft",
-     "package": "SMD",
-     "stock": 75,
-     "assembly_stock": 75,
-     "assembly_stock_at": "JLCPCB"
+     "distributor_mpn": "YSPIT0770A-6R8M",
+     "brand": "YJYCOIN",
+     "package": "SMD,7.8x7.6mm",
+     "stock": 391,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 391
+    },
+    {
+     "refs": "L4",
+     "mpn": "YSPIT1010A-1R0M",
+     "code": "C55109417",
+     "status": "verified",
+     "distributor_mpn": "YSPIT1010A-1R0M",
+     "brand": "YJYCOIN",
+     "package": "SMD,11.9x11mm",
+     "stock": 290,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 290
     }
    ]
+  },
+  "cpl": {
+   "schema": "hil-assembly-cpl/1",
+   "assembler": "jlcpcb",
+   "assembler_name": "JLCPCB",
+   "file": "CPL_aircraft_28v_14v_sc.csv",
+   "raw": "aircraft_28v_14v_sc_pos.csv",
+   "note": "ASSEMBLY_NOTE.txt",
+   "counts": {
+    "a": 0,
+    "b": 0,
+    "c": 150,
+    "moved": 0,
+    "turned": 0,
+    "check": 145
+   },
+   "rows": {
+    "C1": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      32.5,
+      -24.8,
+      0.0
+     ],
+     "out": [
+      32.5,
+      -24.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C2": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      32.5,
+      -28.0,
+      0.0
+     ],
+     "out": [
+      32.5,
+      -28.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C3": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      32.5,
+      -36.2,
+      0.0
+     ],
+     "out": [
+      32.5,
+      -36.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C4": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      32.5,
+      -38.8,
+      0.0
+     ],
+     "out": [
+      32.5,
+      -38.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C5": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      29.8,
+      -50.8,
+      0.0
+     ],
+     "out": [
+      29.8,
+      -50.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C16": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      43.8,
+      -26.2,
+      0.0
+     ],
+     "out": [
+      43.8,
+      -26.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C17": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      50.0,
+      -42.0,
+      0.0
+     ],
+     "out": [
+      50.0,
+      -42.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C18": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      50.0,
+      -33.5,
+      0.0
+     ],
+     "out": [
+      50.0,
+      -33.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C19": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      50.0,
+      -36.5,
+      0.0
+     ],
+     "out": [
+      50.0,
+      -36.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C20": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      60.5,
+      -42.5,
+      0.0
+     ],
+     "out": [
+      60.5,
+      -42.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C21": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      53.5,
+      -19.1,
+      0.0
+     ],
+     "out": [
+      53.5,
+      -19.1,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C22": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      58.0,
+      -20.1,
+      0.0
+     ],
+     "out": [
+      58.0,
+      -20.1,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C42": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      86.0,
+      -5.2,
+      0.0
+     ],
+     "out": [
+      86.0,
+      -5.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C43": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      86.0,
+      -8.0,
+      0.0
+     ],
+     "out": [
+      86.0,
+      -8.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C44": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      86.0,
+      -10.8,
+      0.0
+     ],
+     "out": [
+      86.0,
+      -10.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C53": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      49.5,
+      -19.6,
+      180.0
+     ],
+     "out": [
+      49.5,
+      -19.6,
+      180.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C55": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      32.5,
+      -21.6,
+      0.0
+     ],
+     "out": [
+      32.5,
+      -21.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C56": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      32.5,
+      -31.2,
+      0.0
+     ],
+     "out": [
+      32.5,
+      -31.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY9": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      11.4,
+      -2.5,
+      0.0
+     ],
+     "out": [
+      11.4,
+      -2.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY10": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      11.4,
+      -5.2,
+      0.0
+     ],
+     "out": [
+      11.4,
+      -5.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY11": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      11.4,
+      -50.8,
+      0.0
+     ],
+     "out": [
+      11.4,
+      -50.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY12": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      11.4,
+      -53.5,
+      0.0
+     ],
+     "out": [
+      11.4,
+      -53.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY13": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      106.6,
+      -2.5,
+      0.0
+     ],
+     "out": [
+      106.6,
+      -2.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY14": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      106.6,
+      -5.2,
+      0.0
+     ],
+     "out": [
+      106.6,
+      -5.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY15": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      106.6,
+      -50.8,
+      0.0
+     ],
+     "out": [
+      106.6,
+      -50.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY16": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      106.6,
+      -53.5,
+      0.0
+     ],
+     "out": [
+      106.6,
+      -53.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D3": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      36.2,
+      -41.2,
+      0.0
+     ],
+     "out": [
+      36.2,
+      -41.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D4": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      36.2,
+      -44.0,
+      0.0
+     ],
+     "out": [
+      36.2,
+      -44.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D5": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      49.0,
+      -17.5,
+      0.0
+     ],
+     "out": [
+      49.0,
+      -17.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D6": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      53.5,
+      -16.3,
+      0.0
+     ],
+     "out": [
+      53.5,
+      -16.3,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D7": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      61.1,
+      -16.5,
+      90.0
+     ],
+     "out": [
+      61.1,
+      -16.5,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D8": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      65.0,
+      -20.5,
+      0.0
+     ],
+     "out": [
+      65.0,
+      -20.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D9": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      70.5,
+      -20.5,
+      0.0
+     ],
+     "out": [
+      70.5,
+      -20.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D10": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      56.5,
+      -43.4,
+      0.0
+     ],
+     "out": [
+      56.5,
+      -43.4,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D11": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      65.0,
+      -43.4,
+      0.0
+     ],
+     "out": [
+      65.0,
+      -43.4,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "Q7": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      31.5,
+      -42.5,
+      0.0
+     ],
+     "out": [
+      31.5,
+      -42.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R1": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      35.5,
+      -50.4,
+      0.0
+     ],
+     "out": [
+      35.5,
+      -50.4,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R3": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      17.0,
+      -41.2,
+      0.0
+     ],
+     "out": [
+      17.0,
+      -41.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R4": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      17.0,
+      -43.6,
+      0.0
+     ],
+     "out": [
+      17.0,
+      -43.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R5": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      17.0,
+      -46.0,
+      0.0
+     ],
+     "out": [
+      17.0,
+      -46.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R6": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      17.0,
+      -48.4,
+      0.0
+     ],
+     "out": [
+      17.0,
+      -48.4,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R7": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      17.0,
+      -50.8,
+      0.0
+     ],
+     "out": [
+      17.0,
+      -50.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R8": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      25.0,
+      -50.8,
+      0.0
+     ],
+     "out": [
+      25.0,
+      -50.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R11": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      43.8,
+      -23.4,
+      0.0
+     ],
+     "out": [
+      43.8,
+      -23.4,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R12": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      43.8,
+      -20.6,
+      0.0
+     ],
+     "out": [
+      43.8,
+      -20.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R13": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      43.8,
+      -29.0,
+      0.0
+     ],
+     "out": [
+      43.8,
+      -29.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R14": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      43.8,
+      -31.8,
+      0.0
+     ],
+     "out": [
+      43.8,
+      -31.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R15": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      50.0,
+      -39.2,
+      0.0
+     ],
+     "out": [
+      50.0,
+      -39.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R16": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      43.8,
+      -34.6,
+      0.0
+     ],
+     "out": [
+      43.8,
+      -34.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R17": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      43.8,
+      -37.4,
+      0.0
+     ],
+     "out": [
+      43.8,
+      -37.4,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R18": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      43.8,
+      -40.2,
+      0.0
+     ],
+     "out": [
+      43.8,
+      -40.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R19": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      65.0,
+      -14.5,
+      0.0
+     ],
+     "out": [
+      65.0,
+      -14.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R20": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      65.0,
+      -17.5,
+      0.0
+     ],
+     "out": [
+      65.0,
+      -17.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R21": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      70.5,
+      -14.5,
+      0.0
+     ],
+     "out": [
+      70.5,
+      -14.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R22": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      70.5,
+      -17.5,
+      0.0
+     ],
+     "out": [
+      70.5,
+      -17.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R23": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      56.5,
+      -37.8,
+      0.0
+     ],
+     "out": [
+      56.5,
+      -37.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R24": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      56.5,
+      -40.6,
+      0.0
+     ],
+     "out": [
+      56.5,
+      -40.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R25": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      65.0,
+      -37.8,
+      0.0
+     ],
+     "out": [
+      65.0,
+      -37.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R26": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      65.0,
+      -40.6,
+      0.0
+     ],
+     "out": [
+      65.0,
+      -40.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R30": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      81.5,
+      -5.2,
+      0.0
+     ],
+     "out": [
+      81.5,
+      -5.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R31": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      81.5,
+      -8.0,
+      0.0
+     ],
+     "out": [
+      81.5,
+      -8.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R32": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      81.5,
+      -10.8,
+      0.0
+     ],
+     "out": [
+      81.5,
+      -10.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R33": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      91.0,
+      -47.0,
+      0.0
+     ],
+     "out": [
+      91.0,
+      -47.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R34": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      49.5,
+      -22.1,
+      180.0
+     ],
+     "out": [
+      49.5,
+      -22.1,
+      180.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R35": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      37.0,
+      -20.6,
+      0.0
+     ],
+     "out": [
+      37.0,
+      -20.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R36": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      37.0,
+      -17.8,
+      0.0
+     ],
+     "out": [
+      37.0,
+      -17.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R37": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      35.5,
+      -47.2,
+      0.0
+     ],
+     "out": [
+      35.5,
+      -47.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R38": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      49.0,
+      -14.5,
+      0.0
+     ],
+     "out": [
+      49.0,
+      -14.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R39": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      53.5,
+      -13.5,
+      0.0
+     ],
+     "out": [
+      53.5,
+      -13.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R40": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      58.0,
+      -13.5,
+      0.0
+     ],
+     "out": [
+      58.0,
+      -13.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "U1": {
+     "how": "c",
+     "side": "bottom",
+     "kicad": [
+      25.0,
+      -45.8,
+      0.0
+     ],
+     "out": [
+      25.0,
+      -45.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C6": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      20.4,
+      -48.0,
+      0.0
+     ],
+     "out": [
+      20.4,
+      -48.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C7": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      33.299999,
+      -48.0,
+      0.0
+     ],
+     "out": [
+      33.299999,
+      -48.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C8": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      43.7,
+      -26.8,
+      90.0
+     ],
+     "out": [
+      43.7,
+      -26.8,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C9": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      43.7,
+      -31.8,
+      90.0
+     ],
+     "out": [
+      43.7,
+      -31.8,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C10": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      43.7,
+      -36.8,
+      90.0
+     ],
+     "out": [
+      43.7,
+      -36.8,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C11": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      43.7,
+      -41.5,
+      90.0
+     ],
+     "out": [
+      43.7,
+      -41.5,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C12": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      50.3,
+      -37.5,
+      0.0
+     ],
+     "out": [
+      50.3,
+      -37.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C13": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      50.3,
+      -41.2,
+      0.0
+     ],
+     "out": [
+      50.3,
+      -41.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C14": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      50.3,
+      -15.6,
+      0.0
+     ],
+     "out": [
+      50.3,
+      -15.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C15": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      50.3,
+      -19.3,
+      0.0
+     ],
+     "out": [
+      50.3,
+      -19.3,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C23": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      63.1,
+      -15.0,
+      90.0
+     ],
+     "out": [
+      63.1,
+      -15.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C24": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      63.1,
+      -20.1,
+      90.0
+     ],
+     "out": [
+      63.1,
+      -20.1,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C25": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      63.1,
+      -25.2,
+      90.0
+     ],
+     "out": [
+      63.1,
+      -25.2,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C26": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      63.1,
+      -30.3,
+      90.0
+     ],
+     "out": [
+      63.1,
+      -30.3,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C27": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      63.1,
+      -35.4,
+      90.0
+     ],
+     "out": [
+      63.1,
+      -35.4,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C28": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      63.1,
+      -40.5,
+      90.0
+     ],
+     "out": [
+      63.1,
+      -40.5,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C29": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      66.9,
+      -15.0,
+      90.0
+     ],
+     "out": [
+      66.9,
+      -15.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C30": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      66.9,
+      -20.1,
+      90.0
+     ],
+     "out": [
+      66.9,
+      -20.1,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C31": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      66.9,
+      -25.2,
+      90.0
+     ],
+     "out": [
+      66.9,
+      -25.2,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C32": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      66.9,
+      -30.3,
+      90.0
+     ],
+     "out": [
+      66.9,
+      -30.3,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C33": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      66.9,
+      -35.4,
+      90.0
+     ],
+     "out": [
+      66.9,
+      -35.4,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C34": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      66.9,
+      -40.5,
+      90.0
+     ],
+     "out": [
+      66.9,
+      -40.5,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C35": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      70.6,
+      -15.0,
+      90.0
+     ],
+     "out": [
+      70.6,
+      -15.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C36": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      70.6,
+      -20.1,
+      90.0
+     ],
+     "out": [
+      70.6,
+      -20.1,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C37": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      70.6,
+      -25.2,
+      90.0
+     ],
+     "out": [
+      70.6,
+      -25.2,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C38": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      70.6,
+      -30.3,
+      90.0
+     ],
+     "out": [
+      70.6,
+      -30.3,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C39": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      70.6,
+      -35.4,
+      90.0
+     ],
+     "out": [
+      70.6,
+      -35.4,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C40": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      70.6,
+      -40.5,
+      90.0
+     ],
+     "out": [
+      70.6,
+      -40.5,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C41": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      54.0,
+      -49.5,
+      0.0
+     ],
+     "out": [
+      54.0,
+      -49.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C45": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      84.8,
+      -48.2,
+      90.0
+     ],
+     "out": [
+      84.8,
+      -48.2,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C46": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      96.8,
+      -48.2,
+      90.0
+     ],
+     "out": [
+      96.8,
+      -48.2,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C47": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      88.5,
+      -5.5,
+      0.0
+     ],
+     "out": [
+      88.5,
+      -5.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C48": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      88.5,
+      -9.5,
+      0.0
+     ],
+     "out": [
+      88.5,
+      -9.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C49": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      94.5,
+      -5.5,
+      0.0
+     ],
+     "out": [
+      94.5,
+      -5.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C50": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      94.5,
+      -9.5,
+      0.0
+     ],
+     "out": [
+      94.5,
+      -9.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C51": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      100.5,
+      -5.5,
+      0.0
+     ],
+     "out": [
+      100.5,
+      -5.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C52": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      100.5,
+      -9.0,
+      0.0
+     ],
+     "out": [
+      100.5,
+      -9.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "C54": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      83.0,
+      -25.2,
+      0.0
+     ],
+     "out": [
+      83.0,
+      -25.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY1": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      11.4,
+      -3.5,
+      0.0
+     ],
+     "out": [
+      11.4,
+      -3.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY2": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      11.4,
+      -49.3,
+      0.0
+     ],
+     "out": [
+      11.4,
+      -49.3,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY3": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      11.4,
+      -6.7,
+      0.0
+     ],
+     "out": [
+      11.4,
+      -6.7,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY4": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      11.4,
+      -52.5,
+      0.0
+     ],
+     "out": [
+      11.4,
+      -52.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY5": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      106.6,
+      -3.5,
+      0.0
+     ],
+     "out": [
+      106.6,
+      -3.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY6": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      106.6,
+      -49.3,
+      0.0
+     ],
+     "out": [
+      106.6,
+      -49.3,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY7": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      106.6,
+      -6.7,
+      0.0
+     ],
+     "out": [
+      106.6,
+      -6.7,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "CY8": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      106.6,
+      -52.5,
+      0.0
+     ],
+     "out": [
+      106.6,
+      -52.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D1": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      6.5,
+      -28.0,
+      90.0
+     ],
+     "out": [
+      6.5,
+      -28.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D2": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      111.5,
+      -28.0,
+      90.0
+     ],
+     "out": [
+      111.5,
+      -28.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D12": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      53.0,
+      -6.8,
+      0.0
+     ],
+     "out": [
+      53.0,
+      -6.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D13": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      65.0,
+      -6.8,
+      0.0
+     ],
+     "out": [
+      65.0,
+      -6.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "D14": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      83.0,
+      -20.6,
+      0.0
+     ],
+     "out": [
+      83.0,
+      -20.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "FL1": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      44.3,
+      -14.2,
+      0.0
+     ],
+     "out": [
+      44.3,
+      -14.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "FL2": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      74.3,
+      -21.0,
+      90.0
+     ],
+     "out": [
+      74.3,
+      -21.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "FL3": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      74.3,
+      -33.0,
+      90.0
+     ],
+     "out": [
+      74.3,
+      -33.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "J1": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      6.5,
+      -16.0,
+      90.0
+     ],
+     "out": [
+      6.5,
+      -16.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) not a part the assembler places (no order code)",
+     "sources": [],
+     "check": ""
+    },
+    "J2": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      6.5,
+      -40.0,
+      90.0
+     ],
+     "out": [
+      6.5,
+      -40.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) not a part the assembler places (no order code)",
+     "sources": [],
+     "check": ""
+    },
+    "J3": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      111.5,
+      -16.0,
+      90.0
+     ],
+     "out": [
+      111.5,
+      -16.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) not a part the assembler places (no order code)",
+     "sources": [],
+     "check": ""
+    },
+    "J4": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      111.5,
+      -40.0,
+      90.0
+     ],
+     "out": [
+      111.5,
+      -40.0,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) not a part the assembler places (no order code)",
+     "sources": [],
+     "check": ""
+    },
+    "L1": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      19.2,
+      -20.6,
+      0.0
+     ],
+     "out": [
+      19.2,
+      -20.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "L2": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      22.4,
+      -34.4,
+      0.0
+     ],
+     "out": [
+      22.4,
+      -34.4,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "L3": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      35.0,
+      -28.0,
+      0.0
+     ],
+     "out": [
+      35.0,
+      -28.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "L4": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      84.4,
+      -34.8,
+      0.0
+     ],
+     "out": [
+      84.4,
+      -34.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "L5": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      94.0,
+      -21.2,
+      0.0
+     ],
+     "out": [
+      94.0,
+      -21.2,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "L6": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      98.8,
+      -34.4,
+      0.0
+     ],
+     "out": [
+      98.8,
+      -34.4,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "Q1": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      56.8,
+      -16.6,
+      0.0
+     ],
+     "out": [
+      56.8,
+      -16.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "Q2": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      56.8,
+      -24.1,
+      0.0
+     ],
+     "out": [
+      56.8,
+      -24.1,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "Q3": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      56.8,
+      -31.6,
+      0.0
+     ],
+     "out": [
+      56.8,
+      -31.6,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "Q4": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      56.8,
+      -39.1,
+      0.0
+     ],
+     "out": [
+      56.8,
+      -39.1,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "Q5": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      28.8,
+      -8.199999,
+      180.0
+     ],
+     "out": [
+      28.8,
+      -8.199999,
+      180.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "Q6": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      17.8,
+      -8.199999,
+      0.0
+     ],
+     "out": [
+      17.8,
+      -8.199999,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R2": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      33.5,
+      -18.0,
+      -90.0
+     ],
+     "out": [
+      33.5,
+      -18.0,
+      -90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R9": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      33.5,
+      -37.5,
+      90.0
+     ],
+     "out": [
+      33.5,
+      -37.5,
+      90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R10": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      45.1,
+      -20.3,
+      -90.0
+     ],
+     "out": [
+      45.1,
+      -20.3,
+      -90.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R27": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      64.0,
+      -49.5,
+      0.0
+     ],
+     "out": [
+      64.0,
+      -49.5,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R28": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      48.5,
+      -6.8,
+      0.0
+     ],
+     "out": [
+      48.5,
+      -6.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "R29": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      69.5,
+      -6.8,
+      0.0
+     ],
+     "out": [
+      69.5,
+      -6.8,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "SH1": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      59.0,
+      -28.0,
+      0.0
+     ],
+     "out": [
+      59.0,
+      -28.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) not a part the assembler places (no order code)",
+     "sources": [],
+     "check": ""
+    },
+    "U2": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      50.3,
+      -28.0,
+      0.0
+     ],
+     "out": [
+      50.3,
+      -28.0,
+      0.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    "U3": {
+     "how": "c",
+     "side": "top",
+     "kicad": [
+      82.5,
+      -14.2,
+      180.0
+     ],
+     "out": [
+      82.5,
+      -14.2,
+      180.0
+     ],
+     "delta_deg": 0.0,
+     "shift_mm": [
+      0.0,
+      -0.0
+     ],
+     "position": "(c) KiCad's anchor",
+     "rotation": "(c) no footprint source for JLCPCB's library is enabled",
+     "sources": [],
+     "check": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    }
+   },
+   "check": [
+    {
+     "ref": "C1",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C2",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C3",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C4",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C5",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C16",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C17",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C18",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C19",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C20",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C21",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C22",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C42",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C43",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C44",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C53",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C55",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C56",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY9",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY10",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY11",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY12",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY13",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY14",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY15",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY16",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D3",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D4",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D5",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D6",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D7",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D8",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D9",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D10",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D11",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "Q7",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R1",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R3",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R4",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R5",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R6",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R7",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R8",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R11",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R12",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R13",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R14",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R15",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R16",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R17",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R18",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R19",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R20",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R21",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R22",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R23",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R24",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R25",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R26",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R30",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R31",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R32",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R33",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R34",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R35",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R36",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R37",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R38",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R39",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R40",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "U1",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C6",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C7",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C8",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C9",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C10",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C11",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C12",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C13",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C14",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C15",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C23",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C24",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C25",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C26",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C27",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C28",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C29",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C30",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C31",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C32",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C33",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C34",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C35",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C36",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C37",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C38",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C39",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C40",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C41",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C45",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C46",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C47",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C48",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C49",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C50",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C51",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C52",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "C54",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY1",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY2",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY3",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY4",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY5",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY6",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY7",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "CY8",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D1",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D2",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D12",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D13",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "D14",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "FL1",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "FL2",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "FL3",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "L1",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "L2",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "L3",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "L4",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "L5",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "L6",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "Q1",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "Q2",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "Q3",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "Q4",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "Q5",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "Q6",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R2",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R9",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R10",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R27",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R28",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "R29",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "U2",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    },
+    {
+     "ref": "U3",
+     "why": "rotation is KiCad's: no footprint source for JLCPCB's library is enabled"
+    }
+   ],
+   "stock": [
+    {
+     "refs": [
+      "J1",
+      "J2",
+      "J3",
+      "J4"
+     ],
+     "code": "",
+     "mpn": "8199",
+     "state": "no_code",
+     "said": "has no order code: the assembler does not place it",
+     "options": "fit it by hand after assembly, or give it a code the assembler stocks"
+    },
+    {
+     "refs": [
+      "SH1"
+     ],
+     "code": "",
+     "mpn": "BMI-S-206-F",
+     "state": "no_code",
+     "said": "has no order code: the assembler does not place it",
+     "options": "fit it by hand after assembly, or give it a code the assembler stocks"
+    },
+    {
+     "refs": [
+      "U2"
+     ],
+     "code": "C690243",
+     "mpn": "LTC7820IUFD#PBF",
+     "state": "out",
+     "said": "JLCPCB holds none of it",
+     "options": "an alternative with stock, JLCPCB's Global Sourcing or Consigned Parts, or fit it by hand"
+    }
+   ],
+   "polarity": {
+    "parts": {
+     "C45": {
+      "plus_pads": [
+       "1"
+      ],
+      "minus_pads": [
+       "2"
+      ],
+      "kind": "polarised capacitor",
+      "pin1": "+",
+      "family": {
+       "kind": "polarised capacitor",
+       "pin1": "+",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "footprint"
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         84.8,
+         41.43
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "C46": {
+      "plus_pads": [
+       "1"
+      ],
+      "minus_pads": [
+       "2"
+      ],
+      "kind": "polarised capacitor",
+      "pin1": "+",
+      "family": {
+       "kind": "polarised capacitor",
+       "pin1": "+",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "footprint"
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         96.8,
+         41.43
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "C6": {
+      "plus_pads": [
+       "1"
+      ],
+      "minus_pads": [
+       "2"
+      ],
+      "kind": "polarised capacitor",
+      "pin1": "+",
+      "family": {
+       "kind": "polarised capacitor",
+       "pin1": "+",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "footprint"
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         24.1,
+         52.62
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "C7": {
+      "plus_pads": [
+       "1"
+      ],
+      "minus_pads": [
+       "2"
+      ],
+      "kind": "polarised capacitor",
+      "pin1": "+",
+      "family": {
+       "kind": "polarised capacitor",
+       "pin1": "+",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "footprint"
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         40.07,
+         48.0
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D10": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         58.47,
+         43.4
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         54.53,
+         43.4
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D11": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         66.97,
+         43.4
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         63.03,
+         43.4
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D12": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "LED",
+      "pin1": "-",
+      "family": {
+       "kind": "LED",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         54.95,
+         6.8
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         51.05,
+         6.8
+        ],
+        "nearer_own": true,
+        "over_via": [
+         [
+          51.7,
+          6.6
+         ]
+        ]
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D13": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "LED",
+      "pin1": "-",
+      "family": {
+       "kind": "LED",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         66.95,
+         6.8
+        ],
+        "nearer_own": true,
+        "over_via": [
+         [
+          66.8,
+          7.1
+         ]
+        ]
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         63.05,
+         6.8
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D14": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         85.0,
+         22.97
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         78.88,
+         20.6
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D2": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         115.47,
+         24.6
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         111.5,
+         33.02
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D3": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         38.17,
+         41.2
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         34.23,
+         41.2
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D4": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         38.17,
+         44.0
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         34.23,
+         44.0
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D5": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         50.97,
+         17.5
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         47.03,
+         17.5
+        ],
+        "nearer_own": true,
+        "over_via": [
+         [
+          47.1,
+          17.7
+         ]
+        ]
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D6": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         55.47,
+         16.3
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         51.53,
+         16.3
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D7": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         61.1,
+         14.53
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         61.1,
+         18.22
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D8": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         66.97,
+         20.5
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         63.03,
+         20.5
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     },
+     "D9": {
+      "plus_pads": [
+       "2"
+      ],
+      "minus_pads": [
+       "1"
+      ],
+      "kind": "diode",
+      "pin1": "-",
+      "family": {
+       "kind": "diode",
+       "pin1": "-",
+       "agrees": true
+      },
+      "signs": {
+       "+": {
+        "state": "drawn",
+        "at": [
+         72.47,
+         20.5
+        ],
+        "nearer_own": true
+       },
+       "-": {
+        "state": "drawn",
+        "at": [
+         68.53,
+         20.5
+        ],
+        "nearer_own": true
+       }
+      },
+      "row": {
+       "how": "c",
+       "delta_deg": 0.0
+      },
+      "findings": []
+     }
+    },
+    "agree": 17,
+    "disagree": [],
+    "over_via": [
+     {
+      "ref": "D12",
+      "sign": "-",
+      "via": [
+       51.7,
+       6.6
+      ]
+     },
+     {
+      "ref": "D13",
+      "sign": "+",
+      "via": [
+       66.8,
+       7.1
+      ]
+     },
+     {
+      "ref": "D5",
+      "sign": "-",
+      "via": [
+       47.1,
+       17.7
+      ]
+     }
+    ],
+    "unmarked": [],
+    "undecided": {}
+   },
+   "unused_declarations": [],
+   "sources": [
+    "none enabled"
+   ],
+   "unread": []
   },
   "fab_paper": {
    "note": "FAB_ORDER_NOTE.txt",
@@ -1613,59 +6885,61 @@
    "stiffener_file": ""
   },
   "fab_content_sha256": {
-   "BOM_aircraft_28v_14v_sc.csv": "f33ece96ca97b8dce6c675d6b25b9d261f144795a975652ab3f5fcb91349f4c9",
-   "CPL_aircraft_28v_14v_sc.csv": "27938e16dc75f8054b5950f5512d06d60a35a4a959aa0f328ee75898e78afcc0",
+   "ASSEMBLY_NOTE.txt": "c25f421176f7f823131835c21c88de3575313af6eac8776b81ea1a7692e381b6",
+   "BOM_aircraft_28v_14v_sc.csv": "c0cfcdcd03c4a6218f939a9c89996662c7b0c23ce01ed7a36effcffd6db1535a",
+   "CPL_aircraft_28v_14v_sc.csv": "b9cf3c36ed5a422de10347df08e198edad2b17243200a1527dfc15f6610b94bd",
    "FAB_ORDER_NOTE.txt": "f63f9af23d347e34254eb090bb5fb4f537623022982453a7d8beb040cc56d04e",
-   "aircraft_28v_14v_sc-B_Cu.gbl": "45fa793cdd9087280a8a5e8f80dbc01b53d4a72c48920264a6b9d639eab15840",
-   "aircraft_28v_14v_sc-B_Mask.gbs": "accc469860248d0fcdfafca3d2c3d5f893e0b5e8317bda8db37e784095518ae0",
-   "aircraft_28v_14v_sc-B_Paste.gbp": "f54bc0e95062ff0ec0745ab310645f64b011e5d853571948fb9da0efeaf8970d",
-   "aircraft_28v_14v_sc-B_Silkscreen.gbo": "9aabc2ff7afa72b2a5108fc1c4068848a9628a91526477262627b745c0baa3e6",
+   "aircraft_28v_14v_sc-B_Cu.gbl": "537b5580dbcee3dd11261a5f961fc3e28c492ab824f840a27f7046fc6b775416",
+   "aircraft_28v_14v_sc-B_Mask.gbs": "c7fd606b4e9e5eade7550a43fb96641efe01013e4af5eba82b19a2eca2eaade0",
+   "aircraft_28v_14v_sc-B_Paste.gbp": "8c4d4fd438cd242094c70d63689f53641458d91cd5491d29688088e19c4e2193",
+   "aircraft_28v_14v_sc-B_Silkscreen.gbo": "d20c94ed03208112119cf45cd62496d1d336c0b503bd4df69c99594958b87859",
    "aircraft_28v_14v_sc-Edge_Cuts.gm1": "05408cc741de7d7c052cc4b099fc38ce3292953fa87e562f7a07d09d3cda9160",
-   "aircraft_28v_14v_sc-F_Cu.gtl": "7ec5e72033a78f2240ed867f7812f8456916bdc7931248c127f7465da245fb68",
-   "aircraft_28v_14v_sc-F_Mask.gts": "c5aa380e31b92a422f4e48f0baf634c3204d30df4f23933017f5fc17824317e4",
-   "aircraft_28v_14v_sc-F_Paste.gtp": "05a8080736e4592d419a684ef9181ed0806fb89f59867ecaef63cff7174a2ec3",
-   "aircraft_28v_14v_sc-F_Silkscreen.gto": "4bf5452a296c3a3ae5bd07e13fcc2ea701187191ebff5c1ce27bf3303f5e17a6",
-   "aircraft_28v_14v_sc-In1_Cu.g1": "c738bb9830369b6e21a72d7eb10730ce979e3de6032d3aed6dbc17e501f1b668",
-   "aircraft_28v_14v_sc-In2_Cu.g2": "c991a40e66a699f54f5f5a2e504c83ebb4aae608ba03e881609fc1964caaaf9f",
-   "aircraft_28v_14v_sc-In3_Cu.g3": "2156ec136c45c867ebabf2d64e80261d9456c148d5a594b68085dbe910af2fc0",
-   "aircraft_28v_14v_sc-In4_Cu.g4": "1bca4cac988db34eb02a63f1a0186cc6fae21bdfeb092654d222586b38488ccd",
+   "aircraft_28v_14v_sc-F_Cu.gtl": "887fba6590445c5d1c52bbf8b35df32b8df0e1cec9ae788a550dae4d1b98ca11",
+   "aircraft_28v_14v_sc-F_Mask.gts": "0d254b9b28af4f224c266e97010a154031d644d05fdd1bd299afc10fad787ff0",
+   "aircraft_28v_14v_sc-F_Paste.gtp": "e0c6707940c07807fad2ca3c313b785dc0f01073291fc8dc1d05cedbbc28d384",
+   "aircraft_28v_14v_sc-F_Silkscreen.gto": "dac65bb40bd87da0de260584f59ff7b6f87aec9e1dfc181b15c446fdddc26898",
+   "aircraft_28v_14v_sc-In1_Cu.g1": "1e7959bb54c75da9814692b243c613aed9321bf049ffeaff6609ec79aad4948a",
+   "aircraft_28v_14v_sc-In2_Cu.g2": "f92c6c6e8d5ab7b48e226b31756ce48473292156c1b01316307d10c0b43c3777",
+   "aircraft_28v_14v_sc-In3_Cu.g3": "96c87131644f43173529aefe0a379d9fd0bfa6438bf83aaa6a346e1eed9f391b",
+   "aircraft_28v_14v_sc-In4_Cu.g4": "f26db82b6d74f9fa590874e83a83763425d897565bae312606581f293c245d8c",
    "aircraft_28v_14v_sc-job.gbrjob": "1ab3f4609f16cb977f50f241b3283f7a9fc69c335ea6d1420cf88b5ee8e18aeb",
-   "aircraft_28v_14v_sc.drl": "ed389fe5e1a14744b8a2633087a4f352b33ee5e79c467111ecacfeced1415356",
-   "aircraft_28v_14v_sc_pos.csv": "7ec1f68e2ac83cab716af455bdb654ad3baeb8828f452b80fec5521f691ba941"
+   "aircraft_28v_14v_sc.drl": "302352efbac83df9f26b454933504ed0e570cf12576091a594fe45f66b7ffc7c",
+   "aircraft_28v_14v_sc_pos.csv": "d5b9693445c544d5c3f9a1388a969729bbb7358178c80ac8b644b0716ae70423"
   },
   "fab": {
    "files": {
-    "BOM_aircraft_28v_14v_sc.csv": "f33ece96ca97b8dce6c675d6b25b9d261f144795a975652ab3f5fcb91349f4c9",
-    "CPL_aircraft_28v_14v_sc.csv": "27938e16dc75f8054b5950f5512d06d60a35a4a959aa0f328ee75898e78afcc0",
+    "ASSEMBLY_NOTE.txt": "c25f421176f7f823131835c21c88de3575313af6eac8776b81ea1a7692e381b6",
+    "BOM_aircraft_28v_14v_sc.csv": "c0cfcdcd03c4a6218f939a9c89996662c7b0c23ce01ed7a36effcffd6db1535a",
+    "CPL_aircraft_28v_14v_sc.csv": "b9cf3c36ed5a422de10347df08e198edad2b17243200a1527dfc15f6610b94bd",
     "FAB_ORDER_NOTE.txt": "f63f9af23d347e34254eb090bb5fb4f537623022982453a7d8beb040cc56d04e",
-    "aircraft_28v_14v_sc-B_Cu.gbl": "3cb2fc08a494aaccb08a81bd799befe22bfeef0b7626191656141a9b3e44a009",
-    "aircraft_28v_14v_sc-B_Mask.gbs": "a4c53b75c35ccd9742dd228ca7d71dea72cef8c6851bfbd086a37f319f265019",
-    "aircraft_28v_14v_sc-B_Paste.gbp": "3cdea2320e31de0c95f4e9817a34b9a3c2e0e664ef985f61a33d15f1f0119626",
-    "aircraft_28v_14v_sc-B_Silkscreen.gbo": "7fc0d6acdd0f57ddede3f0ea227820cc23defb4f0fa6ba96c1af470eae44ffdd",
-    "aircraft_28v_14v_sc-Edge_Cuts.gm1": "81e85bcde4418382bb7564f654c3ad99194bb9d41e39b6a5e0eb81b795e1db46",
-    "aircraft_28v_14v_sc-F_Cu.gtl": "60adf2dda6a5a053f1d319c23ec06fa28a0fc4c8d6055356a4c8ed72ac2bd415",
-    "aircraft_28v_14v_sc-F_Mask.gts": "e5cb70cd39bcf2d413d2a6deaea5390bcdfd9c3ded2f7b2b187ba449108b501e",
-    "aircraft_28v_14v_sc-F_Paste.gtp": "363ecda45de949dbafd1a10f60623c8f9962de9deeef1777e3e7a1ce44280260",
-    "aircraft_28v_14v_sc-F_Silkscreen.gto": "637026b35ae65fb6b2479bbad9b5785569f43aae9cfbf5e30d5150e9826a27e8",
-    "aircraft_28v_14v_sc-In1_Cu.g1": "0ef5e4a65e9bbf736cc6529e3628f5407f4fb1d4da9d5b2ebfbc4f1464f3a954",
-    "aircraft_28v_14v_sc-In2_Cu.g2": "e92ab16636f1f1dcdb20348209cbe8498054a078065d13b0baa145236031aa57",
-    "aircraft_28v_14v_sc-In3_Cu.g3": "0293c1658294c33e597cf84f4bb17c3fbc2284f9edf3dde01223ebdabc37e388",
-    "aircraft_28v_14v_sc-In4_Cu.g4": "fdbcc41229530ba1275ef509e7bf4baa26cbc442919ffa4d1aa8a33013831545",
-    "aircraft_28v_14v_sc-job.gbrjob": "6dfde2c80b03ffbb7d7c443dd675cd894468e90f09e296960da852ed139bdf5b",
-    "aircraft_28v_14v_sc.drl": "4205157b36da57f20b71b813f9df4d30bc83d0795856f27b754cb9ca85055edd",
-    "aircraft_28v_14v_sc_gerbers.zip": "269ab90c68e58ca66ca6e29d8c8de2efa07fc0f2d417095338a44bf0c9e4b460",
-    "aircraft_28v_14v_sc_pos.csv": "7ec1f68e2ac83cab716af455bdb654ad3baeb8828f452b80fec5521f691ba941"
+    "aircraft_28v_14v_sc-B_Cu.gbl": "7b1c4d7592288b78d8ee753f027c95bc2c03a8292d6e372cf2507ea599091a34",
+    "aircraft_28v_14v_sc-B_Mask.gbs": "e2847c0bcbc0d0f0142a4cef3058a25c2a4d505b16cabcf711b7f61c3780d297",
+    "aircraft_28v_14v_sc-B_Paste.gbp": "3d4faf26563e41d31c329d2907105931852badaf0c99dc472621177f155f46e5",
+    "aircraft_28v_14v_sc-B_Silkscreen.gbo": "00ee4f4316de9e6f5ea4b315a0c53bb2a2b0b495459e5b84169a7376ac2a40a9",
+    "aircraft_28v_14v_sc-Edge_Cuts.gm1": "e578b738076365c6fd7860d15b7777cbc3badba5f5769446c113677a5373d44e",
+    "aircraft_28v_14v_sc-F_Cu.gtl": "e480eb4715986ec968c0022012098856337297628408ed633834dc45bc709da9",
+    "aircraft_28v_14v_sc-F_Mask.gts": "b35f8156b8f6558071d394463bc9d5254407192dc267f8ec947dbdfae095e5bd",
+    "aircraft_28v_14v_sc-F_Paste.gtp": "3828a316101e74a44259cf520aa260e9b48ef020ec8337797a4341d21fce1c07",
+    "aircraft_28v_14v_sc-F_Silkscreen.gto": "6dd9b34da72dc4bd30b13c02184a4d875fdf44fdbf2229c09bda6ffee3d9fd61",
+    "aircraft_28v_14v_sc-In1_Cu.g1": "ed9be543edf521fb9cc55b605d3ac6af62fce89c68dd61bd8aa5947f7d0e029d",
+    "aircraft_28v_14v_sc-In2_Cu.g2": "f3e561d2c4a5a9f9b4e7cdecf3250acd238fd9fbc890a9d9248d56756db2022b",
+    "aircraft_28v_14v_sc-In3_Cu.g3": "4489c34af12c2844f7ec959b4158cb95c8988a67726c54ea97958d48ac869d92",
+    "aircraft_28v_14v_sc-In4_Cu.g4": "db68f69d155825fa386ed5a3dd2ce0d0311521c54da4815449c140238875f364",
+    "aircraft_28v_14v_sc-job.gbrjob": "24e6f74348498b3e1d5beba7a167785c3732d745dc4737a8ca9e26a707e6b874",
+    "aircraft_28v_14v_sc.drl": "7988730c0065a26a9438909e2fcb03ea2f3f568ab6db01049f1537e7a2af9c2f",
+    "aircraft_28v_14v_sc_gerbers.zip": "adbb75027591a08390e3d471d4ffddce1bede62e54756c808cded5cd09252221",
+    "aircraft_28v_14v_sc_pos.csv": "d5b9693445c544d5c3f9a1388a969729bbb7358178c80ac8b644b0716ae70423"
    },
-   "count": 20
+   "count": 21
   },
   "step": {
    "file": "aircraft_28v_14v_sc.step",
-   "sha256": "95f1cbe18d1e7a0670f2161e307cf5911033f33b573e9aa3f6e8dc0538752e9b",
-   "bytes": 1870648
+   "sha256": "8106deaef4f2acc2a88381e527a20796644347c9ed3cf7d36f2ed71ac722c7b5",
+   "bytes": 1929503
   }
  },
- "seconds": 190.8,
+ "seconds": 150.6,
  "verdict": "green",
  "kicad": "10.0.6",
- "generated": "2026-12-08T15:46:26-08:00"
+ "generated": "2026-12-08T22:02:40-08:00"
 }
