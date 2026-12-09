@@ -139,8 +139,8 @@ RES_TABLE = {
 
 # Live-verified MLCCs: key -> (MPN, LCSC code, farad, v_rated, dielectric, esr_ohm, esl_h, tol, footprint, height_mm, label)
 CAP_TABLE = {
-    "4u7_100v_1210": ("CGA6M3X7S2A475KT0Y0N", "C329955",  4.7e-6,  100.0, "X7R", 0.006, 1.30e-9, 0.10,
-                      "Capacitor_SMD:C_1210_3225Metric", 2.50, "4.7uF 100V"),
+    "4u7_100v_1210": ("TCC1210X7R475K101MT",  "C49451356", 4.7e-6, 100.0, "X7R", 0.006, 1.30e-9, 0.10,
+                      "Capacitor_SMD:C_1210_3225Metric", 2.70, "4.7uF 100V"),
     "2u2_100v_1210": ("GRM32ER72A225KA35L",   "C86054",   2.2e-6,  100.0, "X7R", 0.005, 1.25e-9, 0.10,
                       "Capacitor_SMD:C_1210_3225Metric", 2.20, "2.2uF 100V"),
     "2n2_500v_1206": ("CC1206KKX7RBBB222",    "C107188",  2.2e-9,  500.0, "X7R", 0.025, 1.00e-9, 0.10,
@@ -353,7 +353,7 @@ def build(out: str) -> bp.Board:
     b = bp.Board(
         BOARD,
         "Avionics-Grade Anti-EMF Bi-Directional PWM Motor Amplifier",
-        "B",
+        "B.1",
         out,
         layers=4,
         thickness=BOARD_T,
@@ -438,20 +438,20 @@ def build(out: str) -> bp.Board:
     add_ring_stud("J2", "SIG1 #6-32", "SIG1_EXT")
     add_ring_stud("J6", "SIG2 #6-32", "SIG2_EXT")
 
-    # D3: Littelfuse 5.0SMDJ30CA 5 kW bidirectional SMC TVS across VIN_EXT <-> RTN_EXT (strictly external to L1/L2!)
+    # D3: Brightking (YAGEO Group) 5.0SMDJ30CA/TR13 5 kW bidir SMC TVS across VIN_EXT <-> RTN_EXT (Rev B.1 Tier 1!)
     b.part(
-        "D3", "5.0SMDJ30CA", "5.0SMDJ30CA", "Diode_SMD:D_SMC",
+        "D3", "5.0SMDJ30CA", "5.0SMDJ30CA/TR13", "Diode_SMD:D_SMC",
         [("1", "A1", "passive"), ("2", "A2", "passive")], {"1": "VIN_EXT", "2": "RTN_EXT"},
-        code="C720181", height_mm=2.62,
+        code="C522688", height_mm=2.62,
         tvs={"vrwm": 30.0, "vbr_min": 33.3, "vc_max": 48.4},
         model={
             "kind": "tvs", "vrwm": 30.0, "vbr_min": 33.3, "vc_max": 48.4, "ipp": 103.0, "p_max_w": 5000.0,
             "it_a": 0.005, "bidirectional": True, "pins": {"a": "2", "k": "1"},
-            "src": "Littelfuse 5.0SMDJ30CA (LCSC C720181): VRWM 30 V, VBR 33.3 V min, VC 48.4 V @ 103 A, 5 kW bidir",
+            "src": "Brightking 5.0SMDJ30CA/TR13 (LCSC C522688, 8,058 stk): VRWM 30 V, VBR 33.3 V min, VC 48.4 V @ 103 A, 5 kW bidir",
         },
         thermal={
             "tj_max_c": 150.0, "rth_jc_k_per_w": 15.0, "rth_ja_k_per_w": 50.0, "margin_c": 20.0,
-            "src": "Littelfuse 5.0SMDJ SMC thermal spec: -65..+150 C",
+            "src": "Brightking 5.0SMDJ30CA/TR13 SMC thermal spec: -55..+150 C",
         },
     )
 
@@ -564,37 +564,38 @@ def build(out: str) -> bp.Board:
     add_cap(b, "C11", "100n_100v_0603", "VIN_CM2", "GND")
     add_cap(b, "C12", "10n_100v_1206",  "VIN_CM2", "GND")
 
-    # L3: Coilcraft XAL6060-472MEC shielded automotive DM inductor (4.7 uH, 8.0 A Irms, 10.5 A Isat, 13.1 mOhm DCR!)
-    # Low 13.1 mOhm DCR coordinates cleanly with RKEF500 5A/10A PTC fault clearing without overheating during short!
+    # L3: cjiang FEXU0630S4R7MGS shielded molded alloy DM inductor (4.7 uH, 8.3 A Irms, 11.0 A Isat, 17 mOhm DCR, H=3.0 mm!)
+    # Rev B.1 Tier 1 drop-in (0.10 mm bottom-blade match on XAL6060 land, exceeds XAL6060 Irms/Isat, 1,128 live stock!).
     b.part(
-        "L3", "4.7uH 8A DM", "XAL6060-472MEC", "Inductor_SMD:L_Coilcraft_XAL6060-XXX",
+        "L3", "4.7uH 8.3A DM", "FEXU0630S4R7MGS", "Inductor_SMD:L_Coilcraft_XAL6060-XXX",
         [("1", "1", "passive"), ("2", "2", "passive")], {"1": "VIN_CM2", "2": "VIN_DM"},
-        code="C7421717", height_mm=6.1, series=True,
+        code="C54140028", height_mm=3.0, series=True,
         abs_max_v={"1": {"min": -100.0, "max": 100.0}, "2": {"min": -100.0, "max": 100.0}},
         model={
-            "kind": "L", "l": 4.7e-6, "dcr": 0.0131, "i_sat": 10.5, "l_sat_frac": 0.7, "tc_max_c": 165.0,
-            "src": "Coilcraft XAL6060-472MEC (LCSC C7421717): 4.7 uH, 13.1 mOhm, 8.0 A Irms, 10.5 A Isat, AEC-Q200",
+            "kind": "L", "l": 4.7e-6, "dcr": 0.017, "i_sat": 11.0, "l_sat_frac": 0.7, "tc_max_c": 125.0,
+            "src": "cjiang FEXU0630S4R7MGS (LCSC C54140028, 1,128 stk): 4.7 uH, 17 mOhm, 8.3 A Irms, 11.0 A Isat, 6.2x6.0x3.0 mm",
         },
         thermal={
-            "tj_max_c": 165.0, "rth_ja_k_per_w": 35.0, "c_j_per_k": 0.65, "margin_c": 25.0,
-            "src": "Coilcraft XAL6060 AEC-Q200 Grade 1: -40..+165 C (~1.1 g composite+Cu -> 0.65 J/K thermal mass)",
+            "tj_max_c": 125.0, "rth_ja_k_per_w": 38.0, "c_j_per_k": 0.50, "margin_c": 20.0,
+            "src": "cjiang FEXU0630 datasheet: -55..+125 C operating incl. self-rise (~0.85 g alloy+Cu -> 0.50 J/K mass)",
         },
     )
 
-    # Middlebrook DM Filter Damper & Bulk Reservoir: C1 (33 uF 80 V hybrid polymer, 36 mOhm ESR) + R23 (0.50 ohm 1 W 2512)
+    # Middlebrook DM Filter Damper & Bulk Reservoir: C1 (Lelon HBW330M1JTR-0810 33 uF 63 V 125 C hybrid, 40 mOhm ESR) + R23
+    # Rev B.1 Tier 1 drop-in: 63 V > 48.4 V TVS-02 & 2.19x over 28.8 V bus; 8x10 leads sit cleanly inside CP_Elec_10x10.5!
     b.part(
-        "C1", "33uF 80V", "EEHZA1K330P", "Capacitor_SMD:CP_Elec_10x10.5",
+        "C1", "33uF 63V", "HBW330M1JTR-0810", "Capacitor_SMD:CP_Elec_10x10.5",
         [("1", "+", "passive"), ("2", "-", "passive")], {"+": "VIN_DM", "-": "DAMP_MID"},
-        code="C128469", height_mm=10.2,
-        abs_max_v={"1": {"min": -80.0, "max": 80.0}, "2": {"min": -80.0, "max": 80.0}},
+        code="C3031615", height_mm=10.2,
+        abs_max_v={"1": {"min": -63.0, "max": 63.0}, "2": {"min": -63.0, "max": 63.0}},
         model={
-            "kind": "C", "c": 33.0e-6, "v_rated": 80.0, "dielectric": "electrolytic",
-            "esr": 0.036, "esl": 3.0e-9, "tol": 0.20, "tc_max_c": 105.0,
-            "src": "Panasonic EEH-ZA1K330P (LCSC C128469): 33 uF 80V hybrid polymer, 36 mOhm ESR, 10 mm can, 10000h@105C",
+            "kind": "C", "c": 33.0e-6, "v_rated": 63.0, "dielectric": "electrolytic",
+            "esr": 0.040, "esl": 3.0e-9, "tol": 0.20, "tc_max_c": 125.0,
+            "src": "Lelon HBW330M1JTR-0810 (LCSC C3031615, 513 stk): 33 uF 63V hybrid polymer, 40 mOhm max ESR, 4000h@125C",
         },
         thermal={
-            "tc_max_c": 105.0, "rth_ja_k_per_w": 40.0, "margin_c": 20.0,
-            "src": "Panasonic EEH-ZA1K330P hybrid polymer: -55..+105 C",
+            "tc_max_c": 125.0, "rth_ja_k_per_w": 42.0, "margin_c": 20.0,
+            "src": "Lelon HBW series datasheet: -55..+125 C hybrid polymer, 1.1 A ripple @ 100 kHz / 125 C",
         },
     )
     add_res(b, "R23", 0.5, "2512", "DAMP_MID", "GND", hot=True)
@@ -720,20 +721,20 @@ def build(out: str) -> bp.Board:
     )
 
     def add_nfm31(ref: str, net_in: str, net_out: str) -> None:
-        """Declare one Murata NFM31KC153R2A3L 100 V 10 A 15 nF 1.5 mOhm 3-terminal bulkhead feedthrough."""
+        """Declare one TDK YFF31AH2A104MT0Y0N 100 V 10 A 100 nF AEC-Q200 3-terminal feedthrough (Rev B.1 #310!)."""
         b.part(
-            ref, "15nF 10A FT", "NFM31KC153R2A3L", fp_nfm,
+            ref, "100nF 10A FT", "YFF31AH2A104MT0Y0N", fp_nfm,
             [("1", "IN", "passive"), ("2", "GND", "passive"), ("3", "OUT", "passive")],
             {"1": net_in, "2": "GND", "3": net_out},
-            code="C2650927", height_mm=1.3, series=True,
+            code="C433069", height_mm=1.3, series=True,
             abs_max_v={"1": {"min": -100.0, "max": 100.0}, "2": {"min": -100.0, "max": 100.0}, "3": {"min": -100.0, "max": 100.0}},
             model={
-                "kind": "connector", "i_rated_a": 10.0, "r_contact": 0.0015, "pairs": [["1", "3"]],
-                "src": "Murata NFM31KC153R2A3L Spec JEMCPS-02218D (LCSC C2650927): 15 nF, 100 V, 10 A, 1.5 mOhm max",
+                "kind": "connector", "i_rated_a": 10.0, "r_contact": 0.0025, "pairs": [["1", "3"]],
+                "src": "TDK YFF31AH2A104MT0Y0N AEC-Q200 (LCSC C433069, 3,852 stk): 100 nF, 100 V, 10 A @ 105 C, 2.5 mOhm max",
             },
             thermal={
-                "tc_max_c": 135.0, "rth_ja_k_per_w": 110.0, "c_j_per_k": 0.08, "margin_c": 15.0,
-                "src": "Murata NFM31KC153R2A3L Spec JEMCPS-02218D: -55..+105 C ambient, 150 C max case incl. self-heating (135 C conservative)",
+                "tc_max_c": 125.0, "rth_ja_k_per_w": 110.0, "c_j_per_k": 0.08, "margin_c": 15.0,
+                "src": "TDK YFF31AH2A104MT0Y0N datasheet: -55..+125 C operating (AEC-Q200, 10 A <= 105 C / 6 A @ 125 C)",
             },
         )
 
@@ -771,53 +772,52 @@ def build(out: str) -> bp.Board:
     add_res(b, "R9",  47, "1206", "PP1_C", "VIN_CORE")
     add_res(b, "R10", 47, "1206", "PP2_C", "VIN_CORE")
 
-    # Discrete Avionics SMD H-Bridge MOSFETs inside SH1 (4x mirror-symmetric 5x6 mm TDSON-8-1, H=1.10 mm -> 3.98 mm roof gap!):
-    #   Q7 / Q8: onsemi NVMFS5A160PLZT1G AEC-Q101 P-Channel -60V 7.7 mOhm max (5.8 mOhm typ) -100A SO-8FL (TDSON-8-1)!
-    #   3.25x lower Rds(on) than 25 mOhm TO-252 -> survives a full 34 A motor dead-short until RKEF500 trips with > 75 C margin!
-    m_nvmfs = {
-        "kind": "mosfet", "type": "pmos", "vth": -1.9, "kp": 120.0, "lambda": 0.0, "rds_on": 0.0077, "vgs_rds_on": -10.0,
-        "cgs": 7.16e-9, "cgd": 0.54e-9, "body_diode": {"vf_v": 0.83, "if_a": 50.0},
-        "i_max_a": 100.0, "vgs_max_v": 20.0, "vds_max_v": 60.0, "tol": 0.25, "dist": "uniform",
+    # Discrete Avionics SMD H-Bridge MOSFETs inside SH1 (4x mirror-symmetric 5x6 mm PDFN5x6 / TDSON-8-1, H=1.10 mm!):
+    #   Q7 / Q8 (Rev B.1 Tier 1): HL S100P06F P-Channel -60 V 7.2 mOhm max -100 A 180 W PDFN5x6-8L (LOWER Rds(on) than NVMFS!)
+    m_s100p = {
+        "kind": "mosfet", "type": "pmos", "vth": -2.4, "kp": 130.0, "lambda": 0.0, "rds_on": 0.0072, "vgs_rds_on": -10.0,
+        "cgs": 5.355e-9, "cgd": 0.048e-9, "body_diode": {"vf_v": 0.85, "if_a": 50.0},
+        "i_max_a": 100.0, "p_max_w": 180.0, "vgs_max_v": 20.0, "vds_max_v": 60.0, "tol": 0.25, "dist": "uniform",
         "pins": {"d": "5", "g": "4", "s": "1"},
-        "src": "onsemi NVMFS5A160PLZ/D Rev.0 (LCSC C604586, AEC-Q101): -60V, 7.7 mOhm max (5.8 typ) @ -10V, -100A, Vth -1.2..-2.6V, Ciss 7.7nF, Crss 540pF",
+        "src": "HL S100P06F (LCSC C41406789, 3,289 stk, PDFN5x6-8L): -60V, 7.2 mOhm @ -10V, -100A, 180W, Vth -2.4V, Ciss 5.403nF, Crss 48pF, Qg 80.2nC",
     }
-    th_nvmfs = {
-        "tj_max_c": 175.0, "rth_jc_k_per_w": 0.75, "rth_ja_k_per_w": 39.0, "pad_mm2": 20.1, "margin_c": 25.0,
-        "src": "onsemi NVMFS5A160PLZ/D p.1: TJmax 175 C, RthJC 0.75 C/W, RthJA 39 C/W (DFN5/SO-8FL 5x6 mm)",
+    th_s100p = {
+        "tj_max_c": 150.0, "rth_jc_k_per_w": 0.80, "rth_ja_k_per_w": 45.0, "pad_mm2": 20.1, "margin_c": 25.0,
+        "src": "HL S100P06F PDFN5x6-8L (-55..+150 C, 180 W @ 25 C -> RthJC <= 0.80 C/W, RthJA 45 C/W on 2 oz pad)",
     }
-    #   Q9 / Q10: Infineon BSC040N10NS5 OptiMOS 5 N-Channel 100V 4.0 mOhm 86A TDSON-8 (H=1.10 mm -> 3.98 mm clearance!)
-    m_bsc040 = {
-        "kind": "mosfet", "type": "nmos", "vth": 2.7, "kp": 140.0, "lambda": 0.008, "rds_on": 0.0040, "vgs_rds_on": 10.0,
-        "cgs": 3.0e-9, "cgd": 0.12e-9, "body_diode": {"vf_v": 1.0, "if_a": 40.0},
-        "i_max_a": 136.0, "p_max_w": 115.0, "vds_max_v": 100.0, "vgs_max_v": 20.0,
+    #   Q9 / Q10 (Rev B.1 Tier 1): XIN FEI HONG FH3210GS N-Channel 100 V 4.5 mOhm 78 A 76 W PDFN5x6-8L (1,2,3=S, 4=G, 5..8=D)
+    m_fh3210 = {
+        "kind": "mosfet", "type": "nmos", "vth": 3.0, "kp": 130.0, "lambda": 0.008, "rds_on": 0.0045, "vgs_rds_on": 10.0,
+        "cgs": 3.192e-9, "cgd": 0.052e-9, "body_diode": {"vf_v": 1.0, "if_a": 40.0},
+        "i_max_a": 78.0, "p_max_w": 76.0, "vds_max_v": 100.0, "vgs_max_v": 20.0,
         "pins": {"d": "5", "g": "4", "s": "1"},
-        "src": "Infineon BSC040N10NS5 (LCSC C534334): 100V, 4.0 mOhm max @ 10V, Vgs +/-20V, 86A cont / 136A IDM",
+        "src": "XIN FEI HONG FH3210GS (LCSC C5453915, 4,805 stk, PDFN5x6-8L): 100V, 4.5 mOhm @ 10V, 78A, 76W, Vth 2..4V (3V typ), Ciss 3.244nF, Crss 52pF, Qg 51.3nC",
     }
-    th_bsc040 = {
-        "tj_max_c": 150.0, "rth_jc_k_per_w": 1.1, "rth_ja_k_per_w": 45.0, "pad_mm2": 20.1, "margin_c": 25.0,
-        "src": "Infineon BSC040N10NS5 PG-TDSON-8: TJmax 150 C, RthJC 1.1 C/W, RthJA 45 C/W",
+    th_fh3210 = {
+        "tj_max_c": 150.0, "rth_jc_k_per_w": 3.8, "rth_ja_k_per_w": 50.0, "pad_mm2": 20.1, "margin_c": 25.0,
+        "src": "XIN FEI HONG FH3210GS PDFN5x6-8L datasheet: -55..+150 C, RthJC 3.8 C/W, RthJA 50 C/W",
     }
     for ref, gate, sw in (("Q7", "GP1", "SW_OUT1"), ("Q8", "GP2", "SW_OUT2")):
         b.part(
-            ref, "NVMFS5A160PLZ", "NVMFS5A160PLZT1G", "Package_TO_SOT_SMD:TDSON-8-1",
+            ref, "S100P06F", "S100P06F", "Package_TO_SOT_SMD:TDSON-8-1",
             [("1", "S1", "passive"), ("2", "S2", "passive"), ("3", "S3", "passive"),
              ("4", "G", "passive"), ("5", "D", "passive")],
             {"1": "VIN_CORE", "2": "VIN_CORE", "3": "VIN_CORE", "4": gate, "5": sw},
-            code="C604586", height_mm=1.10,
+            code="C41406789", height_mm=1.10,
             abs_max_v={"1": {"min": -5.0, "max": 60.0}, "2": {"min": -5.0, "max": 60.0},
                        "3": {"min": -5.0, "max": 60.0}, "4": {"min": -5.0, "max": 60.0},
                        "5": {"min": -5.0, "max": 60.0}},
-            model=dict(m_nvmfs), thermal=dict(th_nvmfs),
+            model=dict(m_s100p), thermal=dict(th_s100p),
         )
     for ref, gate, sw in (("Q9", "GN1", "SW_OUT1"), ("Q10", "GN2", "SW_OUT2")):
         b.part(
-            ref, "BSC040N10NS5", "BSC040N10NS5", "Package_TO_SOT_SMD:TDSON-8-1",
+            ref, "FH3210GS", "FH3210GS", "Package_TO_SOT_SMD:TDSON-8-1",
             [("1", "S1", "passive"), ("2", "S2", "passive"), ("3", "S3", "passive"),
              ("4", "G", "input"), ("5", "D", "passive")],
             {"1": "GND", "2": "GND", "3": "GND", "4": gate, "5": sw},
-            code="C534334", height_mm=1.10,
+            code="C5453915", height_mm=1.10,
             abs_max_v={"4": {"min": -20.0, "max": 20.0}, "5": {"min": -5.0, "max": 100.0}},
-            model=dict(m_bsc040), thermal=dict(th_bsc040),
+            model=dict(m_fh3210), thermal=dict(th_fh3210),
         )
 
     # Asymmetric dv/dt-Controlled Gate Networks per FET (verified 0.00 A shoot-through @ 1 kHz & 5 kHz!):
@@ -846,8 +846,8 @@ def build(out: str) -> bp.Board:
         ("DRV2", "GP2", "GN2", "GOFF_P2", "GOFF_N2", "R12", "R14", "R20", "R22",
          "D11", "D13", "D7", "D9", "R16", "R18", "C4", "C6"),
     ):
-        add_res(b, r_on_p,  4700, "1206", drv, gp)
-        add_res(b, r_on_n, 10000, "1206", drv, gn)
+        add_res(b, r_on_p, 10000, "1206", drv, gp)
+        add_res(b, r_on_n, 18000, "1206", drv, gn)
         # Controlled fast turn-off path: R_G_OFF (10R) in series with BAT46W Schottky (damps VHF gate oscillation!)
         add_res(b, r_off_p, 10, "0603", drv, goff_p)
         b.part(
@@ -924,21 +924,21 @@ def build(out: str) -> bp.Board:
             },
         )
 
-    # L4 / L5: Symmetrical Coilcraft XAL5030-222MEC shielded DM slew inductors (2.2 uH, 9.2 A Irms, 9.7 A Isat, 13.2 mOhm!)
-    # Low 13.2 mOhm DCR cuts fault-clearing dissipation by 2.7x vs 36 mOhm so L4/L5 coordinate cleanly with RKEF500!
+    # L4 / L5: Symmetrical Bourns SRP5030CA-2R2M AEC-Q200 shielded DM slew inductors (2.2 uH, 13.2 typ / 14.5 mOhm max, 10 A Isat!)
+    # Rev B.1 Tier 1 drop-in (0.005 mm identical pad to XAL5030-222MEC, 1,995 stk, AEC-Q200, coordinates cleanly with RKEF500!).
     for lref, n_in, n_out in (("L4", "OUT1_F", "OUT1_LC"), ("L5", "OUT2_F", "OUT2_LC")):
         b.part(
-            lref, "2.2uH 9.2A", "XAL5030-222MEC", "Inductor_SMD:L_Coilcraft_XAL5030-XXX",
+            lref, "2.2uH 7.2A", "SRP5030CA-2R2M", "Inductor_SMD:L_Coilcraft_XAL5030-XXX",
             [("1", "1", "passive"), ("2", "2", "passive")], {"1": n_in, "2": n_out},
-            code="C920280", height_mm=3.1, series=True,
+            code="C2046809", height_mm=3.0, series=True,
             abs_max_v={"1": {"min": -100.0, "max": 100.0}, "2": {"min": -100.0, "max": 100.0}},
             model={
-                "kind": "L", "l": 2.2e-6, "dcr": 0.0132, "i_sat": 9.7, "l_sat_frac": 0.7, "tc_max_c": 165.0,
-                "src": "Coilcraft XAL5030-222MEC (LCSC C920280): 2.2 uH, 13.2 mOhm, 9.2 A Irms, 9.7 A Isat, AEC-Q200",
+                "kind": "L", "l": 2.2e-6, "dcr": 0.0145, "i_sat": 10.0, "l_sat_frac": 0.7, "tc_max_c": 155.0,
+                "src": "Bourns SRP5030CA-2R2M AEC-Q200 (LCSC C2046809, 1,995 stk): 2.2 uH, 13.2 mOhm typ / 14.5 mOhm max, 7.2..9.7 A Irms, 10 A Isat",
             },
             thermal={
-                "tj_max_c": 165.0, "rth_ja_k_per_w": 40.0, "c_j_per_k": 0.30, "margin_c": 25.0,
-                "src": "Coilcraft XAL5030 AEC-Q200 Grade 1: -40..+165 C (~0.5 g composite+Cu -> 0.30 J/K thermal mass)",
+                "tj_max_c": 155.0, "rth_ja_k_per_w": 40.0, "c_j_per_k": 0.30, "margin_c": 25.0,
+                "src": "Bourns SRP5030CA AEC-Q200 datasheet: -55..+155 C incl. self-rise (~0.5 g alloy+Cu -> 0.30 J/K mass)",
             },
         )
 
@@ -1231,26 +1231,26 @@ def build(out: str) -> bp.Board:
     b.place("Q6",    54.4, 41.8, 0)            # MMBT2907A leg 2 sink follower
     b.place("R10",   54.8, 46.2, 0)            # 47R 1206 leg 2 push-pull collector limit
     # Leg 1 asymmetric gate drive (GP1 & GN1, upper half Y=[20.5..33.5])
-    b.place("R11",   60.8, 20.8, 0)            # 4.7k 1206 Q7 turn-on
+    b.place("R11",   60.8, 20.8, 0)            # 10k 1206 Q7 S100P06F turn-on (tuned dead-time for low-Crss 48pF FET!)
     b.place("D10",   60.8, 23.8, 0)            # BAT46W Q7 fast turn-off Schottky
     b.place("R19",   66.2, 20.8, 0)            # 10R 0603 Q7 controlled turn-off
     b.place("D6",    66.2, 23.6, 0)            # BZT52C10S Q7 10 V gate clamp
     b.place("R15",   66.2, 26.2, 0)            # 100k Q7 G-S bleeder
     b.place("C3",    70.4, 20.8, 0)            # 100 pF 100V C0G Q7 G-S damper
-    b.place("R13",   60.8, 27.6, 0)            # 10k 1206 Q9 turn-on
+    b.place("R13",   60.8, 27.6, 0)            # 18k 1206 Q9 FH3210GS turn-on (eliminates shoot-through on slow 9V GSA28 edge!)
     b.place("D12",   60.8, 30.8, 0)            # BAT46W Q9 fast turn-off Schottky
     b.place("R21",   66.2, 29.0, 0)            # 10R 0603 Q9 controlled turn-off
     b.place("D8",    66.2, 31.8, 0)            # BZT52C10S Q9 10 V gate clamp
     b.place("R17",   70.4, 29.0, 0)            # 100k Q9 G-S bleeder
     b.place("C5",    70.4, 31.8, 0)            # 100 pF 100V C0G Q9 G-S damper
     # Leg 2 asymmetric gate drive (GN2 & GP2, lower half Y=[36.5..49.5])
-    b.place("R14",   60.8, 39.2, 0)            # 10k 1206 Q10 turn-on
+    b.place("R14",   60.8, 39.2, 0)            # 18k 1206 Q10 FH3210GS turn-on (zero shoot-through!)
     b.place("D13",   60.8, 42.4, 0)            # BAT46W Q10 fast turn-off Schottky
     b.place("R22",   66.2, 38.2, 0)            # 10R 0603 Q10 controlled turn-off
     b.place("D9",    66.2, 41.0, 0)            # BZT52C10S Q10 10 V gate clamp
     b.place("R18",   70.4, 38.2, 0)            # 100k Q10 G-S bleeder
     b.place("C6",    70.4, 41.0, 0)            # 100 pF 100V C0G Q10 G-S damper
-    b.place("R12",   60.8, 46.2, 0)            # 4.7k 1206 Q8 turn-on
+    b.place("R12",   60.8, 46.2, 0)            # 10k 1206 Q8 S100P06F turn-on (tuned dead-time for low-Crss 48pF FET!)
     b.place("D11",   60.8, 49.2, 0)            # BAT46W Q8 fast turn-off Schottky
     b.place("R20",   66.2, 49.2, 0)            # 10R 0603 Q8 controlled turn-off
     b.place("D7",    66.2, 46.6, 0)            # BZT52C10S Q8 10 V gate clamp (2.8 mm below R16 -> zero label_pad overlap!)
