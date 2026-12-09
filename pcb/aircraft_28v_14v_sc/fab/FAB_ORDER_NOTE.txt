@@ -1,17 +1,15 @@
-aircraft_28v_14v_sc rev B - RIGID FR-4, 6 copper layers, 1.6 mm, order from JLCPCB
+aircraft_28v_14v_sc rev B - RIGID FR-4, 4 copper layers, 1.6 mm, order from JLCPCB
 
 Copper weight per layer (finished), top to bottom:
   F.Cu     2 oz (69.6 um)
   In1.Cu   1 oz (34.8 um)
   In2.Cu   1 oz (34.8 um)
-  In3.Cu   1 oz (34.8 um)
-  In4.Cu   1 oz (34.8 um)
   B.Cu     2 oz (69.6 um)
 Dielectric stack: the fab's standard stack-up for this thickness and layer count.
 Surface finish: ENIG
 
-Files: FAB_ORDER_NOTE.txt, aircraft_28v_14v_sc-B_Cu.gbl, aircraft_28v_14v_sc-B_Mask.gbs, aircraft_28v_14v_sc-B_Paste.gbp, aircraft_28v_14v_sc-B_Silkscreen.gbo, aircraft_28v_14v_sc-Edge_Cuts.gm1, aircraft_28v_14v_sc-F_Cu.gtl, aircraft_28v_14v_sc-F_Mask.gts, aircraft_28v_14v_sc-F_Paste.gtp, aircraft_28v_14v_sc-F_Silkscreen.gto, aircraft_28v_14v_sc-In1_Cu.g1, aircraft_28v_14v_sc-In2_Cu.g2, aircraft_28v_14v_sc-In3_Cu.g3, aircraft_28v_14v_sc-In4_Cu.g4, aircraft_28v_14v_sc-job.gbrjob, aircraft_28v_14v_sc.drl
+Files: FAB_ORDER_NOTE.txt, aircraft_28v_14v_sc-B_Cu.gbl, aircraft_28v_14v_sc-B_Mask.gbs, aircraft_28v_14v_sc-B_Paste.gbp, aircraft_28v_14v_sc-B_Silkscreen.gbo, aircraft_28v_14v_sc-Edge_Cuts.gm1, aircraft_28v_14v_sc-F_Cu.gtl, aircraft_28v_14v_sc-F_Mask.gts, aircraft_28v_14v_sc-F_Paste.gtp, aircraft_28v_14v_sc-F_Silkscreen.gto, aircraft_28v_14v_sc-In1_Cu.g1, aircraft_28v_14v_sc-In2_Cu.g2, aircraft_28v_14v_sc-job.gbrjob, aircraft_28v_14v_sc.drl
 
 Capability rows this board was checked against:
   - JLCPCB, Rigid PCB Manufacturing Capabilities (https://jlcpcb.com/capabilities/pcb-capabilities, read 2026-11-08): Layer count 1-32 Layers; 'Thickness for FR4 are: 0.4/0.6/0.8/1.0/1.2/1.6/2.0 mm (2.5 mm and above are for 12+ layer PCBs only)'; finished outer copper 2-layer 1 / 2 / 2.5 / 3.5 / 4.5 oz, multi-layer 1 / 2 oz; finished inner copper 0.5 (default) / 1 / 2 oz; surface finish HASL (leaded / lead-free), ENIG, OSP
-  - declared: DESIGN_STANDARDS sec. 0 & ARCHITECTURE.md sec. 5.1: JLCPCB 6L JLC06161H-3313 1.6mm 2oz/1oz ENIG
+  - declared: Rev B.2: JLCPCB 4L JLC04161H-7628 1.6mm 2oz outer / 1oz inner ENIG (unbroken L2 GND plane)

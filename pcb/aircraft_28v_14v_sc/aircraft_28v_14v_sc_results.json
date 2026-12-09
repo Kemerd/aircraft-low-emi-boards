@@ -2,7 +2,7 @@
  "schema": "hil-board-results/2",
  "board": "aircraft_28v_14v_sc",
  "rev": "B",
- "layers": 6,
+ "layers": 4,
  "steps": {
   "library": {
    "footprints": 26,
@@ -590,10 +590,10 @@
     "STRESS-07": "not_evaluated",
     "STRESS-08": "pass"
    },
-   "seconds": 4.1,
+   "seconds": 4.0,
    "report": "aircraft_28v_14v_sc_circuit_report.json",
    "netlist": "aircraft_28v_14v_sc_netlist.json",
-   "netlist_sha256": "4ea9a9f9f855030c4e9bb691ad16cb227f404a957af2eea76e1ffbb4f3f7b5ca"
+   "netlist_sha256": "6684304ab5cf05dea012bf507c6afd188c0ab7af38b811a112ea4e0012d11c25"
   },
   "schematic": {
    "symbols": 154,
@@ -608,7 +608,7 @@
   "board": {
    "footprints": 154,
    "holes": 0,
-   "stitching_vias": 318,
+   "stitching_vias": 297,
    "silk_texts": 5,
    "polarity_signs": {
     "signs": 30,
@@ -1314,8 +1314,8 @@
    },
    "expected_before_labels": {
     "warning/silk_edge_clearance": 2,
-    "warning/silk_overlap": 3,
-    "warning/silk_over_copper": 70
+    "warning/silk_overlap": 6,
+    "warning/silk_over_copper": 76
    },
    "bodies_off_board": {
     "limit_mm": 1.5,
@@ -1327,11 +1327,11 @@
   "route": {
    "router": "frozen route JSON (no router run)",
    "route": "aircraft_28v_14v_sc_route.json",
-   "route_sha256": "6c228810870eb5e6e2bed71fe1b5619a17a3c9d5ad3a628b835f26502c33a979"
+   "route_sha256": "33a234a67874032f25e2031b0efaa6d509d9852dd2b7698c5cb7c006ed3e2126"
   },
   "cleanup": {
-   "removed_remnants": 0,
-   "pours": 52
+   "removed_remnants": 2,
+   "pours": 56
   },
   "circuit_post_route": {
    "scenarios": 8,
@@ -1347,18 +1347,18 @@
     "STRESS-07": "not_evaluated",
     "STRESS-08": "pass"
    },
-   "seconds": 24.1,
+   "seconds": 11.0,
    "report": "aircraft_28v_14v_sc_circuit_post_route_report.json",
    "netlist": "aircraft_28v_14v_sc_netlist.json",
-   "netlist_sha256": "eaa6d3b24e8adbc299f8012eac96d862212c212319f7ecf06c236603810c535a",
+   "netlist_sha256": "e7ee825a9d2475b8447a7d2af95e837eac67c2d843bbd2e1fa7bbb848c97a7ef",
    "copper": {
     "pads": 465,
-    "tracks": 1312,
-    "vias": 437,
-    "zones": 52,
-    "zone_polygons": 72,
+    "tracks": 1217,
+    "vias": 418,
+    "zones": 56,
+    "zone_polygons": 103,
     "nets": 71,
-    "netlist_sha256": "eaa6d3b24e8adbc299f8012eac96d862212c212319f7ecf06c236603810c535a"
+    "netlist_sha256": "e7ee825a9d2475b8447a7d2af95e837eac67c2d843bbd2e1fa7bbb848c97a7ef"
    }
   },
   "labels": {
@@ -1387,7 +1387,7 @@
     "U2: C690243 LTC7820IUFD#PBF has stock 0 in JLCPCB's parts list, the stock its assembly places from (LCSC's shop lists 0)"
    ],
    "pass": true,
-   "date": "2026-12-08T22:57:26-08:00",
+   "date": "2026-12-09T00:34:05-08:00",
    "lines": [
     {
      "refs": "CY10,CY12,CY14,CY16",
@@ -1410,10 +1410,10 @@
      "distributor_mpn": "0603WAF1000T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 4180200,
+     "stock": 4019400,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 12636630
+     "assembly_stock": 12437923
     },
     {
      "refs": "R29,R31",
@@ -1423,10 +1423,10 @@
      "distributor_mpn": "0603WAF1001T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 13106300,
+     "stock": 13005500,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 37695117
+     "assembly_stock": 37494956
     },
     {
      "refs": "R4,R6,R14,R16,R17,R28,R32",
@@ -1436,10 +1436,10 @@
      "distributor_mpn": "0603WAF1002T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 10190900,
+     "stock": 10015500,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 49285509
+     "assembly_stock": 49020901
     },
     {
      "refs": "R7,R8,R12",
@@ -1449,10 +1449,10 @@
      "distributor_mpn": "0603WAF1003T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 10238800,
+     "stock": 10198600,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 18924361
+     "assembly_stock": 18841743
     },
     {
      "refs": "R35,R36,R15,R38",
@@ -1462,10 +1462,10 @@
      "distributor_mpn": "0603WAF100JT5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 179200,
+     "stock": 164000,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 4563581
+     "assembly_stock": 4551381
     },
     {
      "refs": "R5,R13",
@@ -1475,10 +1475,10 @@
      "distributor_mpn": "0603WAF1103T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 42200,
+     "stock": 70300,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 144275
+     "assembly_stock": 141840
     },
     {
      "refs": "R30",
@@ -1501,10 +1501,10 @@
      "distributor_mpn": "0603WAF220JT5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 2405500,
+     "stock": 2329900,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 5861070
+     "assembly_stock": 5766745
     },
     {
      "refs": "R20,R22,R24,R26",
@@ -1517,7 +1517,7 @@
      "stock": 0,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 121467
+     "assembly_stock": 120722
     },
     {
      "refs": "R3",
@@ -1530,7 +1530,7 @@
      "stock": 11100,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 12708
+     "assembly_stock": 12448
     },
     {
      "refs": "R18",
@@ -1553,10 +1553,10 @@
      "distributor_mpn": "0603WAF470KT5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 224200,
+     "stock": 223300,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 626142
+     "assembly_stock": 622720
     },
     {
      "refs": "R11",
@@ -1566,10 +1566,10 @@
      "distributor_mpn": "0603WAF6492T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 137200,
+     "stock": 137000,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 139939
+     "assembly_stock": 139819
     },
     {
      "refs": "R37",
@@ -1579,10 +1579,10 @@
      "distributor_mpn": "1206W4F1002T5E",
      "brand": "UNI-ROYAL",
      "package": "1206",
-     "stock": 694400,
+     "stock": 693600,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 1984917
+     "assembly_stock": 1979612
     },
     {
      "refs": "R1,R27",
@@ -1592,10 +1592,10 @@
      "distributor_mpn": "1206W4F1004T5E",
      "brand": "UNI-ROYAL",
      "package": "1206",
-     "stock": 905600,
+     "stock": 904000,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 2040073
+     "assembly_stock": 2029573
     },
     {
      "refs": "D5,D6,D7,D8,D9,D10,D11",
@@ -1605,10 +1605,10 @@
      "distributor_mpn": "1N5819WS",
      "brand": "Guangdong Hottech",
      "package": "SOD-323",
-     "stock": 3862400,
+     "stock": 3862350,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 4880368
+     "assembly_stock": 4885439
     },
     {
      "refs": "R9",
@@ -1634,7 +1634,7 @@
      "stock": 13926,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 16625
+     "assembly_stock": 16595
     },
     {
      "refs": "J1,J2,J3,J4",
@@ -1666,7 +1666,7 @@
      "stock": 3312,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 4623
+     "assembly_stock": 4656
     },
     {
      "refs": "D3,D4",
@@ -1676,10 +1676,10 @@
      "distributor_mpn": "BAS16HT1G",
      "brand": "onsemi",
      "package": "SOD-323",
-     "stock": 310520,
+     "stock": 310480,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 310530
+     "assembly_stock": 310490
     },
     {
      "refs": "SH1",
@@ -1698,7 +1698,7 @@
      "stock": 1009580,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 1021562
+     "assembly_stock": 1021437
     },
     {
      "refs": "C3,C4,C41,C51,C52",
@@ -1721,10 +1721,10 @@
      "distributor_mpn": "CC0603JRNPO0BN101",
      "brand": "YAGEO",
      "package": "0603",
-     "stock": 877300,
+     "stock": 878000,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 896528
+     "assembly_stock": 897068
     },
     {
      "refs": "C17",
@@ -1737,7 +1737,7 @@
      "stock": 28860,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 39897
+     "assembly_stock": 39843
     },
     {
      "refs": "C42",
@@ -1747,10 +1747,10 @@
      "distributor_mpn": "CL10B102KB8NNNC",
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
-     "stock": 1446050,
+     "stock": 1435650,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 6162917
+     "assembly_stock": 6127122
     },
     {
      "refs": "C43",
@@ -1760,10 +1760,10 @@
      "distributor_mpn": "CL10B103KB8NNNC",
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
-     "stock": 1349050,
+     "stock": 1343400,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 1584850
+     "assembly_stock": 1578150
     },
     {
      "refs": "C18",
@@ -1773,10 +1773,10 @@
      "distributor_mpn": "CL21B475KAFNNNE",
      "brand": "Samsung Electro-Mechanics",
      "package": "0805",
-     "stock": 37100,
+     "stock": 36980,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 52472
+     "assembly_stock": 54210
     },
     {
      "refs": "CY3,CY4,CY7,CY8",
@@ -1799,10 +1799,10 @@
      "distributor_mpn": "CL32B106KBJNNNE",
      "brand": "Samsung Electro-Mechanics",
      "package": "1210",
-     "stock": 61000,
+     "stock": 60990,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 110040
+     "assembly_stock": 109060
     },
     {
      "refs": "Q1,Q2,Q3,Q4",
@@ -1816,6 +1816,19 @@
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
      "assembly_stock": 22996
+    },
+    {
+     "refs": "L4",
+     "mpn": "FEXU1050S1R0MBS",
+     "code": "C49232951",
+     "status": "verified",
+     "distributor_mpn": "FEXU1050S1R0MBS",
+     "brand": "cjiang",
+     "package": "SMD,10.2x10mm",
+     "stock": 51,
+     "assembly_listed": true,
+     "assembly_stock_at": "JLCPCB",
+     "assembly_stock": 51
     },
     {
      "refs": "Q6",
@@ -1838,10 +1851,10 @@
      "distributor_mpn": "GCM188R71H224KA64D",
      "brand": "muRata",
      "package": "0603",
-     "stock": 26420,
+     "stock": 26400,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 33287
+     "assembly_stock": 33365
     },
     {
      "refs": "CY1,CY2,CY5,CY6",
@@ -1867,7 +1880,7 @@
      "stock": 66545,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 77001
+     "assembly_stock": 76989
     },
     {
      "refs": "C45,C46",
@@ -1916,10 +1929,10 @@
      "distributor_mpn": "KT-0603G",
      "brand": "Hubei KENTO Elec",
      "package": "0603",
-     "stock": 41300,
+     "stock": 479600,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 45790
+     "assembly_stock": 479602
     },
     {
      "refs": "D13",
@@ -1929,10 +1942,10 @@
      "distributor_mpn": "KT-0603R",
      "brand": "Hubei KENTO Elec",
      "package": "0603",
-     "stock": 7478600,
+     "stock": 7463900,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 10014019
+     "assembly_stock": 9988181
     },
     {
      "refs": "R2",
@@ -1994,10 +2007,10 @@
      "distributor_mpn": "MMBT5551LT1G",
      "brand": "onsemi",
      "package": "SOT-23",
-     "stock": 929700,
+     "stock": 919540,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 929706
+     "assembly_stock": 919546
     },
     {
      "refs": "D2",
@@ -2033,10 +2046,10 @@
      "distributor_mpn": "SS34",
      "brand": "MDD(Microdiode Semiconductor)",
      "package": "SMA(DO-214AC)",
-     "stock": 861060,
+     "stock": 827700,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 1692517
+     "assembly_stock": 1656712
     },
     {
      "refs": "C1,C2,C55,C56,C8,C9,C10,C11,C12,C13",
@@ -2049,7 +2062,7 @@
      "stock": 1985,
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 4714
+     "assembly_stock": 4502
     },
     {
      "refs": "U3",
@@ -2089,19 +2102,6 @@
      "assembly_listed": true,
      "assembly_stock_at": "JLCPCB",
      "assembly_stock": 391
-    },
-    {
-     "refs": "L4",
-     "mpn": "YSPIT1010A-1R0M",
-     "code": "C55109417",
-     "status": "verified",
-     "distributor_mpn": "YSPIT1010A-1R0M",
-     "brand": "YJYCOIN",
-     "package": "SMD,11.9x11mm",
-     "stock": 290,
-     "assembly_listed": true,
-     "assembly_stock_at": "JLCPCB",
-     "assembly_stock": 290
     }
    ]
   },
@@ -4013,12 +4013,12 @@
      "kicad": [
       63.1,
       -20.1,
-      90.0
+      -90.0
      ],
      "out": [
       63.1,
       -20.1,
-      90.0
+      -90.0
      ],
      "delta_deg": 0.0,
      "shift_mm": [
@@ -4059,12 +4059,12 @@
      "kicad": [
       63.1,
       -30.3,
-      90.0
+      -90.0
      ],
      "out": [
       63.1,
       -30.3,
-      90.0
+      -90.0
      ],
      "delta_deg": 0.0,
      "shift_mm": [
@@ -4105,12 +4105,12 @@
      "kicad": [
       63.1,
       -40.5,
-      90.0
+      -90.0
      ],
      "out": [
       63.1,
       -40.5,
-      90.0
+      -90.0
      ],
      "delta_deg": 0.0,
      "shift_mm": [
@@ -4151,12 +4151,12 @@
      "kicad": [
       66.9,
       -20.1,
-      90.0
+      -90.0
      ],
      "out": [
       66.9,
       -20.1,
-      90.0
+      -90.0
      ],
      "delta_deg": 0.0,
      "shift_mm": [
@@ -4197,12 +4197,12 @@
      "kicad": [
       66.9,
       -30.3,
-      90.0
+      -90.0
      ],
      "out": [
       66.9,
       -30.3,
-      90.0
+      -90.0
      ],
      "delta_deg": 0.0,
      "shift_mm": [
@@ -4243,12 +4243,12 @@
      "kicad": [
       66.9,
       -40.5,
-      90.0
+      -90.0
      ],
      "out": [
       66.9,
       -40.5,
-      90.0
+      -90.0
      ],
      "delta_deg": 0.0,
      "shift_mm": [
@@ -6428,13 +6428,7 @@
          51.05,
          6.8
         ],
-        "nearer_own": true,
-        "over_via": [
-         [
-          51.7,
-          6.6
-         ]
-        ]
+        "nearer_own": true
        }
       },
       "row": {
@@ -6464,13 +6458,7 @@
          66.95,
          6.8
         ],
-        "nearer_own": true,
-        "over_via": [
-         [
-          66.8,
-          7.1
-         ]
-        ]
+        "nearer_own": true
        },
        "-": {
         "state": "drawn",
@@ -6508,7 +6496,13 @@
          85.0,
          22.97
         ],
-        "nearer_own": true
+        "nearer_own": true,
+        "over_via": [
+         [
+          84.5,
+          23.8
+         ]
+        ]
        },
        "-": {
         "state": "drawn",
@@ -6668,13 +6662,7 @@
          47.03,
          17.5
         ],
-        "nearer_own": true,
-        "over_via": [
-         [
-          47.1,
-          17.7
-         ]
-        ]
+        "nearer_own": true
        }
       },
       "row": {
@@ -6788,7 +6776,13 @@
          63.03,
          20.5
         ],
-        "nearer_own": true
+        "nearer_own": true,
+        "over_via": [
+         [
+          63.1,
+          20.2
+         ]
+        ]
        }
       },
       "row": {
@@ -6840,27 +6834,19 @@
     "disagree": [],
     "over_via": [
      {
-      "ref": "D12",
-      "sign": "-",
-      "via": [
-       51.7,
-       6.6
-      ]
-     },
-     {
-      "ref": "D13",
+      "ref": "D14",
       "sign": "+",
       "via": [
-       66.8,
-       7.1
+       84.5,
+       23.8
       ]
      },
      {
-      "ref": "D5",
+      "ref": "D8",
       "sign": "-",
       "via": [
-       47.1,
-       17.7
+       63.1,
+       20.2
       ]
      }
     ],
@@ -6877,7 +6863,7 @@
    "note": "FAB_ORDER_NOTE.txt",
    "job": "aircraft_28v_14v_sc-job.gbrjob",
    "board_class": "rigid",
-   "copper_layers": 6,
+   "copper_layers": 4,
    "thickness_mm": 1.6,
    "finish": "ENIG",
    "span_drill_files": {},
@@ -6885,61 +6871,57 @@
    "stiffener_file": ""
   },
   "fab_content_sha256": {
-   "ASSEMBLY_NOTE.txt": "c25f421176f7f823131835c21c88de3575313af6eac8776b81ea1a7692e381b6",
-   "BOM_aircraft_28v_14v_sc.csv": "53d2d39416fc40e17b64e7b7ba9b3c36988ebd6c4c161eb61e22aa082e450feb",
-   "CPL_aircraft_28v_14v_sc.csv": "b9cf3c36ed5a422de10347df08e198edad2b17243200a1527dfc15f6610b94bd",
-   "FAB_ORDER_NOTE.txt": "f63f9af23d347e34254eb090bb5fb4f537623022982453a7d8beb040cc56d04e",
-   "aircraft_28v_14v_sc-B_Cu.gbl": "52285580c34acc7b1d893bf11ef2f2995df36a8723b6eeac12d7962702ceafca",
+   "ASSEMBLY_NOTE.txt": "1dbed3b6f0a86796d6743946e114ca73a52aefdc4512fa021b0f6f8978d00eb4",
+   "BOM_aircraft_28v_14v_sc.csv": "842396ed874e2aa2f9d84754661466a300480ab54c29c9787834925c94bd1cc4",
+   "CPL_aircraft_28v_14v_sc.csv": "88df4ac9d13aceb504913b7261cc0c0b2516b2defc786c26a53ad363782f26f1",
+   "FAB_ORDER_NOTE.txt": "13a62093df364f285271d80ac08df2ed49e638ce4ec54348e5fc5d14244b4acb",
+   "aircraft_28v_14v_sc-B_Cu.gbl": "4b1700f25505f45c025c4f7a3af5fcecaab6900422b84cf83b0d1ada30e77af4",
    "aircraft_28v_14v_sc-B_Mask.gbs": "021739b01b8711c22068bb039819e024dfe2b506c7304950011f9a5ac213ebce",
    "aircraft_28v_14v_sc-B_Paste.gbp": "b61b74f1506e04cd33082c6e03210518ed923c3752ac3569c3b3c568f7b50357",
-   "aircraft_28v_14v_sc-B_Silkscreen.gbo": "5b312cdf36f3ee4dbd899e0920ffdb8b3104d541cfcc5ce10ebf17c28364e7ef",
+   "aircraft_28v_14v_sc-B_Silkscreen.gbo": "4a11813edcf56f71e87757ca3bc3823af6076e6e90f185dd0d9de2b29aabcf04",
    "aircraft_28v_14v_sc-Edge_Cuts.gm1": "05408cc741de7d7c052cc4b099fc38ce3292953fa87e562f7a07d09d3cda9160",
-   "aircraft_28v_14v_sc-F_Cu.gtl": "7e678d9c6c7acca5a6d27c24f475ea4739be3362d245d226189f5e68fc47d74b",
-   "aircraft_28v_14v_sc-F_Mask.gts": "babcb8054013e9c8179599b46a4d15f9b54f3f6ebcec21f49827f2703fa8dd93",
-   "aircraft_28v_14v_sc-F_Paste.gtp": "c714f77e853adb2aa29667b57c488e9c400dcf4594d0d84205200a3a584ece9f",
-   "aircraft_28v_14v_sc-F_Silkscreen.gto": "01dd81356e3f99a8fcca547c7d2393f15784448ac69d32c77d62ef017e982055",
-   "aircraft_28v_14v_sc-In1_Cu.g1": "a3c2e8baba25aca6c49f2a9a5d9205eb2d9ab3f6312c86ad8d76d16cd27ee93b",
-   "aircraft_28v_14v_sc-In2_Cu.g2": "13d11ae6244e4d84ab82de34a6da4c56e8b629daa806482796bfb68c5a16c91f",
-   "aircraft_28v_14v_sc-In3_Cu.g3": "06276162826b67dc73a127cc5d782a653cd609ed9fa17c4ee1ca3d5f5486940b",
-   "aircraft_28v_14v_sc-In4_Cu.g4": "304775fe147f685bbde154e22ab956bf8ebc318365eef2798b92bef9abf0e7c4",
-   "aircraft_28v_14v_sc-job.gbrjob": "1ab3f4609f16cb977f50f241b3283f7a9fc69c335ea6d1420cf88b5ee8e18aeb",
-   "aircraft_28v_14v_sc.drl": "302352efbac83df9f26b454933504ed0e570cf12576091a594fe45f66b7ffc7c",
-   "aircraft_28v_14v_sc_pos.csv": "d5b9693445c544d5c3f9a1388a969729bbb7358178c80ac8b644b0716ae70423"
+   "aircraft_28v_14v_sc-F_Cu.gtl": "1e1714f9c513caedcce9ffa41b04f735f013a4a93680137b50c1bff6208f913a",
+   "aircraft_28v_14v_sc-F_Mask.gts": "262357bb42b4e93bd4e0feb46c164417621d12a6a3a310634710e25fe22bfbc8",
+   "aircraft_28v_14v_sc-F_Paste.gtp": "25a006f1584b285356969f769668ae05b4980141ee41775e50cf09bfe2487f2c",
+   "aircraft_28v_14v_sc-F_Silkscreen.gto": "925f7202008730c0c320047dec3526cb360204f25d2189183f84a3a1bc69b406",
+   "aircraft_28v_14v_sc-In1_Cu.g1": "6bc756e1eaef851206b2d7e6460b91775c2d6384b6758e124250d57d4f488181",
+   "aircraft_28v_14v_sc-In2_Cu.g2": "d2d49a1d02ca7c8436e100dbd800143a8caf53ae376d3ce1429307f19155424d",
+   "aircraft_28v_14v_sc-job.gbrjob": "d247769ef1747ca0ccd7c1eb539da2f3d85e92df12fb3d4464e8f4e23f65ef8f",
+   "aircraft_28v_14v_sc.drl": "dcf5b0cd2fc5d40a0bfe656d4ebd92becea129414b0e6e01239beed31b304708",
+   "aircraft_28v_14v_sc_pos.csv": "61beb67aec4a649c9922766f08ac3ce77a1f1becc5e67df33ef55f783324846b"
   },
   "fab": {
    "files": {
-    "ASSEMBLY_NOTE.txt": "c25f421176f7f823131835c21c88de3575313af6eac8776b81ea1a7692e381b6",
-    "BOM_aircraft_28v_14v_sc.csv": "53d2d39416fc40e17b64e7b7ba9b3c36988ebd6c4c161eb61e22aa082e450feb",
-    "CPL_aircraft_28v_14v_sc.csv": "b9cf3c36ed5a422de10347df08e198edad2b17243200a1527dfc15f6610b94bd",
-    "FAB_ORDER_NOTE.txt": "f63f9af23d347e34254eb090bb5fb4f537623022982453a7d8beb040cc56d04e",
-    "aircraft_28v_14v_sc-B_Cu.gbl": "247304b2ef90e65dd369826d4f34b194080123a5ccf4c7ea1cbee589e86f7306",
-    "aircraft_28v_14v_sc-B_Mask.gbs": "cbe129bcd2184af8759de41c709eb47a5fd1351b2b4dfb0102c42fa6646145d9",
-    "aircraft_28v_14v_sc-B_Paste.gbp": "bef40f20f3cdc28907c4346cc86bd0f516d9cdbd2bd0b574d9eeaa60cb652707",
-    "aircraft_28v_14v_sc-B_Silkscreen.gbo": "951a8a034967820020bec476d7f7749a26e68f502e45d786da08787e4c09c7c2",
-    "aircraft_28v_14v_sc-Edge_Cuts.gm1": "565cdf2fcca844424fa172f79ce8b3df3a1d8f2179856c9992186eb18c07feea",
-    "aircraft_28v_14v_sc-F_Cu.gtl": "b7903e0b7d0213e765fca11a6aa2af3904a4032ac97d0809a1c18571e5b50ae6",
-    "aircraft_28v_14v_sc-F_Mask.gts": "6994044a1aee8a0eca515433b9fcebfe87c327e6912ee9a8f7f1c08a45385a77",
-    "aircraft_28v_14v_sc-F_Paste.gtp": "a5f8b6c503f269aeb95e36e409e25953742ce3f9fac12a219c3783338fe77601",
-    "aircraft_28v_14v_sc-F_Silkscreen.gto": "52b8853eabc62de076939eb25afca138f3793265cf9850ed921225771fa34a46",
-    "aircraft_28v_14v_sc-In1_Cu.g1": "839a76e16c460111c9d9ea0288a3f23463230445b67027bc44e370819b259eea",
-    "aircraft_28v_14v_sc-In2_Cu.g2": "985a4600e841840f14889a303b842535e74108cf3632825e1b931eb72d783891",
-    "aircraft_28v_14v_sc-In3_Cu.g3": "c18cfa889080c67ba1bd54889ec20b8e1119d39f17a63562e3735080b16d1ab8",
-    "aircraft_28v_14v_sc-In4_Cu.g4": "ff9cc5f4168ffecca1aaedb370d927321dc09a39b11c0c1af6ab059cd0fd4fe7",
-    "aircraft_28v_14v_sc-job.gbrjob": "59666152ba722fe59398d475b65510fce23daded202d983a9a9982cae03f2609",
-    "aircraft_28v_14v_sc.drl": "c605f8102e6bf5fc7dd85e0189988ba3ee5e7d979ddf4f51aa976f2a7a2ec5b1",
-    "aircraft_28v_14v_sc_gerbers.zip": "fa698345c305726873a8435f849dc981b63c7174bc84632740e2717a1f2c1a9a",
-    "aircraft_28v_14v_sc_pos.csv": "d5b9693445c544d5c3f9a1388a969729bbb7358178c80ac8b644b0716ae70423"
+    "ASSEMBLY_NOTE.txt": "1dbed3b6f0a86796d6743946e114ca73a52aefdc4512fa021b0f6f8978d00eb4",
+    "BOM_aircraft_28v_14v_sc.csv": "842396ed874e2aa2f9d84754661466a300480ab54c29c9787834925c94bd1cc4",
+    "CPL_aircraft_28v_14v_sc.csv": "88df4ac9d13aceb504913b7261cc0c0b2516b2defc786c26a53ad363782f26f1",
+    "FAB_ORDER_NOTE.txt": "13a62093df364f285271d80ac08df2ed49e638ce4ec54348e5fc5d14244b4acb",
+    "aircraft_28v_14v_sc-B_Cu.gbl": "42f92b19924f69030c61b3f58b4de8f970364ad3a9ec81ca500db1c82bd0441d",
+    "aircraft_28v_14v_sc-B_Mask.gbs": "929483adf3e723db1253c245d34d80d4c54a44da8a96cadd95fccd268476fd42",
+    "aircraft_28v_14v_sc-B_Paste.gbp": "6273ed27e67287bc00eaa27790df9ed3b9801e8b63a906fff990f934ed6b1f0c",
+    "aircraft_28v_14v_sc-B_Silkscreen.gbo": "cbeb664d14454c618ff327104567e177aa3ff5640651f7f10c4c5f7916415cfd",
+    "aircraft_28v_14v_sc-Edge_Cuts.gm1": "516710776d53ef35bdf6d179f01a132ab6c5c2b26e484a768bad4cf867471225",
+    "aircraft_28v_14v_sc-F_Cu.gtl": "37d004025411f4126e4b1348497a976d10db2577e822302e224a4098ec369fcd",
+    "aircraft_28v_14v_sc-F_Mask.gts": "34a9acbf90edeab2c80e0a6a87124a9846e554b7b92687fc63ce2dccb31dbd14",
+    "aircraft_28v_14v_sc-F_Paste.gtp": "256d8bf3b550e51915d3a7a48502c957bc466ca0a00b010b544016751f24e75b",
+    "aircraft_28v_14v_sc-F_Silkscreen.gto": "3d830c3071fe7e99dc60ea50f0ced1122741097f6ed30955c280edd132d14ae9",
+    "aircraft_28v_14v_sc-In1_Cu.g1": "94800e99ed7a14fb676b891dabfdcc34c8c3b042f0c994081f32646564d8e02f",
+    "aircraft_28v_14v_sc-In2_Cu.g2": "d12f7b585814d565703638f2c0c925bda2210f69437cbe152c48b4f18d44bc12",
+    "aircraft_28v_14v_sc-job.gbrjob": "75c3774b6871653c26b1e07de05a3d4e84f3d4e15125138911b821c12f167add",
+    "aircraft_28v_14v_sc.drl": "8156f6dae4995cb1f17d8a8d69395ee6da099032c95cdf14a79313095bd572a7",
+    "aircraft_28v_14v_sc_gerbers.zip": "9f016a9ca39552875c881f9a2d6576bc741c64917a0528c815233d77075cc399",
+    "aircraft_28v_14v_sc_pos.csv": "61beb67aec4a649c9922766f08ac3ce77a1f1becc5e67df33ef55f783324846b"
    },
-   "count": 21
+   "count": 19
   },
   "step": {
    "file": "aircraft_28v_14v_sc.step",
-   "sha256": "8c6693f2e105e48ab68453f50b8a9fcdaf45643ada7e997692ee687b6e6dca76",
-   "bytes": 1929503
+   "sha256": "dfefe9f6709dca81055091a65b7b3f794d55f8c845fa430db51429529c1a4dc2",
+   "bytes": 1929509
   }
  },
- "seconds": 144.7,
+ "seconds": 123.8,
  "verdict": "green",
  "kicad": "10.0.6",
- "generated": "2026-12-08T22:58:34-08:00"
+ "generated": "2026-12-09T00:35:14-08:00"
 }
