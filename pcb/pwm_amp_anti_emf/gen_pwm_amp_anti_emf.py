@@ -5,16 +5,19 @@
  gen_pwm_amp_anti_emf.py - Avionics-Grade Anti-EMF / Ultra-Low-EMI Bi-Directional PWM Motor Amplifier PCB Generator
 =======================================================================================================================
  Interpreter: KiCad 10 bundled Python (invoked via `nihil gate pcb pwm_amp_anti_emf [place|reroute]`)
- Board:       4-layer rigid FR-4 Tg170 (JLCPCB JLC04161H-7628), 140.0 x 64.0 x 1.6 mm, [2.0, 1.0, 1.0, 2.0] oz ENIG.
+ Board:       4-layer rigid FR-4 Tg170 (JLCPCB JLC04161H-7628), 150.0 x 70.0 x 1.6 mm, [2.0, 1.0, 1.0, 2.0] oz ENIG.
  Baseline:    Direct avionics Anti-EMF upgrade of Nihil's demo `example_pwm_amp` (100x46 mm 2L unshielded board).
 
- Preserved Functional Contract & US Imperial Hardware Standardization (#93/#96/#98/#100):
-   - J4 (24V+ #6-32) & J5 (24V- #6-32): Keystone 8191 (LCSC C238175, 15 A, 4-leg vertical bolted #6-32 ring-terminal
-     screw studs, 20.0 mm Y pitch) for 12..30 V DC aircraft/battery supply (24 V nominal).
-   - J2 (SIG IN): Wuerth 691137710002 (LCSC C5332011) 2-pin 5.00 mm block for 24 AWG dual 12 V PWM clocks (SIG1/SIG2).
-   - J1 (OUT1 #6-32) & J3 (OUT2 #6-32): Keystone 8191 (LCSC C238175, 15 A, bolted #6-32 ring-terminal screw studs,
-     26.0 mm Y pitch) driving Pololu #4682 37D 30:1 24 V gearmotor (3 A stall @ 24 V, 3.75 A stall @ 30 V).
-   - H1..H4: 4x corner #6-32 (3.7 mm drill) plated CHASSIS_RF mounting holes (5.5 mm edge inset) matching #6-32 lid.
+ Preserved Functional Contract & Rev B All-Bolted #6-32 Hardware Standardization (#93/#96/#98/#100/#217):
+   - J4 (PWR+ #6-32), J5 (PWR- #6-32), J2 (SIG1 #6-32), J6 (SIG2 #6-32): 4x Keystone 8191 (LCSC C238175, 15 A, 4-leg
+     vertical bolted #6-32 ring-terminal screw studs, 12.4 mm uniform Y pitch on -X edge -> 2.2 mm dielectric enclosure
+     barrier fins + 10.2 mm open-top cells) for 12..30 V DC aircraft supply & dual 9..28.8 V avionics PWM signals!
+   - J1 (OUT1 #6-32) & J3 (OUT2 #6-32): 2x Keystone 8191 (LCSC C238175, 15 A, bolted #6-32 ring-terminal screw studs,
+     28.0 mm Y pitch on +X edge) driving Pololu #4682 37D 30:1 24 V gearmotor (3 A stall @ 24 V, 3.75 A stall @ 30 V).
+   - 90-Degree Folded Output PTCs (F3/F4 Littelfuse RKEF500): Placed immediately adjacent to SH1's +X wall (X=103.5 mm)
+     so both 24.1 x 29.0 x 3.0 mm discs bend 90 deg horizontally (-X) over Kapton-taped SH1 (5.15 mm) with ~1.7 mm
+     air gap (9.8 mm nom / 10.9 mm max < 11.2 mm Keystone 8191 studs -> slashes max board Z from 29.0 mm to 11.2 mm!).
+   - H1..H4: 4x corner #6-32 (3.7 mm drill) plated CHASSIS_RF mounting holes (5.5 mm edge inset, 139.0 x 59.0 mm pattern).
    - Truth table: SIG1 PWM -> OUT1 low (forward), SIG2 PWM -> OUT2 low (reverse), both low -> HS brake, both high -> LS brake.
 
  Key Anti-EMF / Ultra-Low-EMI Avionics Upgrades (modern cockpit bands: VOR/ILS 108-118, VHF COM 118-137 [DO-160G Cat M
@@ -78,24 +81,24 @@ except ImportError:
 
 
 # =====================================================================================================================
-#  Board Mechanical Envelope & Key Coordinates (4-layer 150 x 64 x 1.6 mm ENIG; 4x 60 V PTC fuses + #6-32 bolted studs!)
+#  Board Mechanical Envelope & Key Coordinates (Rev B: 4L 150 x 70 x 1.6 mm ENIG; 6/6 #6-32 studs + 90-deg folded PTCs!)
 # =====================================================================================================================
 BOARD = "pwm_amp_anti_emf"
-BOARD_W = 150.0     # mm, X length (5 clean linear EMI compartments + dedicated vertical RKEF500 PTC bay ahead of L6)
-BOARD_H = 64.0      # mm, Y width (fits 20 mm input & 26 mm output #6-32 stud pitches + J2 signal cutout cleanly)
+BOARD_W = 150.0     # mm, X length (5 clean linear EMI compartments + folded RKEF500 PTCs right next to SH1 +X edge!)
+BOARD_H = 70.0      # mm, Y width (clean 12.4 mm pitch for 4x -X #6-32 bolted studs J4/J5/J2/J6 + 2.2 mm barrier fins!)
 BOARD_T = 1.6       # mm, JLCPCB JLC04161H-7628 4-layer FR-4 Tg170
 
 # Four symmetric US #6-32 (3.7 mm drill) plated mounting holes tied exclusively to isolated CHASSIS_RF (5.5 mm inset)
 MOUNT_HOLES = [
     ("H1",   5.5,  5.5),
-    ("H2",   5.5, 58.5),
+    ("H2",   5.5, 64.5),
     ("H3", 144.5,  5.5),
-    ("H4", 144.5, 58.5),
+    ("H4", 144.5, 64.5),
 ]
 
-# Laird BMI-S-230-F 2-piece RF shield frame center (50.8 x 38.1 x 5.08 mm; outer X=[48.2..99.8], inner X=[51.9..96.1])
+# Laird BMI-S-230-F 2-piece RF shield frame center (50.8 x 38.1 x 5.08 mm; outer X=[48.2..99.8], Y=[15.55..54.45])
 SHIELD_CX = 74.0
-SHIELD_CY = 32.0
+SHIELD_CY = 35.0
 
 # Exact Pololu #4682 37D 30:1 24 V gearmotor parameters (identical to demo `example_pwm_amp` for apples-to-apples FDTD)
 MOTOR_R_OHM = 8.0
@@ -230,10 +233,10 @@ def add_custom_footprints(b: bp.Board) -> tuple[str, str, str, str, str]:
     """
     Register exact manufacturer-drawing land patterns for components absent from KiCad 10 stock libraries:
       1. Keystone 8191 US Imperial #6-32 15 A Vertical 4-Pin Bolted Ring-Terminal Screw Stud (Keystone Cat. p. 66).
-      2. Wuerth WR-TBL 1377 5.00 mm 2-way horizontal screw terminal block for 24 AWG PWM signals (691137710002).
-      3. Murata PLT10HH SMD high-current CM choke (Spec JEFL243B-9101G-01 Sec 13.5).
-      4. TDK ACM90V-701-2PL-TL00 AEC-Q200 power CM choke (TDK cmf_automotive_power_acm90v_en p. 3).
-      5. Murata NFM31KC 1206 3-terminal 10A 100V feedthrough capacitor (Spec JEMCPS-02218D).
+      2. Murata PLT10HH SMD high-current CM choke (Spec JEFL243B-9101G-01 Sec 13.5).
+      3. TDK ACM90V-701-2PL-TL00 AEC-Q200 power CM choke (TDK cmf_automotive_power_acm90v_en p. 3).
+      4. Murata NFM31KC 1206 3-terminal 10A 100V feedthrough capacitor (Spec JEMCPS-02218D).
+      5. Littelfuse RKEF500 60 V 5 A/10 A radial PPTC (folded 90 deg horizontally over Kapton-taped SH1 in Rev B!).
     """
     # ---- 1. Keystone 8191 Vertical #6-32 15 A Bolted Ring-Terminal PCB Screw Terminal (Keystone Catalog p. 66):
     #      Mounting Detail: (4) .073" [1.85 mm] DIA. holes on .197" [5.00 mm] X x .276" [7.00 mm] Y rectangular grid!
@@ -250,19 +253,7 @@ def add_custom_footprints(b: bp.Board) -> tuple[str, str, str, str, str]:
         courtyard=(8.8, 10.8), body=(7.9, 7.9), attr="through_hole",
     )
 
-    # ---- 2. Wuerth 691137710002 2-way 5.00 mm terminal block (24 AWG PWM signal pair SIG1/SIG2):
-    #      Body 10.0 x 7.5 mm, pitch 5.00 mm, drill 1.3 mm, pad 2.4 mm, wire entry faces -Y at rot=0.
-    fp_tb = b.custom_footprint(
-        "Wuerth_691137710002_1x02_P5.00mm_Horizontal",
-        [
-            {"num": "1", "kind": "thru_hole", "shape": "rect",   "at": (-2.5, 0.25), "size": (2.4, 2.4), "drill": 1.3},
-            {"num": "2", "kind": "thru_hole", "shape": "circle", "at": ( 2.5, 0.25), "size": (2.4, 2.4), "drill": 1.3},
-        ],
-        descr="Wuerth WR-TBL 1377 5.00mm horizontal entry 2-pos (691137710002): 10x7.5mm body, 1.3mm drill, entry -Y",
-        courtyard=(10.5, 8.0), body=(10.0, 7.5), attr="through_hole",
-    )
-
-    # ---- 3. Murata PLT10HH9016R0PNL (JEFL243B-9101G-01 Sec 13.5):
+    # ---- 2. Murata PLT10HH9016R0PNL (JEFL243B-9101G-01 Sec 13.5):
     #      X span 6.5 mm (2.0 mm pads at +-2.25), Y span 16.0 mm (4.0 mm pads at +-6.0); windings 1-2 & 4-3.
     fp_plt = b.custom_footprint(
         "Murata_PLT10HH_CMChoke",
@@ -318,7 +309,7 @@ def add_custom_footprints(b: bp.Board) -> tuple[str, str, str, str, str]:
         courtyard=(24.8, 4.0), body=(24.1, 3.0), attr="through_hole",
     )
 
-    return fp_stud, fp_tb, fp_plt, fp_acm90, fp_nfm, fp_rkef
+    return fp_stud, fp_plt, fp_acm90, fp_nfm, fp_rkef
 
 
 # =====================================================================================================================
@@ -362,7 +353,7 @@ def build(out: str) -> bp.Board:
     b = bp.Board(
         BOARD,
         "Avionics-Grade Anti-EMF Bi-Directional PWM Motor Amplifier",
-        "A",
+        "B",
         out,
         layers=4,
         thickness=BOARD_T,
@@ -408,8 +399,8 @@ def build(out: str) -> bp.Board:
         },
     )
 
-    # Register exact manufacturer-drawing custom land patterns
-    fp_stud, fp_tb, fp_plt, fp_acm90, fp_nfm, fp_rkef = add_custom_footprints(b)
+    # Register exact manufacturer-drawing custom land patterns (Rev B: 6/6 bolted #6-32 Keystone 8191 studs!)
+    fp_stud, fp_plt, fp_acm90, fp_nfm, fp_rkef = add_custom_footprints(b)
 
     def add_ring_stud(ref: str, value: str, net: str) -> None:
         """Declare one Keystone 8191 US Imperial #6-32 15 A 4-pin bolted ring-terminal stud (LCSC C238175, in stock!)."""
@@ -429,25 +420,8 @@ def build(out: str) -> bp.Board:
             },
         )
 
-    def add_sig_block(ref: str, value: str, nets: dict[str, str]) -> None:
-        """Declare the Wuerth 691137710002 5.00 mm 2-way block for thin 24 AWG PWM clock input leads (SIG1/SIG2)."""
-        b.part(
-            ref, value, "691137710002", fp_tb,
-            [("1", "1", "passive"), ("2", "2", "passive")], nets,
-            code="C5332011", height_mm=11.5,
-            abs_max_v={"1": {"min": -300.0, "max": 300.0}, "2": {"min": -300.0, "max": 300.0}},
-            model={
-                "kind": "connector", "i_rated_a": 16.0, "r_contact": 0.020,
-                "src": "Wuerth 691137710002 (WR-TBL 1377, rev 001.003 p.2, LCSC C5332011): 16 A cULus, AWG 30..12",
-            },
-            thermal={
-                "tc_max_c": 110.0, "margin_c": 10.0,
-                "src": "Wuerth 691137710002 rev 001.003 p.2: operating temperature -30..+110 C",
-            },
-        )
-
     # =================================================================================================================
-    #  STAGE 1: INPUT — #6-32 CHASSIS_RF Standoffs, #6-32 Bolted Power Studs (J4/J5), Signal Block (J2), TVS & Y-Caps
+    #  STAGE 1: INPUT — #6-32 CHASSIS_RF Standoffs, 4x Bolted #6-32 Studs (J4 PWR+, J5 PWR-, J2 SIG1, J6 SIG2), TVS & Y-Caps
     # =================================================================================================================
     # Four corner US #6-32 (3.7 mm drill) plated mounting holes bonded exclusively to isolated CHASSIS_RF!
     for href, _, _ in MOUNT_HOLES:
@@ -458,10 +432,11 @@ def build(out: str) -> bp.Board:
             note="US #6-32 (3.7 mm drill) plated mounting hole tied to isolated CHASSIS_RF for zero-loop airframe RF bond",
         )
 
-    # Bolted US #6-32 ring-terminal power input studs (#93/#98) + 24 AWG PWM signal input block
+    # 4x Bolted US #6-32 ring-terminal input studs on -X (12.4 mm exact pitch; 6/6 bolted #6-32 studs board-wide per #217!)
     add_ring_stud("J4", "PWR+ #6-32", "VIN_EXT")
     add_ring_stud("J5", "PWR- #6-32", "RTN_EXT")
-    add_sig_block("J2", "SIG1/2", {"1": "SIG1_EXT", "2": "SIG2_EXT"})
+    add_ring_stud("J2", "SIG1 #6-32", "SIG1_EXT")
+    add_ring_stud("J6", "SIG2 #6-32", "SIG2_EXT")
 
     # D3: Littelfuse 5.0SMDJ30CA 5 kW bidirectional SMC TVS across VIN_EXT <-> RTN_EXT (strictly external to L1/L2!)
     b.part(
@@ -628,7 +603,7 @@ def build(out: str) -> bp.Board:
     b.part(
         "L7", "800R@100M SIG", "ACM2520T801W2", "Inductor_SMD:L_CommonModeChoke_Coilank_ACM2520",
         [("1", "IN1", "passive"), ("2", "IN2", "passive"), ("3", "OUT2", "passive"), ("4", "OUT1", "passive")],
-        {"1": "SIG2_P", "4": "SIG2_F", "2": "SIG1_P", "3": "SIG1_F"},
+        {"1": "SIG1_P", "4": "SIG1_F", "2": "SIG2_P", "3": "SIG2_F"},
         code="C49073861", height_mm=1.2, series=True,
         abs_max_v={p: {"min": -50.0, "max": 50.0} for p in ("1", "2", "3", "4")},
         model={
@@ -917,14 +892,41 @@ def build(out: str) -> bp.Board:
     add_res(b, "R26", 1000000, "1206",  "GND", "CHASSIS_RF")
 
     # =================================================================================================================
-    #  STAGE 4: OUTPUT-EMI — Anti-Antenna Motor-Lead Slew LC Filter (L4/L5 + C31/R27), Clamps (D14/D15) & CM Choke (L6)
+    #  STAGE 4: OUTPUT-EMI — 90-deg Folded RKEF500 PTCs (F3/F4) Over Kapton-Taped SH1 -> LC Slew Filter (L4/L5 + C31/R27) -> L6
     # =================================================================================================================
     add_cap(b, "C28", "1n_100v_0603", "OUT1_FT", "GND")
     add_cap(b, "C29", "1n_100v_0603", "OUT2_FT", "GND")
 
+    # F3 / F4: Littelfuse RKEF500 60 V 5.0 A Hold / 10.0 A Trip Bidirectional Motor Output PTC Fuses (#137/#217)!
+    # Pads sit immediately right of SH1 (+X edge X=103.5) so both 24.1x29 mm discs fold 90 deg horizontally (-X) over
+    # Kapton-taped SH1 (5.08 mm roof + 0.07 mm Kapton + ~1.65 mm bent-lead air gap -> Z=6.8..9.8 mm, 10.9 mm max < 11.2 mm
+    # studs!), cutting board/enclosure height nearly in half while staying strictly internal to L4/L5 & L6!
+    for fref, n_in, n_out in (("F3", "OUT1_FT", "OUT1_F"), ("F4", "OUT2_FT", "OUT2_F")):
+        b.part(
+            fref, "PTC 60V 5A", "RKEF500", fp_rkef,
+            [("1", "1", "passive"), ("2", "2", "passive")], {"1": n_in, "2": n_out},
+            code="C315962", height_mm=10.9, series=True,
+            abs_max_v={"1": {"min": -60.0, "max": 60.0}, "2": {"min": -60.0, "max": 60.0}},
+            note="90-deg folded horizontally (-X) over Kapton-taped SH1 roof (Z=6.8..9.8 mm, ~1.7 mm air gap, zero rigid clamping!)",
+            model={
+                "kind": "ptc", "r_25": 0.021, "r_min_25": 0.012, "r_max_25": 0.030,
+                "i_hold": 5.00, "i_trip": 10.00, "v_max": 60.0, "i_max": 40.0,
+                "t_trip_s": [[15.0, 20.0], [20.0, 9.5], [25.0, 5.5], [30.0, 3.5], [40.0, 2.2]],
+                "i_hold_vs_t": [
+                    [-40.0, 7.25], [-20.0, 6.50], [0.0, 5.75], [20.0, 5.00], [25.0, 4.85],
+                    [40.0, 4.15], [50.0, 3.85], [60.0, 3.41], [70.0, 3.06], [85.0, 2.59],
+                ],
+                "src": "Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm",
+            },
+            thermal={
+                "tc_max_c": 145.0, "rth_ja_k_per_w": 20.0, "c_j_per_k": 1.8, "margin_c": 15.0,
+                "src": "Littelfuse RKEF500 Table R3/R4: 1.78 g wafer (~1.8 J/K), -40..+85 C ambient, tripped polymer knee ~125 C @ 5 W Pd",
+            },
+        )
+
     # L4 / L5: Symmetrical Coilcraft XAL5030-222MEC shielded DM slew inductors (2.2 uH, 9.2 A Irms, 9.7 A Isat, 13.2 mOhm!)
     # Low 13.2 mOhm DCR cuts fault-clearing dissipation by 2.7x vs 36 mOhm so L4/L5 coordinate cleanly with RKEF500!
-    for lref, n_in, n_out in (("L4", "OUT1_FT", "OUT1_LC"), ("L5", "OUT2_FT", "OUT2_LC")):
+    for lref, n_in, n_out in (("L4", "OUT1_F", "OUT1_LC"), ("L5", "OUT2_F", "OUT2_LC")):
         b.part(
             lref, "2.2uH 9.2A", "XAL5030-222MEC", "Inductor_SMD:L_Coilcraft_XAL5030-XXX",
             [("1", "1", "passive"), ("2", "2", "passive")], {"1": n_in, "2": n_out},
@@ -959,40 +961,15 @@ def build(out: str) -> bp.Board:
             },
         )
 
-    # Damped Differential Output LC Shunt (C31 = 10 nF 100 V C0G + R27 = 22R 1206 -> f_c = 519 kHz, critically damped!)
+    # Damped Differential Output LC Shunt (C31 = 10 nF 100 V C0G + R27 = 22R 1206 -> f_c = 758 kHz, Q = 0.95 damped!)
     add_cap(b, "C31", "10n_100v_1206", "OUT1_LC", "DM_OUT_MID")
     add_res(b, "R27", 22, "1206", "DM_OUT_MID", "OUT2_LC")
-
-    # F3 / F4: Littelfuse RKEF500 60 V 5.0 A Hold / 10.0 A Trip Bidirectional Motor Output PTC Fuses (#137)!
-    # Placed strictly on the filtered-internal side of L6 so BOTH H-bridge polarities (forward & reverse) are protected
-    # against motor stall or airframe ground short without bridging L6's RF barrier! Rated 60 V > 48.4 V SMBJ30A clamp.
-    for fref, n_in, n_out in (("F3", "OUT1_LC", "OUT1_F"), ("F4", "OUT2_LC", "OUT2_F")):
-        b.part(
-            fref, "PTC 60V 5A", "RKEF500", fp_rkef,
-            [("1", "1", "passive"), ("2", "2", "passive")], {"1": n_in, "2": n_out},
-            code="C315962", height_mm=29.0, series=True,
-            abs_max_v={"1": {"min": -60.0, "max": 60.0}, "2": {"min": -60.0, "max": 60.0}},
-            model={
-                "kind": "ptc", "r_25": 0.021, "r_min_25": 0.012, "r_max_25": 0.030,
-                "i_hold": 5.00, "i_trip": 10.00, "v_max": 60.0, "i_max": 40.0,
-                "t_trip_s": [[15.0, 20.0], [20.0, 9.5], [25.0, 5.5], [30.0, 3.5], [40.0, 2.2]],
-                "i_hold_vs_t": [
-                    [-40.0, 7.25], [-20.0, 6.50], [0.0, 5.75], [20.0, 5.00], [25.0, 4.85],
-                    [40.0, 4.15], [50.0, 3.85], [60.0, 3.41], [70.0, 3.06], [85.0, 2.59],
-                ],
-                "src": "Littelfuse RKEF500 PolySwitch Radial Table R2/R3/Fig.R16 Curve M (LCSC C315962): 60V, 5A hold, 10A trip, 40A Imax, 12-30 mOhm",
-            },
-            thermal={
-                "tc_max_c": 145.0, "rth_ja_k_per_w": 20.0, "c_j_per_k": 1.8, "margin_c": 15.0,
-                "src": "Littelfuse RKEF500 Table R3/R4: 1.78 g wafer (~1.8 J/K), -40..+85 C ambient, tripped polymer knee ~125 C @ 5 W Pd",
-            },
-        )
 
     # L6: TDK ACM90V-701-2PL-TL00 Output Motor-Lead NiZn HF CM Choke (700R @ 100 MHz, 8 A @ 85 C / 5 A @ 125 C, 80 V)
     b.part(
         "L6", "700R@100M OUT", "ACM90V-701-2PL-TL00", fp_acm90,
         [("1", "IN1", "passive"), ("2", "IN2", "passive"), ("3", "OUT2", "passive"), ("4", "OUT1", "passive")],
-        {"1": "OUT1_F", "4": "OUT1_EXT", "2": "OUT2_F", "3": "OUT2_EXT"},
+        {"1": "OUT1_LC", "4": "OUT1_EXT", "2": "OUT2_LC", "3": "OUT2_EXT"},
         code="C87510", height_mm=4.5, series=True,
         abs_max_v={p: {"min": -80.0, "max": 80.0} for p in ("1", "2", "3", "4")},
         model={
@@ -1112,12 +1089,12 @@ def build(out: str) -> bp.Board:
     b.external_source(
         "PWM1", "pwm_source", net="SIG1_EXT", gnd="RTN_EXT",
         v_high=12.0, v_low=0.0, f_hz=1000.0, duty=0.5, t_rise_s=50e-9, t_fall_s=50e-9, r_src=5.0, enabled=1, phase=0.0,
-        src="Forward 12 V avionics PWM driver on J2.1 (5 ohm output Z; protected <= 400 mA by F_IN1 MF-MSMF020/60)",
+        src="Forward 12 V avionics PWM driver on J2 #6-32 stud (5 ohm output Z; protected <= 400 mA by F1 MF-MSMF020/60)",
     )
     b.external_source(
         "PWM2", "pwm_source", net="SIG2_EXT", gnd="RTN_EXT",
         v_high=12.0, v_low=0.0, f_hz=1000.0, duty=0.0, t_rise_s=50e-9, t_fall_s=50e-9, r_src=5.0, enabled=1, phase=0.0,
-        src="Reverse 12 V avionics PWM driver on J2.2 (5 ohm output Z; protected <= 400 mA by F_IN2 MF-MSMF020/60)",
+        src="Reverse 12 V avionics PWM driver on J6 #6-32 stud (5 ohm output Z; protected <= 400 mA by F2 MF-MSMF020/60)",
     )
     b.external_source(
         "LOAD", "mech_load", ref="M1", t_load_nm=0.0,
@@ -1156,34 +1133,47 @@ def build(out: str) -> bp.Board:
     b.sim_ui(
         groups=["POWER", "DRIVE", "MOTOR", "ENV"],
         probes=["VIN_CORE", "RTN_EXT", "SW_OUT1", "OUT1_EXT", "OUT2_EXT", "M1.rpm", "M1.i"],
+        watch=[
+            {"id": "OUT1_EXT", "form": "scope"},
+            {"id": "OUT2_EXT", "form": "scope"},
+            {"id": "VIN_CORE", "form": "scope"},
+            {"id": "RTN_EXT",  "form": "scope"},
+            {"id": "M1.rpm",   "form": "bar"},
+            {"id": "M1.i",     "form": "bar"},
+            {"id": "Q7.Tj",    "form": "bar"},
+            {"id": "Q8.Tj",    "form": "bar"},
+            {"id": "M1.Tw",    "form": "bar"},
+        ],
     )
 
     # =================================================================================================================
-    #  Board Outline & Crisp Silkscreen Identification (LOOK-01..03)
+    #  Board Outline & Crisp Silkscreen Identification (Rev B: 150 x 70 mm, 6/6 bolted #6-32 studs + folded PTCs!)
     # =================================================================================================================
     b.outline([(0.0, 0.0), (BOARD_W, 0.0), (BOARD_W, BOARD_H), (0.0, BOARD_H)])
-    b.silk_text("EMF-VOLT ANTI-EMF PWM AMP 12-30V", 74.0, 2.5, h=1.0)
-    b.silk_text("PWR+",  14.4, 12.6, h=0.8)
-    b.silk_text("PWR-",  14.4, 36.0, h=0.8)
-    b.silk_text("SIG1/2", 12.2, 53.7, h=0.8)
-    b.silk_text("OUT1", 144.0, 11.5, h=0.8)
-    b.silk_text("OUT2", 144.0, 52.8, h=0.8)
+    b.silk_text("EMF-VOLT ANTI-EMF PWM AMP 12-30V REV B", 74.0, 2.5, h=1.0)
+    b.silk_text("PWR+",  14.4, 15.6, h=0.8)
+    b.silk_text("PWR-",  14.4, 33.4, h=0.8)
+    b.silk_text("SIG1",  14.4, 39.2, h=0.8)
+    b.silk_text("SIG2",  14.4, 57.6, h=0.8)
+    b.silk_text("OUT1", 144.0, 13.0, h=0.8)
+    b.silk_text("OUT2", 144.0, 57.0, h=0.8)
 
     # =================================================================================================================
-    #  Hand Placement (150 x 64 mm, strict 5-stage left-to-right EMI segregation, 4x 60 V PTC fuses + shielded core!)
+    #  Hand Placement (150 x 70 mm, strict 5-stage left-to-right EMI segregation, 6/6 #6-32 studs + 90-deg folded PTCs!)
     # =================================================================================================================
     for href, hx, hy in MOUNT_HOLES:
         b.place(href, hx, hy, 0)
 
-    # ---- STAGE 1: INPUT (left edge bolted #6-32 studs J4/J5, D3 5 kW TVS, J2 SIG IN, F_IN1/2 60V PTCs, D4/5, Y-caps)
-    b.place("J4",     6.0, 16.0, 0)            # 24V+ Keystone 8191 #6-32 stud (X=[1.6..10.4], Y=[10.6..21.4])
-    b.place("D3",    14.4, 26.0, 270)          # 5.0SMDJ30CA vertical in J4/J5..L1 corridor (Pad 1 VIN_EXT UP, Pad 2 RTN DOWN)
-    b.place("J5",     6.0, 36.0, 0)            # 24V- Keystone 8191 #6-32 stud (X=[1.6..10.4], Y=[30.6..41.4], 20 mm pitch!)
-    b.place("J2",     4.6, 48.0, 90)           # SIG IN Wuerth 2-pin 24 AWG block (rot=90 -> -X; Y=[42.75..53.25])
-    b.place("F2",    12.2, 45.2, 0)            # Bourns MF-MSMF020/60-2 1812 PTC on SIG2_EXT -> SIG2_P (I_trip 400 mA!)
-    b.place("F1",    12.2, 50.8, 0)            # Bourns MF-MSMF020/60-2 1812 PTC on SIG1_EXT -> SIG1_P (I_trip 400 mA!)
-    b.place("D5",    17.2, 45.0, 90)           # SMF30A vertical on PTC-protected SIG2_P (clear of F2 & L7!)
-    b.place("D4",    17.2, 51.0, 90)           # SMF30A vertical on PTC-protected SIG1_P (clear of F1 & L7!)
+    # ---- STAGE 1: INPUT (4x bolted #6-32 studs J4/J5/J2/J6 @ 12.4 mm pitch, D3 5 kW TVS, F1/F2 PTCs, D4/D5, Y-caps)
+    b.place("J4",     6.0, 16.4, 0)            # PWR+ Keystone 8191 #6-32 stud (Y=[11.0..21.8], 1.5 mm clear of H1!)
+    b.place("D3",    14.4, 22.6, 270)          # 5.0SMDJ30CA vertical in J4/J5..L1 corridor (Pad 1 VIN UP, Pad 2 RTN DOWN)
+    b.place("J5",     6.0, 28.8, 0)            # PWR- Keystone 8191 #6-32 stud (Y=[23.4..34.2], 12.4 mm pitch!)
+    b.place("J2",     6.0, 41.2, 0)            # SIG1 Keystone 8191 #6-32 stud (Y=[35.8..46.6], 12.4 mm pitch!)
+    b.place("J6",     6.0, 53.6, 0)            # SIG2 Keystone 8191 #6-32 stud (Y=[48.2..59.0], 1.5 mm clear of H2!)
+    b.place("F1",    13.8, 44.0, 0)            # Bourns MF-MSMF020/60-2 1812 PTC on SIG1_EXT -> SIG1_P (I_trip 400 mA!)
+    b.place("F2",    13.8, 52.0, 0)            # Bourns MF-MSMF020/60-2 1812 PTC on SIG2_EXT -> SIG2_P (I_trip 400 mA!)
+    b.place("D4",    18.5, 44.0, 90)           # SMF30A vertical on PTC-protected SIG1_P (clear of F1 & L7!)
+    b.place("D5",    18.5, 52.0, 90)           # SMF30A vertical on PTC-protected SIG2_P (clear of F2 & L7!)
     # Top CHASSIS_RF input Y-cap array (VIN_EXT & RTN_EXT -> CHASSIS_RF near H1)
     b.place("CY1",   13.8,  3.2, 0)            # VIN_EXT 2.2 nF 500V
     b.place("CY3",   13.8,  6.4, 0)            # VIN_EXT 1.0 nF 500V
@@ -1196,129 +1186,129 @@ def build(out: str) -> bp.Board:
     b.place("CY8",   18.6,  5.4, 0, "bottom")  # RTN_EXT 22 pF C0G
     b.place("CY10",  18.6,  8.0, 0, "bottom")  # RTN_EXT 10 pF C0G
     # Bottom CHASSIS_RF signal Y-cap array (SIG1_P & SIG2_P -> CHASSIS_RF near H2; 2x 10 pF 100 V C0G!)
-    b.place("CY11",  13.4, 56.2, 0)            # SIG1_P 10 pF 100 V C0G
-    b.place("CY13",  13.4, 59.2, 0)            # SIG1_P 10 pF 100 V C0G
-    b.place("CY12",  17.6, 56.2, 0)            # SIG2_P 10 pF 100 V C0G
-    b.place("CY14",  17.6, 59.2, 0)            # SIG2_P 10 pF 100 V C0G
+    b.place("CY11",  13.4, 61.8, 0)            # SIG1_P 10 pF 100 V C0G
+    b.place("CY13",  13.4, 64.8, 0)            # SIG1_P 10 pF 100 V C0G
+    b.place("CY12",  17.6, 61.8, 0)            # SIG2_P 10 pF 100 V C0G
+    b.place("CY14",  17.6, 64.8, 0)            # SIG2_P 10 pF 100 V C0G
 
     # ---- STAGE 2: INPUT-EMI-OPTO (dual cascaded CM chokes L1/L2, DM inductor L3, Middlebrook C1/R23, L7 + U1 + Inverter)
-    b.place("L1",    22.2, 21.5, 0)            # Murata PLT10HH9016R0PNL (X=[18.5..25.9], Y=[13.1..29.9])
-    b.place("L2",    32.5, 18.5, 0)            # TDK ACM90V-701-2PL-TL00 (X=[26.6..38.4], Y=[14.6..22.4])
-    b.place("C10",   30.5,  5.5, 0)            # 2.2 uF 100V post-CM2 bypass
-    b.place("C11",   30.5,  9.0, 0)            # 100 nF 100V post-CM2 bypass
-    b.place("C12",   36.5,  5.5, 0)            # 10 nF 100V C0G post-CM2 VHF shunt
-    b.place("L3",    43.2, 15.0, 0)            # Coilcraft XAL6060-103MEC 10 uH DM inductor (X=[39.45..46.95])
-    b.place("C1",    40.5, 29.5, 0)            # Panasonic EEH-ZA 33 uF 80V hybrid polymer (X=[33.75..47.25], Y=[24.0..35.0])
-    b.place("R23",   40.5, 29.5, 0, "bottom")  # 0.50 ohm 1W 2512 Middlebrook damper right beneath C1
-    # Lower signal EMI + Opto-isolation lane (galvanic barrier aligned at X=35.5 mm!)
-    b.place("L7",    21.2, 48.0, 0)            # Coilank ACM2520T801W2 signal CM choke (SIG2_P top, SIG1_P bot)
-    b.place("C14",   25.2, 45.2, 0)            # 100 pF C0G post-CM SIG2_F -> RTN_EXT
-    b.place("C13",   25.2, 50.8, 0)            # 100 pF C0G post-CM SIG1_F -> RTN_EXT
-    b.place("D2",    25.4, 42.2, 0)            # 1N4148WS SIG2 reverse blocker (2.2 mm clear of U1!)
-    b.place("D1",    25.4, 53.3, 0)            # 1N4148WS SIG1 reverse blocker (2.2 mm clear of U1!)
-    b.place("R2",    25.0, 38.0, 0)            # 1.5 k 1W 2512 LED2 resistor (supports 12 V & 28.8 V <= 0.48 W!)
-    b.place("R1",    25.0, 57.2, 0)            # 1.5 k 1W 2512 LED1 resistor (supports 12 V & 28.8 V <= 0.48 W!)
-    b.place("U1",    35.5, 47.0, 0)            # LTV-827S-TA1 dual optocoupler (barrier centered at X=35.5!)
-    # Quiet pre-driver Inverter stage on B.Cu directly inside filtered zone (X=[35..46], Y=[38..58])
-    b.place("R3",    36.0, 39.0, 0, "bottom")  # 18 k 1206 opto ch1 pull-up (9 V GSA 28 + 28.8 V bus 50% CTR safe!)
-    b.place("R5",    41.2, 39.0, 0, "bottom")  # 4.7 k 0603 Q1 base resistor
-    b.place("Q1",    44.8, 41.0, 0, "bottom")  # MMBT5551 160V inverter leg 1 (survives 48.4 V D3 clamp!)
-    b.place("R7",    43.2, 45.6, 0, "bottom")  # 2 k 1W 2512 inverter leg 1 load
-    b.place("C15",   36.5, 43.2, 0, "bottom")  # 100 pF C0G quiet filter on INV1
-    b.place("R4",    36.0, 56.8, 0, "bottom")  # 18 k 1206 opto ch2 pull-up (9 V GSA 28 + 28.8 V bus 50% CTR safe!)
-    b.place("R6",    41.2, 56.8, 0, "bottom")  # 4.7 k 0603 Q2 base resistor
-    b.place("Q2",    44.8, 55.0, 0, "bottom")  # MMBT5551 160V inverter leg 2 (survives 48.4 V D3 clamp!)
-    b.place("R8",    43.2, 50.6, 0, "bottom")  # 2 k 1W 2512 inverter leg 2 load
-    b.place("C16",   36.5, 52.8, 0, "bottom")  # 100 pF C0G quiet filter on INV2
+    b.place("L1",    22.2, 24.5, 0)            # Murata PLT10HH9016R0PNL (X=[18.5..25.9], Y=[16.1..32.9])
+    b.place("L2",    32.5, 21.5, 0)            # TDK ACM90V-701-2PL-TL00 (X=[26.6..38.4], Y=[17.6..25.4])
+    b.place("C10",   30.5,  8.5, 0)            # 2.2 uF 100V post-CM2 bypass
+    b.place("C11",   30.5, 12.0, 0)            # 100 nF 100V post-CM2 bypass
+    b.place("C12",   36.5,  8.5, 0)            # 10 nF 100V C0G post-CM2 VHF shunt
+    b.place("L3",    43.2, 18.0, 0)            # Coilcraft XAL6060-472MEC 4.7 uH DM inductor (X=[39.45..46.95])
+    b.place("C1",    40.5, 32.5, 0)            # Panasonic EEH-ZA 33 uF 80V hybrid polymer (X=[33.75..47.25], Y=[27.0..38.0])
+    b.place("R23",   40.5, 32.5, 0, "bottom")  # 0.50 ohm 1W 2512 Middlebrook damper right beneath C1
+    # Lower signal EMI + Opto-isolation lane (zero-crossing SIG1 top / SIG2 bot; galvanic barrier at X=35.5 mm!)
+    b.place("L7",    22.2, 48.0, 0)            # Coilank ACM2520T801W2 signal CM choke (SIG1_P top, SIG2_P bot!)
+    b.place("C13",   25.8, 45.8, 0)            # 100 pF C0G post-CM SIG1_F -> RTN_EXT
+    b.place("C14",   25.8, 50.2, 0)            # 100 pF C0G post-CM SIG2_F -> RTN_EXT
+    b.place("D1",    25.8, 43.0, 0)            # 1N4148WS SIG1 reverse blocker (2.1 mm clear of U1!)
+    b.place("D2",    25.8, 53.0, 0)            # 1N4148WS SIG2 reverse blocker (2.1 mm clear of U1!)
+    b.place("R1",    25.0, 39.2, 0)            # 1.5 k 1W 2512 LED1 resistor (supports 9-28.8 V <= 0.48 W!)
+    b.place("R2",    25.0, 57.6, 0)            # 1.5 k 1W 2512 LED2 resistor (supports 9-28.8 V <= 0.48 W!)
+    b.place("U1",    35.5, 48.0, 0)            # LTV-827S-TA1 dual optocoupler (barrier centered at X=35.5!)
+    # Quiet pre-driver Inverter stage on B.Cu directly inside filtered zone (X=[35..46], Y=[42..60])
+    b.place("R3",    36.0, 42.0, 0, "bottom")  # 18 k 1206 opto ch1 pull-up (9 V GSA 28 + 28.8 V bus 50% CTR safe!)
+    b.place("R5",    41.2, 42.0, 0, "bottom")  # 4.7 k 0603 Q1 base resistor
+    b.place("Q1",    44.8, 44.0, 0, "bottom")  # MMBT5551 160V inverter leg 1 (survives 48.4 V D3 clamp!)
+    b.place("R7",    43.2, 48.6, 0, "bottom")  # 2 k 1W 2512 inverter leg 1 load
+    b.place("C15",   36.5, 46.2, 0, "bottom")  # 100 pF C0G quiet filter on INV1
+    b.place("R4",    36.0, 59.8, 0, "bottom")  # 18 k 1206 opto ch2 pull-up (9 V GSA 28 + 28.8 V bus 50% CTR safe!)
+    b.place("R6",    41.2, 59.8, 0, "bottom")  # 4.7 k 0603 Q2 base resistor
+    b.place("Q2",    44.8, 58.0, 0, "bottom")  # MMBT5551 160V inverter leg 2 (survives 48.4 V D3 clamp!)
+    b.place("R8",    43.2, 53.6, 0, "bottom")  # 2 k 1W 2512 inverter leg 2 load
+    b.place("C16",   36.5, 55.8, 0, "bottom")  # 100 pF C0G quiet filter on INV2
 
-    # ---- STAGE 3: SHIELDED-HBRIDGE (100% of switching & gate nodes on F.Cu under Laird BMI-S-230-F metal Faraday lid!)
-    b.place("SH1", SHIELD_CX, SHIELD_CY, 0)    # Laird BMI-S-230-F (outer X=[48.2..99.8], inner clear X=[51.9..96.1])
-    b.place("FL1",   54.8, 18.5, 0)            # NFM31KC 10A entry feedthrough (VIN_DM -> VIN_CORE)
-    b.place("R9",    54.8, 23.6, 0)            # 47R 1206 leg 1 push-pull collector limit
-    b.place("Q3",    54.4, 27.2, 0)            # MMBT5551 leg 1 source follower
-    b.place("Q4",    54.4, 30.6, 0)            # MMBT2907A leg 1 sink follower
-    b.place("Q5",    54.4, 35.4, 0)            # MMBT5551 leg 2 source follower
-    b.place("Q6",    54.4, 38.8, 0)            # MMBT2907A leg 2 sink follower
-    b.place("R10",   54.8, 43.2, 0)            # 47R 1206 leg 2 push-pull collector limit
-    # Leg 1 asymmetric gate drive (GP1 & GN1, upper half Y=[17.5..30.5])
-    b.place("R11",   60.8, 17.8, 0)            # 4.7k 1206 Q7 turn-on
-    b.place("D10",   60.8, 20.8, 0)            # BAT46W Q7 fast turn-off Schottky
-    b.place("R19",   66.2, 17.8, 0)            # 10R 0603 Q7 controlled turn-off
-    b.place("D6",    66.2, 20.6, 0)            # BZT52C10S Q7 10 V gate clamp
-    b.place("R15",   66.2, 23.2, 0)            # 100k Q7 G-S bleeder
-    b.place("C3",    70.4, 17.8, 0)            # 100 pF 100V C0G Q7 G-S damper
-    b.place("R13",   60.8, 24.6, 0)            # 10k 1206 Q9 turn-on
-    b.place("D12",   60.8, 27.8, 0)            # BAT46W Q9 fast turn-off Schottky
-    b.place("R21",   66.2, 26.0, 0)            # 10R 0603 Q9 controlled turn-off
-    b.place("D8",    66.2, 28.8, 0)            # BZT52C10S Q9 10 V gate clamp
-    b.place("R17",   70.4, 26.0, 0)            # 100k Q9 G-S bleeder
-    b.place("C5",    70.4, 28.8, 0)            # 100 pF 100V C0G Q9 G-S damper
-    # Leg 2 asymmetric gate drive (GN2 & GP2, lower half Y=[33.5..46.5])
-    b.place("R14",   60.8, 36.2, 0)            # 10k 1206 Q10 turn-on
-    b.place("D13",   60.8, 39.4, 0)            # BAT46W Q10 fast turn-off Schottky
-    b.place("R22",   66.2, 35.2, 0)            # 10R 0603 Q10 controlled turn-off
-    b.place("D9",    66.2, 38.0, 0)            # BZT52C10S Q10 10 V gate clamp
-    b.place("R18",   70.4, 35.2, 0)            # 100k Q10 G-S bleeder
-    b.place("C6",    70.4, 38.0, 0)            # 100 pF 100V C0G Q10 G-S damper
-    b.place("R12",   60.8, 43.2, 0)            # 4.7k 1206 Q8 turn-on
-    b.place("D11",   60.8, 46.2, 0)            # BAT46W Q8 fast turn-off Schottky
-    b.place("R20",   66.2, 46.2, 0)            # 10R 0603 Q8 controlled turn-off
-    b.place("D7",    66.2, 43.6, 0)            # BZT52C10S Q8 10 V gate clamp (2.8 mm below R16 -> zero label_pad overlap!)
-    b.place("R16",   66.2, 40.8, 0)            # 100k Q8 G-S bleeder
-    b.place("C4",    70.4, 46.2, 0)            # 100 pF 100V C0G Q8 G-S damper
-    # Tight Hot-Loop VIN_CORE MLCC Bank inside SH1 (mirror-symmetric around Y=32.0 with 2.4 mm GN1/GN2 channels!)
-    b.place("C17",   75.0, 15.9, 0)            # 4.7 uF 100V 1210 (Pad 1 VIN_CORE left @ X=73.5, Pad 2 GND right @ X=76.5)
-    b.place("C19",   75.0, 19.9, 0)            # 2.2 uF 100V 1210
-    b.place("C2",    75.0, 23.4, 0)            # 100 nF 100V 0603
-    b.place("C22",   75.0, 26.8, 0)            # 10 nF 100V C0G 1206
-    b.place("C24",   75.0, 30.6, 0)            # 100 pF 100V C0G 0603 (2.425 mm gap below C22 for GN1!)
-    b.place("C25",   75.0, 33.4, 0)            # 100 pF 100V C0G 0603 (2.425 mm gap above C23 for GN2!)
-    b.place("C23",   75.0, 37.2, 0)            # 10 nF 100V C0G 1206
-    b.place("C21",   75.0, 40.6, 0)            # 100 nF 100V 0603
-    b.place("C20",   75.0, 44.1, 0)            # 2.2 uF 100V 1210
-    b.place("C18",   75.0, 48.1, 0)            # 4.7 uF 100V 1210
+    # ---- STAGE 3: SHIELDED-HBRIDGE (shifted uniformly by +3.0 mm around SHIELD_CY=35.0; identical proven core!)
+    b.place("SH1", SHIELD_CX, SHIELD_CY, 0)    # Laird BMI-S-230-F (outer X=[48.2..99.8], Y=[15.55..54.45])
+    b.place("FL1",   54.8, 21.5, 0)            # NFM31KC 10A entry feedthrough (VIN_DM -> VIN_CORE)
+    b.place("R9",    54.8, 26.6, 0)            # 47R 1206 leg 1 push-pull collector limit
+    b.place("Q3",    54.4, 30.2, 0)            # MMBT5551 leg 1 source follower
+    b.place("Q4",    54.4, 33.6, 0)            # MMBT2907A leg 1 sink follower
+    b.place("Q5",    54.4, 38.4, 0)            # MMBT5551 leg 2 source follower
+    b.place("Q6",    54.4, 41.8, 0)            # MMBT2907A leg 2 sink follower
+    b.place("R10",   54.8, 46.2, 0)            # 47R 1206 leg 2 push-pull collector limit
+    # Leg 1 asymmetric gate drive (GP1 & GN1, upper half Y=[20.5..33.5])
+    b.place("R11",   60.8, 20.8, 0)            # 4.7k 1206 Q7 turn-on
+    b.place("D10",   60.8, 23.8, 0)            # BAT46W Q7 fast turn-off Schottky
+    b.place("R19",   66.2, 20.8, 0)            # 10R 0603 Q7 controlled turn-off
+    b.place("D6",    66.2, 23.6, 0)            # BZT52C10S Q7 10 V gate clamp
+    b.place("R15",   66.2, 26.2, 0)            # 100k Q7 G-S bleeder
+    b.place("C3",    70.4, 20.8, 0)            # 100 pF 100V C0G Q7 G-S damper
+    b.place("R13",   60.8, 27.6, 0)            # 10k 1206 Q9 turn-on
+    b.place("D12",   60.8, 30.8, 0)            # BAT46W Q9 fast turn-off Schottky
+    b.place("R21",   66.2, 29.0, 0)            # 10R 0603 Q9 controlled turn-off
+    b.place("D8",    66.2, 31.8, 0)            # BZT52C10S Q9 10 V gate clamp
+    b.place("R17",   70.4, 29.0, 0)            # 100k Q9 G-S bleeder
+    b.place("C5",    70.4, 31.8, 0)            # 100 pF 100V C0G Q9 G-S damper
+    # Leg 2 asymmetric gate drive (GN2 & GP2, lower half Y=[36.5..49.5])
+    b.place("R14",   60.8, 39.2, 0)            # 10k 1206 Q10 turn-on
+    b.place("D13",   60.8, 42.4, 0)            # BAT46W Q10 fast turn-off Schottky
+    b.place("R22",   66.2, 38.2, 0)            # 10R 0603 Q10 controlled turn-off
+    b.place("D9",    66.2, 41.0, 0)            # BZT52C10S Q10 10 V gate clamp
+    b.place("R18",   70.4, 38.2, 0)            # 100k Q10 G-S bleeder
+    b.place("C6",    70.4, 41.0, 0)            # 100 pF 100V C0G Q10 G-S damper
+    b.place("R12",   60.8, 46.2, 0)            # 4.7k 1206 Q8 turn-on
+    b.place("D11",   60.8, 49.2, 0)            # BAT46W Q8 fast turn-off Schottky
+    b.place("R20",   66.2, 49.2, 0)            # 10R 0603 Q8 controlled turn-off
+    b.place("D7",    66.2, 46.6, 0)            # BZT52C10S Q8 10 V gate clamp (2.8 mm below R16 -> zero label_pad overlap!)
+    b.place("R16",   66.2, 43.8, 0)            # 100k Q8 G-S bleeder
+    b.place("C4",    70.4, 49.2, 0)            # 100 pF 100V C0G Q8 G-S damper
+    # Tight Hot-Loop VIN_CORE MLCC Bank inside SH1 (mirror-symmetric around Y=35.0 with 2.4 mm GN1/GN2 channels!)
+    b.place("C17",   75.0, 18.9, 0)            # 4.7 uF 100V 1210
+    b.place("C19",   75.0, 22.9, 0)            # 2.2 uF 100V 1210
+    b.place("C2",    75.0, 26.4, 0)            # 100 nF 100V 0603
+    b.place("C22",   75.0, 29.8, 0)            # 10 nF 100V C0G 1206
+    b.place("C24",   75.0, 33.6, 0)            # 100 pF 100V C0G 0603
+    b.place("C25",   75.0, 36.4, 0)            # 100 pF 100V C0G 0603
+    b.place("C23",   75.0, 40.2, 0)            # 10 nF 100V C0G 1206
+    b.place("C21",   75.0, 43.6, 0)            # 100 nF 100V 0603
+    b.place("C20",   75.0, 47.1, 0)            # 2.2 uF 100V 1210
+    b.place("C18",   75.0, 51.1, 0)            # 4.7 uF 100V 1210
     # Discrete H-Bridge MOSFETs (4x mirror-symmetric 5x6 mm TDSON-8-1, 1.10 mm low-profile, < 1 nH leadless hot loop!)
-    b.place("Q7",    83.8, 20.0, 0)            # NVMFS5A160PLZ TDSON-8 leg 1 HS (S1-3 @ X=80.9, GP1 @ 21.9, Drain right @ 84.85)
-    b.place("Q9",    85.5, 27.4, 90)           # BSC040N10NS5 TDSON-8 leg 1 LS (Drain tab UP facing Q7.D!)
-    b.place("Q10",   85.5, 36.6, 270)          # BSC040N10NS5 TDSON-8 leg 2 LS (Drain tab DOWN facing Q8.D!)
-    b.place("Q8",    83.8, 44.0, 0)            # NVMFS5A160PLZ TDSON-8 leg 2 HS (S1-3 @ X=80.9, GP2 @ 45.9, Drain right @ 84.85)
+    b.place("Q7",    83.8, 23.0, 0)            # NVMFS5A160PLZ TDSON-8 leg 1 HS
+    b.place("Q9",    85.5, 30.4, 90)           # BSC040N10NS5 TDSON-8 leg 1 LS
+    b.place("Q10",   85.5, 39.6, 270)          # BSC040N10NS5 TDSON-8 leg 2 LS
+    b.place("Q8",    83.8, 47.0, 0)            # NVMFS5A160PLZ TDSON-8 leg 2 HS
     # Switch-Node RC Snubbers & Right Shield Exit Bulkhead Feedthroughs
-    b.place("R24",   93.0, 18.0, 0)            # 10R 1206 SW_OUT1 snubber
-    b.place("C26",   93.0, 20.8, 0)            # 1.0 nF 100V C0G SW_OUT1 snubber
-    b.place("FL2",   93.0, 25.2, 0)            # NFM31KC 10A exit feedthrough (SW_OUT1 -> OUT1_FT)
-    b.place("FL3",   93.0, 38.8, 0)            # NFM31KC 10A exit feedthrough (SW_OUT2 -> OUT2_FT)
-    b.place("C27",   93.0, 43.2, 0)            # 1.0 nF 100V C0G SW_OUT2 snubber
-    b.place("R25",   93.0, 46.0, 0)            # 10R 1206 SW_OUT2 snubber
+    b.place("R24",   93.0, 21.0, 0)            # 10R 1206 SW_OUT1 snubber
+    b.place("C26",   93.0, 23.8, 0)            # 1.0 nF 100V C0G SW_OUT1 snubber
+    b.place("FL2",   93.0, 28.2, 0)            # NFM31KC 10A exit feedthrough (SW_OUT1 -> OUT1_FT)
+    b.place("FL3",   93.0, 41.8, 0)            # NFM31KC 10A exit feedthrough (SW_OUT2 -> OUT2_FT)
+    b.place("C27",   93.0, 46.2, 0)            # 1.0 nF 100V C0G SW_OUT2 snubber
+    b.place("R25",   93.0, 49.0, 0)            # 10R 1206 SW_OUT2 snubber
     # Single-point GND <-> CHASSIS_RF RF/ESD tie just outside shield bottom wall
-    b.place("C30",   66.0, 56.5, 0)            # 100 nF 100V RF anchor
-    b.place("C32",   72.0, 56.5, 0)            # 10 nF 100V C0G VHF/UHF bond
-    b.place("R26",   80.0, 56.5, 0)            # 1 MOhm 200V ESD bleed
+    b.place("C30",   66.0, 62.5, 0)            # 100 nF 100V RF anchor
+    b.place("C32",   72.0, 62.5, 0)            # 10 nF 100V C0G VHF/UHF bond
+    b.place("R26",   80.0, 62.5, 0)            # 1 MOhm 200V ESD bleed
 
-    # ---- STAGE 4: OUTPUT-EMI (bulkhead shunts, XAL5030 slew inductors, internal clamps, RKEF500 5A PTCs & L6 CM choke)
-    b.place("C28",  102.5, 20.2, 0)            # 1 nF C0G OUT1_FT shunt
-    b.place("C29",  102.5, 43.8, 0)            # 1 nF C0G OUT2_FT shunt
-    b.place("L4",   105.5, 25.0, 0)            # Coilcraft XAL5030-472MEC 4.7 uH OUT1 slew inductor
-    b.place("L5",   105.5, 39.0, 0)            # Coilcraft XAL5030-472MEC 4.7 uH OUT2 slew inductor
-    b.place("D14",  105.5, 15.2, 180)          # SMBJ30A internal clamp (rot=180 -> Pad 1 OUT1_LC RIGHT facing L4.2/F_OUT1!)
-    b.place("D15",  105.5, 48.8, 180)          # SMBJ30A internal clamp (rot=180 -> Pad 1 OUT2_LC RIGHT facing L5.2/F_OUT2!)
-    b.place("C31",  105.5, 30.6, 0)            # 10 nF 100V C0G damped output differential shunt
-    b.place("R27",  105.5, 33.6, 0)            # 22R 1206 damping resistor for C31
-    b.place("F3",   113.5, 17.5, 270)          # Littelfuse RKEF500 60V 5A/10A PTC (Pad 1 OUT1_LC UP @ 12.4, Pad 2 OUT1_F @ 22.6)
-    b.place("F4",   113.5, 46.5,  90)          # Littelfuse RKEF500 60V 5A/10A PTC (Pad 1 OUT2_LC DOWN @ 51.6, Pad 2 OUT2_F @ 41.4)
-    b.place("L6",   126.2, 32.0, 0)            # TDK ACM90V-701-2PL-TL00 Output HF CM choke (X=[120.3..132.1])
+    # ---- STAGE 4: OUTPUT-EMI (90-deg folded F3/F4 right at SH1 +X wall -> L4/L5 + C31/R27 + D14/D15 -> L6 CM choke!)
+    b.place("F3",   103.5, 21.5,  90)          # RKEF500 (Pad 1 OUT1_FT DOWN @ 26.6, Pad 2 OUT1_F UP @ 16.4; folds -X over SH1!)
+    b.place("F4",   103.5, 48.5, 270)          # RKEF500 (Pad 1 OUT2_FT UP @ 43.4, Pad 2 OUT2_F DOWN @ 53.6; folds -X over SH1!)
+    b.place("C28",  107.8, 30.8, 0)            # 1 nF C0G OUT1_FT shunt right beside F3.1 via array
+    b.place("C29",  107.8, 39.2, 0)            # 1 nF C0G OUT2_FT shunt right beside F4.1 via array
+    b.place("L4",   113.2, 26.5, 0)            # Coilcraft XAL5030-222MEC 2.2 uH OUT1 slew inductor (OUT1_F -> OUT1_LC)
+    b.place("L5",   113.2, 43.5, 0)            # Coilcraft XAL5030-222MEC 2.2 uH OUT2 slew inductor (OUT2_F -> OUT2_LC)
+    b.place("D14",  113.2, 16.5, 180)          # SMBJ30A internal clamp (Pad 1 OUT1_LC RIGHT @ 115.3, Pad 2 GND LEFT @ 111.1)
+    b.place("D15",  113.2, 53.5, 180)          # SMBJ30A internal clamp (Pad 1 OUT2_LC RIGHT @ 115.3, Pad 2 GND LEFT @ 111.1)
+    b.place("C31",  113.2, 33.4, 180)          # 10 nF 100V C0G DM shunt (Pad 1 OUT1_LC RIGHT @ 114.7, Pad 2 DM_OUT_MID LEFT)
+    b.place("R27",  113.2, 36.6, 0)            # 22R 1206 DM damper (Pad 1 DM_OUT_MID LEFT @ 111.7, Pad 2 OUT2_LC RIGHT @ 114.7)
+    b.place("L6",   126.2, 35.0, 0)            # TDK ACM90V-701-2PL-TL00 Output HF CM choke (X=[120.3..132.1])
 
     # ---- STAGE 5: OUTPUT (External diff TVS D16, tri-decade output C0G Y-caps -> CHASSIS_RF, #6-32 Motor Studs J1/J3)
-    b.place("J1",   144.0, 19.0, 0)            # OUT1 Keystone 8191 #6-32 stud (X=[139.6..148.4], Y=[13.6..24.4])
-    b.place("D16",  143.5, 32.0, 270)          # SMBJ30CA bidirectional TVS cleanly between J1 and J3 (Pad 1 OUT1 UP, Pad 2 OUT2 DOWN)
-    b.place("J3",   144.0, 45.0, 0)            # OUT2 Keystone 8191 #6-32 stud (X=[139.6..148.4], Y=[39.6..50.4], 26 mm pitch!)
+    b.place("J1",   144.0, 21.0, 0)            # OUT1 Keystone 8191 #6-32 stud (X=[139.6..148.4], Y=[15.6..26.4])
+    b.place("D16",  143.5, 35.0, 270)          # SMBJ30CA bidirectional TVS cleanly between J1 and J3 (Pad 1 OUT1 UP, Pad 2 OUT2 DOWN)
+    b.place("J3",   144.0, 49.0, 0)            # OUT2 Keystone 8191 #6-32 stud (X=[139.6..148.4], Y=[43.6..54.4], 28 mm pitch!)
     # Top output C0G Y-caps (OUT1_EXT -> CHASSIS_RF near H3)
     b.place("CY15", 135.0,  2.8, 0)            # 100 pF 100V C0G (VOR/VHF COM/ILS GS)
     b.place("CY17", 135.0,  5.6, 0)            # 22 pF 100V C0G (ADS-B/GPS L5/L2)
     b.place("CY19", 135.0,  8.4, 0)            # 10 pF 100V C0G (GPS L1 1575.42 / 2.4-5G)
     # Bottom output C0G Y-caps (OUT2_EXT -> CHASSIS_RF near H4)
-    b.place("CY16", 135.0, 55.6, 0)            # 100 pF 100V C0G
-    b.place("CY18", 135.0, 58.4, 0)            # 22 pF 100V C0G
-    b.place("CY20", 135.0, 61.2, 0)            # 10 pF 100V C0G
+    b.place("CY16", 135.0, 61.6, 0)            # 100 pF 100V C0G
+    b.place("CY18", 135.0, 64.4, 0)            # 22 pF 100V C0G
+    b.place("CY20", 135.0, 67.2, 0)            # 10 pF 100V C0G
 
     # =================================================================================================================
     #  Net Classes (IPC-2221B CUR-01 @ 1.25 x 3.75 A = 4.69 A, 20 C rise on 2 oz outer copper -> 0.90 mm min; use 1.60 mm!)
@@ -1348,189 +1338,184 @@ def build(out: str) -> bp.Board:
     )
 
     # =================================================================================================================
-    #  Copper Pours: Unbroken In1.Cu & B.Cu GND Planes (ZERO CM-Choke Bridging!), Disjoint CHASSIS_RF & 2 oz Power Pours
+    #  Copper Pours (Rev B 150 x 70 mm): Unbroken In1.Cu & B.Cu GND Planes, Disjoint CHASSIS_RF & 2 oz Power Pours
     # =================================================================================================================
-    # 1. SOLID UNBROKEN INTERNAL GND REFERENCE PLANE on In1.Cu: strictly spans X=[35.5..122.5], Y=[4.4..59.6] so it
-    #    starts at L2's internal GND pins + U1's 5 kVrms barrier, stops strictly BEFORE L6, and clears CHASSIS_RF bars!
-    b.pour("GND", ("In1.Cu",), outline=[(35.5, 4.4), (122.5, 4.4), (122.5, 59.6), (35.5, 59.6)],
+    # 1. SOLID UNBROKEN INTERNAL GND REFERENCE PLANE on In1.Cu: spans X=[35.5..122.5], Y=[4.4..65.6] (starts strictly at
+    #    L2's internal GND pins + U1's 5 kVrms barrier, stops strictly BEFORE L6, and clears CHASSIS_RF perimeter bars!)
+    b.pour("GND", ("In1.Cu",), outline=[(35.5, 4.4), (122.5, 4.4), (122.5, 65.6), (35.5, 65.6)],
            priority=0, clearance=0.25, connect="solid")
-    # Continuous B.Cu GND return plane spanning Y=[4.6..59.4] (stitches all perimeter GND vias, notched cleanly around CHASSIS_RF tab!)
+    # Continuous B.Cu GND return plane spanning Y=[4.6..65.4] (notched cleanly around CHASSIS_RF single-point tie tab!)
     b.pour("GND", ("B.Cu",), outline=[
-        (35.5, 4.6), (122.5, 4.6), (122.5, 59.4), (85.0, 59.4),
-        (85.0, 53.8), (62.0, 53.8), (62.0, 59.4), (35.5, 59.4),
+        (35.5, 4.6), (122.5, 4.6), (122.5, 65.4), (85.0, 65.4),
+        (85.0, 59.8), (62.0, 59.8), (62.0, 65.4), (35.5, 65.4),
     ], priority=0, clearance=0.25, connect="solid")
     # High-current F.Cu GND landing pads at L2.3 & Q9/Q10 source bus for 6x 0.55 mm barrel ampacity (< 12 C rise @ 4.69 A!)
-    b.pour("GND", ("F.Cu",), outline=[(35.4, 19.4), (40.6, 19.4), (40.6, 23.4), (35.4, 23.4)],
+    b.pour("GND", ("F.Cu",), outline=[(35.4, 22.4), (40.6, 22.4), (40.6, 26.4), (35.4, 26.4)],
            priority=1, clearance=0.25, connect="solid")
     b.pour("GND", ("F.Cu",), outline=[
-        (83.2, 29.8), (86.5, 29.8), (86.5, 31.3), (90.9, 31.3),
-        (90.9, 32.7), (87.8, 32.7), (87.8, 34.2), (84.5, 34.2),
-        (84.5, 32.7), (83.2, 32.7),
+        (83.2, 32.8), (86.5, 32.8), (86.5, 34.3), (90.9, 34.3),
+        (90.9, 35.7), (87.8, 35.7), (87.8, 37.2), (84.5, 37.2),
+        (84.5, 35.7), (83.2, 35.7),
     ], priority=1, clearance=0.25, connect="solid")
 
-    # 2. ISOLATED CHASSIS_RF RING on B.Cu + buried In2.Cu right bridge (links all 4 #6-32 pads H1..H4 & all Y-caps
-    #    with zero DC tie to GND and zero tracks cutting across OUT1_EXT / OUT2_EXT 2 oz power pours!)
+    # 2. ISOLATED CHASSIS_RF RING on B.Cu + buried In2.Cu right bridge (links all 4 #6-32 pads H1..H4 & all Y-caps)
     b.pour("CHASSIS_RF", ("B.Cu",), outline=[
         (1.2, 1.2), (148.8, 1.2), (148.8, 9.8), (131.0, 9.8),
         (131.0, 3.6), (22.5, 3.6), (22.5, 9.8), (1.2, 9.8),
     ], priority=2, clearance=0.45, connect="solid")
-    # Continuous bottom CHASSIS_RF perimeter bar linking H2, C30/C32/R26 single-point RF tie, and H4
     b.pour("CHASSIS_RF", ("B.Cu",), outline=[
-        (1.2, 54.2), (22.5, 54.2), (22.5, 60.4), (63.0, 60.4), (63.0, 54.8),
-        (84.0, 54.8), (84.0, 60.4), (131.0, 60.4), (131.0, 54.2), (148.8, 54.2),
-        (148.8, 62.8), (1.2, 62.8),
+        (1.2, 60.2), (22.5, 60.2), (22.5, 66.4), (63.0, 66.4), (63.0, 60.8),
+        (84.0, 60.8), (84.0, 66.4), (131.0, 66.4), (131.0, 60.2), (148.8, 60.2),
+        (148.8, 68.8), (1.2, 68.8),
     ], priority=2, clearance=0.45, connect="solid")
-    # Buried In2.Cu right-side CHASSIS_RF bridge closing H1-H3 <-> H2-H4 cleanly underneath unbroken OUT1/OUT2 F/B pours!
-    b.pour("CHASSIS_RF", ("In2.Cu",), outline=[(135.2, 1.2), (138.4, 1.2), (138.4, 62.8), (135.2, 62.8)],
+    b.pour("CHASSIS_RF", ("In2.Cu",), outline=[(135.2, 1.2), (138.4, 1.2), (138.4, 68.8), (135.2, 68.8)],
            priority=2, clearance=0.45, connect="solid")
 
     # 3. HIGH-CURRENT 2 oz F.Cu & BURIED In2.Cu SOLID POWER POURS (ultra-low mOhm & minimal switching loop inductance!)
-    # Input bolted studs J4 (24V+) & J5 (24V-) -> D3 -> L1 (solid 2 oz F.Cu + B.Cu wraps all 4 Keystone legs & D3 pads!)
-    b.pour("VIN_EXT",  ("F.Cu", "B.Cu"), outline=[(1.6, 10.6), (21.2, 10.6), (21.2, 24.2), (1.6, 24.2)],
+    # Input bolted studs J4 (PWR+) & J5 (PWR-) -> D3 -> L1 (solid 2 oz F.Cu + B.Cu wraps all 4 Keystone legs & D3 pads!)
+    b.pour("VIN_EXT",  ("F.Cu", "B.Cu"), outline=[(1.6, 11.0), (21.2, 11.0), (21.2, 22.2), (1.6, 22.2)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("RTN_EXT",  ("F.Cu", "B.Cu"), outline=[(1.6, 27.8), (21.2, 27.8), (21.2, 41.8), (1.6, 41.8)],
+    b.pour("RTN_EXT",  ("F.Cu", "B.Cu"), outline=[(1.6, 23.4), (21.2, 23.4), (21.2, 34.4), (1.6, 34.4)],
            priority=1, clearance=0.25, connect="solid")
     # L1 -> L2 intermediate CM bridge
-    b.pour("VIN_CM1",  ("F.Cu",), outline=[(23.0, 14.5), (29.8, 14.5), (29.8, 18.2), (23.0, 18.2)],
+    b.pour("VIN_CM1",  ("F.Cu",), outline=[(23.0, 16.5), (29.8, 16.5), (29.8, 21.2), (23.0, 21.2)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("RTN_CM1",  ("F.Cu",), outline=[(23.0, 19.2), (29.8, 19.2), (29.8, 29.2), (23.0, 29.2)],
+    b.pour("RTN_CM1",  ("F.Cu",), outline=[(23.0, 22.2), (29.8, 22.2), (29.8, 32.5), (23.0, 32.5)],
            priority=1, clearance=0.25, connect="solid")
     # L2 -> C10..C12 -> L3
-    b.pour("VIN_CM2",  ("F.Cu",), outline=[(35.0, 11.5), (42.0, 11.5), (42.0, 18.2), (35.0, 18.2)],
+    b.pour("VIN_CM2",  ("F.Cu",), outline=[(35.0, 14.5), (42.0, 14.5), (42.0, 21.2), (35.0, 21.2)],
            priority=1, clearance=0.25, connect="solid")
     # VIN_DM enters SH1 strictly buried on In2.Cu stripline beneath SH1 wall (6x 0.60 mm vias each end -> < 10 C rise!)
-    b.pour("VIN_DM",   ("F.Cu",), outline=[(43.6, 9.6), (47.0, 9.6), (47.0, 21.8), (43.6, 21.8)],
+    b.pour("VIN_DM",   ("F.Cu",), outline=[(43.6, 12.6), (47.0, 12.6), (47.0, 24.8), (43.6, 24.8)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("VIN_DM",   ("F.Cu",), outline=[(50.0, 14.6), (53.6, 14.6), (53.6, 21.8), (50.0, 21.8)],
+    b.pour("VIN_DM",   ("F.Cu",), outline=[(50.0, 17.6), (53.6, 17.6), (53.6, 24.8), (50.0, 24.8)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("VIN_DM",   ("In2.Cu",), outline=[(43.6, 9.6), (53.8, 9.6), (53.8, 30.5), (38.0, 30.5), (38.0, 21.0), (43.6, 21.0)],
+    b.pour("VIN_DM",   ("In2.Cu",), outline=[(43.6, 12.6), (53.8, 12.6), (53.8, 33.5), (38.0, 33.5), (38.0, 24.0), (43.6, 24.0)],
            priority=1, clearance=0.25, connect="solid")
     # VIN_CORE wide buried In2.Cu bus + dedicated F.Cu stitch islands on FL1.3, C17..C20, Q7.S1..3 & Q8.S1..3 (< 12 C rise!)
-    b.pour("VIN_CORE", ("In2.Cu",), outline=[(55.5, 14.3), (81.4, 14.3), (81.4, 49.4), (71.6, 49.4), (71.6, 22.3), (55.5, 22.3)],
+    b.pour("VIN_CORE", ("In2.Cu",), outline=[(55.5, 17.3), (81.4, 17.3), (81.4, 52.4), (71.6, 52.4), (71.6, 25.3), (55.5, 25.3)],
            priority=1, clearance=0.25, connect="solid")
-    # Stepped F.Cu island at FL1.3 leaves a wide 1.75 mm F.Cu corridor on X=[57.1..58.6] for DRV1 beside D10!
     b.pour("VIN_CORE", ("F.Cu",), outline=[
-        (55.8, 14.3), (58.3, 14.3), (58.3, 19.3), (57.1, 19.3), (57.1, 22.3), (55.8, 22.3),
+        (55.8, 17.3), (58.3, 17.3), (58.3, 22.3), (57.1, 22.3), (57.1, 25.3), (55.8, 25.3),
     ], priority=1, clearance=0.25, connect="solid")
-    b.pour("VIN_CORE", ("F.Cu",), outline=[(71.9, 14.9), (74.0, 14.9), (74.0, 21.3), (71.9, 21.3)],
+    b.pour("VIN_CORE", ("F.Cu",), outline=[(71.9, 17.9), (74.0, 17.9), (74.0, 24.3), (71.9, 24.3)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("VIN_CORE", ("F.Cu",), outline=[(71.9, 42.7), (74.0, 42.7), (74.0, 49.1), (71.9, 49.1)],
+    b.pour("VIN_CORE", ("F.Cu",), outline=[(71.9, 45.7), (74.0, 45.7), (74.0, 52.1), (71.9, 52.1)],
            priority=1, clearance=0.25, connect="solid")
-    # Dedicated 6-via F.Cu VIN_CORE landing islands flooding Q7.S1..3 (Y=18.1..20.6) & Q8.S1..3 (Y=42.1..44.6), clear of GP1/GP2!
-    b.pour("VIN_CORE", ("F.Cu",), outline=[(77.9, 14.5), (81.4, 14.5), (81.4, 21.1), (77.9, 21.1)],
+    b.pour("VIN_CORE", ("F.Cu",), outline=[(77.9, 17.5), (81.4, 17.5), (81.4, 24.1), (77.9, 24.1)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("VIN_CORE", ("F.Cu",), outline=[(77.9, 39.2), (81.4, 39.2), (81.4, 45.1), (77.9, 45.1)],
+    b.pour("VIN_CORE", ("F.Cu",), outline=[(77.9, 42.2), (81.4, 42.2), (81.4, 48.1), (77.9, 48.1)],
            priority=1, clearance=0.25, connect="solid")
-    # Tight Switch-Node 2 oz F.Cu Islands inside SH1 (minimal area for lowest capacitive E-field coupling to shield lid!)
-    b.pour("SW_OUT1",  ("F.Cu",), outline=[(82.5, 16.8), (92.2, 16.8), (92.2, 27.0), (82.5, 27.0)],
+    # Tight Switch-Node 2 oz F.Cu Islands inside SH1
+    b.pour("SW_OUT1",  ("F.Cu",), outline=[(82.5, 19.8), (92.2, 19.8), (92.2, 30.0), (82.5, 30.0)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("SW_OUT2",  ("F.Cu",), outline=[(82.5, 37.0), (92.2, 37.0), (92.2, 47.2), (82.5, 47.2)],
+    b.pour("SW_OUT2",  ("F.Cu",), outline=[(82.5, 40.0), (92.2, 40.0), (92.2, 50.2), (82.5, 50.2)],
            priority=1, clearance=0.25, connect="solid")
-    # OUT1_FT & OUT2_FT exit SH1 strictly buried on wide 10.0 mm In2.Cu striplines (clears SH1 GND fence anti-pads with >= 6.5 mm net Cu!)
-    b.pour("OUT1_FT",  ("F.Cu",), outline=[(94.1, 22.4), (98.1, 22.4), (98.1, 28.2), (94.1, 28.2)],
+    # OUT1_FT & OUT2_FT exit SH1 strictly buried on wide In2.Cu striplines straight to 90-deg folded F3.1 / F4.1 + 6-via arrays!
+    b.pour("OUT1_FT",  ("F.Cu",), outline=[(94.1, 25.4), (98.1, 25.4), (98.1, 31.2), (94.1, 31.2)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("OUT1_FT",  ("F.Cu",), outline=[(101.2, 22.2), (104.6, 22.2), (104.6, 28.8), (101.2, 28.8)],
+    b.pour("OUT1_FT",  ("F.Cu",), outline=[(101.8, 24.4), (108.4, 24.4), (108.4, 29.4), (101.8, 29.4)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("OUT1_FT",  ("In2.Cu",), outline=[(94.1, 19.8), (104.8, 19.8), (104.8, 29.8), (94.1, 29.8)],
+    b.pour("OUT1_FT",  ("In2.Cu",), outline=[(94.1, 20.6), (108.6, 20.6), (108.6, 33.6), (94.1, 33.6)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("OUT2_FT",  ("F.Cu",), outline=[(94.1, 35.8), (98.1, 35.8), (98.1, 41.6), (94.1, 41.6)],
+    b.pour("OUT2_FT",  ("F.Cu",), outline=[(94.1, 38.8), (98.1, 38.8), (98.1, 44.6), (94.1, 44.6)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("OUT2_FT",  ("F.Cu",), outline=[(101.2, 35.2), (104.6, 35.2), (104.6, 41.8), (101.2, 41.8)],
+    b.pour("OUT2_FT",  ("F.Cu",), outline=[(101.8, 40.6), (108.4, 40.6), (108.4, 45.6), (101.8, 45.6)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("OUT2_FT",  ("In2.Cu",), outline=[(94.1, 34.2), (104.8, 34.2), (104.8, 44.2), (94.1, 44.2)],
+    b.pour("OUT2_FT",  ("In2.Cu",), outline=[(94.1, 36.4), (108.6, 36.4), (108.6, 49.4), (94.1, 49.4)],
            priority=1, clearance=0.25, connect="solid")
-    # Wide 2 oz F.Cu pours bridging L4.2/D14.1 -> F_OUT1.1 (OUT1_LC) & F_OUT1.2 -> L6.1 (OUT1_F) + Y-mirror OUT2 (~1.5 C rise!)
-    b.pour("OUT1_LC",  ("F.Cu",), outline=[
-        (106.5, 10.6), (115.2, 10.6), (115.2, 15.0), (110.2, 15.0), (110.2, 27.6), (106.5, 27.6),
-    ], priority=1, clearance=0.25, connect="solid")
+    # Wide 2 oz F.Cu pours bridging F3.2 -> L4.1 (OUT1_F), L4.2/D14.1/C31.1 -> L6.1 (OUT1_LC) + exact Y-mirror OUT2!
     b.pour("OUT1_F",   ("F.Cu",), outline=[
-        (111.6, 20.6), (123.2, 20.6), (123.2, 31.2), (116.5, 31.2), (116.5, 24.8), (111.6, 24.8),
-    ], priority=1, clearance=0.25, connect="solid")
-    b.pour("OUT2_LC",  ("F.Cu",), outline=[
-        (106.5, 36.4), (110.2, 36.4), (110.2, 49.0), (115.2, 49.0), (115.2, 53.4), (106.5, 53.4),
+        (101.8, 14.5), (108.8, 14.5), (108.8, 20.4), (112.4, 20.4),
+        (112.4, 29.6), (109.2, 29.6), (109.2, 23.6), (101.8, 23.6),
     ], priority=1, clearance=0.25, connect="solid")
     b.pour("OUT2_F",   ("F.Cu",), outline=[
-        (111.6, 39.2), (116.5, 39.2), (116.5, 32.8), (123.2, 32.8), (123.2, 43.4), (111.6, 43.4),
+        (101.8, 46.4), (109.2, 46.4), (109.2, 40.4), (112.4, 40.4),
+        (112.4, 49.6), (108.8, 49.6), (108.8, 55.5), (101.8, 55.5),
     ], priority=1, clearance=0.25, connect="solid")
-    # External post-CM bolted motor stud pours L6 -> D16 -> J1 (OUT1) & J3 (OUT2) on solid 2 oz F.Cu + B.Cu!
-    b.pour("OUT1_EXT", ("F.Cu", "B.Cu"), outline=[(129.0, 13.6), (148.4, 13.6), (148.4, 31.0), (129.0, 31.0)],
+    b.pour("OUT1_LC",  ("F.Cu",), outline=[(114.0, 14.5), (123.2, 14.5), (123.2, 34.4), (114.0, 34.4)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("OUT2_EXT", ("F.Cu", "B.Cu"), outline=[(129.0, 33.0), (148.4, 33.0), (148.4, 50.4), (129.0, 50.4)],
+    b.pour("OUT2_LC",  ("F.Cu",), outline=[(114.0, 35.6), (123.2, 35.6), (123.2, 55.5), (114.0, 55.5)],
+           priority=1, clearance=0.25, connect="solid")
+    # External post-CM bolted motor stud pours L6 -> D16 -> J1 (OUT1) & J3 (OUT2) on solid 2 oz F.Cu + B.Cu!
+    b.pour("OUT1_EXT", ("F.Cu", "B.Cu"), outline=[(129.0, 15.6), (148.4, 15.6), (148.4, 33.8), (129.0, 33.8)],
+           priority=1, clearance=0.25, connect="solid")
+    b.pour("OUT2_EXT", ("F.Cu", "B.Cu"), outline=[(129.0, 36.2), (148.4, 36.2), (148.4, 54.4), (129.0, 54.4)],
            priority=1, clearance=0.25, connect="solid")
 
     # =================================================================================================================
     #  EMC-02 Stitched GND Via Fence (<= 2.4 mm pitch <= lambda/20 @ 5.85 GHz!) & Parallel Power Via Arrays
     # =================================================================================================================
     fence_pts: list[tuple[float, float]] = []
-    # Ultra-tight 2.4 mm pitch GND via ring completely encircling Laird BMI-S-230-F shield wall!
+    # Ultra-tight 2.4 mm pitch GND via ring completely encircling Laird BMI-S-230-F shield wall (centered Y=35.0)!
     x = 47.6
     while x <= 100.4 + 1e-6:
-        fence_pts.append((round(x, 2), 11.8))
-        fence_pts.append((round(x, 2), 52.2))
+        fence_pts.append((round(x, 2), 14.8))
+        fence_pts.append((round(x, 2), 55.2))
         x += 2.4
-    y = 14.2
-    while y <= 49.8 + 1e-6:
+    y = 17.2
+    while y <= 52.8 + 1e-6:
         fence_pts.append((47.6, round(y, 2)))
         fence_pts.append((100.4, round(y, 2)))
         y += 2.4
-    # Perimeter GND stitching along top/bottom of internal filtered zone (skips F_OUT1/2 courtyard at X=113.5!)
-    for vx in (40.8, 43.2, 45.6, 102.0, 104.4, 106.8, 109.2, 117.6, 120.0):
+    # Perimeter GND stitching along top/bottom of internal filtered zone (clears F3/F4 CrtYd at X=[101.5..105.5]!)
+    for vx in (40.8, 43.2, 45.6, 107.2, 109.6, 112.0, 114.4, 116.8, 119.2, 121.4):
         fence_pts.append((vx, 5.2))
-    for vx in (36.0, 38.4, 40.8, 43.2, 45.6, 102.0, 104.4, 106.8, 109.2, 117.6, 120.0):
-        fence_pts.append((vx, 59.0))
+    for vx in (36.0, 38.4, 40.8, 43.2, 45.6, 107.2, 109.6, 112.0, 114.4, 116.8, 119.2, 121.4):
+        fence_pts.append((vx, 64.8))
     b.stitch("GND", fence_pts, via=0.6, drill=0.3)
 
     # High-current 0.55 mm barrel GND return arrays at L2.3 & Q9/Q10 source bus (6x 0.0346 = 0.207 mm2 -> < 12 C rise!)
     b.stitch("GND", [
-        (36.2, 21.7), (37.8, 21.7), (39.4, 21.7),
-        (36.2, 22.9), (37.8, 22.9), (39.4, 22.9),
-        (83.8, 31.8), (85.1, 32.0), (86.4, 32.0),
-        (87.7, 32.0), (89.0, 32.0), (90.3, 32.0),
+        (36.2, 24.7), (37.8, 24.7), (39.4, 24.7),
+        (36.2, 25.9), (37.8, 25.9), (39.4, 25.9),
+        (83.8, 34.8), (85.1, 35.0), (86.4, 35.0),
+        (87.7, 35.0), (89.0, 35.0), (90.3, 35.0),
     ], via=0.9, drill=0.55)
 
     # Low-inductance CHASSIS_RF stitch vias linking B.Cu top/bottom bars <-> buried In2.Cu right bridge (0.7/0.35 mm)
     b.stitch("CHASSIS_RF", [
         (137.6, 2.8), (137.6, 5.6), (137.6, 8.4),
-        (137.6, 55.6), (137.6, 58.4), (137.6, 61.2),
+        (137.6, 61.6), (137.6, 64.4), (137.6, 67.2),
     ], via=0.7, drill=0.35)
 
     # Parallel F.Cu <-> B.Cu current-sharing stitch vias on input/output 2 oz power pours (4 oz effective copper!)
     b.stitch("VIN_EXT", [
-        (12.2, 15.0), (13.8, 15.0), (15.4, 15.0), (17.0, 15.0),
-        (12.2, 17.0), (13.8, 17.0), (15.4, 17.0), (17.0, 17.0),
+        (12.2, 11.8), (13.8, 11.8), (15.4, 11.8), (17.0, 11.8),
+        (12.2, 13.4), (13.8, 13.4), (15.4, 13.4), (17.0, 13.4),
     ], via=0.6, drill=0.3)
     b.stitch("RTN_EXT", [
-        (12.2, 33.0), (13.8, 33.0), (15.4, 33.0), (17.0, 33.0),
-        (12.2, 39.0), (13.8, 39.0), (15.4, 39.0), (17.0, 39.0),
+        (12.2, 29.8), (13.8, 29.8), (15.4, 29.8), (17.0, 29.8),
+        (12.2, 31.8), (13.8, 31.8), (15.4, 31.8), (17.0, 31.8),
     ], via=0.6, drill=0.3)
     b.stitch("OUT1_EXT", [
-        (132.8, 26.0), (132.8, 27.6), (132.8, 29.2), (132.8, 30.4),
+        (132.8, 28.8), (132.8, 30.4), (132.8, 32.0), (132.8, 33.2),
     ], via=0.6, drill=0.3)
     b.stitch("OUT2_EXT", [
-        (132.8, 33.6), (132.8, 34.8), (132.8, 36.4), (132.8, 38.0),
+        (132.8, 36.8), (132.8, 38.0), (132.8, 39.6), (132.8, 41.2),
     ], via=0.6, drill=0.3)
 
     # High-ampacity multi-via arrays (6x 0.55..0.60 mm barrels = 0.207..0.226 mm2 -> < 12 C rise @ 4.69 A!)
     b.stitch("VIN_DM", [
-        (44.4, 10.6), (45.8, 10.6), (44.4, 19.0), (45.8, 19.0), (44.4, 20.6), (45.8, 20.6),
-        (50.8, 15.6), (52.4, 15.6), (50.8, 17.6), (50.8, 19.4), (50.8, 21.0), (52.4, 21.0),
+        (44.4, 13.6), (45.8, 13.6), (44.4, 22.0), (45.8, 22.0), (44.4, 23.6), (45.8, 23.6),
+        (50.8, 18.6), (52.4, 18.6), (50.8, 20.6), (50.8, 22.4), (50.8, 24.0), (52.4, 24.0),
     ], via=1.0, drill=0.6)
     b.stitch("VIN_CORE", [
-        (56.4, 15.0), (57.7, 15.0), (56.4, 16.4), (57.7, 16.4), (56.4, 20.3), (56.4, 21.6),
-        (78.6, 15.2), (80.2, 15.2), (78.6, 16.7), (80.2, 16.7), (78.6, 18.6), (78.6, 20.2),
-        (78.6, 40.0), (80.2, 40.0), (78.6, 41.5), (80.2, 41.5), (78.6, 43.0), (78.6, 44.4),
+        (56.4, 18.0), (57.7, 18.0), (56.4, 19.4), (57.7, 19.4), (56.4, 23.3), (56.4, 24.6),
+        (78.6, 18.2), (80.2, 18.2), (78.6, 19.7), (80.2, 19.7), (78.6, 21.6), (78.6, 23.2),
+        (78.6, 43.0), (80.2, 43.0), (78.6, 44.5), (80.2, 44.5), (78.6, 46.0), (78.6, 47.4),
     ], via=0.9, drill=0.55)
     b.stitch("VIN_CORE", [
-        (72.4, 15.6), (72.4, 17.2), (72.4, 19.2), (72.4, 20.7),
-        (72.4, 43.3), (72.4, 44.8), (72.4, 46.8), (72.4, 48.4),
+        (72.4, 18.6), (72.4, 20.2), (72.4, 22.2), (72.4, 23.7),
+        (72.4, 46.3), (72.4, 47.8), (72.4, 49.8), (72.4, 51.4),
     ], via=0.6, drill=0.3)
     b.stitch("OUT1_FT", [
-        (95.8, 23.4), (97.2, 23.4), (96.0, 25.2), (97.4, 25.2), (95.8, 27.0), (97.2, 27.0),
-        (101.6, 22.8), (101.6, 24.2), (101.6, 25.6), (101.6, 27.0), (102.8, 28.1), (104.1, 28.1),
+        (95.8, 26.4), (97.2, 26.4), (96.0, 28.2), (97.4, 28.2), (95.8, 30.0), (97.2, 30.0),
+        (106.0, 25.2), (107.4, 25.2), (106.0, 26.8), (107.4, 26.8), (106.0, 28.4), (107.4, 28.4),
     ], via=0.9, drill=0.55)
     b.stitch("OUT2_FT", [
-        (95.8, 37.0), (97.2, 37.0), (96.0, 38.8), (97.4, 38.8), (95.8, 40.6), (97.2, 40.6),
-        (101.6, 37.0), (101.6, 38.4), (101.6, 39.8), (101.6, 41.2), (102.8, 35.9), (104.1, 35.9),
+        (95.8, 40.0), (97.2, 40.0), (96.0, 41.8), (97.4, 41.8), (95.8, 43.6), (97.2, 43.6),
+        (106.0, 41.6), (107.4, 41.6), (106.0, 43.2), (107.4, 43.2), (106.0, 44.8), (107.4, 44.8),
     ], via=0.9, drill=0.55)
 
     return b
