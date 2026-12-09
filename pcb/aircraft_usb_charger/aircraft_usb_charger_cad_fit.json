@@ -1,6 +1,6 @@
 {
  "board": "aircraft_usb_charger",
- "rev": "B.2",
+ "rev": "B.3",
  "frame": "x right, y up, seen from the top (F.Cu) side, mm",
  "thickness_mm": 1.6,
  "copper_layers": 4,
@@ -137,7 +137,7 @@
    "side": "top",
    "x": 23.6,
    "y_up": -13.0,
-   "rot_deg": 90.0,
+   "rot_deg": -90.0,
    "box_mm": [
     22.575,
     -14.745,
@@ -163,22 +163,6 @@
    "height_mm": 0.9,
    "value": "100n100",
    "mpn": "CC0603KRX7R0BB104"
-  },
-  {
-   "ref": "C16",
-   "side": "bottom",
-   "x": 24.8,
-   "y_up": -7.0,
-   "rot_deg": 0.0,
-   "box_mm": [
-    23.275,
-    -7.775,
-    26.325,
-    -6.225
-   ],
-   "height_mm": 0.9,
-   "value": "10n",
-   "mpn": "CL10B103KB8NNNC"
   },
   {
    "ref": "C17",
@@ -1073,8 +1057,8 @@
     -13.425
    ],
    "height_mm": 0.55,
-   "value": "10k",
-   "mpn": "0603WAF1002T5E"
+   "value": "100k",
+   "mpn": "0603WAF1003T5E"
   },
   {
    "ref": "R12",
@@ -1105,8 +1089,8 @@
     -8.425
    ],
    "height_mm": 0.55,
-   "value": "47.5k",
-   "mpn": "0603WAF4752T5E"
+   "value": "49.9k",
+   "mpn": "0603WAF4992T5E"
   },
   {
    "ref": "R14",
@@ -1237,6 +1221,22 @@
    "mpn": "0805W8F330LT5E"
   },
   {
+   "ref": "R24",
+   "side": "bottom",
+   "x": 24.8,
+   "y_up": -7.0,
+   "rot_deg": 0.0,
+   "box_mm": [
+    23.275,
+    -7.775,
+    26.325,
+    -6.225
+   ],
+   "height_mm": 0.55,
+   "value": "100R",
+   "mpn": "0603WAF1000T5E"
+  },
+  {
    "ref": "R3",
    "side": "bottom",
    "x": 12.6,
@@ -1329,8 +1329,8 @@
     -4.025
    ],
    "height_mm": 0.55,
-   "value": "18.2k",
-   "mpn": "0603WAF1822T5E"
+   "value": "6.8k",
+   "mpn": "0603WAF6801T5E"
   },
   {
    "ref": "R9",
@@ -1385,16 +1385,16 @@
    "side": "top",
    "x": 27.8,
    "y_up": -13.0,
-   "rot_deg": 90.0,
+   "rot_deg": 0.0,
    "box_mm": [
-    25.125,
-    -15.675,
-    30.475,
-    -10.325
+    25.305,
+    -15.245,
+    30.295,
+    -10.755
    ],
    "height_mm": 1.0,
-   "value": "LT8640SIV",
-   "mpn": "LT8640SIV#PBF"
+   "value": "LM61460AAN",
+   "mpn": "LM61460AANRJRR"
   },
   {
    "ref": "U3",

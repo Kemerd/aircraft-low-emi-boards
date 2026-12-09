@@ -77,12 +77,11 @@ RES = {
     100: ("0603WAF1000T5E", "C22775"),
     3300: ("0603WAF3301T5E", "C22978"),
     4020: ("0603WAF4021T5E", "C23040"),
+    6800: ("0603WAF6801T5E", "C23212"),
     10000: ("0603WAF1002T5E", "C25804"),
     15000: ("0603WAF1502T5E", "C22809"),
-    18200: ("0603WAF1822T5E", "C22892"),
     24900: ("0603WAF2492T5E", "C25962"),
     47000: ("0603WAF4702T5E", "C25819"),
-    47500: ("0603WAF4752T5E", "C23061"),
     49900: ("0603WAF4992T5E", "C23184"),
     56000: ("0603WAF5602T5E", "C23206"),
     100000: ("0603WAF1003T5E", "C25803"),
@@ -190,7 +189,7 @@ def build(out: str) -> bp.Board:
         "PD_CC1", "PD_CC2", "USB_CC1", "USB_CC2",
         "EFUSE_BGATE", "EFUSE_DRV", "EFUSE_UVLO", "EFUSE_OVP", "EFUSE_ILIM", "EFUSE_DVDT", "EFUSE_PGTH",
         "EFUSE_FLT", "EFUSE_SHDN", "SW_SHDN",
-        "BUCK_EN", "BUCK_RT", "BUCK_SS", "BUCK_PG", "BUCK_BST", "BUCK_INTVCC", "BUCK_FB", "FB_MID",
+        "BUCK_EN", "BUCK_RT", "BUCK_RBOOT", "BUCK_PG", "BUCK_BST", "BUCK_INTVCC", "BUCK_FB", "FB_MID",
         "VBUS_P_CTRL", "Q2_GATE", "PD_CSP", "PD_VDDD", "PD_VCCD",
         "LED_FLT_A", "LED_PG_A",
     ]
@@ -228,7 +227,7 @@ def build(out: str) -> bp.Board:
     b = bp.Board(
         BOARD,
         "Ultra-Compact Low-EMI 6-33V QC 3.0 / USB-PD 3.0 Companion Charger",
-        "B.2",
+        "B.3",
         out,
         layers=4,
         thickness=1.6,
@@ -384,7 +383,7 @@ def build(out: str) -> bp.Board:
             "10": "EFUSE_ILIM", "11": "GND", "12": "EFUSE_SHDN", "14": "EFUSE_FLT", "15": "EFUSE_PGTH",
             "16": "BUCK_EN", "17": "VIN_EFUSE", "18": "VIN_EFUSE", "25": "GND",
         },
-        code="C1850276", height_mm=0.90,
+        code="C52940996", height_mm=0.90,
         abs_max_v={
             "1": {"min": -0.3, "max": 67.0}, "2": {"min": -0.3, "max": 67.0}, "4": {"min": -60.0, "max": 81.0},
             "5": {"min": -60.0, "max": 67.0}, "6": {"min": -0.3, "max": 67.0}, "7": {"min": -0.3, "max": 5.5},
@@ -393,16 +392,16 @@ def build(out: str) -> bp.Board:
             "17": {"min": -0.3, "max": 67.0}, "18": {"min": -0.3, "max": 67.0},
         },
         model={
-            "kind": "efuse", "i_limit": 4.48, "tol": 0.08, "dvdt_v_per_s": 4800.0, "r_on": 0.031,
-            "uvlo_on": 4.3, "uvlo_off": 4.0, "en_on": 1.20, "en_off": 1.12, "v_in_max": 60.0,
+            "kind": "efuse", "i_limit": 4.48, "tol": 0.08, "dvdt_v_per_s": 4800.0, "r_on": 0.030,
+            "uvlo_on": 4.3, "uvlo_off": 4.0, "en_on": 1.20, "en_off": 1.12, "v_in_max": 40.0,
             "retry": "auto", "t_retry_s": 0.050, "t_sd_c": 150.0, "t_sd_hyst_c": 15.0, "r_flt_ohm": 40.0,
             "pins": {"in": "1", "out": "17", "flt": "14", "en": "6", "ilim": "10", "gnd": "8"},
-            "src": "TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, "
-                   "dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq)",
+            "src": "Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM "
+                   "(4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max",
         },
         thermal={
             "tj_max_c": 125.0, "rth_ja_k_per_w": 36.2, "margin_c": 25.0,
-            "src": "TI TPS26630 datasheet Table 6.4 (RGE 24-VQFN): RthJA 36.2 C/W, TJ max 125 C; DER-01 25 C margin",
+            "src": "TPS26630RGER(TOKMAS) QFN-24 4x4 mm (LCSC C52940996): RthJA 36.2 C/W, TJ max 125 C; DER-01 25 C margin",
         },
     )
 
@@ -430,7 +429,7 @@ def build(out: str) -> bp.Board:
     add_cap(b, "C38", "10n", "EFUSE_SHDN", "GND")
 
     # eFuse programming network (#150 universal 6-33 V): ILIM (4.02k -> 4.48 A), dV/dt (10 nF -> 4.8 V/ms),
-    # UVLO = 1.20 * 286/66 = 5.20 V (cranking-safe!), OVP = 1.20 * 286/10 = 34.32 V (clears 32.2V abnormal, < 42V LT8640S!).
+    # UVLO = 1.20 * 286/66 = 5.20 V (cranking-safe!), OVP = 1.20 * 286/10 = 34.32 V (clears 32.2V abnormal, < 42V LM61460!).
     add_res(b, "R1", 4020, "EFUSE_ILIM", "GND")
     add_cap(b, "C3", "10n", "EFUSE_DVDT", "GND")
     add_res(b, "R2", 220000, "VIN_IN", "EFUSE_UVLO")
@@ -499,7 +498,7 @@ def build(out: str) -> bp.Board:
     add_cap(b, "C41", "10p100", "VIN_FILT", "GND", include_esl=False)  # 100 V UHF / ADS-B / GPS / 2.4 GHz input RF shunt
 
     # =================================================================================================================
-    #  STAGE 3: SW-CORE — Compact Steel RF Shield Can (Laird BMI-S-202-F 16.5x16.5x3.6 mm) + LT8640SIV#PBF + XAL4020
+    #  STAGE 3: SW-CORE — Compact Steel RF Shield Can (Laird BMI-S-202-F 16.5x16.5x3.6 mm) + TI LM61460 HotRod + XAL4020
     # =================================================================================================================
     b.part(
         "SH1", "SHIELD 16.5x3.6", "BMI-S-202-F",
@@ -510,67 +509,114 @@ def build(out: str) -> bp.Board:
         note="Laird BMI-S-202-F frame + BMI-S-202-C snap cover (16.50x16.50x3.60mm), DigiKey/Mouser hand-fit",
     )
 
-    # U2: Analog Devices LT8640SIV#PBF (42 V, 6 A Industrial Silent Switcher 2, JV24 4x4 mm LQFN, exact EP2.45x2.45mm
-    # per ADI 8640sfa.pdf p. 28 for clean solder-mask bridge clearance!).
-    b.part(
-        "U2", "LT8640SIV", "LT8640SIV#PBF",
-        "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
+    # Exact TI RJR0014A (VQFN-HR-14, 4.00 x 3.50 x 0.90 mm) land pattern per TI SNVSBD5D Drawing 4223976/H pp. 55-56!
+    # All 14 pins verified micron-for-micron (min pad-to-pad gap 0.225 mm >= 0.18 mm JLCPCB 2 oz outer DRC):
+    #   Left col (X=-1.85): 1 BIAS (L-pad), 2 VCC (-0.525), 3 AGND (0.0), 4 FB (+0.525), 5 PGOOD (L-pad)
+    #   Top row (Y=-1.60/-1.45): 14 CBOOT (-1.125), 13 RBOOT (-0.625), 12 VIN2 (+0.45), 11 PGND2 (L-pad)
+    #   Bot row (Y=+1.60/+1.45): 6 RT (-1.125), 7 EN/SYNC (-0.625), 8 VIN1 (+0.45), 9 PGND1 (L-pad)
+    #   Right center (Y=0.0): 10 SW (X=+1.00, 2.40 x 0.40 mm straight into L3!)
+    fp_rjr14 = b.custom_footprint(
+        "TI_VQFN-HR-14_RJR0014A",
         [
-            ("1", "BIAS", "power_in"), ("2", "INTVCC", "power_out"), ("3", "GND3", "power_in"), ("4", "NC4", "no_connect"),
-            ("5", "VIN5", "power_in"), ("6", "VIN6", "power_in"), ("7", "BST", "passive"),
-            ("8", "SW8", "power_out"), ("9", "SW9", "passive"), ("10", "SW10", "passive"),
-            ("11", "SW11", "passive"), ("12", "SW12", "passive"),
-            ("13", "VIN13", "power_in"), ("14", "VIN14", "power_in"), ("15", "NC15", "no_connect"), ("16", "GND16", "power_in"),
-            ("17", "EN_UV", "input"), ("18", "RT", "passive"), ("19", "CLKOUT", "no_connect"),
-            ("20", "SYNC_MODE", "input"), ("21", "TR_SS", "passive"), ("22", "GND22", "power_in"),
-            ("23", "PG", "open_collector"), ("24", "FB", "input"), ("25", "EPAD", "power_in"),
+            # Pin 1 (BIAS): top-left L-pad (vertical right leg 0.35x1.00 + lower horizontal toe 0.70x0.40)
+            {"num": "1",  "kind": "smd", "shape": "rect", "at": (-1.675, -1.450), "size": (0.350, 1.000)},
+            {"num": "1",  "kind": "smd", "shape": "rect", "at": (-1.850, -1.150), "size": (0.700, 0.400)},
+            # Pins 2, 3, 4 (VCC, AGND, FB): left column 0.70 x 0.30 mm @ 0.525 mm pitch
+            {"num": "2",  "kind": "smd", "shape": "rect", "at": (-1.850, -0.525), "size": (0.700, 0.300)},
+            {"num": "3",  "kind": "smd", "shape": "rect", "at": (-1.850,  0.000), "size": (0.700, 0.300)},
+            {"num": "4",  "kind": "smd", "shape": "rect", "at": (-1.850,  0.525), "size": (0.700, 0.300)},
+            # Pin 5 (PGOOD): bottom-left L-pad (exact Y-mirror of Pin 1)
+            {"num": "5",  "kind": "smd", "shape": "rect", "at": (-1.675,  1.450), "size": (0.350, 1.000)},
+            {"num": "5",  "kind": "smd", "shape": "rect", "at": (-1.850,  1.150), "size": (0.700, 0.400)},
+            # Pins 6, 7 (RT, EN/SYNC): bottom control pins 0.25 x 0.70 mm @ X=-1.125, -0.625
+            {"num": "6",  "kind": "smd", "shape": "rect", "at": (-1.125,  1.600), "size": (0.250, 0.700)},
+            {"num": "7",  "kind": "smd", "shape": "rect", "at": (-0.625,  1.600), "size": (0.250, 0.700)},
+            # Pin 8 (VIN1): bottom power input 0.40 x 1.00 mm @ X=+0.450, Y=+1.450
+            {"num": "8",  "kind": "smd", "shape": "rect", "at": ( 0.450,  1.450), "size": (0.400, 1.000)},
+            # Pin 9 (PGND1): bottom-right power GND L-pad (0.40x1.00 vertical + 0.80x0.40 horizontal wing)
+            {"num": "9",  "kind": "smd", "shape": "rect", "at": ( 1.600,  1.450), "size": (0.400, 1.000)},
+            {"num": "9",  "kind": "smd", "shape": "rect", "at": ( 1.800,  1.150), "size": (0.800, 0.400)},
+            # Pin 10 (SW): center-right high-current switch bar 2.40 x 0.40 mm @ X=+1.000, Y=0.000
+            {"num": "10", "kind": "smd", "shape": "rect", "at": ( 1.000,  0.000), "size": (2.400, 0.400)},
+            # Pin 11 (PGND2): top-right power GND L-pad (exact Y-mirror of Pin 9)
+            {"num": "11", "kind": "smd", "shape": "rect", "at": ( 1.600, -1.450), "size": (0.400, 1.000)},
+            {"num": "11", "kind": "smd", "shape": "rect", "at": ( 1.800, -1.150), "size": (0.800, 0.400)},
+            # Pin 12 (VIN2): top power input 0.40 x 1.00 mm @ X=+0.450, Y=-1.450
+            {"num": "12", "kind": "smd", "shape": "rect", "at": ( 0.450, -1.450), "size": (0.400, 1.000)},
+            # Pins 13, 14 (RBOOT, CBOOT): top bootstrap pins 0.25 x 0.70 mm @ X=-0.625, -1.125
+            {"num": "13", "kind": "smd", "shape": "rect", "at": (-0.625, -1.600), "size": (0.250, 0.700)},
+            {"num": "14", "kind": "smd", "shape": "rect", "at": (-1.125, -1.600), "size": (0.250, 0.700)},
+        ],
+        descr="TI RJR0014A VQFN-HR-14 4.00x3.50x0.90mm HotRod (SNVSBD5D 4223976/H pp. 55-56; LM61460AANRJRR / AFSQRJRRQ1)",
+        courtyard=(4.90, 4.40),
+        body=(4.00, 3.50),
+        model_3d="pcb/aircraft_usb_charger/3d/TI_VQFN-HR-14_RJR0014A.step",
+    )
+
+    # U2: TI LM61460AANRJRR (LCSC C2864505, $1.58, 3-36 V op / 42 V abs max, 6 A HotRod sync buck, VQFN-14-HR RJR0014A,
+    # -40..+150 C TJ, V_FB=1.000 V, fsw=1.858 MHz @ R8=6.8k, RBOOT=100R -> 2.7 ns SW rise for low VHF/GPS harmonics!).
+    # Pin-for-pin drop-in compatible with AEC-Q100 FPWM + Spread Spectrum LM61460AFSQRJRRQ1 (LCSC C2876600, $2.64) on the
+    # exact same RJR0014A footprint, R8=6.8k, and R24=100R!
+    # BIAS (Pin 1) tied to GND per TI SNVSBD5D Table 6-1 (VOUT reaches 12.6 V > 12 V & BIAS abs max 16 V < 24.4 V D2!).
+    b.part(
+        "U2", "LM61460AAN", "LM61460AANRJRR",
+        fp_rjr14,
+        [
+            ("1", "BIAS", "power_in"), ("2", "VCC", "power_out"), ("3", "AGND", "power_in"),
+            ("4", "FB", "input"), ("5", "PGOOD", "open_collector"), ("6", "RT", "passive"),
+            ("7", "EN_SYNC", "input"), ("8", "VIN1", "power_in"), ("9", "PGND1", "power_in"),
+            ("10", "SW", "power_out"), ("11", "PGND2", "power_in"), ("12", "VIN2", "power_in"),
+            ("13", "RBOOT", "passive"), ("14", "CBOOT", "passive"),
         ],
         {
-            "1": "VBUS_SW", "2": "BUCK_INTVCC", "3": "GND",
-            "5": "VIN_FILT", "6": "VIN_FILT", "7": "BUCK_BST",
-            "8": "BUCK_SW", "9": "BUCK_SW", "10": "BUCK_SW", "11": "BUCK_SW", "12": "BUCK_SW",
-            "13": "VIN_FILT", "14": "VIN_FILT", "16": "GND",
-            "17": "BUCK_EN", "18": "BUCK_RT", "20": "BUCK_INTVCC", "21": "BUCK_SS",
-            "22": "GND", "23": "BUCK_PG", "24": "BUCK_FB", "25": "GND",
+            "1": "GND", "2": "BUCK_INTVCC", "3": "GND",
+            "4": "BUCK_FB", "5": "BUCK_PG", "6": "BUCK_RT",
+            "7": "BUCK_EN", "8": "VIN_FILT", "9": "GND",
+            "10": "BUCK_SW", "11": "GND", "12": "VIN_FILT",
+            "13": "BUCK_RBOOT", "14": "BUCK_BST",
         },
-        code="C674126", height_mm=1.0,
+        code="C2864505", height_mm=1.0,
         abs_max_v={
-            "1": {"min": -0.3, "max": 25.0}, "2": {"min": -0.3, "max": 4.0},
-            "5": {"min": -0.3, "max": 42.0}, "6": {"min": -0.3, "max": 42.0},
-            "8": {"min": -0.3, "max": 42.0}, "13": {"min": -0.3, "max": 42.0}, "14": {"min": -0.3, "max": 42.0},
-            "17": {"min": -0.3, "max": 42.0}, "20": {"min": -0.3, "max": 6.0},
-            "23": {"min": -0.3, "max": 42.0}, "24": {"min": -0.3, "max": 4.0},
+            "1": {"min": -0.3, "max": 16.0}, "2": {"min": -0.3, "max": 5.5},
+            "4": {"min": -0.3, "max": 16.0}, "5": {"min": 0.0, "max": 20.0},
+            "6": {"min": -0.3, "max": 5.5}, "7": {"min": -0.3, "max": 42.0},
+            "8": {"min": -0.3, "max": 42.0}, "10": {"min": -0.3, "max": 42.0},
+            "12": {"min": -0.3, "max": 42.0},
         },
         model={
-            "kind": "buck", "v_out": 5.052, "v_ref": 0.970, "tol": 0.015, "f_sw": 2.0e6, "i_limit": 8.5,
-            "v_in_min": 3.4, "v_in_max": 42.0, "r_ds_hs": 0.067, "r_ds_ls": 0.025, "t_soft_start_s": 0.002,
-            "uvlo_on": 3.4, "uvlo_off": 3.1, "pg_threshold": 0.91, "pg_threshold_falling": 0.89,
-            "en_on": 1.00, "en_off": 0.96, "mode": "pcm", "light_load": "fccm", "i_q": 0.0025,
-            "t_on_min_s": 30e-9, "t_off_min_s": 60e-9, "i_peak_min_a": 0.25,
-            "pins": {"vin": "5", "sw": "8", "fb": "24", "en": "17", "pg": "23", "gnd": "3"},
-            "src": "ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, "
-                   "fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM",
+            "kind": "buck", "v_out": 5.006, "v_ref": 1.000, "tol": 0.010, "f_sw": 1.858e6, "i_limit": 8.9,
+            "v_in_min": 3.0, "v_in_max": 36.0, "r_ds_hs": 0.041, "r_ds_ls": 0.021, "t_soft_start_s": 0.005,
+            "uvlo_on": 3.95, "uvlo_off": 2.95, "pg_threshold": 0.92, "pg_threshold_falling": 0.90,
+            "en_on": 1.263, "en_off": 0.909, "mode": "pcm", "light_load": "dcm", "i_q": 0.000018,
+            "t_on_min_s": 55e-9, "t_off_min_s": 65e-9, "i_peak_min_a": 0.25,
+            "pins": {"vin": "8", "sw": "10", "fb": "4", "en": "7", "pg": "5", "gnd": "9"},
+            "src": "TI LM61460 datasheet SNVSBD5D (LCSC C2864505; pin-compat C2876600 AFSQRJRRQ1): VIN 3.0-36 V op / 42 V abs, "
+                   "6 A cont, VFB 1.000 V +/-1%, fsw 1.858 MHz @ RT=6.8k (Eq. 2), RDS(on) 41/21 mOhm typ, "
+                   "tON_MIN 55 ns typ (70 ns max), tOFF_MIN 65 ns, EN 1.263 V / 28% hyst, RBOOT=100R -> 2.7 ns SW rise",
         },
         thermal={
-            "tj_max_c": 125.0, "rth_ja_k_per_w": 32.0, "margin_c": 25.0,
-            "src": "ADI LT8640S datasheet (JV24 4x4 mm LQFN on 4-layer 2 oz board): RthJA 32 C/W, TJ max 125 C; DER-01 25 C margin",
+            "tj_max_c": 150.0, "rth_ja_k_per_w": 25.0, "margin_c": 25.0,
+            "src": "TI LM61460 datasheet SNVSBD5D Table 7.3 (RJR0014A 4-layer EVM): RthJA 25 C/W, TJ max 150 C; DER-01 25 C margin",
         },
     )
 
-    # Symmetrical Silent Switcher 2 input hot-loop decoupling on BOTH VIN sides (all 100 V DER-01 rated!).
+    # Symmetrical HotRod input hot-loop decoupling on BOTH VIN1 & VIN2 sides (all 100 V DER-01 rated!).
     add_cap(b, "C10", "4u7_100v", "VIN_FILT", "GND", include_esl=False)
     add_cap(b, "C11", "100n100", "VIN_FILT", "GND", include_esl=False)
     add_cap(b, "C12", "4u7_100v", "VIN_FILT", "GND", include_esl=False)
     add_cap(b, "C13", "100n100", "VIN_FILT", "GND", include_esl=False)
 
-    # U2 local support passives: INTVCC (1 uF), BST (100 nF 100V), TR/SS (10 nF), RT (18.2k -> 2.00 MHz), EN divider, PG.
+    # U2 local support passives per TI SNVSBD5D: VCC (1 uF C14 to AGND), CBOOT (100 nF 100V C15 to SW),
+    # RBOOT (100R R24 between CBOOT & RBOOT -> 2.7 ns SW rise eliminating overshoot & -6..10 dB VHF/GPS harmonics!),
+    # RT (6.8k R8 -> 1.858 MHz: >1.71 MHz AM band, Eq. 7 t_ON=81.6 ns > 70 ns @ 33V->5V, Eq. 10 L_min=2.07 uH <= 2.2 uH!),
+    # EN/SYNC divider (R9=100k, R10=47k + U1.PGOOD), PGOOD pullup (R11=100k to VCC per Sec 9.2.2.8). Internal 5 ms SS.
     add_cap(b, "C14", "1u50", "BUCK_INTVCC", "GND")
     add_cap(b, "C15", "100n100", "BUCK_BST", "BUCK_SW")
-    add_cap(b, "C16", "10n", "BUCK_SS", "GND")
-    add_res(b, "R8", 18200, "BUCK_RT", "GND")
+    add_res(b, "R24", 100, "BUCK_BST", "BUCK_RBOOT", series=True)
+    add_res(b, "R8", 6800, "BUCK_RT", "GND")
     add_res(b, "R9", 100000, "VIN_FILT", "BUCK_EN")
     add_res(b, "R10", 47000, "BUCK_EN", "GND")
-    add_res(b, "R11", 10000, "BUCK_INTVCC", "BUCK_PG")
+    add_res(b, "R11", 100000, "BUCK_INTVCC", "BUCK_PG")
 
     # L3: Coilcraft XAL4020-222MEC (2.2 uH, 5.9 A Isat, 4.0 A Irms @ 20 C rise, 35.2 mOhm, 2.1 mm tall -> 1.50 mm lid gap!).
     b.part(
@@ -610,7 +656,7 @@ def build(out: str) -> bp.Board:
         },
     )
     add_cap(b, "C21", "10p", "VBUS_SW", "BUCK_FB")
-    add_res(b, "R13", 47500, "BUCK_FB", "GND")
+    add_res(b, "R13", 49900, "BUCK_FB", "GND")  # V_FB=1.000 V -> V_OUT(def) = 1.000*(1+199.9/49.9) = 5.006 V!
 
     # =================================================================================================================
     #  STAGE 4: PD-QC — Infineon CYPD3175 (002-16951 Table 2 Exact Pinout!), Cold-Socket P-FET Q2, 5 mOhm Shunt & FB1
@@ -875,7 +921,7 @@ def build(out: str) -> bp.Board:
     b.net_limits("SW_SHDN", worst=4.5, basis="J4 external ON/OFF switch terminal isolated via FB4 (1 kOhm @ 100 MHz) + C38 (10 nF)")
     b.net_limits("BUCK_EN", worst=36.0 * 47.0 / 147.0, basis="R9/R10 divider of U1 OVP-clamped 36.0 V VIN_FILT = 11.51 V << 42 V")
     b.net_limits("FB_MID", worst=7.2, basis="D5 BZT52C6V8 sharp Zener clamp (max 7.2 V at 115 uA through 150k R12 under 24.4 V D2 surge)")
-    b.net_limits("BUCK_FB", worst=7.2 * 47.5 / (49.9 + 47.5), basis="R20 (49.9k) / R13 (47.5k) divider from D5 7.2 V clamp = 3.511 V < 4.0 V abs max")
+    b.net_limits("BUCK_FB", worst=7.2 * 49.9 / (49.9 + 49.9), basis="R20 (49.9k) / R13 (49.9k) divider from D5 7.2 V clamp = 3.600 V < 5.5 V U3 / 16 V U2 abs max")
     b.net_limits("USB_GND", worst=1.0, basis="USB_GND returns to board GND via L4 (15 mOhm) + R15 (5 mOhm); D2 clamps USB_VBUS relative to USB_GND")
     b.net_limits("VBUS_SW", operating_max=12.6, min=3.2, max=12.6, settle_s=0.012,
                  basis="QC 3.0 / USB-PD 3.0 regulated output range 3.3 V to 12.0 V (+/-5% tolerance)")
@@ -901,8 +947,8 @@ def build(out: str) -> bp.Board:
         src="Infineon CYPD3175 VBUS_P_CTRL open-drain PFET driver model (plugged=1 pulls PFET gate low on sink attach)",
     )
     b.external_source(
-        "PD_FB_IDAC", "dc_source", net="BUCK_FB", gnd="GND", v=0.970, r_src=200000.0, plugged=1,
-        src="Infineon CYPD3175 direct-feedback high-Z IDAC Norton model (200k source R: 0.97V->0uA/5V, -3.03V->20uA/9V, -6.03V->35uA/12V)",
+        "PD_FB_IDAC", "dc_source", net="BUCK_FB", gnd="GND", v=1.000, r_src=200000.0, plugged=1,
+        src="Infineon CYPD3175 direct-feedback high-Z IDAC Norton model (200k source R: 1.00V->0uA/5.01V, -3.03V->20.15uA/9.03V, -6.03V->35.15uA/12.03V)",
     )
     b.external_source(
         "USB_LOAD_5V", "dc_source", net="USB_VBUS", gnd="USB_GND", v=0.0, r_src=1.70, plugged=0,
@@ -947,8 +993,8 @@ def build(out: str) -> bp.Board:
         probes=["USB_VBUS", "VBUS_SW", "Q2_GATE"],
     )
     b.sim_param(
-        "PD_FB_IDAC.v", label="QC 3.0 / USB-PD Target (0.97V=5V, -3.03V=9V, -6.03V=12V)",
-        min=-6.03, max=0.97, step=0.20, unit="V", default=0.97, group="USB-C DEVICE",
+        "PD_FB_IDAC.v", label="QC 3.0 / USB-PD Target (1.00V=5V, -3.03V=9V, -6.03V=12V)",
+        min=-6.03, max=1.00, step=0.20, unit="V", default=1.00, group="USB-C DEVICE",
         probes=["USB_VBUS", "VBUS_SW", "BUCK_FB"],
     )
     b.sim_param(
@@ -1056,18 +1102,18 @@ def build(out: str) -> bp.Board:
     # ---- Stage 3: SW-CORE (x = 20.9 .. 38.7 mm top, SH1 centered at (29.8, 13.0); quiet support passives on B.Cu)
     # SH1 (BMI-S-202-F): outer pads x=21.15..38.45, y=4.35..21.65; clear interior x=22.15..37.45, y=5.35..20.65.
     b.place("SH1", 29.8, 13.0, 0)
-    b.place("U2", 27.8, 13.0, 90)                      # LT8640SIV (EP2.45): SW right into L3; VIN symmetric top/bottom!
+    b.place("U2", 27.8, 13.0, 0)                       # LM61460AANRJRR (RJR0014A rot=0: SW right to L3, VIN1/2 up/down!)
     b.place("L3", 33.2, 13.0, 0)                       # XAL4020-222MEC (2.1 mm tall -> 1.50 mm lid air gap under 3.60 mm SH1!)
-    b.place("C10", 27.8, 7.6, 180)                     # Top VIN hot-loop 10 uF 50V (VIN_FILT right -> dead-on U2.13,14!)
-    b.place("C11", 23.8, 7.6, 90)                      # Top VIN hot-loop 100 nF 0603
-    b.place("C12", 27.8, 18.4, 180)                    # Bottom VIN hot-loop 10 uF 50V (VIN_FILT right -> dead-on U2.5,6!)
-    b.place("C13", 23.8, 18.4, 90)                     # Bottom VIN hot-loop 100 nF 0603
-    b.place("C14", 23.6, 13.0, 90)                     # INTVCC 1 uF 0805 (0.9 mm clear of U2!)
+    b.place("C10", 27.8, 7.6, 180)                     # Top VIN2 hot-loop 4.7 uF 100V (VIN_FILT right -> U2.12!)
+    b.place("C11", 23.8, 7.6, 90)                      # Top VIN2 hot-loop 100 nF 100V 0603
+    b.place("C12", 27.8, 18.4, 180)                    # Bottom VIN1 hot-loop 4.7 uF 100V (VIN_FILT right -> U2.8!)
+    b.place("C13", 23.8, 18.4, 90)                     # Bottom VIN1 hot-loop 100 nF 100V 0603
+    b.place("C14", 23.6, 13.0, 270)                    # VCC 1 uF 0805 (Pad 1 VCC top facing U2.2 VCC @ y=12.475!)
     b.place("C17", 33.6, 7.6, 0)                       # Output 22 uF 25V 1210 inside shield
     b.place("C18", 33.6, 18.4, 0)                      # Output 22 uF 25V 1210 inside shield
-    # BOTTOM (B.Cu, side="bottom", x = 23.4 .. 31.2 mm) — Clear of U2 2x2 thermal vias at (27.25..28.35, 12.45..13.55)!
-    b.place("R8", 24.8, 4.8, 0, side="bottom")         # RT 18.2k (2.00 MHz)
-    b.place("C16", 24.8, 7.0, 0, side="bottom")        # TR/SS 10 nF
+    # BOTTOM (B.Cu, side="bottom", x = 23.4 .. 31.2 mm) — Clear of U2 HotRod GND vias at (26.90, 13.0) & (30.45, 11.45/14.55)!
+    b.place("R8", 24.8, 4.8, 0, side="bottom")         # RT 6.8k (1.858 MHz per TI SNVSBD5D Eq. 2!)
+    b.place("R24", 24.8, 7.0, 0, side="bottom")        # RBOOT 100R SW-slew EMI damper (2.7 ns rise, replaces C16!)
     b.place("R9", 24.8, 9.2, 0, side="bottom")         # EN/UV pull-up 100k
     b.place("R10", 24.8, 11.8, 0, side="bottom")       # EN/UV pull-down 47k
     b.place("R11", 24.8, 14.2, 0, side="bottom")       # PG pull-up 10k
@@ -1152,7 +1198,7 @@ def build(out: str) -> bp.Board:
             "PD_CC1", "PD_CC2", "USB_CC1", "USB_CC2",
             "EFUSE_BGATE", "EFUSE_DRV", "EFUSE_UVLO", "EFUSE_OVP", "EFUSE_ILIM", "EFUSE_DVDT", "EFUSE_PGTH",
             "EFUSE_FLT", "EFUSE_SHDN", "SW_SHDN",
-            "BUCK_EN", "BUCK_RT", "BUCK_SS", "BUCK_PG", "BUCK_BST", "BUCK_INTVCC", "BUCK_FB", "FB_MID",
+            "BUCK_EN", "BUCK_RT", "BUCK_RBOOT", "BUCK_PG", "BUCK_BST", "BUCK_INTVCC", "BUCK_FB", "FB_MID",
             "VBUS_P_CTRL", "Q2_GATE", "PD_CSP", "PD_VDDD", "PD_VCCD",
         ],
     )
@@ -1247,17 +1293,28 @@ def build(out: str) -> bp.Board:
     b.pour("GND", ("F.Cu",), outline=_rect(12.0, 13.8, 14.4, 17.7), priority=2, clearance=0.20, connect="solid")
     b.stitch("GND", [(12.60, 16.10), (13.65, 16.10), (12.60, 17.15), (13.65, 17.15)], via=0.85, drill=0.50)
 
-    # Leg 5 (VIN_FILT: L2.2 F.Cu -> 4x 0.50mm outside vias -> In2.Cu -> 4x 0.50mm inside vias @ x=30.40 clear of B.Cu!)
+    # Leg 5 (VIN_FILT: L2.2 F.Cu -> 4x 0.50mm outside vias -> In2.Cu -> 4x 0.50mm inside vias @ x=30.40 -> U2.12/U2.8!
+    # L-pours step cleanly clear of U2.11 PGND2 (X>=29.20, Y>=11.05) and U2.9 PGND1 (X>=29.20, Y<=14.95) by >= 0.25 mm!)
     b.pour("VIN_FILT", ("F.Cu",), outline=_rect(18.0, 9.75, 20.6, 16.0), priority=2, clearance=0.18, connect="solid")
-    b.pour("VIN_FILT", ("F.Cu",), outline=_rect(28.35, 6.2, 31.0, 11.4), priority=2, clearance=0.18, connect="solid")
-    b.pour("VIN_FILT", ("F.Cu",), outline=_rect(28.35, 14.6, 31.0, 19.8), priority=2, clearance=0.18, connect="solid")
+    b.pour("VIN_FILT", ("F.Cu",), outline=[
+        (27.80, 6.20), (31.00, 6.20), (31.00, 10.65),
+        (28.95, 10.65), (28.95, 11.95), (27.80, 11.95),
+    ], priority=2, clearance=0.18, connect="solid")
+    b.pour("VIN_FILT", ("F.Cu",), outline=[
+        (27.80, 14.05), (28.95, 14.05), (28.95, 15.35),
+        (31.00, 15.35), (31.00, 19.80), (27.80, 19.80),
+    ], priority=2, clearance=0.18, connect="solid")
     b.stitch("VIN_FILT", [
         (19.00, 10.25), (20.05, 10.25), (18.55, 15.25), (19.60, 15.25),  # 4x 0.50mm outside SH1 (clear of C41 & C39!)
         (30.40, 7.60),  (30.40, 8.65),  (30.40, 17.35), (30.40, 18.40),  # 4x 0.50mm inside SH1 (100% clear of R20/R13/C15!)
     ], via=0.85, drill=0.50)
 
-    # Leg 6 (BUCK_SW: U2.8..12 -> L3.1, F.Cu direct 2.55 mm wide 2 oz, strictly clear of U2.7 BST @ y=14.25!)
-    b.pour("BUCK_SW", ("F.Cu",), outline=_rect(29.4, 11.4, 32.6, 13.95), priority=2, clearance=0.18, connect="solid")
+    # U2 HotRod PGND2 / PGND1 direct F.Cu thermal & RF return islands (strictly 0.30+ mm clear of VIN_FILT, BUCK_SW & L3.1!)
+    b.pour("GND", ("F.Cu",), outline=_rect(29.20, 11.00, 30.85, 11.95), priority=2, clearance=0.18, connect="solid")
+    b.pour("GND", ("F.Cu",), outline=_rect(29.20, 14.05, 30.85, 15.00), priority=2, clearance=0.18, connect="solid")
+
+    # Leg 6 (BUCK_SW: U2.10 SW bar -> L3.1, F.Cu direct 1.50 mm wide 2 oz, 0.30 mm clear of U2.9/11 PGND!)
+    b.pour("BUCK_SW", ("F.Cu",), outline=_rect(29.20, 12.25, 32.50, 13.75), priority=2, clearance=0.18, connect="solid")
 
     # Leg 7 (VBUS_SW: L3.2 F.Cu -> 4x 0.50mm vias @ (35.65..36.70, 13.7..14.75) -> B.Cu L-pour -> Q2.1..3!)
     b.pour("VBUS_SW", ("F.Cu",), outline=_rect(33.5, 11.3, 37.25, 15.4), priority=2, clearance=0.18, connect="solid")
@@ -1313,11 +1370,12 @@ def build(out: str) -> bp.Board:
     # Right side of SH1 shield wall via fence (clear of USB_GND_PRE, VBUS_PRE, FB1/D4/R18 & B.Cu U3!)
     for y in (19.6, 24.4):
         fence_pts.append((38.6, y))
-    # DRC-clean 2x2 arrays of 0.30 mm thermal vias (1.1 mm pitch -> 0.80 mm edge-to-edge) under U1, U2, U3 EPADs
-    for _cx, _cy in ((10.8, 13.0), (27.8, 13.0), (41.2, 16.0)):
+    # DRC-clean 2x2 arrays of 0.30 mm thermal vias under U1 & U3 EPADs, plus 3x HotRod GND return/thermal vias on U2!
+    for _cx, _cy in ((10.8, 13.0), (41.2, 16.0)):
         for _dx in (-0.55, 0.55):
             for _dy in (-0.55, 0.55):
                 fence_pts.append((round(_cx + _dx, 2), round(_cy + _dy, 2)))
+    fence_pts.extend([(26.90, 13.00), (30.45, 11.45), (30.45, 14.55)])  # U2 AGND + PGND2 + PGND1 HotRod vias!
     b.stitch("GND", fence_pts, via=0.60, drill=0.30)
 
     # USB_GND <= 2.5 mm perimeter stitching tying In1.Cu <-> B.Cu shield island (4x 0.50 mm vias @ 49.4..50.45 cover top!)

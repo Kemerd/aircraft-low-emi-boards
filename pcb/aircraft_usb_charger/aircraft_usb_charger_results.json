@@ -1,14 +1,14 @@
 {
  "schema": "hil-board-results/2",
  "board": "aircraft_usb_charger",
- "rev": "B.2",
+ "rev": "B.3",
  "layers": 4,
  "steps": {
   "library": {
    "footprints": 26,
    "pretty": "aircraft_usb_charger_lib.pretty",
    "polarity_marks": {
-    "items": 8,
+    "items": 7,
     "footprints": {
      "L_CommonModeChoke_Coilank_ACM2012": 1,
      "L_CommonModeChoke_TDK_ACM7060": 1,
@@ -16,13 +16,12 @@
      "QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm": 1,
      "SOT-23": 1,
      "TDSON-8-1": 1,
-     "Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm": 1,
-     "VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm": 1
+     "Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm": 1
     }
    },
    "models_3d": {
     "parts_with_model": 85,
-    "parts_found": 80,
+    "parts_found": 81,
     "hidden_lines": 0,
     "missing": [
      {
@@ -36,12 +35,6 @@
       "footprint": "RF_Shielding:Laird_Technologies_BMI-S-202-F_16.50x16.50mm",
       "model": "${KICAD10_3DMODEL_DIR}/RF_Shielding.3dshapes/Laird_Technologies_BMI-S-202-F_16.50x16.50mm.step",
       "why": "the file is not in KiCad's 3-D model library (3dmodels/RF_Shielding.3dshapes/Laird_Technologies_BMI-S-202-F_16.50x16.50mm.step)"
-     },
-     {
-      "ref": "U2",
-      "footprint": "Package_DFN_QFN:VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm",
-      "model": "${KICAD10_3DMODEL_DIR}/Package_DFN_QFN.3dshapes/VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm.step",
-      "why": "the file is not in KiCad's 3-D model library (3dmodels/Package_DFN_QFN.3dshapes/VQFN-24-1EP_4x4mm_P0.5mm_EP2.45x2.45mm.step)"
      },
      {
       "ref": "Q2",
@@ -79,17 +72,17 @@
      "basis": "R9/R10 divider of U1 OVP-clamped 36.0 V VIN_FILT = 11.51 V << 42 V",
      "rated_pins": [
       "U1.16 67 V",
-      "U2.17 42 V",
+      "U2.7 42 V",
       "R9.2 75 V",
       "R10.1 75 V"
      ]
     },
     {
      "net": "BUCK_FB",
-     "worst_v": 3.5112936344969197,
-     "basis": "R20 (49.9k) / R13 (47.5k) divider from D5 7.2 V clamp = 3.511 V < 4.0 V abs max",
+     "worst_v": 3.5999999999999996,
+     "basis": "R20 (49.9k) / R13 (49.9k) divider from D5 7.2 V clamp = 3.600 V < 5.5 V U3 / 16 V U2 abs max",
      "rated_pins": [
-      "U2.24 4 V",
+      "U2.4 16 V",
       "R20.2 75 V",
       "C21.2 50 V",
       "R13.1 75 V",
@@ -101,7 +94,7 @@
      "worst_v": 24.4,
      "basis": "D2 clamp 24.4 V",
      "rated_pins": [
-      "U2.8 42 V",
+      "U2.10 42 V",
       "C15.2 100 V",
       "L3.1 42 V"
      ]
@@ -256,7 +249,6 @@
      "worst_v": 24.4,
      "basis": "D2 clamp 24.4 V",
      "rated_pins": [
-      "U2.1 25 V",
       "L3.2 42 V",
       "C17.1 25 V",
       "C18.1 25 V",
@@ -312,10 +304,8 @@
       "C8.1 100 V",
       "C9.1 100 V",
       "C41.1 100 V",
-      "U2.5 42 V",
-      "U2.6 42 V",
-      "U2.13 42 V",
-      "U2.14 42 V",
+      "U2.8 42 V",
+      "U2.12 42 V",
       "C10.1 100 V",
       "C11.1 100 V",
       "C12.1 100 V",
@@ -414,7 +404,7 @@
       "SW_SHDN",
       "BUCK_EN",
       "BUCK_RT",
-      "BUCK_SS",
+      "BUCK_RBOOT",
       "BUCK_PG",
       "BUCK_BST",
       "BUCK_INTVCC",
@@ -452,10 +442,10 @@
     "STRESS-07": "not_evaluated",
     "STRESS-08": "pass"
    },
-   "seconds": 2.0,
+   "seconds": 2.1,
    "report": "aircraft_usb_charger_circuit_report.json",
    "netlist": "aircraft_usb_charger_netlist.json",
-   "netlist_sha256": "ec46cdf4685e5d4d978804a4b10ba563c0947c3a85f442df74be19360ba10ff8"
+   "netlist_sha256": "337523a750a9956f2f672f1251ba581d8a79fd542a6f73fd71ff6b9ae4d4e203"
   },
   "schematic": {
    "symbols": 85,
@@ -470,13 +460,13 @@
   "board": {
    "footprints": 85,
    "holes": 4,
-   "stitching_vias": 79,
+   "stitching_vias": 78,
    "silk_texts": 8
   },
   "placement_drc": {
    "errors": 0,
    "warnings": 0,
-   "unconnected": 271,
+   "unconnected": 266,
    "parity": 0,
    "types": {},
    "detail": [
@@ -693,12 +683,12 @@
    ],
    "parity_detail": [],
    "expected_before_pours": {
-    "via_dangling": 79
+    "via_dangling": 78
    },
    "expected_before_labels": {
     "warning/silk_edge_clearance": 3,
-    "warning/silk_overlap": 3,
-    "warning/silk_over_copper": 71
+    "warning/silk_overlap": 4,
+    "warning/silk_over_copper": 73
    },
    "bodies_off_board": {
     "limit_mm": 1.5,
@@ -713,30 +703,30 @@
     {
      "pass": 1,
      "jobs": 105,
-     "tracks": 1466,
-     "vias": 118,
+     "tracks": 1573,
+     "vias": 120,
      "conflicts": 0,
      "unrouted": 0,
      "widened_mm": {
       "/VIN_FILT": [
-       20.5,
-       40.6
+       16.2,
+       45.6
       ],
       "/VIN_EFUSE": [
-       5.9,
-       26.9
+       0.8,
+       34.3
       ],
       "/USB_VBUS": [
        17.0,
        17.5
       ],
       "/VBUS_SW": [
-       8.2,
-       48.6
+       7.3,
+       46.3
       ],
       "/VIN_IN": [
-       4.6,
-       16.9
+       2.8,
+       18.6
       ],
       "/+14V_IN": [
        7.0,
@@ -751,14 +741,14 @@
     {
      "pass": 2,
      "jobs": 2,
-     "tracks": 22,
+     "tracks": 36,
      "vias": 2,
      "conflicts": 0,
      "unrouted": 0,
      "widened_mm": {
       "/BUCK_SW": [
        0.0,
-       4.0
+       6.9
       ],
       "/USB_GND_PRE": [
        0.0,
@@ -767,13 +757,13 @@
      }
     }
    ],
-   "seconds": 19.1,
+   "seconds": 23.0,
    "route": "aircraft_usb_charger_route.json",
-   "route_sha256": "541de6f817414f14689973ac6bbc4f48386db786c3761377bfdb6672cacf874d"
+   "route_sha256": "c78743b469338bd519eaa4c35231c2184e448750816aa464dee90b181ece5cb6"
   },
   "cleanup": {
-   "removed_remnants": 2,
-   "pours": 32
+   "removed_remnants": 0,
+   "pours": 34
   },
   "circuit_post_route": {
    "scenarios": 12,
@@ -792,15 +782,15 @@
    "seconds": 3.0,
    "report": "aircraft_usb_charger_circuit_post_route_report.json",
    "netlist": "aircraft_usb_charger_netlist.json",
-   "netlist_sha256": "5eeab704988e6f3185e360ad607be7054544eb5cd0b5abd449963fb5e30e6f6d",
+   "netlist_sha256": "20121c910e57761a2a2be2d004bdd228998e1566782ee4d0ee57f29d14439ce6",
    "copper": {
-    "pads": 270,
-    "tracks": 1461,
-    "vias": 199,
-    "zones": 32,
-    "zone_polygons": 43,
+    "pads": 266,
+    "tracks": 1582,
+    "vias": 200,
+    "zones": 34,
+    "zone_polygons": 48,
     "nets": 48,
-    "netlist_sha256": "5eeab704988e6f3185e360ad607be7054544eb5cd0b5abd449963fb5e30e6f6d"
+    "netlist_sha256": "20121c910e57761a2a2be2d004bdd228998e1566782ee4d0ee57f29d14439ce6"
    }
   },
   "labels": {
@@ -821,48 +811,48 @@
    "routed_pct": 100.0
   },
   "distributor": {
-   "verified": 51,
+   "verified": 50,
    "mismatch": 0,
    "failed": 0,
    "unverified": 0,
    "warnings": [],
    "pass": true,
-   "date": "2026-12-08T20:12:10-08:00",
+   "date": "2026-12-08T20:49:09-08:00",
    "lines": [
     {
-     "refs": "R16",
+     "refs": "R24,R16",
      "mpn": "0603WAF1000T5E",
      "code": "C22775",
      "status": "verified",
      "distributor_mpn": "0603WAF1000T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 4275200,
-     "assembly_stock": 12757176,
+     "stock": 4275100,
+     "assembly_stock": 12763482,
      "assembly_stock_at": "JLCPCB"
     },
     {
-     "refs": "R4,R11,R21",
+     "refs": "R4,R21",
      "mpn": "0603WAF1002T5E",
      "code": "C25804",
      "status": "verified",
      "distributor_mpn": "0603WAF1002T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 10213200,
-     "assembly_stock": 49414968,
+     "stock": 10212500,
+     "assembly_stock": 49446645,
      "assembly_stock_at": "JLCPCB"
     },
     {
-     "refs": "R9,R14",
+     "refs": "R9,R11,R14",
      "mpn": "0603WAF1003T5E",
      "code": "C25803",
      "status": "verified",
      "distributor_mpn": "0603WAF1003T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 10260200,
-     "assembly_stock": 18971749,
+     "stock": 10259900,
+     "assembly_stock": 18972471,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -873,8 +863,8 @@
      "distributor_mpn": "0603WAF1502T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 540400,
-     "assembly_stock": 2140987,
+     "stock": 540300,
+     "assembly_stock": 2140831,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -886,19 +876,7 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 462200,
-     "assembly_stock": 899898,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "R8",
-     "mpn": "0603WAF1822T5E",
-     "code": "C22892",
-     "status": "verified",
-     "distributor_mpn": "0603WAF1822T5E",
-     "brand": "UNI-ROYAL",
-     "package": "0603",
-     "stock": 96300,
-     "assembly_stock": 108728,
+     "assembly_stock": 900141,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -910,7 +888,7 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 359700,
-     "assembly_stock": 706685,
+     "assembly_stock": 706731,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -922,7 +900,7 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 502400,
-     "assembly_stock": 578097,
+     "assembly_stock": 578117,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -934,7 +912,7 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 939900,
-     "assembly_stock": 3145732,
+     "assembly_stock": 3164726,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -957,24 +935,12 @@
      "distributor_mpn": "0603WAF4702T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 1676800,
-     "assembly_stock": 4171959,
+     "stock": 1676500,
+     "assembly_stock": 4171233,
      "assembly_stock_at": "JLCPCB"
     },
     {
-     "refs": "R13",
-     "mpn": "0603WAF4752T5E",
-     "code": "C23061",
-     "status": "verified",
-     "distributor_mpn": "0603WAF4752T5E",
-     "brand": "UNI-ROYAL",
-     "package": "0603",
-     "stock": 58100,
-     "assembly_stock": 78609,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "R20",
+     "refs": "R20,R13",
      "mpn": "0603WAF4992T5E",
      "code": "C23184",
      "status": "verified",
@@ -982,7 +948,7 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 760800,
-     "assembly_stock": 1041337,
+     "assembly_stock": 1041757,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -993,8 +959,20 @@
      "distributor_mpn": "0603WAF5602T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 328100,
-     "assembly_stock": 667368,
+     "stock": 328000,
+     "assembly_stock": 667448,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
+     "refs": "R8",
+     "mpn": "0603WAF6801T5E",
+     "code": "C23212",
+     "status": "verified",
+     "distributor_mpn": "0603WAF6801T5E",
+     "brand": "UNI-ROYAL",
+     "package": "0603",
+     "stock": 440900,
+     "assembly_stock": 1121244,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1024,7 +1002,7 @@
      "brand": "JSCJ",
      "package": "SOT-23",
      "stock": 4568550,
-     "assembly_stock": 5146984,
+     "assembly_stock": 5153451,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1071,7 +1049,7 @@
      "distributor_mpn": "BLM31KN121SN1L",
      "brand": "muRata",
      "package": "1206",
-     "stock": 17113,
+     "stock": 17089,
      "assembly_stock": 20537,
      "assembly_stock_at": "JLCPCB"
     },
@@ -1154,7 +1132,7 @@
      "assembly_stock_at": "JLCPCB"
     },
     {
-     "refs": "C38,C3,C16,C37,C35",
+     "refs": "C38,C3,C37,C35",
      "mpn": "CL10B103KB8NNNC",
      "code": "C1589",
      "status": "verified",
@@ -1162,7 +1140,7 @@
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
      "stock": 1458050,
-     "assembly_stock": 1694507,
+     "assembly_stock": 1694421,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1198,7 +1176,7 @@
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
      "stock": 847700,
-     "assembly_stock": 4024911,
+     "assembly_stock": 4023475,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1210,7 +1188,7 @@
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
      "stock": 301800,
-     "assembly_stock": 337438,
+     "assembly_stock": 337322,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1222,7 +1200,7 @@
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
      "stock": 82680,
-     "assembly_stock": 105949,
+     "assembly_stock": 105969,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1234,7 +1212,7 @@
      "brand": "Samsung Electro-Mechanics",
      "package": "0603",
      "stock": 354650,
-     "assembly_stock": 1280091,
+     "assembly_stock": 1280265,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1306,7 +1284,7 @@
      "brand": "muRata",
      "package": "1210",
      "stock": 81910,
-     "assembly_stock": 121740,
+     "assembly_stock": 121712,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1317,8 +1295,8 @@
      "distributor_mpn": "KT-0603G",
      "brand": "Hubei KENTO Elec",
      "package": "0603",
-     "stock": 41250,
-     "assembly_stock": 47637,
+     "stock": 41200,
+     "assembly_stock": 47281,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1329,20 +1307,20 @@
      "distributor_mpn": "KT-0603R",
      "brand": "Hubei KENTO Elec",
      "package": "0603",
-     "stock": 7483500,
-     "assembly_stock": 9996203,
+     "stock": 7483400,
+     "assembly_stock": 10020867,
      "assembly_stock_at": "JLCPCB"
     },
     {
      "refs": "U2",
-     "mpn": "LT8640SIV#PBF",
-     "code": "C674126",
+     "mpn": "LM61460AANRJRR",
+     "code": "C2864505",
      "status": "verified",
-     "distributor_mpn": "LT8640SIV#PBF",
-     "brand": "ADI",
-     "package": "QFN-24-EP(4x4)",
-     "stock": 357,
-     "assembly_stock": 357,
+     "distributor_mpn": "LM61460AANRJRR",
+     "brand": "TI",
+     "package": "VQFN-14-HR(3.5x4)",
+     "stock": 1682,
+     "assembly_stock": 1883,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1377,8 +1355,8 @@
      "distributor_mpn": "SMBJ15A",
      "brand": "Littelfuse",
      "package": "DO-214AA",
-     "stock": 19035,
-     "assembly_stock": 19046,
+     "stock": 19040,
+     "assembly_stock": 19051,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1408,13 +1386,13 @@
     {
      "refs": "U1",
      "mpn": "TPS26630RGER",
-     "code": "C1850276",
+     "code": "C52940996",
      "status": "verified",
-     "distributor_mpn": "TPS26630RGER",
-     "brand": "TI",
-     "package": "VQFN-24(4x4)",
-     "stock": 436,
-     "assembly_stock": 458,
+     "distributor_mpn": "TPS26630RGER(TOKMAS)",
+     "brand": "Tokmas",
+     "package": "QFN-24(4x4)",
+     "stock": 2724,
+     "assembly_stock": 2724,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1425,8 +1403,8 @@
      "distributor_mpn": "TYPE-C-31-M-12",
      "brand": "Korean Hroparts Elec",
      "package": "SMD",
-     "stock": 212225,
-     "assembly_stock": 217835,
+     "stock": 212195,
+     "assembly_stock": 217933,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1467,55 +1445,55 @@
    "stiffener_file": ""
   },
   "fab_content_sha256": {
-   "BOM_aircraft_usb_charger.csv": "6dcff387a96acaa0012a76804d90af3b55d9bb9099da23c3f892bc62a2b12779",
-   "CPL_aircraft_usb_charger.csv": "5851d517c9f3466506a431035dffc05b7eb6e132cdadb680a1735b7a58cf9795",
-   "FAB_ORDER_NOTE.txt": "4da0e3c1316b75c42c427e3eac9c39bff1ddb07603d62b942228859eb7f29306",
-   "aircraft_usb_charger-B_Cu.gbl": "8711dc62876ea69cd0d225828602d7d9e67e8e0335421eb2b64b21a26520cec8",
-   "aircraft_usb_charger-B_Mask.gbs": "73f3c8ba5b865371b13d2db9e67404623c9288105ec7d3e22de460ac23e63070",
-   "aircraft_usb_charger-B_Paste.gbp": "f59807c1a6756abfa2c453b47d214f6cb50d4c75375f6d6af90da73297b7c5b8",
-   "aircraft_usb_charger-B_Silkscreen.gbo": "da7547ef1a3fa1b44df9418ecac3046dda027fc3f1a6b758275becd637afb6f2",
+   "BOM_aircraft_usb_charger.csv": "83c8d7a2db1023090c8209bb679821ce95188721dfdbb8b1063a2c98db2f82d6",
+   "CPL_aircraft_usb_charger.csv": "762623879d9e900affda80b3da86c8c68ef5b769f66be8c5bc560385933c446b",
+   "FAB_ORDER_NOTE.txt": "6228f33322056adede759723a70cdf11a520a1289ffd53038eff760a5d289040",
+   "aircraft_usb_charger-B_Cu.gbl": "6a3a4447914e19e9234c246327b9ebe826f91bb4794eb573e5fdd81f5510f011",
+   "aircraft_usb_charger-B_Mask.gbs": "5115b46570c3e4f2f46c57ed77a76793d259dd2b8e6cbb111b09a960be347f7c",
+   "aircraft_usb_charger-B_Paste.gbp": "c9864726a1e88a0a0512cbbd1d7ca92ca36f8a73c042c8e117eb0afbd55f74a3",
+   "aircraft_usb_charger-B_Silkscreen.gbo": "15e54f915443d271d6e9523b6605a17ba135cd98ba28d1cea079ea6171d1876b",
    "aircraft_usb_charger-Edge_Cuts.gm1": "26973676b597fae4ed86ac339291d3745ab52771ebb67cd11eb284f6c0abd23e",
-   "aircraft_usb_charger-F_Cu.gtl": "df623da15f38585f747e6e7684866a5fe5c09ca6836c2ac9ad56db2fced15fa4",
-   "aircraft_usb_charger-F_Mask.gts": "20f878f8f3bf60ebd6dbb1f522fb5278c48d9e4c4a397c4073fbe7a3ee127f78",
-   "aircraft_usb_charger-F_Paste.gtp": "44e11682ee3abc19c8e61c8611b74f7255f9425cc539b2d652b52f8082d7c58d",
-   "aircraft_usb_charger-F_Silkscreen.gto": "8b4f5e6b36145766f4e29939c33e6621a53c19cc07051ce0a186a5205b6359e4",
-   "aircraft_usb_charger-In1_Cu.g1": "56c6edaf5532f8bc4e732588f08653127f92e8deb933f1cc6b1c2b5b6eacc61c",
-   "aircraft_usb_charger-In2_Cu.g2": "3184872d0346b86348a597b3ae520f777182ad851e9676da258c99a048f01e3b",
+   "aircraft_usb_charger-F_Cu.gtl": "65a18848f55e17009e6f52d52872d73d53589e048d9e4e2ef6164d5ee25f3ef7",
+   "aircraft_usb_charger-F_Mask.gts": "b27f2241d6c47b192ac248ff836dee315d57399a728d93158df5024002e87f05",
+   "aircraft_usb_charger-F_Paste.gtp": "f748466fdc2b92101f0db836f9cf6d03261de17a78952fa60161be3deda1cee5",
+   "aircraft_usb_charger-F_Silkscreen.gto": "bc19c7e0054df1b9b4b201de44836b6630cdc864471c4f2718258de88899ef42",
+   "aircraft_usb_charger-In1_Cu.g1": "8b4c471722b522bffd1dd178857aca926fea831c6c914750484a9aa902c2f3ec",
+   "aircraft_usb_charger-In2_Cu.g2": "49081d8402c05445747875499bd01cf841ff0371614b6e388fcd0243dde2aa4f",
    "aircraft_usb_charger-job.gbrjob": "bdcc32aa40e9d80c888d75681585af85755c768fe0fa6fa5f1f210ff8ebc7aa6",
-   "aircraft_usb_charger.drl": "c8a2470c584b7cd9899866153efdbc0ddf73a29b65118fb2d05a7002cc1f9a0e",
-   "aircraft_usb_charger_pos.csv": "976e4e5d9c916a3d2bb09d71af674bfbcae5ad1fdbc91ddf87e52f1c5003a476"
+   "aircraft_usb_charger.drl": "a0b08d3d98c53143b5ffa85c2d104e414794ad6efa261cff7351fe22a8b83522",
+   "aircraft_usb_charger_pos.csv": "f34850f4fcd18fd20bb3127e0c577273dc204a9d048171f86b75bf5723cb8f6f"
   },
   "fab": {
    "files": {
-    "BOM_aircraft_usb_charger.csv": "6dcff387a96acaa0012a76804d90af3b55d9bb9099da23c3f892bc62a2b12779",
-    "CPL_aircraft_usb_charger.csv": "5851d517c9f3466506a431035dffc05b7eb6e132cdadb680a1735b7a58cf9795",
-    "FAB_ORDER_NOTE.txt": "4da0e3c1316b75c42c427e3eac9c39bff1ddb07603d62b942228859eb7f29306",
-    "aircraft_usb_charger-B_Cu.gbl": "3a3a482616a395f46f15f3eb00869762c06852b1283de931144d2d2ea965d422",
-    "aircraft_usb_charger-B_Mask.gbs": "6dd3e2dbdf8161f8095db5cfc3195a7e3eeb150e32e3e6c362b7f0e9d8b94e47",
-    "aircraft_usb_charger-B_Paste.gbp": "59f5846ab2069d8c1ff14883d31dde01edeedc974e88aad0cb088e623c8640bf",
-    "aircraft_usb_charger-B_Silkscreen.gbo": "5936433cda6092d3bdb0ef9c5b9ebfb6c84a89bb6489ae2f432bfa7bdbeffc2b",
-    "aircraft_usb_charger-Edge_Cuts.gm1": "8fe4f8afe62035040e72209485ebd4d169c89bf58667ca499eb2313afae674ed",
-    "aircraft_usb_charger-F_Cu.gtl": "744a2cdc205d846fe6783c794cf8329b2690ee0269db27462fe1dd4bc14b4d77",
-    "aircraft_usb_charger-F_Mask.gts": "9f18f559b962e1309b24fa0f94cbb6eacad9e47727e17bfe7e52a15ff7382730",
-    "aircraft_usb_charger-F_Paste.gtp": "c18aff45be6e680a1f51bd04e424cd1816d57049acc04e00b9d88d3e2331721b",
-    "aircraft_usb_charger-F_Silkscreen.gto": "35badf1bbb58eeb79f34e3d8cb449e5e1a91bc89fe917a9f28dee582ec90283a",
-    "aircraft_usb_charger-In1_Cu.g1": "1d48da1693c7c92df7ae66bddf444c849f5f47a347fecfcf38610e90ad4aca16",
-    "aircraft_usb_charger-In2_Cu.g2": "b34a105209e41a2a27dc1c13c97867987d3a60372492ae1a9f6dff66c5fb221d",
-    "aircraft_usb_charger-job.gbrjob": "66025f7de88e9e2908d05407d5735c11ea2b5b1b8610932484887e4da61ffc57",
-    "aircraft_usb_charger.drl": "b91b848bb87facd5110ffff72126a1a1ee150cb64507e7cc6ae08b906c720048",
-    "aircraft_usb_charger_gerbers.zip": "d411a4b29e5ab9e7bbac32fc0e43c81d4e6321257c437dd9f44777f88d375c21",
-    "aircraft_usb_charger_pos.csv": "976e4e5d9c916a3d2bb09d71af674bfbcae5ad1fdbc91ddf87e52f1c5003a476"
+    "BOM_aircraft_usb_charger.csv": "83c8d7a2db1023090c8209bb679821ce95188721dfdbb8b1063a2c98db2f82d6",
+    "CPL_aircraft_usb_charger.csv": "762623879d9e900affda80b3da86c8c68ef5b769f66be8c5bc560385933c446b",
+    "FAB_ORDER_NOTE.txt": "6228f33322056adede759723a70cdf11a520a1289ffd53038eff760a5d289040",
+    "aircraft_usb_charger-B_Cu.gbl": "f976a46bc6167eaff14154e6988419dc85741ebaae10df6f2e75de6142cab2f2",
+    "aircraft_usb_charger-B_Mask.gbs": "f3a6fa7e8098da5b2db0f682e133ce106182e1e98a427fb0c923ee95b9745909",
+    "aircraft_usb_charger-B_Paste.gbp": "4be800b96a06ffe27fbcf46eb80e29e5a970fe8ee9bd2a3515ceae269ba22d07",
+    "aircraft_usb_charger-B_Silkscreen.gbo": "26d00442270bd065b7eaae53705479d6123a42dc69586ee9e536832293b65a96",
+    "aircraft_usb_charger-Edge_Cuts.gm1": "441d93a144a1332734353e9e90098236cc99a4b4b99df5133b5b81391c46bfdc",
+    "aircraft_usb_charger-F_Cu.gtl": "a511bc16621dd7f4e0a9edc9e7b6e373919f5b0a185251388a0809d2a1b55cd9",
+    "aircraft_usb_charger-F_Mask.gts": "3fd72732e35b395d20ddf8d2b69d5131754822476691071398b274347d0d84dd",
+    "aircraft_usb_charger-F_Paste.gtp": "4f16b53ef3e6c6308d930b95489fd87c3675cd75322bebd4e464c363d7c08a74",
+    "aircraft_usb_charger-F_Silkscreen.gto": "8c46f4fa9605006a7b7f81c1d5dbcff7c6b826a534ba1d425db67b5d4e0560fc",
+    "aircraft_usb_charger-In1_Cu.g1": "7d302bc089fd2df59c27aa0ba5e2a28f5761b2a6cb4a92c239867d22d99542da",
+    "aircraft_usb_charger-In2_Cu.g2": "521ea9c7b09d7a397086b0666fdc09176388d44e2430d6161a67ab856f04c4c6",
+    "aircraft_usb_charger-job.gbrjob": "22c177d6df6a1a639fdd41325fba9f8746ac17b4b0567f5b8819e8f0304e1814",
+    "aircraft_usb_charger.drl": "b92ac7ffcd4723f6eef08b774d5a1a886f46a37330d37f9d05360b3e79d35f49",
+    "aircraft_usb_charger_gerbers.zip": "e0a41465616b9b259fdb198fb960ed267327b9832c84a048ba7baf7be2dd79db",
+    "aircraft_usb_charger_pos.csv": "f34850f4fcd18fd20bb3127e0c577273dc204a9d048171f86b75bf5723cb8f6f"
    },
    "count": 18
   },
   "step": {
    "file": "aircraft_usb_charger.step",
-   "sha256": "c754ae01e8a6e1aaa04e9ba9f7c9eb5d091be58d8c3a385d1d7c472a0f91c100",
-   "bytes": 2046349
+   "sha256": "1aad7e179671e61869bc11139d4cce11189a1472219b63e334372f88d8824f1f",
+   "bytes": 2056276
   }
  },
- "seconds": 135.4,
+ "seconds": 146.4,
  "verdict": "green",
  "kicad": "10.0.6",
- "generated": "2026-12-08T20:13:14-08:00"
+ "generated": "2026-12-08T20:50:13-08:00"
 }

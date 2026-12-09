@@ -16,8 +16,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 15.430119185258677,
+     "t_s": 0.0010000385531432458,
+     "value": 15.430112832089074,
      "violated": false
     },
     {
@@ -30,8 +30,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003104306123363979,
-     "value": -1.9462083634208136,
+     "t_s": 0.0031042700054744582,
+     "value": -1.9459968626344042,
      "violated": false
     },
     {
@@ -44,8 +44,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 15.43117466217819,
+     "t_s": 0.0010000385531432458,
+     "value": 15.431168306542883,
      "violated": false
     },
     {
@@ -58,8 +58,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003104306123363979,
-     "value": -1.9462087944842419,
+     "t_s": 0.0031042700054744582,
+     "value": -1.9459972938588335,
      "violated": false
     },
     {
@@ -72,8 +72,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 15.430119185258677,
+     "t_s": 0.0010000385531432458,
+     "value": 15.430112832089074,
      "violated": false
     },
     {
@@ -86,8 +86,8 @@
      "pin": "IN-",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003104306123363979,
-     "value": -1.9461142553792843,
+     "t_s": 0.0031042700054744582,
+     "value": -1.9459140146768483,
      "violated": false
     },
     {
@@ -100,8 +100,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 15.432124047688243,
+     "t_s": 0.0010000385531432458,
+     "value": 15.4321101096143,
      "violated": false
     },
     {
@@ -198,8 +198,8 @@
      "pin": "S",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 15.432123844947801,
+     "t_s": 0.0010000385531432458,
+     "value": 15.43210992717612,
      "violated": false
     },
     {
@@ -212,12 +212,12 @@
      "pin": "D",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 25.43212309081307,
+     "t_s": 0.0010000385531432458,
+     "value": 25.432108931055836,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -231,7 +231,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -245,7 +245,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DRV",
@@ -259,7 +259,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": 67.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
@@ -268,12 +268,12 @@
      "pin": "IN_SYS",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 15.432123686096546,
+     "t_s": 0.0010000385531432458,
+     "value": 15.432110049154298,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -287,7 +287,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_OVP",
@@ -301,7 +301,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DVDT",
@@ -315,7 +315,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -329,7 +329,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_SHDN",
@@ -343,7 +343,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_FLT",
@@ -357,7 +357,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_PGTH",
@@ -371,7 +371,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "BUCK_EN",
@@ -385,7 +385,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -399,7 +399,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: TI TPS26630 datasheet SLVSE94G: R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 31 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, VIN 4.5-60 V, IN_SYS -60..67 V, SHDN active-low 1.2 MOhm pull-up (21 uA Iq))",
+     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -492,8 +492,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 15.432116786600515,
+     "t_s": 0.0010000385531432458,
+     "value": 15.432102829472349,
      "violated": false
     },
     {
@@ -506,8 +506,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 3.5611220200184577,
+     "t_s": 0.0010000385531432458,
+     "value": 3.5611025359475965,
      "violated": false
     },
     {
@@ -520,8 +520,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 3.561121761904583,
+     "t_s": 0.0010000385531432458,
+     "value": 3.5611022600229685,
      "violated": false
     },
     {
@@ -534,8 +534,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 0.5395604168285476,
+     "t_s": 0.0010000385531432458,
+     "value": 0.5395557081600508,
      "violated": false
     },
     {
@@ -548,8 +548,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 0.5395602580551939,
+     "t_s": 0.0010000385531432458,
+     "value": 0.5395555445418545,
      "violated": false
     },
     {
@@ -562,8 +562,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 14.086778251068255,
+     "t_s": 0.0031566920344968134,
+     "value": 14.089123986878112,
      "violated": false
     },
     {
@@ -576,8 +576,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 3.408091285291442,
+     "t_s": 0.0031566920344968134,
+     "value": 3.4086586618039285,
      "violated": false
     },
     {
@@ -590,8 +590,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 3.408090644003175,
+     "t_s": 0.0031566920344968134,
+     "value": 3.4086581098555535,
      "violated": false
     },
     {
@@ -604,8 +604,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 15.432116790442675,
+     "t_s": 0.0010000385531432458,
+     "value": 15.432102833315263,
      "violated": false
     },
     {
@@ -618,8 +618,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000385528558876,
-     "value": 15.431803110726895,
+     "t_s": 0.0010000385531432458,
+     "value": 15.431796595789995,
      "violated": false
     },
     {
@@ -632,8 +632,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 14.086900750285947,
+     "t_s": 0.0031566920344968134,
+     "value": 14.089476290478121,
      "violated": false
     },
     {
@@ -646,8 +646,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 14.086900755601814,
+     "t_s": 0.0031566920344968134,
+     "value": 14.089472230777453,
      "violated": false
     },
     {
@@ -660,8 +660,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 14.08699587395978,
+     "t_s": 0.0031566920344968134,
+     "value": 14.089555789711273,
      "violated": false
     },
     {
@@ -674,8 +674,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402953282928566,
+     "t_s": 0.0031458031840325366,
+     "value": 14.39839415473095,
      "violated": false
     },
     {
@@ -688,8 +688,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.400365540708773,
+     "t_s": 0.0031458031840325366,
+     "value": 14.396187227118,
      "violated": false
     },
     {
@@ -702,8 +702,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.31901246158164,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318821055375144,
      "violated": false
     },
     {
@@ -716,8 +716,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.31887562359814,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318652430129656,
      "violated": false
     },
     {
@@ -730,8 +730,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.31876188014905,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318513212016581,
      "violated": false
     },
     {
@@ -744,8 +744,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.318708076538863,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318447598170762,
      "violated": false
     },
     {
@@ -758,8 +758,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402939356959267,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398535522955392,
      "violated": false
     },
     {
@@ -772,8 +772,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402939356893645,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398535524275642,
      "violated": false
     },
     {
@@ -786,8 +786,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402939356956818,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398535523041657,
      "violated": false
     },
     {
@@ -800,32 +800,18 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402942581293384,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398502791461445,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
-     "limit": -0.3,
-     "mode": "averaged/behavioral",
-     "net": "VBUS_SW",
-     "part": "U2",
-     "peak": null,
-     "pin": "BIAS",
-     "quantity": "v_pin_min",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
+     "basis": "pin rating as the model holds it after build (model.src: TI LM61460 datasheet SNVSBD5D (LCSC C2864505; pin-compat C2876600 AFSQRJRRQ1): VIN 3.0-36 V op / 42 V abs, 6 A cont, VFB 1.000 V +/-1%, fsw 1.858 MHz @ RT=6.8k (Eq. 2), RDS(on) 41/21 mOhm typ, tON_MIN 55 ns typ (70 ns max), tOFF_MIN 65 ns, EN 1.263 V / 28% hyst, RBOOT=100R -> 2.7 ns SW rise)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "BUCK_INTVCC",
      "part": "U2",
      "peak": null,
-     "pin": "INTVCC",
+     "pin": "VCC",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
      "t_s": 0.0,
@@ -833,125 +819,97 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
-     "limit": -0.3,
-     "mode": "averaged/behavioral",
-     "net": "VIN_FILT",
-     "part": "U2",
-     "peak": null,
-     "pin": "VIN5",
-     "quantity": "v_pin_min",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
-     "limit": -0.3,
-     "mode": "averaged/behavioral",
-     "net": "VIN_FILT",
-     "part": "U2",
-     "peak": null,
-     "pin": "VIN6",
-     "quantity": "v_pin_min",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
-     "limit": -0.3,
-     "mode": "averaged/behavioral",
-     "net": "BUCK_SW",
-     "part": "U2",
-     "peak": null,
-     "pin": "SW8",
-     "quantity": "v_pin_min",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
-     "limit": -0.3,
-     "mode": "averaged/behavioral",
-     "net": "VIN_FILT",
-     "part": "U2",
-     "peak": null,
-     "pin": "VIN13",
-     "quantity": "v_pin_min",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
-     "limit": -0.3,
-     "mode": "averaged/behavioral",
-     "net": "VIN_FILT",
-     "part": "U2",
-     "peak": null,
-     "pin": "VIN14",
-     "quantity": "v_pin_min",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
-     "limit": -0.3,
-     "mode": "averaged/behavioral",
-     "net": "BUCK_EN",
-     "part": "U2",
-     "peak": null,
-     "pin": "EN_UV",
-     "quantity": "v_pin_min",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
-     "limit": -0.3,
-     "mode": "averaged/behavioral",
-     "net": "BUCK_INTVCC",
-     "part": "U2",
-     "peak": null,
-     "pin": "SYNC_MODE",
-     "quantity": "v_pin_min",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
-     "limit": -0.3,
-     "mode": "averaged/behavioral",
-     "net": "BUCK_PG",
-     "part": "U2",
-     "peak": null,
-     "pin": "PG",
-     "quantity": "v_pin_min",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
-     "violated": false
-    },
-    {
-     "basis": "pin rating as the model holds it after build (model.src: ADI LT8640S datasheet 8640sfa (LCSC C674126): VIN 3.4-42 V, 6 A cont, VFB 0.970 V, fsw 2.0 MHz @ RT=18.2k, RDS(on) ~67/25 mOhm, tON_MIN 30 ns, EN 1.00 V / 40 mV hyst, FCCM/SSFM)",
+     "basis": "pin rating as the model holds it after build (model.src: TI LM61460 datasheet SNVSBD5D (LCSC C2864505; pin-compat C2876600 AFSQRJRRQ1): VIN 3.0-36 V op / 42 V abs, 6 A cont, VFB 1.000 V +/-1%, fsw 1.858 MHz @ RT=6.8k (Eq. 2), RDS(on) 41/21 mOhm typ, tON_MIN 55 ns typ (70 ns max), tOFF_MIN 65 ns, EN 1.263 V / 28% hyst, RBOOT=100R -> 2.7 ns SW rise)",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "BUCK_FB",
      "part": "U2",
      "peak": null,
      "pin": "FB",
+     "quantity": "v_pin_min",
+     "scenario": "ipad_9v_charging",
+     "t_s": 0.0,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: TI LM61460 datasheet SNVSBD5D (LCSC C2864505; pin-compat C2876600 AFSQRJRRQ1): VIN 3.0-36 V op / 42 V abs, 6 A cont, VFB 1.000 V +/-1%, fsw 1.858 MHz @ RT=6.8k (Eq. 2), RDS(on) 41/21 mOhm typ, tON_MIN 55 ns typ (70 ns max), tOFF_MIN 65 ns, EN 1.263 V / 28% hyst, RBOOT=100R -> 2.7 ns SW rise)",
+     "limit": 0.0,
+     "mode": "averaged/behavioral",
+     "net": "BUCK_PG",
+     "part": "U2",
+     "peak": null,
+     "pin": "PGOOD",
+     "quantity": "v_pin_min",
+     "scenario": "ipad_9v_charging",
+     "t_s": 0.0,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: TI LM61460 datasheet SNVSBD5D (LCSC C2864505; pin-compat C2876600 AFSQRJRRQ1): VIN 3.0-36 V op / 42 V abs, 6 A cont, VFB 1.000 V +/-1%, fsw 1.858 MHz @ RT=6.8k (Eq. 2), RDS(on) 41/21 mOhm typ, tON_MIN 55 ns typ (70 ns max), tOFF_MIN 65 ns, EN 1.263 V / 28% hyst, RBOOT=100R -> 2.7 ns SW rise)",
+     "limit": -0.3,
+     "mode": "averaged/behavioral",
+     "net": "BUCK_RT",
+     "part": "U2",
+     "peak": null,
+     "pin": "RT",
+     "quantity": "v_pin_min",
+     "scenario": "ipad_9v_charging",
+     "t_s": 0.0,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: TI LM61460 datasheet SNVSBD5D (LCSC C2864505; pin-compat C2876600 AFSQRJRRQ1): VIN 3.0-36 V op / 42 V abs, 6 A cont, VFB 1.000 V +/-1%, fsw 1.858 MHz @ RT=6.8k (Eq. 2), RDS(on) 41/21 mOhm typ, tON_MIN 55 ns typ (70 ns max), tOFF_MIN 65 ns, EN 1.263 V / 28% hyst, RBOOT=100R -> 2.7 ns SW rise)",
+     "limit": -0.3,
+     "mode": "averaged/behavioral",
+     "net": "BUCK_EN",
+     "part": "U2",
+     "peak": null,
+     "pin": "EN_SYNC",
+     "quantity": "v_pin_min",
+     "scenario": "ipad_9v_charging",
+     "t_s": 0.0,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: TI LM61460 datasheet SNVSBD5D (LCSC C2864505; pin-compat C2876600 AFSQRJRRQ1): VIN 3.0-36 V op / 42 V abs, 6 A cont, VFB 1.000 V +/-1%, fsw 1.858 MHz @ RT=6.8k (Eq. 2), RDS(on) 41/21 mOhm typ, tON_MIN 55 ns typ (70 ns max), tOFF_MIN 65 ns, EN 1.263 V / 28% hyst, RBOOT=100R -> 2.7 ns SW rise)",
+     "limit": -0.3,
+     "mode": "averaged/behavioral",
+     "net": "VIN_FILT",
+     "part": "U2",
+     "peak": null,
+     "pin": "VIN1",
+     "quantity": "v_pin_min",
+     "scenario": "ipad_9v_charging",
+     "t_s": 0.0,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: TI LM61460 datasheet SNVSBD5D (LCSC C2864505; pin-compat C2876600 AFSQRJRRQ1): VIN 3.0-36 V op / 42 V abs, 6 A cont, VFB 1.000 V +/-1%, fsw 1.858 MHz @ RT=6.8k (Eq. 2), RDS(on) 41/21 mOhm typ, tON_MIN 55 ns typ (70 ns max), tOFF_MIN 65 ns, EN 1.263 V / 28% hyst, RBOOT=100R -> 2.7 ns SW rise)",
+     "limit": -0.3,
+     "mode": "averaged/behavioral",
+     "net": "BUCK_SW",
+     "part": "U2",
+     "peak": null,
+     "pin": "SW",
+     "quantity": "v_pin_min",
+     "scenario": "ipad_9v_charging",
+     "t_s": 0.0,
+     "value": 0.0,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: TI LM61460 datasheet SNVSBD5D (LCSC C2864505; pin-compat C2876600 AFSQRJRRQ1): VIN 3.0-36 V op / 42 V abs, 6 A cont, VFB 1.000 V +/-1%, fsw 1.858 MHz @ RT=6.8k (Eq. 2), RDS(on) 41/21 mOhm typ, tON_MIN 55 ns typ (70 ns max), tOFF_MIN 65 ns, EN 1.263 V / 28% hyst, RBOOT=100R -> 2.7 ns SW rise)",
+     "limit": -0.3,
+     "mode": "averaged/behavioral",
+     "net": "VIN_FILT",
+     "part": "U2",
+     "peak": null,
+     "pin": "VIN2",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
      "t_s": 0.0,
@@ -968,8 +926,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.40289702209181,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398375457766814,
      "violated": false
     },
     {
@@ -982,8 +940,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402897990361243,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398359327371127,
      "violated": false
     },
     {
@@ -996,8 +954,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.4028965222751,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398403561395675,
      "violated": false
     },
     {
@@ -1010,8 +968,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.40289656198741,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398396700698395,
      "violated": false
     },
     {
@@ -1038,8 +996,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.014500240372387976,
-     "value": 13.984380112914693,
+     "t_s": 0.01450024953064976,
+     "value": 13.965295232504982,
      "violated": false
     },
     {
@@ -1052,26 +1010,40 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.014500240372387976,
-     "value": 13.984386936089416,
+     "t_s": 0.01450024953064976,
+     "value": 13.965311499866136,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C1589 / CL10B103KB8NNNC: 1e-08 F, 50 V, X7R, +/-10%, ESR 20 mOhm)",
-     "limit": 50.0,
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C22775 / UNI-ROYAL 0603WAF1000T5E: 100R +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "limit": 75.0,
      "mode": "averaged/behavioral",
-     "net": "BUCK_SS",
-     "part": "C16",
+     "net": "BUCK_BST",
+     "part": "R24",
      "peak": null,
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.01450024953064976,
+     "value": 13.965295232497734,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C22892 / UNI-ROYAL 0603WAF1822T5E: 18.2k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C22775 / UNI-ROYAL 0603WAF1000T5E: 100R +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "limit": 75.0,
+     "mode": "averaged/behavioral",
+     "net": "BUCK_RBOOT",
+     "part": "R24",
+     "peak": null,
+     "pin": "2",
+     "quantity": "v_pin_max",
+     "scenario": "ipad_9v_charging",
+     "t_s": 0.01450024953064976,
+     "value": 13.965295214518855,
+     "violated": false
+    },
+    {
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C23212 / UNI-ROYAL 0603WAF6801T5E: 6.8k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_RT",
@@ -1094,8 +1066,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402897330781736,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398360134388852,
      "violated": false
     },
     {
@@ -1108,8 +1080,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 4.605003285337216,
+     "t_s": 0.0031458031840325366,
+     "value": 4.603555285778952,
      "violated": false
     },
     {
@@ -1122,12 +1094,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 4.605002503594867,
+     "t_s": 0.0031458031840325366,
+     "value": 4.603554529541902,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C25804 / UNI-ROYAL 0603WAF1002T5E: 10k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25803 / UNI-ROYAL 0603WAF1003T5E: 100k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_INTVCC",
@@ -1141,7 +1113,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C25804 / UNI-ROYAL 0603WAF1002T5E: 10k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25803 / UNI-ROYAL 0603WAF1003T5E: 100k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_PG",
@@ -1164,8 +1136,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.014500240372387976,
-     "value": 13.98438693609035,
+     "t_s": 0.01450024953064976,
+     "value": 13.965311499871854,
      "violated": false
     },
     {
@@ -1178,8 +1150,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.0779722522074,
+     "t_s": 0.024013021175192648,
+     "value": 9.061114298214465,
      "violated": false
     },
     {
@@ -1192,8 +1164,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.0773869476549,
+     "t_s": 0.024013021175192648,
+     "value": 9.060550956802489,
      "violated": false
     },
     {
@@ -1206,8 +1178,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.07729402030803,
+     "t_s": 0.024013021175192648,
+     "value": 9.060475866577633,
      "violated": false
     },
     {
@@ -1220,8 +1192,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077291477809522,
+     "t_s": 0.024013021175192648,
+     "value": 9.060479695729613,
      "violated": false
     },
     {
@@ -1234,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077291494457658,
+     "t_s": 0.024013021175192648,
+     "value": 9.060479695732518,
      "violated": false
     },
     {
@@ -1248,8 +1220,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077251214314096,
+     "t_s": 0.024013021175192648,
+     "value": 9.060435422689856,
      "violated": false
     },
     {
@@ -1262,8 +1234,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 2.997228495751322,
+     "t_s": 0.02401249372798821,
+     "value": 3.015557269731276,
      "violated": false
     },
     {
@@ -1276,8 +1248,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 2.997228190216816,
+     "t_s": 0.02401249372798821,
+     "value": 3.0155569659746337,
      "violated": false
     },
     {
@@ -1290,8 +1262,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010085966954678904,
-     "value": 0.9896694619899078,
+     "t_s": 0.010098341996829446,
+     "value": 1.022040643487739,
      "violated": false
     },
     {
@@ -1304,8 +1276,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.07729157522856,
+     "t_s": 0.024013021175192648,
+     "value": 9.060479695048121,
      "violated": false
     },
     {
@@ -1318,12 +1290,12 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010085966954678904,
-     "value": 0.989669337388161,
+     "t_s": 0.010098341996829446,
+     "value": 1.0220404819314868,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23061 / UNI-ROYAL 0603WAF4752T5E: 47.5k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C23184 / UNI-ROYAL 0603WAF4992T5E: 49.9k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "BUCK_FB",
@@ -1332,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010085966954678904,
-     "value": 0.9896693263626564,
+     "t_s": 0.010098341996829446,
+     "value": 1.0220404722804521,
      "violated": false
     },
     {
@@ -1346,8 +1318,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077251373004158,
+     "t_s": 0.024013021175192648,
+     "value": 9.06043558046457,
      "violated": false
     },
     {
@@ -1360,8 +1332,8 @@
      "pin": "S1",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 5.409609064134245e-08,
-     "value": -2.6498136816446343e-08,
+     "t_s": 5.3813693811169724e-08,
+     "value": -2.6621055009590155e-08,
      "violated": false
     },
     {
@@ -1374,8 +1346,8 @@
      "pin": "S2",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 5.409609064134245e-08,
-     "value": -2.6582669119799017e-08,
+     "t_s": 5.3813693811169724e-08,
+     "value": -2.6713099298230842e-08,
      "violated": false
     },
     {
@@ -1388,8 +1360,8 @@
      "pin": "S3",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 5.409609064134245e-08,
-     "value": -2.6791139746407504e-08,
+     "t_s": 5.3813693811169724e-08,
+     "value": -2.6939862303833998e-08,
      "violated": false
     },
     {
@@ -1402,8 +1374,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.01200907391557916,
-     "value": -0.08895145286255286,
+     "t_s": 0.012009788464629958,
+     "value": -0.11525752666300382,
      "violated": false
     },
     {
@@ -1416,8 +1388,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010049514011240379,
-     "value": -5.228114074131533e-283,
+     "t_s": 0.010050676727832785,
+     "value": -5.22871894498566e-283,
      "violated": false
     },
     {
@@ -1430,8 +1402,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077260676547919,
+     "t_s": 0.024013021175192648,
+     "value": 9.060416697012734,
      "violated": false
     },
     {
@@ -1444,8 +1416,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0037448057260231747,
-     "value": 5.055033268070728,
+     "t_s": 0.006871449003823324,
+     "value": 5.00727337269696,
      "violated": false
     },
     {
@@ -1458,8 +1430,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0037448057260231747,
-     "value": 5.055033268077327,
+     "t_s": 0.006871449003823324,
+     "value": 5.007273372699811,
      "violated": false
     },
     {
@@ -1472,8 +1444,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0037448057260231747,
-     "value": 5.0550444897251525,
+     "t_s": 0.006871449003823324,
+     "value": 5.007278300476849,
      "violated": false
     },
     {
@@ -1486,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077291622426833,
+     "t_s": 0.024013021175192648,
+     "value": 9.060473583890358,
      "violated": false
     },
     {
@@ -1500,8 +1472,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0037448057260231747,
-     "value": 5.055044489727373,
+     "t_s": 0.006871449003823324,
+     "value": 5.007278300477881,
      "violated": false
     },
     {
@@ -1514,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077291246540998,
+     "t_s": 0.024013021175192648,
+     "value": 9.060473214776813,
      "violated": false
     },
     {
@@ -1570,8 +1542,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010076070262973335,
-     "value": 0.022070300921675074,
+     "t_s": 0.01007967152464449,
+     "value": 0.016666535827521492,
      "violated": false
     },
     {
@@ -1584,8 +1556,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010076070262973335,
-     "value": 0.024759443158217157,
+     "t_s": 0.01007967152464449,
+     "value": 0.01869725978657102,
      "violated": false
     },
     {
@@ -1598,8 +1570,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010076070262973335,
-     "value": 0.024755692695100237,
+     "t_s": 0.01007967152464449,
+     "value": 0.018701049967658322,
      "violated": false
     },
     {
@@ -1612,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010076070262973335,
-     "value": 0.024755691613276613,
+     "t_s": 0.01007967152464449,
+     "value": 0.018701051060953294,
      "violated": false
     },
     {
@@ -1626,8 +1598,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077287065333586,
+     "t_s": 0.024013021175192648,
+     "value": 9.060469028009411,
      "violated": false
     },
     {
@@ -1640,8 +1612,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 2.7261100601025836,
+     "t_s": 0.024013021175192648,
+     "value": 2.7259115762623916,
      "violated": false
     },
     {
@@ -1654,8 +1626,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.02478611592483,
+     "t_s": 0.024013021175192648,
+     "value": 9.008270284309067,
      "violated": false
     },
     {
@@ -1668,8 +1640,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024011054468698483,
-     "value": 9.01611820250815,
+     "t_s": 0.0240109113863749,
+     "value": 8.998810030578857,
      "violated": false
     },
     {
@@ -1682,8 +1654,8 @@
      "pin": "IN-",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010076070262973335,
-     "value": 0.02475944324639074,
+     "t_s": 0.01007967152464449,
+     "value": 0.018697259697463886,
      "violated": false
     },
     {
@@ -1696,8 +1668,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024011054468698483,
-     "value": 9.01431114105377,
+     "t_s": 0.0240109113863749,
+     "value": 8.997000052212663,
      "violated": false
     },
     {
@@ -1710,8 +1682,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.985334642755243,
+     "t_s": 0.0240109113863749,
+     "value": 8.967948899334635,
      "violated": false
     },
     {
@@ -1725,7 +1697,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15947377402358867,
+     "value": 0.15878211508696277,
      "violated": false
     },
     {
@@ -1795,7 +1767,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15946160293317166,
+     "value": 0.15876995839669075,
      "violated": false
     },
     {
@@ -1809,7 +1781,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15946748603117344,
+     "value": 0.1587758159114532,
      "violated": false
     },
     {
@@ -1823,7 +1795,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15945155417372922,
+     "value": 0.1587599022234389,
      "violated": false
     },
     {
@@ -1837,7 +1809,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.1594682245975859,
+     "value": 0.15877650061079987,
      "violated": false
     },
     {
@@ -1851,7 +1823,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.1594674864795471,
+     "value": 0.15877581635788213,
      "violated": false
     },
     {
@@ -1865,7 +1837,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15946793696695616,
+     "value": 0.15877630346154029,
      "violated": false
     },
     {
@@ -1879,7 +1851,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15946822512283973,
+     "value": 0.15877650113378342,
      "violated": false
     },
     {
@@ -1893,7 +1865,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15946871513349026,
+     "value": 0.15877707825217788,
      "violated": false
     },
     {
@@ -1906,8 +1878,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.982727623011602,
+     "t_s": 0.0240109113863749,
+     "value": 8.965347859026364,
      "violated": false
     },
     {
@@ -1921,7 +1893,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.1594676244773705,
+     "value": 0.1587759923276544,
      "violated": false
     },
     {
@@ -1934,8 +1906,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.982727622422852,
+     "t_s": 0.0240109113863749,
+     "value": 8.965347860445002,
      "violated": false
     },
     {
@@ -1949,7 +1921,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.1594651193658332,
+     "value": 0.15877349808370333,
      "violated": false
     },
     {
@@ -1962,8 +1934,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.98272762168314,
+     "t_s": 0.0240109113863749,
+     "value": 8.965347862227416,
      "violated": false
     },
     {
@@ -1977,7 +1949,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15945502563697772,
+     "value": 0.15876344814276888,
      "violated": false
     },
     {
@@ -1990,8 +1962,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.982727620530335,
+     "t_s": 0.0240109113863749,
+     "value": 8.965347865005205,
      "violated": false
     },
     {
@@ -2005,7 +1977,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15934918635087628,
+     "value": 0.15865806800079923,
      "violated": false
     },
     {
@@ -2018,8 +1990,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.973865002467953,
+     "t_s": 0.0240109113863749,
+     "value": 8.956503768766225,
      "violated": false
     },
     {
@@ -2033,7 +2005,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15940455707591442,
+     "value": 0.15871319852036325,
      "violated": false
     },
     {
@@ -2046,8 +2018,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.98524772005935,
+     "t_s": 0.0240109113863749,
+     "value": 8.967868653000457,
      "violated": false
     },
     {
@@ -2061,7 +2033,7 @@
      "quantity": "v_pin_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 0.15911834510703832,
+     "value": 0.15842822850438723,
      "violated": false
     },
     {
@@ -2074,8 +2046,8 @@
      "pin": "VBUS_P_CTRL",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 5.409609064134245e-08,
-     "value": -1.515741911241435e-08,
+     "t_s": 5.3813693811169724e-08,
+     "value": -2.3889525141171568e-08,
      "violated": false
     },
     {
@@ -2088,8 +2060,8 @@
      "pin": "VBUS_C_MON_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010049514011240379,
-     "value": -5.228114074131522e-283,
+     "t_s": 0.010050676727832785,
+     "value": -5.228718944985706e-283,
      "violated": false
     },
     {
@@ -2102,8 +2074,8 @@
      "pin": "CC2",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010080231268948253,
-     "value": -0.10521158109577876,
+     "t_s": 0.010087803681494298,
+     "value": -0.07289228026417834,
      "violated": false
     },
     {
@@ -2116,8 +2088,8 @@
      "pin": "CC1",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010080231268948253,
-     "value": -0.10521135772640304,
+     "t_s": 0.010087803681494298,
+     "value": -0.07289224278757904,
      "violated": false
     },
     {
@@ -2158,8 +2130,8 @@
      "pin": "VBUS_IN_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 5.409609064134245e-08,
-     "value": -1.5037408085931865e-08,
+     "t_s": 5.3813693811169724e-08,
+     "value": -2.3641809860343444e-08,
      "violated": false
     },
     {
@@ -2172,8 +2144,8 @@
      "pin": "CSP",
      "quantity": "v_pin_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010083849819212724,
-     "value": -0.006439955323328751,
+     "t_s": 0.010095935838344106,
+     "value": -0.004197380052526799,
      "violated": false
     },
     {
@@ -2228,8 +2200,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000304992418385,
-     "value": 17.302581817151296,
+     "t_s": 0.0010000304992418192,
+     "value": 17.302581960088496,
      "violated": false
     },
     {
@@ -2242,8 +2214,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0010000358683178712,
-     "value": 16.30905531352525,
+     "t_s": 0.001000035868509437,
+     "value": 16.30904000588482,
      "violated": false
     },
     {
@@ -2284,8 +2256,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 14.08691703464719,
+     "t_s": 0.0031566920344968134,
+     "value": 14.089483261170484,
      "violated": false
     },
     {
@@ -2298,8 +2270,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 14.086901437252736,
+     "t_s": 0.0031566920344968134,
+     "value": 14.089472275614595,
      "violated": false
     },
     {
@@ -2312,8 +2284,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.318817397532266,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318579595218546,
      "violated": false
     },
     {
@@ -2326,8 +2298,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.318698166976523,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318434933760527,
      "violated": false
     },
     {
@@ -2340,8 +2312,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.318641815268498,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318366792128169,
      "violated": false
     },
     {
@@ -2354,8 +2326,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402931418201417,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398616102480533,
      "violated": false
     },
     {
@@ -2368,8 +2340,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402939352543347,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398535613752957,
      "violated": false
     },
     {
@@ -2382,8 +2354,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402939356260848,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398535537358054,
      "violated": false
     },
     {
@@ -2396,8 +2368,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402942581217326,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398502794008671,
      "violated": false
     },
     {
@@ -2410,8 +2382,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402894834409855,
+     "t_s": 0.0031458031840325366,
+     "value": 14.39846131051341,
      "violated": false
     },
     {
@@ -2424,8 +2396,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.40289811041446,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398365042937405,
      "violated": false
     },
     {
@@ -2438,8 +2410,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402894473032127,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398489522320276,
      "violated": false
     },
     {
@@ -2452,8 +2424,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402896653754334,
+     "t_s": 0.0031458031840325366,
+     "value": 14.39840244467741,
      "violated": false
     },
     {
@@ -2481,21 +2453,7 @@
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 3.221450637980183e-05,
-     "violated": false
-    },
-    {
-     "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
-     "limit": 50.0,
-     "mode": "averaged/behavioral",
-     "net": "BUCK_SS",
-     "part": "C16",
-     "peak": null,
-     "pin": "",
-     "quantity": "v_cap_max",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.0,
-     "value": 0.0,
+     "value": 9.232096012468105e-05,
      "violated": false
     },
     {
@@ -2508,8 +2466,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077382766531336,
+     "t_s": 0.024013021175192648,
+     "value": 9.060572145362892,
      "violated": false
     },
     {
@@ -2522,8 +2480,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077287294178813,
+     "t_s": 0.024013021175192648,
+     "value": 9.060495017652181,
      "violated": false
     },
     {
@@ -2536,8 +2494,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.07729091795967,
+     "t_s": 0.024013021175192648,
+     "value": 9.060479782933957,
      "violated": false
     },
     {
@@ -2550,8 +2508,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077291484437712,
+     "t_s": 0.024013021175192648,
+     "value": 9.060479696530715,
      "violated": false
     },
     {
@@ -2564,8 +2522,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 8.102684117254375,
+     "t_s": 0.024013548622397084,
+     "value": 8.05599476738684,
      "violated": false
     },
     {
@@ -2578,8 +2536,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077242595906279,
+     "t_s": 0.024013021175192648,
+     "value": 9.06045246653599,
      "violated": false
     },
     {
@@ -2592,8 +2550,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.027982016054669573,
-     "value": 9.041167506799104,
+     "t_s": 0.03103909776898887,
+     "value": 9.025019301004882,
      "violated": false
     },
     {
@@ -2606,8 +2564,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077290688347793,
+     "t_s": 0.024013021175192648,
+     "value": 9.060473263271318,
      "violated": false
     },
     {
@@ -2662,8 +2620,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.010076070262973335,
-     "value": 0.024755690379457695,
+     "t_s": 0.01007967152464449,
+     "value": 0.018701052594543313,
      "violated": false
     },
     {
@@ -2677,7 +2635,7 @@
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 0.0002035074874039422,
+     "value": 0.00019619185476581896,
      "violated": false
     },
     {
@@ -2691,7 +2649,7 @@
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 0.00023348699221426017,
+     "value": 0.00023809088373860643,
      "violated": false
     },
     {
@@ -2704,8 +2662,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.937627303109293,
+     "t_s": 0.024010383939170463,
+     "value": 8.920162227098709,
      "violated": false
     },
     {
@@ -2718,8 +2676,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.937627771708291,
+     "t_s": 0.024010383939170463,
+     "value": 8.92016269087905,
      "violated": false
     },
     {
@@ -2732,8 +2690,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.937628075445485,
+     "t_s": 0.024010383939170463,
+     "value": 8.920162989142218,
      "violated": false
     },
     {
@@ -2746,8 +2704,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.93762846755438,
+     "t_s": 0.024010383939170463,
+     "value": 8.920163353188101,
      "violated": false
     },
     {
@@ -2760,8 +2718,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.928763818248534,
+     "t_s": 0.024010383939170463,
+     "value": 8.911315731798249,
      "violated": false
     },
     {
@@ -2774,8 +2732,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.940162282407181,
+     "t_s": 0.0240109113863749,
+     "value": 8.922731121990179,
      "violated": false
     }
    ],
@@ -2796,7 +2754,7 @@
      "quantity": "p_peak",
      "scenario": "ipad_9v_charging",
      "t_s": 0.0010000019999999998,
-     "value": 6.875846682249983e-07,
+     "value": 6.875860877171888e-07,
      "violated": false
     },
     {
@@ -2810,7 +2768,7 @@
      "quantity": "i_peak",
      "scenario": "ipad_9v_charging",
      "t_s": 0.001000001,
-     "value": 1.1116164855821582e-07,
+     "value": 1.1116078119614122e-07,
      "violated": false
     },
     {
@@ -2849,13 +2807,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R2",
-     "peak": 0.0006373711989899125,
+     "peak": 0.000637374396902069,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.0010000385528558876,
+     "t_peak_s": 0.0010000385531432458,
      "t_s": 0.04,
-     "value": 0.0005151033031227457,
+     "value": 0.000515237245182908,
      "violated": false
     },
     {
@@ -2864,13 +2822,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R3",
-     "peak": 0.0001622100866975616,
+     "peak": 0.00016220738261101935,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.0010000385528558876,
+     "t_peak_s": 0.0010000385531432458,
      "t_s": 0.04,
-     "value": 0.00013111678354540295,
+     "value": 0.00013115094426503147,
      "violated": false
     },
     {
@@ -2879,13 +2837,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R4",
-     "peak": 2.8965214781576606e-05,
+     "peak": 2.896431191409047e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.0010000385528558876,
+     "t_peak_s": 0.0010000385531432458,
      "t_s": 0.04,
-     "value": 2.341369965603424e-05,
+     "value": 2.3419797397539732e-05,
      "violated": false
     },
     {
@@ -2894,13 +2852,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.002426219769326941,
+     "peak": 0.002426970413747495,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.0031568800484002013,
+     "t_peak_s": 0.0031566920344968134,
      "t_s": 0.04,
-     "value": 0.0023216074849286513,
+     "value": 0.002323323684654521,
      "violated": false
     },
     {
@@ -2909,13 +2867,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.0007743250079492296,
+     "peak": 0.0007745645560533562,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.0031568800484002013,
+     "t_peak_s": 0.0031566920344968134,
      "t_s": 0.04,
-     "value": 0.0007409380706563251,
+     "value": 0.0007414857740906887,
      "violated": false
     },
     {
@@ -2924,13 +2882,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R7",
-     "peak": 4.784950101089005e-08,
+     "peak": 4.85550347675267e-08,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
      "t_peak_s": 0.0010000019999999998,
      "t_s": 0.04,
-     "value": 1.5361205532931463e-15,
+     "value": 1.0192038491548891e-15,
      "violated": false
     },
     {
@@ -2944,7 +2902,7 @@
      "quantity": "p_peak",
      "scenario": "ipad_9v_charging",
      "t_s": 0.0010000019999999998,
-     "value": 1.1755795637511178e-06,
+     "value": 1.0953628871204933e-06,
      "violated": false
     },
     {
@@ -2958,7 +2916,7 @@
      "quantity": "i_peak",
      "scenario": "ipad_9v_charging",
      "t_s": 0.001000001,
-     "value": 1.304234450216768e-06,
+     "value": 1.2186741498165787e-06,
      "violated": false
     },
     {
@@ -2967,13 +2925,28 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 2.805178728835062,
+     "peak": 2.8527836608566615,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.0031169982716494756,
+     "t_peak_s": 0.003117438394737355,
      "t_s": 0.04,
-     "value": 6.135441018683874e-05,
+     "value": 6.046975993849093e-05,
+     "violated": false
+    },
+    {
+     "basis": "DER-01: resistors at or below 50 % of p_rated_w (NASA/GSFC PD-ED-1201), averaged over 1 s",
+     "limit": 0.05,
+     "mode": "averaged/behavioral",
+     "net": "",
+     "part": "R24",
+     "peak": 4.2279052006692945e-12,
+     "pin": "",
+     "quantity": "p_avg",
+     "scenario": "ipad_9v_charging",
+     "t_peak_s": 0.014500003000000001,
+     "t_s": 0.04,
+     "value": 8.89318813902104e-19,
      "violated": false
     },
     {
@@ -2997,13 +2970,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.0009598807316979153,
+     "peak": 0.0009590845953987676,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.003145955940204805,
+     "t_peak_s": 0.0031458031840325366,
      "t_s": 0.04,
-     "value": 0.0008701387900090194,
+     "value": 0.0008708333774398643,
      "violated": false
     },
     {
@@ -3012,13 +2985,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 0.0004511424348027517,
+     "peak": 0.00045076892419827416,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.003145955940204805,
+     "t_peak_s": 0.0031458031840325366,
      "t_s": 0.04,
-     "value": 0.0004089655136966696,
+     "value": 0.0004092916892799576,
      "violated": false
     },
     {
@@ -3042,13 +3015,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 0.00024644144223911997,
+     "peak": 0.00024361189513293194,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.024014088361032204,
+     "t_peak_s": 0.024013548622397084,
      "t_s": 0.04,
-     "value": 0.000245084151459966,
+     "value": 0.00024228966077095824,
      "violated": false
     },
     {
@@ -3057,13 +3030,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 8.198278086485076e-05,
+     "peak": 8.104151531470437e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.024014088361032204,
+     "t_peak_s": 0.024013548622397084,
      "t_s": 0.04,
-     "value": 8.15312660010815e-05,
+     "value": 8.060161939125661e-05,
      "violated": false
     },
     {
@@ -3076,8 +3049,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 2.997146742783217e-14,
+     "t_s": 0.024013021175192648,
+     "value": 3.015519082079554e-14,
      "violated": false
     },
     {
@@ -3086,13 +3059,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 2.0613240577275096e-05,
+     "peak": 2.093319119316163e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.010085966954678904,
+     "t_peak_s": 0.010098341996829446,
      "t_s": 0.04,
-     "value": 1.980971299189986e-05,
+     "value": 2.0041425560895185e-05,
      "violated": false
     },
     {
@@ -3101,13 +3074,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 0.0008218634035039652,
+     "peak": 0.0008188816020236652,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.024014088361032204,
+     "t_peak_s": 0.024013021175192648,
      "t_s": 0.04,
-     "value": 0.0008174258011614983,
+     "value": 0.0008145021137464765,
      "violated": false
     },
     {
@@ -3116,13 +3089,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.002496932116862507,
+     "peak": 0.0024515198811079133,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
      "t_peak_s": 0.010000007,
      "t_s": 0.04,
-     "value": 1.3208377392580495e-07,
+     "value": 1.301736918152648e-07,
      "violated": false
     },
     {
@@ -3131,13 +3104,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.09584793811023509,
+     "peak": 0.052611563328583875,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.010076070262973335,
+     "t_peak_s": 0.02400732360628689,
      "t_s": 0.04,
-     "value": 0.03936991938731544,
+     "value": 0.03922869735380097,
      "violated": false
     },
     {
@@ -3146,13 +3119,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 4.1415209262972114e-11,
+     "peak": 8.935558478647914e-12,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.010080231268948253,
+     "t_peak_s": 0.012002685493513644,
      "t_s": 0.04,
-     "value": 3.4309059736038475e-16,
+     "value": 2.674626698075145e-16,
      "violated": false
     },
     {
@@ -3161,13 +3134,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 0.012221898114965966,
+     "peak": 0.012159247886431756,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.024014088361032204,
+     "t_peak_s": 0.024013548622397084,
      "t_s": 0.04,
-     "value": 0.012120868317622461,
+     "value": 0.012059638271023592,
      "violated": false
     },
     {
@@ -3180,8 +3153,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024014088361032204,
-     "value": 0.005246306789714463,
+     "t_s": 0.024013548622397084,
+     "value": 0.005232469526110499,
      "violated": false
     },
     {
@@ -3194,8 +3167,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 0.0019245984604936873,
+     "t_s": 0.024013021175192648,
+     "value": 0.0019195622725560301,
      "violated": false
     },
     {
@@ -3204,13 +3177,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB1",
-     "peak": 4.414060222044627,
+     "peak": 3.333307127903634,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.010076070262973335,
+     "t_peak_s": 0.01007967152464449,
      "t_s": 0.04,
-     "value": 2.8060556565676174,
+     "value": 2.8010185893043347,
      "violated": false
     },
     {
@@ -3219,13 +3192,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB2",
-     "peak": 7.9740719835267e-09,
+     "peak": 7.93937776633058e-09,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "ipad_9v_charging",
      "t_peak_s": 0.012000001,
      "t_s": 0.04,
-     "value": 4.2722322922315094e-13,
+     "value": 3.991797236946177e-13,
      "violated": false
     },
     {
@@ -3234,13 +3207,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB3",
-     "peak": 2.55145503210001e-08,
+     "peak": 2.5404321903697215e-08,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "ipad_9v_charging",
      "t_peak_s": 0.012000001,
      "t_s": 0.04,
-     "value": 1.2762138807644485e-12,
+     "value": 1.2825865188746243e-12,
      "violated": false
     },
     {
@@ -3254,7 +3227,7 @@
      "quantity": "p_peak",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000007,
-     "value": 1.4552394768296696e-09,
+     "value": 1.4426410612621679e-09,
      "violated": false
     },
     {
@@ -3268,7 +3241,7 @@
      "quantity": "i_peak",
      "scenario": "ipad_9v_charging",
      "t_s": 0.012000001,
-     "value": 1.5948451899628956e-09,
+     "value": 1.587927972935981e-09,
      "violated": false
     }
    ],
@@ -3288,8 +3261,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031584119453864027,
-     "value": 14.0357730761599,
+     "t_s": 0.003158175729331112,
+     "value": 14.037147805692806,
      "violated": false
     },
     {
@@ -3302,8 +3275,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031584119453864027,
-     "value": 14.035773155428927,
+     "t_s": 0.003158175729331112,
+     "value": 14.037148085124596,
      "violated": false
     },
     {
@@ -3316,7 +3289,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.002016660705571388,
+     "t_s": 0.002026911250485271,
      "value": 0.0,
      "violated": false
     },
@@ -3330,7 +3303,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.002016660705571388,
+     "t_s": 0.002026911250485271,
      "value": 0.0,
      "violated": false
     },
@@ -3344,8 +3317,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 14.08691703464719,
+     "t_s": 0.0031566920344968134,
+     "value": 14.089483261170484,
      "violated": false
     },
     {
@@ -3358,8 +3331,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.0031568800484002013,
-     "value": 14.086901437252736,
+     "t_s": 0.0031566920344968134,
+     "value": 14.089472275614595,
      "violated": false
     },
     {
@@ -3372,8 +3345,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.318817397532266,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318579595218546,
      "violated": false
     },
     {
@@ -3386,8 +3359,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.318698166976523,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318434933760527,
      "violated": false
     },
     {
@@ -3400,8 +3373,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003150402599868176,
-     "value": 14.318641815268498,
+     "t_s": 0.0031502477640259117,
+     "value": 14.318366792128169,
      "violated": false
     },
     {
@@ -3414,8 +3387,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402931418201417,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398616102480533,
      "violated": false
     },
     {
@@ -3428,8 +3401,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402939352543347,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398535613752957,
      "violated": false
     },
     {
@@ -3442,8 +3415,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402939356260848,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398535537358054,
      "violated": false
     },
     {
@@ -3456,8 +3429,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402942581217326,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398502794008671,
      "violated": false
     },
     {
@@ -3470,8 +3443,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402894834409855,
+     "t_s": 0.0031458031840325366,
+     "value": 14.39846131051341,
      "violated": false
     },
     {
@@ -3484,8 +3457,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.40289811041446,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398365042937405,
      "violated": false
     },
     {
@@ -3498,8 +3471,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402894473032127,
+     "t_s": 0.0031458031840325366,
+     "value": 14.398489522320276,
      "violated": false
     },
     {
@@ -3512,8 +3485,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.003145257000693521,
-     "value": 14.402896653754334,
+     "t_s": 0.0031458031840325366,
+     "value": 14.39840244467741,
      "violated": false
     },
     {
@@ -3526,7 +3499,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.002016660705571388,
+     "t_s": 0.002026911250485271,
      "value": 0.0,
      "violated": false
     },
@@ -3541,21 +3514,7 @@
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 3.221450637980183e-05,
-     "violated": false
-    },
-    {
-     "basis": "DER-01: ceramic (X7R) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201); not judged in the first 1 ms after: uic start (the board powers up from zero) [0, 0.001], `at 0.001 set AIRCRAFT_14V.plugged 1` [0.001, 0.002], `at 0.001 set BGATE_PUMP.plugged 1` [0.001, 0.002], `at 0.01 set PD_VBUS_EN.plugged 1` [0.01, 0.011], `at 0.012 set USB_LOAD_IPAD.plugged 1` [0.012, 0.013]",
-     "limit": 25.0,
-     "mode": "averaged/behavioral",
-     "net": "BUCK_SS",
-     "part": "C16",
-     "peak": null,
-     "pin": "",
-     "quantity": "v_cap_derated",
-     "scenario": "ipad_9v_charging",
-     "t_s": 0.002016660705571388,
-     "value": 0.0,
+     "value": 9.232096012468105e-05,
      "violated": false
     },
     {
@@ -3568,8 +3527,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077382766531336,
+     "t_s": 0.024013021175192648,
+     "value": 9.060572145362892,
      "violated": false
     },
     {
@@ -3582,8 +3541,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077287294178813,
+     "t_s": 0.024013021175192648,
+     "value": 9.060495017652181,
      "violated": false
     },
     {
@@ -3596,8 +3555,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.07729091795967,
+     "t_s": 0.024013021175192648,
+     "value": 9.060479782933957,
      "violated": false
     },
     {
@@ -3610,8 +3569,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077291484437712,
+     "t_s": 0.024013021175192648,
+     "value": 9.060479696530715,
      "violated": false
     },
     {
@@ -3624,8 +3583,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 8.102684117254375,
+     "t_s": 0.024013548622397084,
+     "value": 8.05599476738684,
      "violated": false
     },
     {
@@ -3638,8 +3597,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077242595906279,
+     "t_s": 0.024013021175192648,
+     "value": 9.06045246653599,
      "violated": false
     },
     {
@@ -3652,8 +3611,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.027982016054669573,
-     "value": 9.041167506799104,
+     "t_s": 0.03103909776898887,
+     "value": 9.025019301004882,
      "violated": false
     },
     {
@@ -3666,8 +3625,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077290688347793,
+     "t_s": 0.024013021175192648,
+     "value": 9.060473263271318,
      "violated": false
     },
     {
@@ -3680,7 +3639,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.002016660705571388,
+     "t_s": 0.002026911250485271,
      "value": 0.0,
      "violated": false
     },
@@ -3694,7 +3653,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.002016660705571388,
+     "t_s": 0.002026911250485271,
      "value": 0.0,
      "violated": false
     },
@@ -3708,7 +3667,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.002016660705571388,
+     "t_s": 0.002026911250485271,
      "value": 0.0,
      "violated": false
     },
@@ -3722,8 +3681,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02400589900909447,
-     "value": 0.018380153357104707,
+     "t_s": 0.024005901037590517,
+     "value": 0.018345485505501608,
      "violated": false
     },
     {
@@ -3737,7 +3696,7 @@
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 0.0002035074874039422,
+     "value": 0.00019619185476581896,
      "violated": false
     },
     {
@@ -3751,7 +3710,7 @@
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 0.00023348699221426017,
+     "value": 0.00023809088373860643,
      "violated": false
     },
     {
@@ -3764,8 +3723,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.937627303109293,
+     "t_s": 0.024010383939170463,
+     "value": 8.920162227098709,
      "violated": false
     },
     {
@@ -3778,8 +3737,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.937627771708291,
+     "t_s": 0.024010383939170463,
+     "value": 8.92016269087905,
      "violated": false
     },
     {
@@ -3792,8 +3751,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.937628075445485,
+     "t_s": 0.024010383939170463,
+     "value": 8.920162989142218,
      "violated": false
     },
     {
@@ -3806,8 +3765,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.93762846755438,
+     "t_s": 0.024010383939170463,
+     "value": 8.920163353188101,
      "violated": false
     },
     {
@@ -3820,8 +3779,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.928763818248534,
+     "t_s": 0.024010383939170463,
+     "value": 8.911315731798249,
      "violated": false
     },
     {
@@ -3834,8 +3793,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.024010530007157967,
-     "value": 8.940162282407181,
+     "t_s": 0.0240109113863749,
+     "value": 8.922731121990179,
      "violated": false
     }
    ],
@@ -3855,8 +3814,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.02401262785332003,
-     "value": 9.077291575228546,
+     "t_s": 0.024013021175192648,
+     "value": 9.061114298214465,
      "violated": false
     },
     {
@@ -3869,8 +3828,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.01200907391557916,
-     "value": 5.025025787850484,
+     "t_s": 0.012009788464629958,
+     "value": 4.975491158289179,
      "violated": false
     }
    ],
@@ -3890,9 +3849,9 @@
      "pin": "",
      "quantity": "i_rms",
      "scenario": "ipad_9v_charging",
-     "t_peak_s": 0.003104571616321435,
+     "t_peak_s": 0.0031045395212927775,
      "t_s": 0.04,
-     "value": 1.9083289795005436,
+     "value": 1.8875902580336361,
      "violated": false
     },
     {
@@ -3969,7 +3928,7 @@
      "quantity": "tc",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.046223441223088,
+     "value": 25.0437405540955,
      "violated": false
     },
     {
@@ -3983,7 +3942,7 @@
      "quantity": "tj",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.003191755577017,
+     "value": 25.003142679843812,
      "violated": false
     },
     {
@@ -3997,7 +3956,7 @@
      "quantity": "tj",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.07483872153659,
+     "value": 25.07063474914535,
      "violated": false
     },
     {
@@ -4011,12 +3970,12 @@
      "quantity": "tc",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.02756868743242,
+     "value": 25.02717219142785,
      "violated": false
     },
     {
-     "basis": "tj_max_c 125 minus margin_c 25",
-     "limit": 100.0,
+     "basis": "tj_max_c 150 minus margin_c 25",
+     "limit": 125.0,
      "mode": "averaged/behavioral",
      "net": "",
      "part": "U2",
@@ -4025,7 +3984,7 @@
      "quantity": "tj",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.101268222048553,
+     "value": 25.067818963263043,
      "violated": false
     },
     {
@@ -4039,7 +3998,7 @@
      "quantity": "tc",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.087342601552766,
+     "value": 25.08245605084679,
      "violated": false
     },
     {
@@ -4053,7 +4012,7 @@
      "quantity": "tj",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.061309954510666,
+     "value": 25.060533635817755,
      "violated": false
     },
     {
@@ -4067,7 +4026,7 @@
      "quantity": "tc",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.031340027289477,
+     "value": 25.031208845146235,
      "violated": false
     },
     {
@@ -4081,7 +4040,7 @@
      "quantity": "tc",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.030490403194783,
+     "value": 25.03036077003509,
      "violated": false
     },
     {
@@ -4095,11 +4054,11 @@
      "quantity": "tc",
      "scenario": "ipad_9v_charging",
      "t_s": 0.04,
-     "value": 25.00091125067498,
+     "value": 25.00090677818221,
      "violated": false
     },
     {
-     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.USB_VBUS.18: T 27.0918 degC, I 2.80603 A, R 0.00167472 ohm; T = cell mean 25.0258 degC + own rise 2.06599 K",
+     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.USB_VBUS.18: T 27.0827 degC, I 2.801 A, R 0.00167466 ohm; T = cell mean 25.0257 degC + own rise 2.05701 K",
      "limit": 90.0,
      "mode": "averaged/behavioral",
      "net": "USB_VBUS",
@@ -4108,8 +4067,8 @@
      "pin": "",
      "quantity": "copper_t",
      "scenario": "ipad_9v_charging",
-     "t_s": 0.03908201605466989,
-     "value": 27.0918019183959,
+     "t_s": 0.0390890977689891,
+     "value": 27.08272020039365,
      "violated": false
     }
    ],
@@ -4132,7 +4091,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.897656008964768,
+     "value": 8.8817157193017,
      "window": [
       0.028,
       0.04
@@ -4150,7 +4109,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.897738941885319,
+     "value": 8.881795741758603,
      "window": [
       0.028,
       0.04
@@ -4182,7 +4141,7 @@
    "profile": "normal",
    "seed": 2,
    "start": "uic",
-   "steps": 6466.0,
+   "steps": 6457.0,
    "tick_overruns": 0.0
   }
  ],
