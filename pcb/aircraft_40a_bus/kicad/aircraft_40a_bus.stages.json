@@ -20,7 +20,7 @@
   "stages": [
     {
       "name": "28V IN 20A",
-      "job": "85A M5 REDCUBE studs, 10 kW bidirectional TVS, 5-decade VHF/UHF/GHz Y-caps",
+      "job": "#10-32 120A brass studs, 10 kW bidirectional TVS, 5-decade VHF/UHF/GHz Y-caps",
       "parts": ["J1", "J2", "D1", "D2", "CY1", "CY2", "CY3", "CY4", "CY9", "CY10", "CY11", "CY12", "CY13", "CY14"],
       "kind": "real",
       "in": [],
@@ -30,7 +30,7 @@
     },
     {
       "name": "IN EMI + 33A SURGE",
-      "job": "70uH+NiZn CM filter, LT4363 33.8V clamp, -60V rev-pol, 33.3A eFuse, 1uH DM + damper, 3x FT",
+      "job": "70uH+TDK ACM12V CM, LT4363 33.8V clamp, -60V rev-pol, 33.3A eFuse, YSPIT1010A DM, 3x YFF31",
       "parts": [
         "L1", "L2", "L3", "C1", "C2", "C3", "C4", "C5", "C6", "C7", "C8",
         "U1", "Q9", "Q10", "Q11", "Q12", "Q13", "D12", "D13",
@@ -47,7 +47,7 @@
     },
     {
       "name": "40A LTC7820 CORE",
-      "job": "Shielded 178.2 kHz 2:1 core: 1x LTC7820 + 8x BSC027N06LS5 + 32x 10uF C_FLY",
+      "job": "Shielded 132.6 kHz 2:1 core: 1x LTC7820 + 8x CRSM034N06L2 + 32x 10uF C_FLY",
       "parts": [
         "C19", "C20", "C21", "C22",
         "U2", "R18", "R19", "C24", "R20", "R21", "R22", "C25", "C26", "C27",
@@ -72,7 +72,7 @@
     },
     {
       "name": "40A EFUSE + OUT EMI",
-      "job": "8x FT, LM5069MM-2 + 3x IPB020 55A eFuse, 2x XAL1010 DM + damper, 4x PLT10HH + 2x ICMS2321 CM",
+      "job": "8x YFF31, LM5069MMX-2 + 3x IPB020 55A eFuse, 2x YSPIT1010A DM + damper, 4x ACM12V + 2x ICMS2321 CM",
       "parts": [
         "FL4", "FL5", "FL6", "FL7", "FL8", "FL9", "FL10", "FL11",
         "R48", "R49", "R50", "U3", "C33", "C34", "R51", "R52",
@@ -90,7 +90,7 @@
     },
     {
       "name": "14V OUT 40A",
-      "job": "6 kW SMDJ17A TVS bank, 5-decade VHF/UHF/GHz Y-caps, 85A M5 REDCUBE studs",
+      "job": "6 kW SMDJ17A TVS bank, 5-decade VHF/UHF/GHz Y-caps, #10-32 120A brass studs",
       "parts": ["D3", "D4", "CY5", "CY6", "CY7", "CY8", "CY15", "CY16", "CY17", "CY18", "CY19", "CY20", "J3", "J4"],
       "kind": "real",
       "in": ["V14_OUT", "RTN_14V"],

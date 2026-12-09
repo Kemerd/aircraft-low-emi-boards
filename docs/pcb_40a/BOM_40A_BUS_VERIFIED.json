@@ -1,17 +1,19 @@
 {
   "board": "aircraft_40a_bus",
-  "revision": "A",
-  "verified_date": "2026-12-08T16:19:31-08:00",
-  "bom_csv_sha256": "7cbdb29690e855a40c554433ef33c3a19104181173513ed0924034391cec22bb",
+  "revision": "A.1",
+  "verified_date": "2026-12-08T23:13:36-08:00",
+  "bom_csv_sha256": "a2ba1ef0803c7c9e241a69df5400e8c96b787b5a576e038416f928b82bc04055",
   "summary": {
     "total_bom_rows": 55,
     "total_component_count": 234,
-    "jlcpcb_live_verified_skus": 46,
-    "jlcpcb_turnkey_rows": 46,
-    "jlcpcb_turnkey_components": 216,
-    "jlcpcb_turnkey_component_pct": 92.31,
-    "consigned_or_hand_fit_rows": 9,
-    "consigned_or_hand_fit_components": 18,
+    "jlcpcb_live_verified_skus": 48,
+    "jlcpcb_turnkey_rows": 48,
+    "jlcpcb_turnkey_components": 225,
+    "jlcpcb_turnkey_component_pct": 96.15,
+    "consigned_or_hand_fit_rows": 7,
+    "consigned_or_hand_fit_components": 9,
+    "jlcpcb_smt_bom_usd_1bd": 91.36,
+    "jlcpcb_smt_bom_usd_10bd": 74.43,
     "mismatch": 0,
     "failed": 0,
     "unverified": 0
@@ -43,12 +45,16 @@
       ],
       "qty": 20,
       "footprint": "C_1210_3225Metric",
-      "lcsc": "C385986",
-      "mpn": "HMK325C7475KMHPE",
+      "lcsc": "C49451356",
+      "mpn": "TCC1210X7R475K101MT",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "Taiyo Yuden",
-      "jlcpcb_assembly_stock": 46346
+      "brand": "CCTC",
+      "jlcpcb_assembly_stock": 4714,
+      "unit_price_usd_1bd": 0.1306,
+      "unit_price_usd_10bd": 0.0897,
+      "ext_price_usd_10bd": 1.794
     },
     {
       "comment": "220nF 50V",
@@ -62,9 +68,13 @@
       "lcsc": "C97857",
       "mpn": "GCM188R71H224KA64D",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "muRata",
-      "jlcpcb_assembly_stock": 37637
+      "brand": "Murata Electronics",
+      "jlcpcb_assembly_stock": 33287,
+      "unit_price_usd_1bd": 0.0344,
+      "unit_price_usd_10bd": 0.0344,
+      "ext_price_usd_10bd": 0.1032
     },
     {
       "comment": "100nF 50V",
@@ -81,9 +91,13 @@
       "lcsc": "C129621",
       "mpn": "C0603C104K5RACAUTO",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "KEMET",
-      "jlcpcb_assembly_stock": 1026206
+      "jlcpcb_assembly_stock": 1021457,
+      "unit_price_usd_1bd": 0.0116,
+      "unit_price_usd_10bd": 0.0116,
+      "ext_price_usd_10bd": 0.0696
     },
     {
       "comment": "1uF 100V",
@@ -95,9 +109,13 @@
       "lcsc": "C70463",
       "mpn": "CC1206KKX7R0BB105",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "YAGEO",
-      "jlcpcb_assembly_stock": 39868
+      "jlcpcb_assembly_stock": 39897,
+      "unit_price_usd_1bd": 0.0828,
+      "unit_price_usd_10bd": 0.0828,
+      "ext_price_usd_10bd": 0.0828
     },
     {
       "comment": "4.7uF 25V",
@@ -109,9 +127,13 @@
       "lcsc": "C98195",
       "mpn": "CL21B475KAFNNNE",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "Samsung Electro-Mechanics",
-      "jlcpcb_assembly_stock": 61497
+      "jlcpcb_assembly_stock": 54484,
+      "unit_price_usd_1bd": 0.0401,
+      "unit_price_usd_10bd": 0.0401,
+      "ext_price_usd_10bd": 0.0401
     },
     {
       "comment": "10nF 100V",
@@ -127,12 +149,16 @@
       "lcsc": "C105968",
       "mpn": "C1206N103J101T",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "IHHEC",
-      "jlcpcb_assembly_stock": 857
+      "brand": "IHHEC(HOLY STONE ENTERPRISE CO., LTD)",
+      "jlcpcb_assembly_stock": 857,
+      "unit_price_usd_1bd": 0.1803,
+      "unit_price_usd_10bd": 0.1273,
+      "ext_price_usd_10bd": 0.6365
     },
     {
-      "comment": "33uF 80V",
+      "comment": "33uF 63V",
       "designators": [
         "CD1",
         "CD2",
@@ -141,12 +167,16 @@
       ],
       "qty": 4,
       "footprint": "CP_Elec_8x10.5",
-      "lcsc": "C128469",
-      "mpn": "EEHZA1K330P",
+      "lcsc": "C3031615",
+      "mpn": "HBW330M1JTR-0810",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "PANASONIC",
-      "jlcpcb_assembly_stock": 673
+      "brand": "Lelon",
+      "jlcpcb_assembly_stock": 513,
+      "unit_price_usd_1bd": 0.3804,
+      "unit_price_usd_10bd": 0.3804,
+      "ext_price_usd_10bd": 1.5216
     },
     {
       "comment": "100uF 50V",
@@ -158,12 +188,16 @@
       ],
       "qty": 4,
       "footprint": "CP_Elec_10x10.5",
-      "lcsc": "C109086",
-      "mpn": "EEHZA1H101P",
+      "lcsc": "C2902973",
+      "mpn": "HBW101M1HTR-1010",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "PANASONIC",
-      "jlcpcb_assembly_stock": 2849
+      "brand": "Lelon",
+      "jlcpcb_assembly_stock": 1909,
+      "unit_price_usd_1bd": 0.5775,
+      "unit_price_usd_10bd": 0.4025,
+      "ext_price_usd_10bd": 1.61
     },
     {
       "comment": "10uF 50V",
@@ -219,12 +253,16 @@
       ],
       "qty": 48,
       "footprint": "C_1210_3225Metric",
-      "lcsc": "C77102",
-      "mpn": "GRM32ER71H106KA12L",
+      "lcsc": "C138687",
+      "mpn": "CL32B106KBJNNNE",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "muRata",
-      "jlcpcb_assembly_stock": 122737
+      "brand": "Samsung Electro-Mechanics",
+      "jlcpcb_assembly_stock": 110040,
+      "unit_price_usd_1bd": 0.1815,
+      "unit_price_usd_10bd": 0.1579,
+      "ext_price_usd_10bd": 7.5792
     },
     {
       "comment": "2.2nF 500V",
@@ -239,9 +277,13 @@
       "lcsc": "C162456",
       "mpn": "GRM31A7U2H222JW31D",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "muRata",
-      "jlcpcb_assembly_stock": 2550
+      "brand": "Murata Electronics",
+      "jlcpcb_assembly_stock": 2550,
+      "unit_price_usd_1bd": 0.1067,
+      "unit_price_usd_10bd": 0.1067,
+      "ext_price_usd_10bd": 0.4268
     },
     {
       "comment": "33pF 100V",
@@ -256,9 +298,13 @@
       "lcsc": "C126578",
       "mpn": "GCM1885C2A330JA16D",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "muRata",
-      "jlcpcb_assembly_stock": 2861
+      "brand": "Murata Electronics",
+      "jlcpcb_assembly_stock": 2889,
+      "unit_price_usd_1bd": 0.0468,
+      "unit_price_usd_10bd": 0.0468,
+      "ext_price_usd_10bd": 0.1872
     },
     {
       "comment": "10pF 100V",
@@ -273,9 +319,13 @@
       "lcsc": "C126575",
       "mpn": "GCM1885C2A100JA16D",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "muRata",
-      "jlcpcb_assembly_stock": 25123
+      "brand": "Murata Electronics",
+      "jlcpcb_assembly_stock": 25143,
+      "unit_price_usd_1bd": 0.0212,
+      "unit_price_usd_10bd": 0.0212,
+      "ext_price_usd_10bd": 0.0848
     },
     {
       "comment": "1.0nF 500V",
@@ -290,9 +340,13 @@
       "lcsc": "C35216",
       "mpn": "CL31B102KGFNNNE",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "Samsung Electro-Mechanics",
-      "jlcpcb_assembly_stock": 17809
+      "jlcpcb_assembly_stock": 17687,
+      "unit_price_usd_1bd": 0.0491,
+      "unit_price_usd_10bd": 0.0491,
+      "ext_price_usd_10bd": 0.1964
     },
     {
       "comment": "100pF 100V",
@@ -307,9 +361,13 @@
       "lcsc": "C126576",
       "mpn": "GCM1885C2A101JA16D",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "muRata",
-      "jlcpcb_assembly_stock": 31323
+      "brand": "Murata Electronics",
+      "jlcpcb_assembly_stock": 31323,
+      "unit_price_usd_1bd": 0.0192,
+      "unit_price_usd_10bd": 0.0192,
+      "ext_price_usd_10bd": 0.0768
     },
     {
       "comment": "5.0SMDJ33CA",
@@ -319,12 +377,16 @@
       ],
       "qty": 2,
       "footprint": "D_SMC",
-      "lcsc": "C113666",
-      "mpn": "5.0SMDJ33CA",
+      "lcsc": "C112941",
+      "mpn": "5.0SMDJ33CA/TR13",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "RUILON",
-      "jlcpcb_assembly_stock": 1921
+      "brand": "Brightking",
+      "jlcpcb_assembly_stock": 16325,
+      "unit_price_usd_1bd": 0.4499,
+      "unit_price_usd_10bd": 0.3583,
+      "ext_price_usd_10bd": 0.7166
     },
     {
       "comment": "BAS16HT1G",
@@ -337,9 +399,13 @@
       "lcsc": "C131148",
       "mpn": "BAS16HT1G",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "onsemi",
-      "jlcpcb_assembly_stock": 310606
+      "jlcpcb_assembly_stock": 310530,
+      "unit_price_usd_1bd": 0.0259,
+      "unit_price_usd_10bd": 0.0259,
+      "ext_price_usd_10bd": 0.0518
     },
     {
       "comment": "SS34 40V 3A",
@@ -352,9 +418,13 @@
       "lcsc": "C8678",
       "mpn": "SS34",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
       "brand": "MDD(Microdiode Semiconductor)",
-      "jlcpcb_assembly_stock": 1728245
+      "jlcpcb_assembly_stock": 1687785,
+      "unit_price_usd_1bd": 0.0344,
+      "unit_price_usd_10bd": 0.0344,
+      "ext_price_usd_10bd": 0.0688
     },
     {
       "comment": "LED GRN 14V",
@@ -366,9 +436,13 @@
       "lcsc": "C12624",
       "mpn": "KT-0603G",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "Hubei KENTO Elec",
-      "jlcpcb_assembly_stock": 53291
+      "jlcpcb_assembly_stock": 485670,
+      "unit_price_usd_1bd": 0.0119,
+      "unit_price_usd_10bd": 0.0119,
+      "ext_price_usd_10bd": 0.0119
     },
     {
       "comment": "LED RED FLT",
@@ -380,9 +454,13 @@
       "lcsc": "C2286",
       "mpn": "KT-0603R",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
       "brand": "Hubei KENTO Elec",
-      "jlcpcb_assembly_stock": 10080441
+      "jlcpcb_assembly_stock": 10010197,
+      "unit_price_usd_1bd": 0.0077,
+      "unit_price_usd_10bd": 0.0077,
+      "ext_price_usd_10bd": 0.0077
     },
     {
       "comment": "SMDJ17A",
@@ -395,9 +473,13 @@
       "lcsc": "C310108",
       "mpn": "SMDJ17A",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "Brightking",
-      "jlcpcb_assembly_stock": 2997
+      "jlcpcb_assembly_stock": 2997,
+      "unit_price_usd_1bd": 0.2607,
+      "unit_price_usd_10bd": 0.2607,
+      "ext_price_usd_10bd": 0.5214
     },
     {
       "comment": "1N5819WS",
@@ -416,28 +498,36 @@
       "lcsc": "C191023",
       "mpn": "1N5819WS",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
       "brand": "Guangdong Hottech",
-      "jlcpcb_assembly_stock": 4911240
+      "jlcpcb_assembly_stock": 4879821,
+      "unit_price_usd_1bd": 0.0108,
+      "unit_price_usd_10bd": 0.0108,
+      "ext_price_usd_10bd": 0.0864
     },
     {
-      "comment": "10nF 10A FT",
+      "comment": "100nF 10A FT",
       "designators": [
         "FL1",
         "FL2",
         "FL3"
       ],
       "qty": 3,
-      "footprint": "Murata_NFM31HK_1206_3Term",
-      "lcsc": "",
-      "mpn": "NFM31HK103R2A3L",
-      "sourcing": "CONSIGNED_OR_HAND_FIT",
-      "distributor_status": "not_purchased_here",
-      "brand": "",
-      "jlcpcb_assembly_stock": 0
+      "footprint": "TDK_YFF31_1206_3Term",
+      "lcsc": "C433069",
+      "mpn": "YFF31AH2A104MT0Y0N",
+      "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
+      "distributor_status": "verified",
+      "brand": "TDK",
+      "jlcpcb_assembly_stock": 3852,
+      "unit_price_usd_1bd": 0.3662,
+      "unit_price_usd_10bd": 0.2569,
+      "ext_price_usd_10bd": 0.7707
     },
     {
-      "comment": "22nF 6A FT",
+      "comment": "15nF 10A FT",
       "designators": [
         "FL4",
         "FL5",
@@ -449,13 +539,17 @@
         "FL11"
       ],
       "qty": 8,
-      "footprint": "Murata_NFM31HK_1206_3Term",
-      "lcsc": "C2650928",
-      "mpn": "NFM31HK223R1H3L",
+      "footprint": "TDK_YFF31_1206_3Term",
+      "lcsc": "C448577",
+      "mpn": "YFF31HC1H153MT000N",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "muRata",
-      "jlcpcb_assembly_stock": 3394
+      "brand": "TDK",
+      "jlcpcb_assembly_stock": 1623,
+      "unit_price_usd_1bd": 0.2543,
+      "unit_price_usd_10bd": 0.1988,
+      "ext_price_usd_10bd": 1.5904
     },
     {
       "comment": "28V_IN #10-32",
@@ -467,9 +561,7 @@
       "lcsc": "",
       "mpn": "BRASS_10-32x0.75_STUD",
       "sourcing": "CONSIGNED_OR_HAND_FIT",
-      "distributor_status": "not_purchased_here",
-      "brand": "",
-      "jlcpcb_assembly_stock": 0
+      "distributor_status": "manual_sourcing"
     },
     {
       "comment": "28V_RTN #10-32",
@@ -481,9 +573,7 @@
       "lcsc": "",
       "mpn": "BRASS_10-32x0.75_STUD",
       "sourcing": "CONSIGNED_OR_HAND_FIT",
-      "distributor_status": "not_purchased_here",
-      "brand": "",
-      "jlcpcb_assembly_stock": 0
+      "distributor_status": "manual_sourcing"
     },
     {
       "comment": "14V_OUT #10-32",
@@ -495,9 +585,7 @@
       "lcsc": "",
       "mpn": "BRASS_10-32x0.75_STUD",
       "sourcing": "CONSIGNED_OR_HAND_FIT",
-      "distributor_status": "not_purchased_here",
-      "brand": "",
-      "jlcpcb_assembly_stock": 0
+      "distributor_status": "manual_sourcing"
     },
     {
       "comment": "14V_RTN #10-32",
@@ -509,9 +597,7 @@
       "lcsc": "",
       "mpn": "BRASS_10-32x0.75_STUD",
       "sourcing": "CONSIGNED_OR_HAND_FIT",
-      "distributor_status": "not_purchased_here",
-      "brand": "",
-      "jlcpcb_assembly_stock": 0
+      "distributor_status": "manual_sourcing"
     },
     {
       "comment": "70uH 20A/30A CM",
@@ -525,12 +611,10 @@
       "lcsc": "",
       "mpn": "ICMS2321ABEH700N10",
       "sourcing": "CONSIGNED_OR_HAND_FIT",
-      "distributor_status": "not_purchased_here",
-      "brand": "",
-      "jlcpcb_assembly_stock": 0
+      "distributor_status": "manual_sourcing"
     },
     {
-      "comment": "100R 15A CM",
+      "comment": "350R 16A CM",
       "designators": [
         "L2",
         "L3",
@@ -540,32 +624,40 @@
         "L10"
       ],
       "qty": 6,
-      "footprint": "Murata_PLT10HH_CMChoke",
-      "lcsc": "",
-      "mpn": "PLT10HH101150PNL",
-      "sourcing": "CONSIGNED_OR_HAND_FIT",
-      "distributor_status": "not_purchased_here",
-      "brand": "",
-      "jlcpcb_assembly_stock": 0
+      "footprint": "TDK_ACM12V_CMChoke",
+      "lcsc": "C24009256",
+      "mpn": "ACM12V-351-2PL-TL00",
+      "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
+      "distributor_status": "verified",
+      "brand": "TDK",
+      "jlcpcb_assembly_stock": 2769,
+      "unit_price_usd_1bd": 1.5166,
+      "unit_price_usd_10bd": 1.1289,
+      "ext_price_usd_10bd": 6.7734
     },
     {
-      "comment": "1.0uH 32A",
+      "comment": "1.0uH 40A",
       "designators": [
         "L4",
         "L5",
         "L6"
       ],
       "qty": 3,
-      "footprint": "L_Coilcraft_XAL1010-XXX",
-      "lcsc": "C3911537",
-      "mpn": "XAL1010-102MED",
+      "footprint": "YJYCOIN_YSPIT1010A",
+      "lcsc": "C55109417",
+      "mpn": "YSPIT1010A-1R0M",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "Coilcraft",
-      "jlcpcb_assembly_stock": 315
+      "brand": "YJYCOIN",
+      "jlcpcb_assembly_stock": 290,
+      "unit_price_usd_1bd": 2.6552,
+      "unit_price_usd_10bd": 2.0155,
+      "ext_price_usd_10bd": 6.0465
     },
     {
-      "comment": "BSC027N06LS5",
+      "comment": "CRSM034N06L2",
       "designators": [
         "Q1",
         "Q2",
@@ -578,12 +670,16 @@
       ],
       "qty": 8,
       "footprint": "TDSON-8-1",
-      "lcsc": "C2802513",
-      "mpn": "BSC027N06LS5ATMA1",
+      "lcsc": "C467174",
+      "mpn": "CRSM034N06L2",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "Infineon",
-      "jlcpcb_assembly_stock": 1483
+      "brand": "CRMICRO",
+      "jlcpcb_assembly_stock": 22996,
+      "unit_price_usd_1bd": 0.5563,
+      "unit_price_usd_10bd": 0.409,
+      "ext_price_usd_10bd": 3.272
     },
     {
       "comment": "IPB020N10N5LF",
@@ -599,9 +695,13 @@
       "lcsc": "C536484",
       "mpn": "IPB020N10N5LF",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "Infineon",
-      "jlcpcb_assembly_stock": 399
+      "brand": "Infineon Technologies",
+      "jlcpcb_assembly_stock": 399,
+      "unit_price_usd_1bd": 7.4763,
+      "unit_price_usd_10bd": 6.2396,
+      "ext_price_usd_10bd": 31.198
     },
     {
       "comment": "MMBT5551",
@@ -613,24 +713,32 @@
       "lcsc": "C41095",
       "mpn": "MMBT5551LT1G",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "onsemi",
-      "jlcpcb_assembly_stock": 933106
+      "jlcpcb_assembly_stock": 929706,
+      "unit_price_usd_1bd": 0.0185,
+      "unit_price_usd_10bd": 0.0185,
+      "ext_price_usd_10bd": 0.0185
     },
     {
-      "comment": "BSC040N10NS5",
+      "comment": "FH3210GS",
       "designators": [
         "Q9",
         "Q10"
       ],
       "qty": 2,
       "footprint": "TDSON-8-1",
-      "lcsc": "C534334",
-      "mpn": "BSC040N10NS5",
+      "lcsc": "C5453915",
+      "mpn": "FH3210GS",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "Infineon",
-      "jlcpcb_assembly_stock": 25306
+      "brand": "XIN FEI HONG",
+      "jlcpcb_assembly_stock": 4805,
+      "unit_price_usd_1bd": 0.4401,
+      "unit_price_usd_10bd": 0.391,
+      "ext_price_usd_10bd": 0.782
     },
     {
       "comment": "1M 200V",
@@ -643,9 +751,13 @@
       "lcsc": "C17927",
       "mpn": "1206W4F1004T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 2057543
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 2039669,
+      "unit_price_usd_1bd": 0.0034,
+      "unit_price_usd_10bd": 0.0034,
+      "ext_price_usd_10bd": 0.0068
     },
     {
       "comment": "10k 250mW",
@@ -657,9 +769,13 @@
       "lcsc": "C17902",
       "mpn": "1206W4F1002T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 2003384
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 1984271,
+      "unit_price_usd_1bd": 0.0055,
+      "unit_price_usd_10bd": 0.0055,
+      "ext_price_usd_10bd": 0.0055
     },
     {
       "comment": "10R",
@@ -679,9 +795,13 @@
       "lcsc": "C22859",
       "mpn": "0603WAF100JT5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 4665231
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 4561169,
+      "unit_price_usd_1bd": 0.0014,
+      "unit_price_usd_10bd": 0.0014,
+      "ext_price_usd_10bd": 0.0126
     },
     {
       "comment": "0.15R 2W",
@@ -695,9 +815,13 @@
       "lcsc": "C723473",
       "mpn": "PT2512FK-7W0R15L",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "YAGEO",
-      "jlcpcb_assembly_stock": 5855
+      "jlcpcb_assembly_stock": 5771,
+      "unit_price_usd_1bd": 0.1682,
+      "unit_price_usd_10bd": 0.1682,
+      "ext_price_usd_10bd": 0.5046
     },
     {
       "comment": "2mR 2W",
@@ -710,26 +834,34 @@
       "lcsc": "C844691",
       "mpn": "WSL25122L000FEA18",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "VISHAY",
-      "jlcpcb_assembly_stock": 8957
+      "brand": "Vishay Intertech",
+      "jlcpcb_assembly_stock": 8957,
+      "unit_price_usd_1bd": 0.1846,
+      "unit_price_usd_10bd": 0.1445,
+      "ext_price_usd_10bd": 0.289
     },
     {
-      "comment": "61.9k",
+      "comment": "56.2k",
       "designators": [
         "R18"
       ],
       "qty": 1,
       "footprint": "R_0603_1608Metric",
-      "lcsc": "C23091",
-      "mpn": "0603WAF6192T5E",
+      "lcsc": "C23080",
+      "mpn": "0603WAF5622T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 11657
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 41578,
+      "unit_price_usd_1bd": 0.0018,
+      "unit_price_usd_10bd": 0.0018,
+      "ext_price_usd_10bd": 0.0018
     },
     {
-      "comment": "3mR 2W",
+      "comment": "3mR 3W",
       "designators": [
         "R2",
         "R3",
@@ -739,12 +871,16 @@
       ],
       "qty": 5,
       "footprint": "R_2512_6332Metric",
-      "lcsc": "C499490",
-      "mpn": "WSL25123L000FEA18",
+      "lcsc": "C154686",
+      "mpn": "LR2512-23R003F4",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "VISHAY",
-      "jlcpcb_assembly_stock": 3372
+      "brand": "RALEC",
+      "jlcpcb_assembly_stock": 6659,
+      "unit_price_usd_1bd": 0.1389,
+      "unit_price_usd_10bd": 0.1106,
+      "ext_price_usd_10bd": 0.553
     },
     {
       "comment": "100R",
@@ -756,9 +892,13 @@
       "lcsc": "C22775",
       "mpn": "0603WAF1000T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 12857495
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 12546543,
+      "unit_price_usd_1bd": 0.0016,
+      "unit_price_usd_10bd": 0.0016,
+      "ext_price_usd_10bd": 0.0016
     },
     {
       "comment": "22R",
@@ -771,9 +911,13 @@
       "lcsc": "C23345",
       "mpn": "0603WAF220JT5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 5923919
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 5842731,
+      "unit_price_usd_1bd": 0.0014,
+      "unit_price_usd_10bd": 0.0014,
+      "ext_price_usd_10bd": 0.0028
     },
     {
       "comment": "4.7R",
@@ -792,9 +936,13 @@
       "lcsc": "C23164",
       "mpn": "0603WAF470KT5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 629563
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 624864,
+      "unit_price_usd_1bd": 0.0036,
+      "unit_price_usd_10bd": 0.0036,
+      "ext_price_usd_10bd": 0.0288
     },
     {
       "comment": "2.2R",
@@ -813,9 +961,13 @@
       "lcsc": "C112307",
       "mpn": "RC0603FR-072R2L",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
       "brand": "YAGEO",
-      "jlcpcb_assembly_stock": 508488
+      "jlcpcb_assembly_stock": 507688,
+      "unit_price_usd_1bd": 0.0072,
+      "unit_price_usd_10bd": 0.0072,
+      "ext_price_usd_10bd": 0.0576
     },
     {
       "comment": "255k",
@@ -827,9 +979,13 @@
       "lcsc": "C23354",
       "mpn": "0603WAF2553T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 12708
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 12708,
+      "unit_price_usd_1bd": 0.0019,
+      "unit_price_usd_10bd": 0.0019,
+      "ext_price_usd_10bd": 0.0019
     },
     {
       "comment": "1k",
@@ -841,9 +997,13 @@
       "lcsc": "C21190",
       "mpn": "0603WAF1001T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 38206852
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 37654815,
+      "unit_price_usd_1bd": 0.0015,
+      "unit_price_usd_10bd": 0.0015,
+      "ext_price_usd_10bd": 0.0015
     },
     {
       "comment": "10k",
@@ -861,9 +1021,13 @@
       "lcsc": "C25804",
       "mpn": "0603WAF1002T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 45945891
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 49191341,
+      "unit_price_usd_1bd": 0.0017,
+      "unit_price_usd_10bd": 0.0017,
+      "ext_price_usd_10bd": 0.0119
     },
     {
       "comment": "15k",
@@ -875,9 +1039,13 @@
       "lcsc": "C22809",
       "mpn": "0603WAF1502T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 2161351
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 2138151,
+      "unit_price_usd_1bd": 0.0033,
+      "unit_price_usd_10bd": 0.0033,
+      "ext_price_usd_10bd": 0.0033
     },
     {
       "comment": "110k",
@@ -890,9 +1058,13 @@
       "lcsc": "C25805",
       "mpn": "0603WAF1103T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 146025
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 144170,
+      "unit_price_usd_1bd": 0.0019,
+      "unit_price_usd_10bd": 0.0019,
+      "ext_price_usd_10bd": 0.0038
     },
     {
       "comment": "100k",
@@ -906,9 +1078,13 @@
       "lcsc": "C25803",
       "mpn": "0603WAF1003T5E",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "base",
       "distributor_status": "verified",
-      "brand": "UNI-ROYAL",
-      "jlcpcb_assembly_stock": 19074726
+      "brand": "UNI-ROYAL(Uniroyal Elec)",
+      "jlcpcb_assembly_stock": 18912571,
+      "unit_price_usd_1bd": 0.002,
+      "unit_price_usd_10bd": 0.002,
+      "ext_price_usd_10bd": 0.006
     },
     {
       "comment": "BMI-S-207-F",
@@ -920,9 +1096,7 @@
       "lcsc": "",
       "mpn": "BMI-S-207-F",
       "sourcing": "CONSIGNED_OR_HAND_FIT",
-      "distributor_status": "not_purchased_here",
-      "brand": "",
-      "jlcpcb_assembly_stock": 0
+      "distributor_status": "manual_sourcing"
     },
     {
       "comment": "LT4363IMS-2",
@@ -931,12 +1105,16 @@
       ],
       "qty": 1,
       "footprint": "MSOP-12_3x4.039mm_P0.65mm",
-      "lcsc": "C462667",
-      "mpn": "LT4363IMS-2#PBF",
+      "lcsc": "C118131",
+      "mpn": "LT4363IMS-2#TRPBF",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "ADI",
-      "jlcpcb_assembly_stock": 14
+      "brand": "Analog Devices",
+      "jlcpcb_assembly_stock": 2549,
+      "unit_price_usd_1bd": 6.2494,
+      "unit_price_usd_10bd": 5.3676,
+      "ext_price_usd_10bd": 5.3676
     },
     {
       "comment": "LTC7820IUFD",
@@ -948,23 +1126,25 @@
       "lcsc": "",
       "mpn": "LTC7820IUFD#PBF",
       "sourcing": "CONSIGNED_OR_HAND_FIT",
-      "distributor_status": "not_purchased_here",
-      "brand": "",
-      "jlcpcb_assembly_stock": 0
+      "distributor_status": "manual_sourcing"
     },
     {
-      "comment": "LM5069MM-2",
+      "comment": "LM5069MMX-2",
       "designators": [
         "U3"
       ],
       "qty": 1,
       "footprint": "TI_VSSOP-10_3x3mm_P0.5mm",
-      "lcsc": "C111822",
-      "mpn": "LM5069MM-2/NOPB",
+      "lcsc": "C52940995",
+      "mpn": "LM5069MMX-2(TOKMAS)",
       "sourcing": "JLCPCB_SMT_TURNKEY",
+      "jlcpcb_library_type": "expand",
       "distributor_status": "verified",
-      "brand": "TI",
-      "jlcpcb_assembly_stock": 13955
+      "brand": "Tokmas",
+      "jlcpcb_assembly_stock": 973,
+      "unit_price_usd_1bd": 1.4953,
+      "unit_price_usd_10bd": 1.2417,
+      "ext_price_usd_10bd": 1.2417
     }
   ]
 }

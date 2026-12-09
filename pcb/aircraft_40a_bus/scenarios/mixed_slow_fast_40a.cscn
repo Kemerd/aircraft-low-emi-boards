@@ -1,5 +1,5 @@
-# mixed_slow_fast_40a: 28V aircraft bus driving 24 A steady avionics base + 0..15 A fast VHF COM / ADS-B TX bursts!
-# Exercises realistic 100 kA/s radio PA key-on/key-off ramp (24 A <-> 39 A over 150 us) in full 178.2 kHz switching mode
+# mixed_slow_fast_40a: 28V DC bus driving 24 A steady base + 0..15 A fast RF TX bursts!
+# Exercises realistic 100 kA/s radio PA key-on/key-off ramp (24 A <-> 39 A over 150 us) in full 132.6 kHz switching mode
 name = mixed_slow_fast_40a
 duration_s = 0.0026
 start = dc_op
@@ -8,8 +8,8 @@ at 0.0 set BUS_28V.v 28.0
 at 0.0 set AVIONICS_SLOW.i 0.0
 at 0.0 set TX_FAST_BURST.i 0.0
 at 0.0 set TX_FAST_BURST.plugged 1
-# Start 178.2 kHz switching cleanly during pre-Phase-A deadtime (177.995 * T)
-at 0.00099885 set fidelity.U2 1
+# Start 132.6 kHz switching cleanly during pre-Phase-A deadtime (132 / 132600 - 25 ns = 0.00099545 s)
+at 0.00099545 set fidelity.U2 1
 # Burst 1: Key VHF COM / ADS-B 15 A TX PA ON (100 kA/s smooth ramp: 0 -> 15 A in 1 A / 10 us steps, 24 A -> 39 A total!)
 at 0.00120 set TX_FAST_BURST.i 1.0
 at 0.00121 set TX_FAST_BURST.i 2.0

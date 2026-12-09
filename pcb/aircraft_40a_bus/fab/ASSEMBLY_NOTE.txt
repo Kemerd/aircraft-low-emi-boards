@@ -1,0 +1,42 @@
+Assembly note: aircraft_40a_bus rev A.1, for JLCPCB
+Placement file: CPL_aircraft_40a_bus.csv (KiCad's own: aircraft_40a_bus_pos.csv)
+
+1. Parts the assembly would not place
+   SH1 (no code) BMI-S-207-F: has no order code: the assembler does not place it.
+   J1,J2,J3,J4 (no code) BRASS_10-32x0.75_STUD: has no order code: the assembler does not place it.
+   L1,L11,L12 (no code) ICMS2321ABEH700N10: has no order code: the assembler does not place it.
+   U2 (no code) LTC7820IUFD#PBF: has no order code: the assembler does not place it.
+      Options for these: fit it by hand after assembly, or give it a code the assembler stocks.
+   Source: JLCPCB, Common BOM / CPL Matching Issues and Explanations (jlcpcb.com/help/article/common-bom-and-cpl-matching-issues-and-explanations, updated 2026-09-09, read 2026-12-08): a shortfall is met with an alternative that has stock, Pre-order, Global Sourcing or Consigned Parts; Standard-only parts on an Economic order can be left unplaced; and FAQ (Part 2): only the lines confirmed at ordering are assembled.
+
+2. Polarity (silk +/-, pin 1, the placement row)
+   24 polarised parts agree; 0 do not.
+   D12: its - sign is over a via at 54.5, 43.1 mm (LOOK-03 keeps silk off vias; move the sign or the via).
+   No + or - on the silk: D10, D11, D18, D5, D6, D7, D8, D9 (the assembler cannot read their polarity off the board and asks; Board(polarity_signs=True) draws them).
+   JLCPCB places by the silk when silk and placement file disagree (JLCPCB, PCB Assembly FAQ (Part 2), read 2026-12-08: 'If the silkscreen conflicts with the CPL, we will make the placement according to the silkscreen layer by default'; for diodes "'+' indicates the anode and '-' indicates the cathode").
+
+3. Rows to check in JLCPCB's preview
+   CP_Elec_10x10.5: CD5, CD6, CD7, CD8. rotation is KiCad's: no footprint source for JLCPCB's library is enabled. Polarised, the - end (a diode's cathode) at: CD5 pad 2, CD6 pad 2, CD7 pad 2, CD8 pad 2.
+   CP_Elec_8x10.5: CD1, CD2, CD3, CD4. rotation is KiCad's: no footprint source for JLCPCB's library is enabled. Polarised, the - end (a diode's cathode) at: CD1 pad 2, CD2 pad 2, CD3 pad 2, CD4 pad 2.
+   C_0603_1608Metric: C23, C24, C27, C28, C29, C30, C31, C33, C34, CY9, CY10, CY11, CY12, CY13, CY14, CY15, CY16, CY17, CY18, CY19, CY20. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   C_0805_2012Metric: C26. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   C_1206_3216Metric: C7, C8, C25, C32, CO17, CO18, CY1, CY2, CY3, CY4, CY5, CY6, CY7, CY8. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   C_1210_3225Metric: C1, C2, C3, C4, C5, C6, C9, C10, C11, C12, C13, C14, C15, C16, C17, C18, C19, C20, C21, C22, CF1, CF2, CF3, CF4, CF5, CF6, CF7, CF8, CF9, CF10, CF11, CF12, CF13, CF14, CF15, CF16, CF17, CF18, CF19, CF20, CF21, CF22, CF23, CF24, CF25, CF26, CF27, CF28, CF29, CF30, CF31, CF32, CO1, CO2, CO3, CO4, CO5, CO6, CO7, CO8, CO9, CO10, CO11, CO12, CO13, CO14, CO15, CO16. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   D_SMA: D14, D15. rotation is KiCad's: no footprint source for JLCPCB's library is enabled. Polarised, the - end (a diode's cathode) at: D14 pad 1, D15 pad 1.
+   D_SMC: D1, D2, D3, D4. rotation is KiCad's: no footprint source for JLCPCB's library is enabled. Polarised, the - end (a diode's cathode) at: D3 pad 1, D4 pad 1.
+   D_SOD-323: D5, D6, D7, D8, D9, D10, D11, D12, D13, D18. rotation is KiCad's: no footprint source for JLCPCB's library is enabled. Polarised, the - end (a diode's cathode) at: D5 pad 1, D6 pad 1, D7 pad 1, D8 pad 1, D9 pad 1, D10 pad 1, D11 pad 1, D12 pad 1, D13 pad 1, D18 pad 1.
+   LED_0603_1608Metric: D16, D17. rotation is KiCad's: no footprint source for JLCPCB's library is enabled. Polarised, the - end (a diode's cathode) at: D16 pad 1, D17 pad 1.
+   MSOP-12_3x4.039mm_P0.65mm: U1. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   R_0603_1608Metric: R4, R5, R6, R7, R8, R9, R11, R12, R13, R14, R18, R19, R20, R21, R22, R23, R24, R25, R26, R27, R28, R29, R30, R31, R32, R33, R34, R35, R36, R37, R38, R39, R40, R41, R42, R43, R44, R46, R47, R51, R52, R53, R54, R55. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   R_1206_3216Metric: R1, R10, R45. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   R_2512_6332Metric: R2, R3, R15, R16, R17, R48, R49, R50, R56, R57. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   SOT-23: Q13. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   TDK_ACM12V_CMChoke: L2, L3, L7, L8, L9, L10. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   TDK_YFF31_1206_3Term: FL1, FL2, FL3, FL4, FL5, FL6, FL7, FL8, FL9, FL10, FL11. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   TDSON-8-1: Q1, Q2, Q3, Q4, Q5, Q6, Q7, Q8, Q9, Q10. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   TI_VSSOP-10_3x3mm_P0.5mm: U3. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   TO-263-2: Q11, Q12, Q14, Q15, Q16. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   YJYCOIN_YSPIT1010A: L4, L5, L6. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+
+4. Rows changed from KiCad's
+   none
