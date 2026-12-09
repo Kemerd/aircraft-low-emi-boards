@@ -11,7 +11,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH1_OUT_P",
-      "value": 13.859943453870763,
+      "value": 13.87256367761646,
       "window": [
         0.002,
         0.005
@@ -28,7 +28,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH2_OUT_P",
-      "value": 13.876687124471005,
+      "value": 13.887823818116825,
       "window": [
         0.002,
         0.005
@@ -45,7 +45,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH3_OUT_P",
-      "value": 13.91381747837289,
+      "value": 13.905419836752579,
       "window": [
         0.002,
         0.014
@@ -62,7 +62,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH4_OUT_P",
-      "value": 13.963920232142213,
+      "value": 13.960373287821838,
       "window": [
         0.002,
         0.014
@@ -79,7 +79,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH5_OUT_P",
-      "value": 13.944593884588503,
+      "value": 13.939165551968793,
       "window": [
         0.002,
         0.014
@@ -96,7 +96,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH6_OUT_P",
-      "value": 13.92879156807898,
+      "value": 13.921834528547626,
       "window": [
         0.002,
         0.014
@@ -113,7 +113,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH1_OUT_P",
-      "value": 13.755438691120855,
+      "value": 13.777163006374238,
       "window": [
         0.009,
         0.014
@@ -130,7 +130,7 @@
       "op": "<=",
       "pass": true,
       "probe": "CH1_OUT_P",
-      "value": 13.755438700204452,
+      "value": 13.777163011254604,
       "window": [
         0.009,
         0.014
@@ -139,77 +139,77 @@
   ],
   "fidelity_notes": [
     "no copper network in this run (copper fidelity 0 or no copper section): trace heat is not modelled, only the pours' conduction is in the grid",
-    "E1 (R) dissipated 7.1e-22 J and has no thermal node: it reads the ambient",
-    "E2 (R) dissipated 7.1e-23 J and has no thermal node: it reads the ambient"
+    "E1 (R) dissipated 7.16e-22 J and has no thermal node: it reads the ambient",
+    "E2 (R) dissipated 7.16e-23 J and has no thermal node: it reads the ambient"
   ],
   "heat": {
-    "bench_j": 4.06902927676272,
+    "bench_j": 4.077730309568712,
     "boards": [
       {
         "board": "board",
-        "coupled_j": 0.030812893603117376,
-        "deposited_j": 0.03081289360311737,
-        "in_j": 0.03081289360311737,
-        "out_j": 2.4969752176217092e-06,
-        "stored_j": 0.030810396627888387,
-        "t_max_c": 25.023456393242228
+        "coupled_j": 0.026518291710022738,
+        "deposited_j": 0.02651829171002275,
+        "in_j": 0.02651829171002275,
+        "out_j": 2.205977216331273e-06,
+        "stored_j": 0.02651608573279869,
+        "t_max_c": 25.012468975271734
       }
     ],
     "by_kind": {
       "C": {
-        "dissipated_j": 5.552364408343616e-07,
+        "dissipated_j": 5.265532522798252e-07,
         "n": 162,
-        "to_grid_j": 5.552364408343616e-07,
+        "to_grid_j": 5.265532522798252e-07,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "L": {
-        "dissipated_j": 0.0029707065381204137,
+        "dissipated_j": 0.0029256846148016406,
         "n": 6,
-        "to_grid_j": 0.0029707065381204137,
+        "to_grid_j": 0.0029256846148016406,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "R": {
-        "dissipated_j": 6.521276107789154e-06,
+        "dissipated_j": 6.159484594126573e-06,
         "n": 10,
-        "to_grid_j": 6.521276107789153e-06,
-        "to_nothing_j": 7.812459785948781e-22,
+        "to_grid_j": 6.159484594126572e-06,
+        "to_nothing_j": 7.879211679545105e-22,
         "to_own_node_j": 0.0
       },
       "cm_choke": {
-        "dissipated_j": 0.02516554170321523,
+        "dissipated_j": 0.020907725138760724,
         "n": 12,
-        "to_grid_j": 0.02516554170321523,
+        "to_grid_j": 0.020907725138760724,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "connector": {
-        "dissipated_j": 0.0026695688492330777,
+        "dissipated_j": 0.002678195918613943,
         "n": 41,
-        "to_grid_j": 0.0026695688492330777,
+        "to_grid_j": 0.002678195918613943,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "dc_source": {
-        "dissipated_j": 0.023016476706973783,
+        "dissipated_j": 0.023111135795123975,
         "n": 13,
         "to_grid_j": 0.0,
-        "to_nothing_j": 0.023016476706973783,
+        "to_nothing_j": 0.023111135795123975,
         "to_own_node_j": 0.0
       },
       "tvs": {
-        "dissipated_j": 3.8189934056412746e-17,
+        "dissipated_j": 2.124230815955276e-17,
         "n": 6,
-        "to_grid_j": 3.8189934056412746e-17,
+        "to_grid_j": 2.124230815955276e-17,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "usb_source": {
-        "dissipated_j": 4.046012800055746,
+        "dissipated_j": 4.054619173773588,
         "n": 7,
         "to_grid_j": 0.0,
-        "to_nothing_j": 4.046012800055746,
+        "to_nothing_j": 4.054619173773588,
         "to_own_node_j": 0.0
       }
     },
@@ -220,21 +220,21 @@
     "schema": "hil-heat/1",
     "unlocated": [
       {
-        "e_j": 7.102236169044347e-22,
+        "e_j": 7.162919708677369e-22,
         "kind": "R",
         "ref": "E1"
       },
       {
-        "e_j": 7.102236169044346e-23,
+        "e_j": 7.162919708677365e-23,
         "kind": "R",
         "ref": "E2"
       }
     ],
-    "unlocated_j": 7.812459785948781e-22
+    "unlocated_j": 7.879211679545105e-22
   },
   "metrics": {
     "duration_s": 0.014,
-    "steps": 742,
+    "steps": 669,
     "tick_overruns": 0
   },
   "name": "nominal_14v_garmin_stack",
@@ -245,5 +245,5 @@
     "ringing_rate_abstol": true,
     "vetted_growth": true
   },
-  "trace_fnv1a64": "fe54324b5cf3f255"
+  "trace_fnv1a64": "9575f0e23fcec84c"
 }
