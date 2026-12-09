@@ -1,6 +1,6 @@
 # Avionics Anti-EMF PWM Motor Amplifier Enclosure — Hangar Print, Assembly & Installation Guide
 
-This is the complete builder's handbook for printing, assembling, wiring, and flight-installing the **Zero-CNC, Zero-Allen-Key `PA612-CF15` + US SAE** PTC-safe vented housing for the `pwm_amp_anti_emf` Rev A (`150.0 × 64.0 mm`, `24 V / 5 A`, `4× 60 V` PTCs) bidirectional motor amplifier.
+This is the complete builder's handbook for printing, assembling, wiring, and flight-installing the **Zero-CNC, Zero-Allen-Key `PA612-CF15` + US SAE** PTC-safe vented housing for the `pwm_amp_anti_emf` Rev A (`150.0 × 64.0 mm`, universal **`12–30 V / 5 A` power**, **`9–28 V` `SIG1/2`** Garmin GSA 28 compatible, `4× 60 V` PTCs) bidirectional motor amplifier.
 
 - **Zero CNC machining, zero heatsink (`< 0.75 W` FET loss!), zero brass heat-set inserts, zero loose PCB standoffs, zero Allen/hex keys!**
 - **Total flight-ready weight:** **`~232 g` (`8.2 oz`) sliced** (`~91 g` `PA612-CF15` at `4–5` walls + `25–35%` Gyroid infill; **`247.2 g` / `8.7 oz`** 100%-solid CAD upper bound including populated 4L PCBA + SAE hardware & `H1` copper RF lug).
@@ -47,7 +47,7 @@ Both STLs verify **`0.00 mm²` structural overhang** and **`>= 1.97 mm` measured
 
 ### Optional Post-Print Annealing & Hole Prep
 1. **Optional `100 °C` post-print anneal (`16 hours`):** Place both parts flat on a tray at **`100 °C` for `16 h`** and cool inside the oven to unlock the full **`175 °C` (`0.45 MPa`)** HDT ceiling.
-2. **Optional white paint-fill:** Rub white paint marker into the recessed roof labels (`ANTI-EMF PWM AMP 24V 5A`, `24V+`, `24V-`, `SIG`, `OUT1`, `OUT2`, `RF`) and wipe clean with IPA for high-contrast cockpit legibility.
+2. **Optional white paint-fill:** Rub white paint marker into the recessed roof legends (**`ANTI-EMF PWM AMP 12-30V 5A`**, **`PWR+`**, **`PWR-`**, **`SIG1/2`**, **`OUT1`**, **`OUT2`**, **`RF`**) and wipe clean with IPA for high-contrast cockpit legibility.
 3. **Chase `vented_lid` 4 corner holes (Nihil Guide Step 12):** Chase the 4 corner holes in `vented_lid` with a **`#23` (`3.91 mm`)** drill bit at low RPM. Do NOT drill `base_tray`'s `2.98 mm` `#6-32` pilot bores — wax a spare `#6-32` screw and pre-thread once on the bench before seating the PCB!
 
 ---
@@ -80,7 +80,7 @@ Per-unit enclosure & mechanical hardware COGS *(excludes populated PCBA & its `4
    - Place the `#6` copper RF lug directly onto bare `H1` pointing straight out the `+Y` notch, add `4× #6` washers + `4× #6-32 × 3/8"` Phillips #2 pan screws at `H1..H4`, and torque gently to **`0.55 N·m` (`4.9 in-lbf`)**.
 3. **Close `vented_lid` (Steps 12–13):**
    - Confirm the `4` corner lid holes are chased `#23` (`3.91 mm`) and verify **`F3`/`F4` PTCs stay 100% untouched** (`2.80 mm` top / `6.05 mm` radial free expansion air gap — NEVER glue, foam, or pot the PTC zone!).
-   - Lower `vented_lid` straight down with **`24V+ / 24V- / SIG`** over `-X` and **`OUT1 / OUT2`** over `+X`, and drive `4× #6-32 × 1-1/2"` Phillips #2 pan screws in a criss-cross pattern (`0.60 N·m` / `5.3 in-lbf`, `9.68 mm = 2.76× D` bite).
+   - Lower `vented_lid` straight down with **`PWR+ / PWR- / SIG1/2`** over `-X` and **`OUT1 / OUT2`** over `+X`, and drive `4× #6-32 × 1-1/2"` Phillips #2 pan screws in a criss-cross pattern (`0.60 N·m` / `5.3 in-lbf`, `9.68 mm = 2.76× D` bite).
 
 ---
 
@@ -91,11 +91,15 @@ Per-unit enclosure & mechanical hardware COGS *(excludes populated PCBA & its `4
 - Bolt the `+Y` `H1` copper RF ground braid directly to your aircraft's single-point avionics ground bus / metal bulkhead (`<= 4"`!).
 
 ### Power, Opto Control & Motor Wiring (All Accessible WITH Lid ON!)
-- **`-X` Input Bay:**
-  - `J4` (`24V+`, `16 AWG` Red) & `J5` (`24V-`, `16 AWG` Black) twisted pair with insulated `#6` PIDG ring lugs (`0.90 N·m` / `8.0 in-lbf`, `Phillips #2`).
-  - `J2` (`SIG IN`, `22 AWG` shielded twisted pair for `12 V` or `24 V` avionics PWM control — enters straight horizontally through `base_tray`'s `-X` U-notch; tighten `J2` screws straight down with `Phillips #1` / `3 mm` slotted driver!).
-- **`+X` Motor Output Bay:**
-  - `J1` (`OUT1`) & `J3` (`OUT2`) `16 AWG` twisted pair to trim/flap actuator motor with insulated `#6` PIDG ring lugs (`0.90 N·m`, `Phillips #2`).
+
+| Engraved Roof Legend | Terminal | Function / Rating | Recommended Wire (`MIL-W-22759/16`) & Torque |
+|---|---|---|---|
+| **`PWR+`** (`-X`) | `J4` (`#6-32` stud) | Universal **`12–30 VDC`** Aircraft Bus Power (`5 A`) | `16 AWG` Red, twisted w/ `J5`, `#6` PIDG lug (`0.90 N·m` / `8.0 in-lbf`, `Phillips #2`) |
+| **`PWR-`** (`-X`) | `J5` (`#6-32` stud) | Aircraft Power Return (`0 V` reference) | `16 AWG` Black, twisted w/ `J4`, `#6` PIDG lug (`0.90 N·m` / `8.0 in-lbf`, `Phillips #2`) |
+| **`SIG1/2`** (`-X`) | `J2` (`5.0 mm` TB) | Opto-isolated **`9–28 V` PWM Control** (e.g., Garmin GSA 28) | `22 AWG` shielded twisted pair via `-X` U-notch (`Phillips #1` / `3 mm` slotted) |
+| **`OUT1` / `OUT2`** (`+X`) | `J1` / `J3` (`#6-32`) | Bidirectional H-Bridge Motor Drive (`5 A` PTC protected) | `16 AWG` twisted pair, `#6` PIDG lugs (`0.90 N·m` / `8.0 in-lbf`, `Phillips #2`) |
+| **`RF`** (`+Y`) | `H1` (`#6` lug) | Single-Point `CHASSIS_RF` Airframe Counterpoise | `1/4"` flat tinned-copper braid (`<= 4"` to avionics ground bus / metal rack) |
+
 - Lash all entering and exiting twisted pairs firmly onto `base_tray`'s `±X` 3-slot strain-relief lips using waxed lacing cord or Tefzel zip ties.
 
 ### Pre-Flight Checkout Checklist

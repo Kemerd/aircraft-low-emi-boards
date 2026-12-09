@@ -66,7 +66,7 @@ STEM = "pwm_amp_anti_emf_enclosure"
 PRIMARY_MATERIAL = "PA612-CF15"
 
 FRAME = (
-    "X left-to-right (-X = 24V IN J4/J5 + SIG IN J2, +X = Motor OUT1/OUT2 J1/J3), Y front-to-back "
+    "X left-to-right (-X = 12-30V PWR IN J4/J5 + SIG1/2 J2, +X = Motor OUT1/OUT2 J1/J3), Y front-to-back "
     "(+Y = H1 CHASSIS_RF copper lug exit), Z up (Z = 0 aircraft shelf plane; captive #8-32 studs project below Z = 0), mm"
 )
 
@@ -74,11 +74,12 @@ ASSEMBLY = {
     "title": "Avionics Anti-EMF PWM Motor Amp Enclosure (PA612-CF15 + 29 mm PTC Free-Expansion + Zero Allen Keys)",
     "summary": (
         "Zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) vented housing for the "
-        "24V/5A bidirectional Anti-EMF PWM Motor Amplifier (`pwm_amp_anti_emf` Rev A, 150x64 mm, 4x 60 V PTC fuses). "
-        "Provides 2.8 mm vertical & >6 mm radial free-expansion air clearance around both 29.0 mm RKEF500 radial PTCs, "
-        "shrouded open-top -X (J4 24V+, J5 24V-, J2 SIG IN) & +X (J1 OUT1, J3 OUT2) bays with straight-down Phillips #2 "
-        "access w/ lid ON, H1 +Y copper CHASSIS_RF ground-strap lug notch, engraved 0.40 mm roof legend, +/-X lacing lips, "
-        "4x #6-32x1-1/2 self-tap lid screws, and 4x captive #8-32x3/4 airframe studs on +/-Y ears."
+        "universal 12-30 V / 5 A bidirectional Anti-EMF PWM Motor Amplifier (`pwm_amp_anti_emf` Rev A, 150x64 mm, "
+        "9-28 V SIG1/2 Garmin GSA 28 compatible, 4x 60 V PTC fuses). Provides 2.8 mm vertical & >6 mm radial "
+        "free-expansion air clearance around both 29.0 mm RKEF500 radial PTCs, shrouded open-top -X (J4 PWR+, "
+        "J5 PWR-, J2 SIG1/2) & +X (J1 OUT1, J3 OUT2) bays with straight-down Phillips #2/#1 access w/ lid ON, "
+        "H1 +Y copper CHASSIS_RF ground-strap lug notch, engraved 0.40 mm roof legend (ANTI-EMF PWM AMP 12-30V 5A), "
+        "+/-X lacing lips, 4x #6-32x1-1/2 self-tap lid screws, and 4x captive #8-32x3/4 airframe studs on +/-Y ears."
     ),
     "system": "pwm_amp_anti_emf",
     "contains": [],
@@ -558,12 +559,12 @@ def build_vented_lid(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float
                 side_vent_mm2 += 0.5 * dia_w * dia_h
     lid = lid.cut(cq.Workplane("XY").add(cq.Compound.makeCompound(dia_solids)))
 
-    # 7. Engrave crisp 0.40 mm planar MIL-STD vector legends onto Z_TOP (2.00 mm solid roof remains underneath!)
+    # 7. Engrave crisp 0.40 mm planar MIL-STD vector legends onto Z_TOP (universal 12-30V PWR & 9-28V SIG1/2!)
     legends: list[tuple[str, float, float, float]] = [
-        ("ANTI-EMF PWM AMP 24V 5A", -6.0, 0.0, 4.0),
-        ("24V+", -54.5, 16.0, 3.4),
-        ("24V-", -54.5, -4.0, 3.4),
-        ("SIG", -54.5, -16.0, 3.4),
+        ("ANTI-EMF PWM AMP 12-30V 5A", 0.0, 0.0, 3.5),
+        ("PWR+", -53.2, 16.0, 3.2),
+        ("PWR-", -53.2, -4.0, 3.2),
+        ("SIG1/2", -52.5, -16.0, 2.7),
         ("OUT1", 53.5, 13.0, 3.4),
         ("OUT2", 53.5, -13.0, 3.4),
         ("RF", -68.5, 29.5, 3.2),

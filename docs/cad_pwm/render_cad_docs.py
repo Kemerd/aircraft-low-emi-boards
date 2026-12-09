@@ -196,7 +196,7 @@ def render_engineering_sheet(target_png: Path) -> None:
     draw_dim_line(ax_top, (-sx_pat / 2.0, -oy_all / 2.0), (sx_pat / 2.0, -oy_all / 2.0), f"#8-32 Stud Pitch X = {sx_pat:.1f} mm", offset=-10.5)
     draw_dim_line(ax_top, (-ox_all / 2.0, -sy_pat / 2.0), (-ox_all / 2.0, sy_pat / 2.0), f"#8-32 Pitch Y\n{sy_pat:.1f} mm", offset=-11.0, vertical=True)
 
-    ax_top.text(-ox_all / 2.0 - 40.0, -34.0, "24V IN (J4/J5)\n+ SIG IN (J2)\n+ H1 RF Lug", color="#ff8a65", fontsize=7.8, fontweight="bold",
+    ax_top.text(-ox_all / 2.0 - 40.0, -34.0, "12–30V PWR (J4/J5)\n+ 9–28V SIG1/2 (J2)\n+ H1 RF Lug", color="#ff8a65", fontsize=7.6, fontweight="bold",
                 ha="right", va="center", bbox=dict(boxstyle="round,pad=0.20", facecolor="#1c1f29", edgecolor="#ff8a65", lw=0.8))
     ax_top.text(ox_all / 2.0 + 40.0, -34.0, "MOTOR OUT\nOUT1 (J1)\nOUT2 (J3)", color="#80ed99", fontsize=7.8, fontweight="bold",
                 ha="left", va="center", bbox=dict(boxstyle="round,pad=0.20", facecolor="#1c1f29", edgecolor="#80ed99", lw=0.8))
@@ -302,10 +302,10 @@ def render_engineering_sheet(target_png: Path) -> None:
     sliced_unit_g = round(float(totals["mass_g"]) - (poly_g - sliced_poly_g), 1)
 
     rows_txt = [
-        ("Target Avionics Board", "pwm_amp_anti_emf Rev A (150×64×1.6 mm, 24V/5A H-bridge, 4× 60V PTCs, <0.75W loss)"),
+        ("Target Avionics Board", "pwm_amp_anti_emf Rev A (150×64×1.6 mm, 12–30V/5A, 9–28V SIG1/2 GSA 28, 4× 60V PTCs)"),
         ("3D-Printed PA612-CF15", f"HDT 114/175°C — {poly_g:.1f} g solid / ~{sliced_poly_g:.0f} g sliced (4–5 walls + 25–35% Gyroid)"),
         ("F3/F4 RKEF500 PTC Zone", f"PASS — {clr['ptc_f3_f4_vertical_free_expansion_mm']:.1f} mm top & {clr['ptc_f3_f4_radial_wall_clearance_mm']:.1f} mm radial free expansion (zero lid contact!)"),
-        ("Shrouded Terminal Bays", "-X (J4 24V+, J5 24V-, J2 SIG IN w/ -X wire notch) & +X (J1 OUT1, J3 OUT2) + lacing lips"),
+        ("Shrouded Terminal Bays", "-X (J4 PWR+, J5 PWR-, J2 SIG1/2 w/ -X wire notch) & +X (J1 OUT1, J3 OUT2) + lacing lips"),
         ("H1 CHASSIS_RF Bond", "Tinned copper #6 ring lug on H1 (-69.5, +26.5) exiting +Y notch (<=4\" airframe braid!)"),
         ("Zero Allen Keys (SAE)", "Phillips #1/#2 (J1..J5, #6-32 PCB & #6-32×1-1/2\" lid) + 11/32\" (#8-32 ears) ONLY!"),
         ("Flight-Ready Mass", f"~{sliced_unit_g:.0f} g sliced / {totals['mass_g']:.1f} g solid (Polymer + HW {hw_g:.1f} g + PCBA {pcba_g:.1f} g)"),
