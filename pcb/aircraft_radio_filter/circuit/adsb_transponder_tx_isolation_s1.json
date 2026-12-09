@@ -11,7 +11,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH5_OUT_P",
-      "value": 11.283100268326299,
+      "value": 11.283100267963125,
       "window": [
         0.005,
         0.0088
@@ -28,7 +28,7 @@
       "op": "<=",
       "pass": true,
       "probe": "CH5_OUT_P",
-      "value": 11.45448783651992,
+      "value": 11.454487840103358,
       "window": [
         0.0095,
         0.014
@@ -45,7 +45,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH3_OUT_P",
-      "value": 11.429207214951985,
+      "value": 11.429207215122378,
       "window": [
         0.004,
         0.014
@@ -62,7 +62,7 @@
       "op": "<=",
       "pass": true,
       "probe": "CH3_OUT_P",
-      "value": 11.429207219719506,
+      "value": 11.429207218040473,
       "window": [
         0.004,
         0.014
@@ -79,7 +79,7 @@
       "op": ">=",
       "pass": true,
       "probe": "CH4_OUT_P",
-      "value": 11.470363046619731,
+      "value": 11.470363047802342,
       "window": [
         0.004,
         0.014
@@ -96,7 +96,7 @@
       "op": "<=",
       "pass": true,
       "probe": "CH4_OUT_P",
-      "value": 11.47036305238078,
+      "value": 11.470363050629963,
       "window": [
         0.004,
         0.014
@@ -109,73 +109,73 @@
     "E2 (R) dissipated 4.82e-23 J and has no thermal node: it reads the ambient"
   ],
   "heat": {
-    "bench_j": 2.2850393056641645,
+    "bench_j": 2.2850398229597952,
     "boards": [
       {
         "board": "board",
-        "coupled_j": 0.013983931134337586,
-        "deposited_j": 0.01398393113433759,
-        "in_j": 0.01398393113433759,
-        "out_j": 1.4155277452916334e-06,
-        "stored_j": 0.013982515606582306,
-        "t_max_c": 25.00876162745266
+        "coupled_j": 0.013984005656575493,
+        "deposited_j": 0.013984005656575484,
+        "in_j": 0.013984005656575484,
+        "out_j": 1.4122823358275285e-06,
+        "stored_j": 0.013982593374235162,
+        "t_max_c": 25.008924385194064
       }
     ],
     "by_kind": {
       "C": {
-        "dissipated_j": 8.808763043623215e-05,
+        "dissipated_j": 8.821949942020767e-05,
         "n": 162,
-        "to_grid_j": 8.808763043623215e-05,
+        "to_grid_j": 8.821949942020767e-05,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "L": {
-        "dissipated_j": 0.002780635948214365,
+        "dissipated_j": 0.002780639818308394,
         "n": 6,
-        "to_grid_j": 0.002780635948214365,
+        "to_grid_j": 0.002780639818308394,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "R": {
-        "dissipated_j": 0.0008726484261974138,
+        "dissipated_j": 0.0008723644065146607,
         "n": 10,
-        "to_grid_j": 0.0008726484261974138,
-        "to_nothing_j": 5.30186452240687e-22,
+        "to_grid_j": 0.0008723644065146607,
+        "to_nothing_j": 5.306627408096983e-22,
         "to_own_node_j": 0.0
       },
       "cm_choke": {
-        "dissipated_j": 0.008687654361192542,
+        "dissipated_j": 0.008687821092005653,
         "n": 12,
-        "to_grid_j": 0.008687654361192542,
+        "to_grid_j": 0.008687821092005653,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "connector": {
-        "dissipated_j": 0.001554904768295666,
+        "dissipated_j": 0.0015549608403255832,
         "n": 41,
-        "to_grid_j": 0.001554904768295666,
+        "to_grid_j": 0.0015549608403255832,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "dc_source": {
-        "dissipated_j": 0.0095106271781945,
+        "dissipated_j": 0.009511233338693137,
         "n": 13,
         "to_grid_j": 0.0,
-        "to_nothing_j": 0.0095106271781945,
+        "to_nothing_j": 0.009511233338693137,
         "to_own_node_j": 0.0
       },
       "tvs": {
-        "dissipated_j": 1.367489060624033e-15,
+        "dissipated_j": 9.899240131665078e-16,
         "n": 6,
-        "to_grid_j": 1.367489060624033e-15,
+        "to_grid_j": 9.899240131665078e-16,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "usb_source": {
-        "dissipated_j": 2.2755286784859705,
+        "dissipated_j": 2.275528589621102,
         "n": 7,
         "to_grid_j": 0.0,
-        "to_nothing_j": 2.2755286784859705,
+        "to_nothing_j": 2.275528589621102,
         "to_own_node_j": 0.0
       }
     },
@@ -186,21 +186,21 @@
     "schema": "hil-heat/1",
     "unlocated": [
       {
-        "e_j": 4.8198768385517e-22,
+        "e_j": 4.824206734633621e-22,
         "kind": "R",
         "ref": "E1"
       },
       {
-        "e_j": 4.819876838551703e-23,
+        "e_j": 4.824206734633615e-23,
         "kind": "R",
         "ref": "E2"
       }
     ],
-    "unlocated_j": 5.30186452240687e-22
+    "unlocated_j": 5.306627408096983e-22
   },
   "metrics": {
     "duration_s": 0.014,
-    "steps": 1681,
+    "steps": 1772,
     "tick_overruns": 0
   },
   "name": "adsb_transponder_tx_isolation",
@@ -211,5 +211,5 @@
     "ringing_rate_abstol": true,
     "vetted_growth": true
   },
-  "trace_fnv1a64": "d2231226fdb76d7a"
+  "trace_fnv1a64": "74c6d1fe063ae453"
 }
