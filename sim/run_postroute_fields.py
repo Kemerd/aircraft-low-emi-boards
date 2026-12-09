@@ -315,6 +315,7 @@ def main() -> None:
     parser.add_argument("--dt-max-rec", type=float, default=1.0e-8, help="Max timestep (s) during switching/record window")
     parser.add_argument("--reuse-pdn", action="store_true", help="Reuse existing TLM PDN report if newer than netlist")
     parser.add_argument("--reuse-currents", action="store_true", help="Reuse existing copper currents .bin if newer than netlist")
+    parser.add_argument("--pdn-port", action="append", default=None, help="Explicit TLM PDN interior port 'X,Y' in mm (repeatable)")
     parser.add_argument("--cpu", action="store_true", help="Force CPU backend instead of GPU")
     args = parser.parse_args()
 
@@ -325,6 +326,7 @@ def main() -> None:
         record_t0_s=args.t0,
         record_t1_s=args.t1,
         duration_s=args.dur,
+        pdn_ports=args.pdn_port,
         use_gpu=not args.cpu,
         base_scenario_path=Path(args.scenario) if args.scenario else None,
         f_rep_hz=args.f_rep,
