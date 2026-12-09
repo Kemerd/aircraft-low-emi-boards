@@ -536,11 +536,12 @@ def build(out: str) -> bp.Board:
     add_cap(b, "CY6",  "100p_100v_0603", "RTN_EXT",  "CHASSIS_RF")
     add_cap(b, "CY8",  "22p_100v_0603",  "RTN_EXT",  "CHASSIS_RF")
     add_cap(b, "CY10", "10p_100v_0603",  "RTN_EXT",  "CHASSIS_RF")
-    # Signal-port UHF/L-band C0G Y-shunts (122 pF total -> zero attenuation of 1-10 kHz PWM while shunting VHF/GPS RF!)
-    add_cap(b, "CY11", "100p_100v_0603", "SIG1_P",   "CHASSIS_RF")
-    add_cap(b, "CY13", "22p_100v_0603",  "SIG1_P",   "CHASSIS_RF")
-    add_cap(b, "CY12", "100p_100v_0603", "SIG2_P",   "CHASSIS_RF")
-    add_cap(b, "CY14", "22p_100v_0603",  "SIG2_P",   "CHASSIS_RF")
+    # Signal-port UHF/L-band/2.4G C0G Y-shunts (20 pF total = 2x 10 pF 100 V C0G -> NASA DER-01 <= 29% @ 28.8 V,
+    # cuts 50 ns PWM control-edge CHASSIS_RF ring displacement current by ~18 dB -> ~+14 dB FCC 15.109 B PASS per #202/#203!)
+    add_cap(b, "CY11", "10p_100v_0603", "SIG1_P",   "CHASSIS_RF")
+    add_cap(b, "CY13", "10p_100v_0603", "SIG1_P",   "CHASSIS_RF")
+    add_cap(b, "CY12", "10p_100v_0603", "SIG2_P",   "CHASSIS_RF")
+    add_cap(b, "CY14", "10p_100v_0603", "SIG2_P",   "CHASSIS_RF")
 
     # =================================================================================================================
     #  STAGE 2: INPUT-EMI-OPTO — Cascaded NiZn CM Chokes (L1, L2), DM Filter (L3, C1/R23), Signal CM (L7), Opto & Inverter
@@ -643,8 +644,9 @@ def build(out: str) -> bp.Board:
     )
     # Post-CM signal RF shunt caps (1.0 nF 100 V C0G -> RTN_EXT: closes differential PWM clock loop right on the
     # external side of U1's galvanic barrier without injecting a single uA of CM current into L1/L2!)
-    add_cap(b, "C13", "1n_100v_0603", "SIG1_F", "RTN_EXT")
-    add_cap(b, "C14", "1n_100v_0603", "SIG2_F", "RTN_EXT")
+    # Post-CM-choke signal DM bypass (100 pF C0G -> cuts 50 ns PWM control-edge RTN_EXT surge 10x while maintaining VHF DM bypass!)
+    add_cap(b, "C13", "100p_100v_0603", "SIG1_F", "RTN_EXT")
+    add_cap(b, "C14", "100p_100v_0603", "SIG2_F", "RTN_EXT")
 
     # OPTO-ISOLATION (true galvanic barrier across U1 LTV-827S-TA1: LED cathodes return to external RTN_EXT while
     # phototransistor emitters tie to internal quiet GND — aligns 1:1 with the L1/L2 CM-choke barrier at X=35.5 mm!)
@@ -1193,11 +1195,11 @@ def build(out: str) -> bp.Board:
     b.place("CY6",   18.6,  2.8, 0, "bottom")  # RTN_EXT 100 pF C0G
     b.place("CY8",   18.6,  5.4, 0, "bottom")  # RTN_EXT 22 pF C0G
     b.place("CY10",  18.6,  8.0, 0, "bottom")  # RTN_EXT 10 pF C0G
-    # Bottom CHASSIS_RF signal Y-cap array (SIG1_EXT & SIG2_EXT -> CHASSIS_RF near H2)
-    b.place("CY11",  13.4, 56.2, 0)            # SIG1_EXT 100 pF C0G
-    b.place("CY13",  13.4, 59.2, 0)            # SIG1_EXT 22 pF C0G
-    b.place("CY12",  17.6, 56.2, 0)            # SIG2_EXT 100 pF C0G
-    b.place("CY14",  17.6, 59.2, 0)            # SIG2_EXT 22 pF C0G
+    # Bottom CHASSIS_RF signal Y-cap array (SIG1_P & SIG2_P -> CHASSIS_RF near H2; 2x 10 pF 100 V C0G!)
+    b.place("CY11",  13.4, 56.2, 0)            # SIG1_P 10 pF 100 V C0G
+    b.place("CY13",  13.4, 59.2, 0)            # SIG1_P 10 pF 100 V C0G
+    b.place("CY12",  17.6, 56.2, 0)            # SIG2_P 10 pF 100 V C0G
+    b.place("CY14",  17.6, 59.2, 0)            # SIG2_P 10 pF 100 V C0G
 
     # ---- STAGE 2: INPUT-EMI-OPTO (dual cascaded CM chokes L1/L2, DM inductor L3, Middlebrook C1/R23, L7 + U1 + Inverter)
     b.place("L1",    22.2, 21.5, 0)            # Murata PLT10HH9016R0PNL (X=[18.5..25.9], Y=[13.1..29.9])
@@ -1210,8 +1212,8 @@ def build(out: str) -> bp.Board:
     b.place("R23",   40.5, 29.5, 0, "bottom")  # 0.50 ohm 1W 2512 Middlebrook damper right beneath C1
     # Lower signal EMI + Opto-isolation lane (galvanic barrier aligned at X=35.5 mm!)
     b.place("L7",    21.2, 48.0, 0)            # Coilank ACM2520T801W2 signal CM choke (SIG2_P top, SIG1_P bot)
-    b.place("C14",   25.2, 45.2, 0)            # 1 nF C0G post-CM SIG2_F -> RTN_EXT
-    b.place("C13",   25.2, 50.8, 0)            # 1 nF C0G post-CM SIG1_F -> RTN_EXT
+    b.place("C14",   25.2, 45.2, 0)            # 100 pF C0G post-CM SIG2_F -> RTN_EXT
+    b.place("C13",   25.2, 50.8, 0)            # 100 pF C0G post-CM SIG1_F -> RTN_EXT
     b.place("D2",    25.4, 42.2, 0)            # 1N4148WS SIG2 reverse blocker (2.2 mm clear of U1!)
     b.place("D1",    25.4, 53.3, 0)            # 1N4148WS SIG1 reverse blocker (2.2 mm clear of U1!)
     b.place("R2",    25.0, 38.0, 0)            # 1.5 k 1W 2512 LED2 resistor (supports 12 V & 28.8 V <= 0.48 W!)

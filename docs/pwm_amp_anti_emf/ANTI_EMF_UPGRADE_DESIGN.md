@@ -1,6 +1,6 @@
-# `pwm_amp_anti_emf` Rev A.1b — Avionics-Grade Anti-EMF PWM Motor Amplifier (`12–30 V` Power / `9–28 V` Garmin GSA 28 & Avionics PWM)
+# `pwm_amp_anti_emf` Rev A.1c — Avionics-Grade Anti-EMF PWM Motor Amplifier (`12–30 V` Power / `9–28 V` Garmin GSA 28 & Avionics PWM)
 
-**Status:** `14/14` Nihil PCB Gate **GREEN** (`pwm_amp_anti_emf-run-182`, KiCad `10.0.6`) | `4/4` IPC-2221B Copper Chains **PASS** (`<= 13.8 °C` rise @ `4.69 A`) | `8/8` Pre- & Post-Route Native Circuit Scenarios **PASS** (`STRESS-01..05, 08` all **PASS**) | `46/46` Unique LCSC SKUs Live In-Stock (**99.2% JLCPCB Turnkey**).
+**Status:** `14/14` Nihil PCB Gate **GREEN** (`pwm_amp_anti_emf-run-184`, KiCad `10.0.6`) | `4/4` IPC-2221B Copper Chains **PASS** (`<= 13.8 °C` rise @ `4.69 A`) | `8/8` Pre- & Post-Route Native Circuit Scenarios **PASS** (`STRESS-01..05, 08` all **PASS**) | `46/46` Unique LCSC SKUs Live In-Stock (**99.2% JLCPCB Turnkey**).
 
 ---
 
@@ -8,9 +8,9 @@
 
 `pwm_amp_anti_emf` transforms the baseline unshielded 2-layer demo motor amplifier (`L:\Dev\nihil\demo\pcb\example_pwm_amp`, `100 × 46 mm`, 53 parts) into an avionics-grade, shielded, multi-stage EMC-hardened PWM H-bridge amplifier engineered to remain electromagnetically quiet across modern aviation and cockpit RF bands (**VOR/ILS 108–118 MHz**, **VHF COM 118–137 MHz** [DO-160G Cat M = `34 dBuV/m @ 1 m`], **ILS Glideslope 329–335 MHz**, **ADS-B 978 / 1090 MHz**, **GPS L5/L2/L1 1575.42 MHz**, and **Bluetooth / Wi-Fi 2.4–5.85 GHz**) while preserving 100% of the baseline electrical drive contract, supporting universal **`12–30 V` DC aircraft power (`PWR+`/`PWR-`)** and **`9–28.8 V` avionics / Garmin GSA 28 control inputs (`SIG1/2`)**, and adding full `60 V` resettable PTC overcurrent protection on all control inputs and motor output legs.
 
-| Gate / Audit Metric | Target / Requirement | Achieved (`pwm_amp_anti_emf` Rev A.1b) | Verdict |
+| Gate / Audit Metric | Target / Requirement | Achieved (`pwm_amp_anti_emf` Rev A.1c) | Verdict |
 | :--- | :--- | :--- | :---: |
-| **Nihil 14-Step PCB Gate** | 14/14 steps green (`run-182`) | `726.7 s`, `verdict: green`, KiCad `10.0.6` | **PASS** |
+| **Nihil 14-Step PCB Gate** | 14/14 steps green (`run-184`) | `577.7 s`, `verdict: green`, KiCad `10.0.6` | **PASS** |
 | **TVS-02 Protection Coordination** | All `VIN_*`, `SIG_*`, `OUT_*` checked at real `48.4 V` clamp | **`23/23` protected nets truthfully verified at `48.4 V`** (`0` problems; `Q1/Q2` `160 V` `MMBT5551LT1G`, `D4/D5` `SMF30A`) | **PASS** |
 | **Schematic ERC** | `0` errors / `0` warnings | `0` errors / `0` warnings (`51` nets, `130` symbols) | **PASS** |
 | **Placement DRC** | `0` errors / `0` warnings / `0` overhang | `0` errors / `0` warnings / `0.0 mm` overhang | **PASS** |
@@ -70,7 +70,7 @@
 | **Inverter & Push-Pull Gate Drive** | TO-92 BJTs (`2N2222A` `40 V` / `2N2907A` / `2N5551`), `100 Ω / 3.3 kΩ / 4.7 kΩ` | High-voltage `SOT-23` BJTs (**`4×` `MMBT5551LT1G` `160 V` `V_CEO` for `Q1/Q2/Q3/Q5`** + `2×` `MMBT2907ALT1G` `-60 V`) + tuned `47 Ω / 4.7 kΩ / 10 kΩ` + separate `10 Ω` `R_G_ON` (`R19..R22`) + fast turn-off `BAT46W` Schottkys | Survives full `48.4 V` `D3` surge with `> 3.3×` `V_CEO` margin (`Q1/Q2` upgraded from `40 V` `MMBT2222A`), achieves `0.00 A` shoot-through, and controls `dv/dt` harmonics into VHF/GPS bands. |
 | **Switch-Node Snubbing & Hot-Loop Decoupling** | Single `47 µF` electrolytic + `100 nF` MLCC; zero RC snubbers | `10 Ω + 1.0 nF C0G` RC snubbers (`R24/C26`, `R25/C27`) + 9-cap tiered MLCC bank (`2× 4.7 µF + 2× 2.2 µF + 2× 100 nF + 2× 10 nF + 2× 100 pF` inside `SH1`) + 3× **Murata `NFM31KC153R2A3L`** 10 A 3-terminal feedthroughs (`FL1..FL3`) | Kills `50–400 MHz` drain-source ringing at the source and bypasses RF strictly across the shield boundary. |
 | **Power Input EMI Filter (`PWR+`/`PWR-`)** | `5KP30CA` TVS only — **zero CM/DM filtering** | `5.0SMDJ30CA` TVS + 5-decade Y-caps (`2.2 nF // 1 nF // 100 pF // 22 pF // 10 pF`) to `CHASSIS_RF` + cascaded **Murata `PLT10HH9016R0PNL`** (`L1`) -> **TDK `ACM90V-701-2PL-TL00`** (`L2`) -> **Coilcraft `XAL6060-472MEC`** (`4.7 µH, 13.1 mΩ, 8.0 A`) + Middlebrook-damped `EEHZA1K330P` (`33 µF 80 V` + `0.5 Ω` `R23`) | Multi-octave LF/HF CM + DM attenuation across `150 kHz – 5.85 GHz`; `GND` plane starts strictly behind `L2` (zero moat bridging!). |
-| **Control Input Isolation & Filtering (`SIG1/2`)** | `LTV-827S` + `SMF15A` (`15 V` max, `1 kΩ`) — **zero input CM choke, zero PTCs** | **`F1/F2` Bourns `MF-MSMF020/60-2`** (`60 V, 0.2 A/0.4 A` PTCs) -> **`D4/D5` `SMF30A`** (`30 V / 48.4 V`) -> `100 pF // 22 pF` Y-caps -> **Coilank `ACM2520T801W2`** (`L7` signal CM choke) -> `R1/R2 = 1.5 kΩ 1 W 2512` -> `LTV-827S` (`R3/R4 = 18 kΩ`) referenced cleanly to `RTN_EXT` | Universal `9–28.8 V` logic (Garmin GSA 28 + 12 V + 28 V aircraft bus), protects avionics GPIO (`14.7 mA` clamped on fault), blocks RF ingress across galvanic barrier (`RTN_EXT <= 0.240 V` @ 12 V / `0.200 V` @ 9 V). |
+| **Control Input Isolation & Filtering (`SIG1/2`)** | `LTV-827S` + `SMF15A` (`15 V` max, `1 kΩ`) — **zero input CM choke, zero PTCs** | **`F1/F2` Bourns `MF-MSMF020/60-2`** (`60 V, 0.2 A/0.4 A` PTCs) -> **`D4/D5` `SMF30A`** (`30 V / 48.4 V`) -> **`2× 10 pF 100 V C0G`** (`CY11..CY14`, `20 pF` total -> eliminates `448 MHz` `50 ns` edge `CHASSIS_RF` ring surge!) -> **Coilank `ACM2520T801W2`** (`L7` signal CM choke) -> **`C13/C14 = 100 pF 100 V C0G`** -> `R1/R2 = 1.5 kΩ 1 W 2512` -> `LTV-827S` (`R3/R4 = 18 kΩ`) referenced cleanly to `RTN_EXT` | Universal `9–28.8 V` logic (Garmin GSA 28 + 12 V + 28 V aircraft bus), `<= 29%` NASA DER-01 on all signal caps, protects avionics GPIO (`14.7 mA` clamped on fault), slashes ground bounce `3×` (`RTN_EXT <= 78.9 mV` @ 12 V / `89.1 mV` @ 9 V / `131.6 mV` @ 28 V!). |
 | **Motor Output Anti-Antenna Firewall** | Bare `SW_OUT1/2` routed straight to terminal block (acts as VHF/UHF dipole!) | `FL2/FL3` (`NFM31KC`) -> **Coilcraft `XAL5030-222MEC`** (`L4/L5`, `2.2 µH, 13.2 mΩ, 9.2 A`) + damped differential shunt (`C31 = 10 nF` + `R27 = 22 Ω`, `f_c = 758 kHz, Q = 0.95`) -> **`F3/F4` Littelfuse `RKEF500`** (`60 V, 5 A/10 A` PTCs) -> **TDK `ACM90V-701-2PL-TL00`** (`L6` moat straddler) -> tri-decade C0G Y-caps (`100 pF // 22 pF // 10 pF`) + `SMBJ30CA` (`D16`) | `> 85 dB` DM attenuation @ `108 MHz` + `700 Ω` HF CM blocking right at board exit stops unshielded motor leads from radiating into VHF COM / GPS antennas. |
 | **Overcurrent Protection (`#137`)** | None (`0` fuses) | **4× `60 V` Resettable PTC Fuses**: `2× MF-MSMF020/60-2` (`F1/F2`) + `2× Littelfuse RKEF500` (`F3/F4`) | Self-resetting avionics fault isolation (`14.7 mA` signal fault, `64.2 mA` motor dead-short shutdown) with `60 V > 48.4 V` `TVS-02` compliance. |
 | **Power Terminals & Chassis Mounting (`#93/#96`)** | 3× plastic `691137710002` screw blocks (`M3` metric) | **4× US Imperial `#6-32` Keystone `8191` (`15 A`) bolted ring-terminal studs** (`J4/J5` `PWR+`/`PWR-`, `J1/J3` `OUT1`/`OUT2`) + `J2` `691137710002` (`SIG1/2`) + **4× `#6-32` (`Ø3.7 mm`) plated `CHASSIS_RF` corner mounting pads (`H1..H4`)** | Vibration-proof aircraft ring-lug retention + closed `CHASSIS_RF` perimeter ring anchored to `GND` via `C30 (100 nF) // C32 (10 nF) // R26 (1 MΩ)` (zero DC ground loop!). |
@@ -103,15 +103,15 @@ The board enforces a strict **5-zone linear RF progression** (`X = 0 -> 150 mm`)
 
 ### 7.1 Post-Route Native Circuit Gate (Extracted Copper: `362` Pads, `710` Tracks, `280` Vias, `39` Zones)
 
-All **8/8 scenarios** pass both pre-route and post-route (`run-182`) with **`STRESS-01, 02, 03, 04, 05, 08` = `PASS` (`0` findings)**:
+All **8/8 scenarios** pass both pre-route and post-route (`run-184`) with **`STRESS-01, 02, 03, 04, 05, 08` = `PASS` (`0` findings)**:
 
 | Scenario | Profile | Duration | Key Verified Post-Route Measurements | Verdict |
 | :--- | :--- | :---: | :--- | :---: |
-| **`clock_in`** | `normal` | `0.16 s` | `24 V` bus / `12 V` PWM: `mean(M1.rpm) = +3866.41`, `Q7.I = 2.634 A`, `Q9.I = 2.558 A`, `Q10.I = 5.0e-16 A` (**0.00 A shoot-through**), `Q7.vgs = -9.96 V`, `Q9.vgs = +9.91 V`, `VIN_CORE = 23.62..24.55 V`, `max_abs(RTN_EXT) = 0.2395 V`, `0` PTC trips | **PASS** |
-| **`reverse`** | `normal` | `0.16 s` | `24 V` bus / `12 V` PWM: `mean(M1.rpm) = -3866.38`, `Q8.I = 2.634 A`, `Q10.I = 2.558 A`, `Q9.I = 5.0e-16 A` (**0.00 A shoot-through**), `VIN_CORE = 23.62..24.55 V`, `0` PTC trips | **PASS** |
-| **`avionics_28v_sig`** | `normal` | `0.14 s` | **`28.0 V` bus / `28.0 V` avionics PWM:** `mean(M1.rpm) = +4208.36`, **`mean(F1.i) = 8.61 mA`** (`D4 SMF30A` strictly OFF!), `Q7.I = 3.071 A`, `Q9.I = 4.616 A`, `VIN_CORE = 27.54..28.64 V`, `0` PTC trips | **PASS** |
-| **`gsa28_9v_28v_bus`** | `normal` | `0.14 s` | **`28.8 V` alternator bus / `9.0 V` Garmin GSA 28 PWM:** `mean(M1.rpm) = +4286.54`, **`mean(F1.i) = 2.36 mA`**, `Q7.I = 3.148 A`, `Q9.I = 5.655 A`, `Q10.I = 5.0e-16 A` (**0.00 A shoot-through**), `VIN_CORE = 28.30..29.55 V`, `max_abs(RTN_EXT) = 0.2001 V`, `0` PTC trips | **PASS** |
-| **`hf_pwm_5khz`** | `normal` | `0.15 s` | `24 V` bus / `5 kHz` PWM: `mean(M1.rpm) = +3862.97`, `Q7.I = 1.908 A`, `Q9.I = 1.828 A`, `VIN_CORE = 23.56..24.38 V`, `0` PTC trips | **PASS** |
+| **`clock_in`** | `normal` | `0.16 s` | `24 V` bus / `12 V` PWM: `mean(M1.rpm) = +3865.62`, `Q7.I = 2.630 A`, `Q9.I = 2.558 A`, `Q10.I = 5.0e-16 A` (**0.00 A shoot-through**), `Q7.vgs = -9.96 V`, `Q9.vgs = +9.91 V`, `VIN_CORE = 23.62..24.55 V`, **`max_abs(RTN_EXT) = 0.0789 V` (`78.9 mV`!)**, `0` PTC trips | **PASS** |
+| **`reverse`** | `normal` | `0.16 s` | `24 V` bus / `12 V` PWM: `mean(M1.rpm) = -3865.62`, `Q8.I = 2.618 A`, `Q10.I = 2.558 A`, `Q9.I = 5.0e-16 A` (**0.00 A shoot-through**), `VIN_CORE = 23.62..24.55 V`, `0` PTC trips | **PASS** |
+| **`avionics_28v_sig`** | `normal` | `0.14 s` | **`28.0 V` bus / `28.0 V` avionics PWM:** `mean(M1.rpm) = +4206.82`, **`mean(F1.i) = 8.61 mA`**, **`max_abs(F1.i) = 75.3 mA`** (`6.3×` edge reduction!), **`max_abs(RTN_EXT) = 0.1316 V`**, `Q7.I = 3.069 A`, `Q9.I = 4.605 A`, `VIN_CORE = 27.53..28.64 V`, `0` PTC trips | **PASS** |
+| **`gsa28_9v_28v_bus`** | `normal` | `0.14 s` | **`28.8 V` alternator bus / `9.0 V` Garmin GSA 28 PWM:** `mean(M1.rpm) = +4285.89`, **`mean(F1.i) = 2.36 mA`**, `Q7.I = 3.157 A`, `Q9.I = 5.619 A`, `Q10.I = 5.0e-16 A` (**0.00 A shoot-through**), `VIN_CORE = 28.30..29.55 V`, **`max_abs(RTN_EXT) = 0.0891 V` (`89.1 mV`!)**, `0` PTC trips | **PASS** |
+| **`hf_pwm_5khz`** | `normal` | `0.15 s` | `24 V` bus / `5 kHz` PWM: `mean(M1.rpm) = +3859.28`, `Q7.I = 1.907 A`, `Q9.I = 1.826 A`, `VIN_CORE = 23.56..24.38 V`, `0` PTC trips | **PASS** |
 | **`stall_24v`** | `fault` | `10.0 s` | `max_abs(M1.rpm) = 7.69`, `max_abs(M1.i) = 2.889 A`, **`max_tj(Q8) = 25.67 °C`**, **`max_tj(Q9) = 25.55 °C`** (`+0.67 °C` rise!), `max(M1.Tw) = 40.86 °C`, `0` PTC trips | **PASS** |
 | **`short_sig_fault`** | `fault` | `0.50 s` | `max(F1.r) = 817.75 Ω`, `max(F1.t_element) = 88.00 °C`, **`max_abs(F1.i) = 14.70 mA`** (`0.3..0.5 s`), `F2/F3/F4` `0` trips | **PASS** |
 | **`short_out_fault`** | `fault` | `8.00 s` | **`trips(F4) = 1`, `final(F4.tripped) = 1`**, **`max_abs(F3.i) = 64.18 mA`**, **`max_abs(F4.i) = 64.18 mA`** (`6.0..8.0 s`), `F1/F2` `0` trips, `0` `STRESS-08` thermal violations | **PASS** |
@@ -130,10 +130,10 @@ All **8/8 scenarios** pass both pre-route and post-route (`run-182`) with **`STR
 ## 8. JLCPCB / LCSC Turnkey Manufacturing & Order Guide (`#79` / `#146`)
 
 - **Fab Package (`pcb/pwm_amp_anti_emf/fab/`):**
-  - Gerbers + Drill Zip: `pwm_amp_anti_emf_gerbers.zip` (`158,939 B`, `sha256:974b8824e63f6d48`)
-  - Turnkey BOM & CPL: `BOM_pwm_amp_anti_emf.csv` (`3,148 B`, `sha256:7a0903f632a54a0f`), `CPL_pwm_amp_anti_emf.csv` (`4,251 B`, `sha256:8c34ef13d3c00ec4`, `123` placements)
+  - Gerbers + Drill Zip: `pwm_amp_anti_emf_gerbers.zip` (`158,936 B`, `sha256:f416b652b144d7a9`)
+  - Turnkey BOM & CPL: `BOM_pwm_amp_anti_emf.csv` (`3,148 B`, `sha256:8575bae863b33795`), `CPL_pwm_amp_anti_emf.csv` (`4,251 B`, `sha256:8c34ef13d3c00ec4`, `123` placements — bit-for-bit identical CPL!)
   - Board Fab Note: `FAB_ORDER_NOTE.txt` (`sha256:e05340b1de661e51`)
-  - 3-D Mechanical STEP: `pwm_amp_anti_emf.step` (`1,554,139 B`, `sha256:a8f4a765288e0cb3`)
+  - 3-D Mechanical STEP: `pwm_amp_anti_emf.step` (`1,554,139 B`, `sha256:41c1a4024eb5769a`)
 - **JLCPCB Bare-Board Order Settings:**
   - Dimensions: **`150.0 × 64.0 mm`**, **4-layer FR-4 Tg170**, thickness **`1.6 mm`**, stackup **`JLC04161H-7628`**
   - Copper Weight: **`2 oz` outer (`F.Cu` / `B.Cu`), `1 oz` inner (`In1.Cu` / `In2.Cu`)** (verified `0` tracks `< 0.165 mm`, min routed track `0.200 mm`)
@@ -187,4 +187,4 @@ Load `pcb/pwm_amp_anti_emf/pwm_amp_anti_emf_netlist.json` in Nihil Sandbox to sw
 
 ### 10.2 Before-vs-After RTX 5090 CUDA 3-D Yee FDTD `--re` & TLM PDN Comparison (`@emi-sim`)
 - **Baseline Demo:** `L:\Dev\nihil\demo\pcb\example_pwm_amp\pwm_drive_netlist.json` + `kicad/pwm_amp.kicad_pcb`
-- **Upgraded Anti-EMF Board (Rev A.1b):** `L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\pwm_amp_anti_emf_netlist.json` (`sha256:dd7eea5e0ebe5985`) + `L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\kicad\pwm_amp_anti_emf.kicad_pcb` + `scenarios/emissions.cscn` (`fields.re.distance_m = 3.0`, `f_rep = 1000 Hz`)
+- **Upgraded Anti-EMF Board (Rev A.1c):** `L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\pwm_amp_anti_emf_netlist.json` (`sha256:6fca07a346e72bc8`) + `L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\kicad\pwm_amp_anti_emf.kicad_pcb` + `scenarios/emissions.cscn` (`fields.re.distance_m = 3.0`, `f_rep = 1000 Hz`)

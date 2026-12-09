@@ -18,8 +18,8 @@
      "pin": "L1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.19122188012813,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.030074739989207,
      "violated": false
     },
     {
@@ -32,8 +32,8 @@
      "pin": "L2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.191219655264444,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.03007255030733,
      "violated": false
     },
     {
@@ -46,8 +46,8 @@
      "pin": "L3",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.19121962187224,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.030072517335977,
      "violated": false
     },
     {
@@ -60,8 +60,8 @@
      "pin": "L4",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.191219635530096,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.030072530821702,
      "violated": false
     },
     {
@@ -74,8 +74,8 @@
      "pin": "L1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8777775708990311,
+     "t_s": 0.05001812972984396,
+     "value": -0.857167091083028,
      "violated": false
     },
     {
@@ -88,8 +88,8 @@
      "pin": "L2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8764400363871395,
+     "t_s": 0.05001812972984396,
+     "value": -0.8558876509209088,
      "violated": false
     },
     {
@@ -102,8 +102,8 @@
      "pin": "L3",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8764520809159356,
+     "t_s": 0.05001812972984396,
+     "value": -0.8558991720003324,
      "violated": false
     },
     {
@@ -116,8 +116,8 @@
      "pin": "L4",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8764504547852482,
+     "t_s": 0.05001812972984396,
+     "value": -0.8558976165404948,
      "violated": false
     },
     {
@@ -130,22 +130,22 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.34940903615428,
+     "t_s": 2.3e-08,
+     "value": 12.202685489864786,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Wuerth 691137710002 (WR-TBL 1377, rev 001.003 p.2, LCSC C5332011): 16 A cULus, AWG 30..12)",
-     "limit": 300.0,
-     "mode": "switching/behavioral",
+     "limit": -300.0,
+     "mode": "averaged/behavioral",
      "net": "SIG2_EXT",
      "part": "J2",
      "peak": null,
      "pin": "2",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.6668297070786369,
+     "t_s": 0.05001812972984396,
+     "value": -0.857167507120061,
      "violated": false
     },
     {
@@ -158,8 +158,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.349802526442684,
+     "t_s": 2.3e-08,
+     "value": 12.202854424404977,
      "violated": false
     },
     {
@@ -172,36 +172,36 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.438622441111393,
+     "t_s": 2.3e-08,
+     "value": 12.240986881466892,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
-     "limit": 60.0,
-     "mode": "switching/behavioral",
+     "limit": -60.0,
+     "mode": "averaged/behavioral",
      "net": "SIG2_EXT",
      "part": "F2",
      "peak": null,
      "pin": "1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.6681737583668022,
+     "t_s": 0.05001812972984396,
+     "value": -0.8571675074149651,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Bourns MF-MSMF020/60-2 Rev. AR 05/20 p.1/p.4 (LCSC C719178, AEC-Q200): 60V, 0.20A hold, 0.40A trip, 40A Imax, 0.2s@1.5A)",
-     "limit": 60.0,
-     "mode": "switching/behavioral",
+     "limit": -60.0,
+     "mode": "averaged/behavioral",
      "net": "SIG2_P",
      "part": "F2",
      "peak": null,
      "pin": "2",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.971557410916769,
+     "t_s": 0.05001812972984396,
+     "value": -0.8571675739824915,
      "violated": false
     },
     {
@@ -214,8 +214,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.191219810821423,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.030072848833285,
      "violated": false
     },
     {
@@ -228,8 +228,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653540810782912,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650349569387,
      "violated": false
     },
     {
@@ -242,8 +242,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.191219829222238,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.030072850048864,
      "violated": false
     },
     {
@@ -256,8 +256,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565354057167786,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650296358601,
      "violated": false
     },
     {
@@ -270,8 +270,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.19121990629245,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.03007285513271,
      "violated": false
     },
     {
@@ -284,8 +284,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565354037212604,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650251952933,
      "violated": false
     },
     {
@@ -298,8 +298,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.19121990740408,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.030072855205486,
      "violated": false
     },
     {
@@ -312,8 +312,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565354036529324,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650250432494,
      "violated": false
     },
     {
@@ -326,8 +326,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.191219922478084,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.030072856199034,
      "violated": false
     },
     {
@@ -340,8 +340,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565354036430386,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650250212337,
      "violated": false
     },
     {
@@ -354,8 +354,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8766600479327128,
+     "t_s": 0.05001812972984396,
+     "value": -0.8560982483739468,
      "violated": false
     },
     {
@@ -368,8 +368,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565354008418552,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239649948786777,
      "violated": false
     },
     {
@@ -382,8 +382,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8766600457836394,
+     "t_s": 0.05001812972984396,
+     "value": -0.8560982433282984,
      "violated": false
     },
     {
@@ -396,8 +396,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653540231002178,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650107166728,
      "violated": false
     },
     {
@@ -410,8 +410,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8766600367775033,
+     "t_s": 0.05001812972984396,
+     "value": -0.8560982221842802,
      "violated": false
     },
     {
@@ -424,8 +424,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653540358405124,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650244603712,
      "violated": false
     },
     {
@@ -438,8 +438,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8766600366472163,
+     "t_s": 0.05001812972984396,
+     "value": -0.8560982218784625,
      "violated": false
     },
     {
@@ -452,8 +452,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653540362316143,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650248822754,
      "violated": false
     },
     {
@@ -466,8 +466,8 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8766600348851386,
+     "t_s": 0.05001812972984396,
+     "value": -0.8560982177416644,
      "violated": false
     },
     {
@@ -480,12 +480,12 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565354036288424,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650249435594,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN100 (LCSC C576799): 10pF 100V C0G, ESR=70 mOhm, ESL=0.45 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "SIG1_P",
@@ -494,12 +494,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.43862171320032,
+     "t_s": 2.3e-08,
+     "value": 12.240986647159614,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN100 (LCSC C576799): 10pF 100V C0G, ESR=70 mOhm, ESL=0.45 nH)",
      "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "CHASSIS_RF",
@@ -508,12 +508,12 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565353988603127,
+     "t_s": 0.05005952933477467,
+     "value": -0.1623965122649609,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN220 (LCSC C513605): 22pF 100V C0G, ESR=60 mOhm, ESL=0.5 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN100 (LCSC C576799): 10pF 100V C0G, ESR=70 mOhm, ESL=0.45 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "SIG1_P",
@@ -522,12 +522,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.438621608648404,
+     "t_s": 2.3e-08,
+     "value": 12.240986551440926,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN220 (LCSC C513605): 22pF 100V C0G, ESR=60 mOhm, ESL=0.5 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN100 (LCSC C576799): 10pF 100V C0G, ESR=70 mOhm, ESL=0.45 nH)",
      "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "CHASSIS_RF",
@@ -536,26 +536,26 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653539904048158,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239651226505275,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
-     "limit": 100.0,
-     "mode": "switching/behavioral",
+     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN100 (LCSC C576799): 10pF 100V C0G, ESR=70 mOhm, ESL=0.45 nH)",
+     "limit": -100.0,
+     "mode": "averaged/behavioral",
      "net": "SIG2_P",
      "part": "CY12",
      "peak": null,
      "pin": "1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.973332875244309,
+     "t_s": 0.05001812972984396,
+     "value": -0.8571675750597983,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN100 (LCSC C576799): 10pF 100V C0G, ESR=70 mOhm, ESL=0.45 nH)",
      "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "CHASSIS_RF",
@@ -564,26 +564,26 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565353988628868,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239651226523874,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN220 (LCSC C513605): 22pF 100V C0G, ESR=60 mOhm, ESL=0.5 nH)",
-     "limit": 100.0,
-     "mode": "switching/behavioral",
+     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN100 (LCSC C576799): 10pF 100V C0G, ESR=70 mOhm, ESL=0.45 nH)",
+     "limit": -100.0,
+     "mode": "averaged/behavioral",
      "net": "SIG2_P",
      "part": "CY14",
      "peak": null,
      "pin": "1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.9733318355532845,
+     "t_s": 0.05001812972984396,
+     "value": -0.8571675751589316,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN220 (LCSC C513605): 22pF 100V C0G, ESR=60 mOhm, ESL=0.5 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN100 (LCSC C576799): 10pF 100V C0G, ESR=70 mOhm, ESL=0.45 nH)",
      "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "CHASSIS_RF",
@@ -592,8 +592,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653539904137367,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239651226549046,
      "violated": false
     },
     {
@@ -606,8 +606,8 @@
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.191216446697986,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.030069386711105,
      "violated": false
     },
     {
@@ -620,8 +620,8 @@
      "pin": "OUT1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.06368283191146,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.007739860473652,
      "violated": false
     },
     {
@@ -634,8 +634,8 @@
      "pin": "OUT2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05002238881959628,
-     "value": -0.4206788166063582,
+     "t_s": 0.05002259383109345,
+     "value": -0.41191267739409954,
      "violated": false
     },
     {
@@ -648,8 +648,8 @@
      "pin": "IN2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8725018868432489,
+     "t_s": 0.05001812972984396,
+     "value": -0.8521206022916153,
      "violated": false
     },
     {
@@ -662,8 +662,8 @@
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.063678572738628,
+     "t_s": 1.139291171838984e-06,
+     "value": 24.007735661709084,
      "violated": false
     },
     {
@@ -676,8 +676,8 @@
      "pin": "IN2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05002238881959628,
-     "value": -0.4146823475607777,
+     "t_s": 0.0500203617804687,
+     "value": -0.40618513710584064,
      "violated": false
     },
     {
@@ -690,8 +690,8 @@
      "pin": "OUT1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.996141781463965,
+     "t_s": 7.707093606652685e-06,
+     "value": 23.995992961593085,
      "violated": false
     },
     {
@@ -704,8 +704,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.996137763487567,
+     "t_s": 7.707093606652685e-06,
+     "value": 23.99599023704741,
      "violated": false
     },
     {
@@ -718,8 +718,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.99613776110994,
+     "t_s": 7.707093606652685e-06,
+     "value": 23.99599023683278,
      "violated": false
     },
     {
@@ -732,8 +732,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.996138418246332,
+     "t_s": 7.707093606652685e-06,
+     "value": 23.995990311022183,
      "violated": false
     },
     {
@@ -746,8 +746,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.996137518647284,
+     "t_s": 7.707093606652685e-06,
+     "value": 23.995988823023172,
      "violated": false
     },
     {
@@ -760,8 +760,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997521147367294,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.9975217408159,
      "violated": false
     },
     {
@@ -774,8 +774,8 @@
      "pin": "+",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997508065912353,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997508661524495,
      "violated": false
     },
     {
@@ -788,8 +788,8 @@
      "pin": "-",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001191259727237,
-     "value": -6.076902558311917,
+     "t_s": 0.05001213836625357,
+     "value": -6.0859461761173534,
      "violated": false
     },
     {
@@ -802,22 +802,22 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001191259727237,
-     "value": -6.040223118600276,
+     "t_s": 0.05001213836625357,
+     "value": -6.049212150236395,
      "violated": false
     },
     {
      "basis": "pin rating as the model holds it after build (model.src: Coilank ACM2520T801W2 (LCSC C49073861): 800R @ 100 MHz, 300 mA, 420 mOhm DCR, 50 V)",
-     "limit": 50.0,
-     "mode": "switching/behavioral",
+     "limit": -50.0,
+     "mode": "averaged/behavioral",
      "net": "SIG2_P",
      "part": "L7",
      "peak": null,
      "pin": "IN1",
-     "quantity": "v_pin_max",
+     "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.9741701108865228,
+     "t_s": 0.05001812972984396,
+     "value": -0.8571675743582056,
      "violated": false
     },
     {
@@ -830,8 +830,8 @@
      "pin": "IN2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.439629473796595,
+     "t_s": 2.3e-08,
+     "value": 12.241419028311068,
      "violated": false
     },
     {
@@ -844,8 +844,8 @@
      "pin": "OUT2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 16.413457858733096,
+     "t_s": 9.976049923333902e-08,
+     "value": 15.492956481364734,
      "violated": false
     },
     {
@@ -858,12 +858,12 @@
      "pin": "OUT1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 3.4297966303065036e-08,
-     "value": -7.859923817983679,
+     "t_s": 1.5000000000000002e-08,
+     "value": -8.109515383064037,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN102 (LCSC C113793): 1.0nF 100V C0G, ESR=40 mOhm, ESL=0.6 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
      "limit": 100.0,
      "mode": "switching/behavioral",
      "net": "SIG1_F",
@@ -872,12 +872,12 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 16.413429963308737,
+     "t_s": 9.976049923333902e-08,
+     "value": 15.492931687037416,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN102 (LCSC C113793): 1.0nF 100V C0G, ESR=40 mOhm, ESL=0.6 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
      "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "RTN_EXT",
@@ -886,12 +886,12 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8766339515757612,
+     "t_s": 0.05001812972984396,
+     "value": -0.8560720081227065,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN102 (LCSC C113793): 1.0nF 100V C0G, ESR=40 mOhm, ESL=0.6 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
      "limit": -100.0,
      "mode": "switching/behavioral",
      "net": "SIG2_F",
@@ -900,12 +900,12 @@
      "pin": "1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 3.4297966303065036e-08,
-     "value": -7.8599264188980005,
+     "t_s": 1.5000000000000002e-08,
+     "value": -8.109614904490265,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: CC0603JRNPO0BN102 (LCSC C113793): 1.0nF 100V C0G, ESR=40 mOhm, ESL=0.6 nH)",
+     "basis": "pin rating as the model holds it after build (model.src: CL10C101JC8NNNC (LCSC C296717): 100pF 100V C0G, ESR=50 mOhm, ESL=0.55 nH)",
      "limit": -100.0,
      "mode": "averaged/behavioral",
      "net": "RTN_EXT",
@@ -914,8 +914,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": -0.8766339516943636,
+     "t_s": 0.05001812972984396,
+     "value": -0.8560720081335962,
      "violated": false
     },
     {
@@ -928,8 +928,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 15.571447409989725,
+     "t_s": 9.976049923333902e-08,
+     "value": 14.655825634969197,
      "violated": false
     },
     {
@@ -942,8 +942,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 16.413406809340845,
+     "t_s": 9.976049923333902e-08,
+     "value": 15.492910148907134,
      "violated": false
     },
     {
@@ -956,8 +956,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 3.7156907188945234,
+     "t_s": 9.133383631227187e-08,
+     "value": 2.845280928007704,
      "violated": false
     },
     {
@@ -970,8 +970,8 @@
      "pin": "A",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 3.4297966303065036e-08,
-     "value": -7.859926418895802,
+     "t_s": 1.5000000000000002e-08,
+     "value": -8.10961490446199,
      "violated": false
     },
     {
@@ -984,8 +984,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 15.571411428630665,
+     "t_s": 9.976049923333902e-08,
+     "value": 14.655792164628851,
      "violated": false
     },
     {
@@ -998,8 +998,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.0814946311923189e-06,
-     "value": 1.3158308084166288,
+     "t_s": 1.1637127073828271e-06,
+     "value": 1.1503852696455614,
      "violated": false
     },
     {
@@ -1012,8 +1012,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 3.7156833991485727,
+     "t_s": 9.133383631227187e-08,
+     "value": 2.8452754854667885,
      "violated": false
     },
     {
@@ -1026,8 +1026,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 9.997436417942013e-07,
-     "value": 1.164448782578108,
+     "t_s": 1.1110023514763754e-07,
+     "value": 0.9732135348634188,
      "violated": false
     },
     {
@@ -1040,8 +1040,8 @@
      "pin": "C2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 3.4608234853422517,
+     "t_s": 0.05001589767921921,
+     "value": 3.473199982829778,
      "violated": false
     },
     {
@@ -1054,8 +1054,8 @@
      "pin": "C1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 0.06411075118404115,
+     "t_s": 0.05001589767921921,
+     "value": 0.06422167447338319,
      "violated": false
     },
     {
@@ -1068,8 +1068,8 @@
      "pin": "C1-E1",
      "quantity": "vce_max",
      "scenario": "short_out_fault",
-     "t_s": 0.0,
-     "value": 5.542285479192208,
+     "t_s": 3.0000000000000004e-09,
+     "value": 5.54228547965519,
      "violated": false
     },
     {
@@ -1083,7 +1083,7 @@
      "quantity": "vr_max",
      "scenario": "short_out_fault",
      "t_s": 0.0,
-     "value": 6.589350911620061e-07,
+     "value": 6.523059522282534e-07,
      "violated": false
     },
     {
@@ -1096,8 +1096,8 @@
      "pin": "C2-E2",
      "quantity": "vce_max",
      "scenario": "short_out_fault",
-     "t_s": 7.152139734360594e-06,
-     "value": 5.542435545257509,
+     "t_s": 7.1214998264291394e-06,
+     "value": 5.542730381787681,
      "violated": false
     },
     {
@@ -1110,8 +1110,8 @@
      "pin": "K2-A2",
      "quantity": "vr_max",
      "scenario": "short_out_fault",
-     "t_s": 0.9450120566521668,
-     "value": 0.001269298956014575,
+     "t_s": 0.5330460159427787,
+     "value": 0.0012831988727848298,
      "violated": false
     },
     {
@@ -1124,8 +1124,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 0.0,
-     "value": 5.542295463108863,
+     "t_s": 3.0000000000000004e-09,
+     "value": 5.5422954635718575,
      "violated": false
     },
     {
@@ -1138,8 +1138,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997460949992316,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.9974615433909,
      "violated": false
     },
     {
@@ -1152,8 +1152,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.152139734360594e-06,
-     "value": 5.542441522817897,
+     "t_s": 7.1214998264291394e-06,
+     "value": 5.542736358557202,
      "violated": false
     },
     {
@@ -1166,8 +1166,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997376648435004,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99737724193783,
      "violated": false
     },
     {
@@ -1180,8 +1180,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 0.0,
-     "value": 5.542284982325727,
+     "t_s": 3.0000000000000004e-09,
+     "value": 5.54228498278872,
      "violated": false
     },
     {
@@ -1194,8 +1194,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 0.7240444272436727,
+     "t_s": 7.000000000000001e-09,
+     "value": 0.7240444272315724,
      "violated": false
     },
     {
@@ -1208,8 +1208,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.152139734360594e-06,
-     "value": 5.5424353441528105,
+     "t_s": 7.1214998264291394e-06,
+     "value": 5.542730179968782,
      "violated": false
     },
     {
@@ -1222,8 +1222,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.7240453239832259,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7240455763697311,
      "violated": false
     },
     {
@@ -1236,8 +1236,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 6.3135154525429344,
-     "value": 23.972427105887913,
+     "t_s": 6.3423239848060184,
+     "value": 23.97242706683648,
      "violated": false
     },
     {
@@ -1250,8 +1250,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997387760504296,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99738835390377,
      "violated": false
     },
     {
@@ -1264,8 +1264,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 0.09996452398137406,
+     "t_s": 7.999123984802157,
+     "value": 0.09996452280002419,
      "violated": false
     },
     {
@@ -1278,8 +1278,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997382770999252,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997383364404588,
      "violated": false
     },
     {
@@ -1292,8 +1292,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 6.3135154525429344,
-     "value": 23.97242710588741,
+     "t_s": 6.3423239848060184,
+     "value": 23.97242706683594,
      "violated": false
     },
     {
@@ -1306,8 +1306,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 0.09996452398137272,
+     "t_s": 7.999123984802157,
+     "value": 0.09996452280002303,
      "violated": false
     },
     {
@@ -1320,8 +1320,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "short_out_fault",
-     "t_s": 6.3135154525429344,
-     "value": 23.972427052397432,
+     "t_s": 6.3423239848060184,
+     "value": 23.972427013340692,
      "violated": false
     },
     {
@@ -1334,8 +1334,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "short_out_fault",
-     "t_s": 0.05001016656021838,
-     "value": -0.06004986135752879,
+     "t_s": 0.050010258709770744,
+     "value": -0.06011811738032948,
      "violated": false
     },
     {
@@ -1348,8 +1348,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 0.09988472239985817,
+     "t_s": 7.999123984802157,
+     "value": 0.0998847212194842,
      "violated": false
     },
     {
@@ -1362,8 +1362,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": -0.7078202671324985,
+     "t_s": 0.05001589767921921,
+     "value": -0.7079461079786628,
      "violated": false
     },
     {
@@ -1376,8 +1376,8 @@
      "pin": "IN",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997512035859923,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997512628934086,
      "violated": false
     },
     {
@@ -1390,8 +1390,8 @@
      "pin": "OUT",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.99749297778595,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997493568603158,
      "violated": false
     },
     {
@@ -1404,8 +1404,8 @@
      "pin": "IN",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.438874028222934e-06,
-     "value": 24.045518442741386,
+     "t_s": 5.427814074537914e-06,
+     "value": 24.04551260904775,
      "violated": false
     },
     {
@@ -1418,8 +1418,8 @@
      "pin": "OUT",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.438874028222934e-06,
-     "value": 24.04551705390607,
+     "t_s": 5.427814074537914e-06,
+     "value": 24.045511219424718,
      "violated": false
     },
     {
@@ -1432,8 +1432,8 @@
      "pin": "IN",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488756262868,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748936338974,
      "violated": false
     },
     {
@@ -1446,8 +1446,8 @@
      "pin": "OUT",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.99748887636796,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997489486444582,
      "violated": false
     },
     {
@@ -1460,8 +1460,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.99748659615998,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748718651541,
      "violated": false
     },
     {
@@ -1474,8 +1474,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997485434241966,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748602280465,
      "violated": false
     },
     {
@@ -1488,8 +1488,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997486544174812,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997487134647248,
      "violated": false
     },
     {
@@ -1502,8 +1502,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.99748447497745,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997485066028293,
      "violated": false
     },
     {
@@ -1516,8 +1516,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488032970477,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748862343397,
      "violated": false
     },
     {
@@ -1530,8 +1530,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997484459570853,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748505047781,
      "violated": false
     },
     {
@@ -1544,8 +1544,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488099029294,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748868990778,
      "violated": false
     },
     {
@@ -1558,8 +1558,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488098095264,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748868893986,
      "violated": false
     },
     {
@@ -1572,8 +1572,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.99748810646513,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748869761185,
      "violated": false
     },
     {
@@ -1586,8 +1586,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.99748810646625,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997488697613043,
      "violated": false
     },
     {
@@ -1601,7 +1601,7 @@
      "quantity": "vce_max",
      "scenario": "short_out_fault",
      "t_s": 7.000000000000001e-09,
-     "value": 23.21865769634563,
+     "value": 23.218657669603925,
      "violated": false
     },
     {
@@ -1615,7 +1615,7 @@
      "quantity": "veb_max",
      "scenario": "short_out_fault",
      "t_s": 7.000000000000001e-09,
-     "value": 0.6774776745663863,
+     "value": 0.6774776745371343,
      "violated": false
     },
     {
@@ -1628,8 +1628,8 @@
      "pin": "E-C",
      "quantity": "vec_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 23.33618318220688,
+     "t_s": 7.999073984802157,
+     "value": 23.336183217383716,
      "violated": false
     },
     {
@@ -1642,8 +1642,8 @@
      "pin": "B-E",
      "quantity": "vbe_max",
      "scenario": "short_out_fault",
-     "t_s": 4.459873853732085e-06,
-     "value": 0.7908180645060732,
+     "t_s": 4.441990143598485e-06,
+     "value": 0.7908266630941192,
      "violated": false
     },
     {
@@ -1656,8 +1656,8 @@
      "pin": "C-E",
      "quantity": "vce_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.22088212185904,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.220884160103235,
      "violated": false
     },
     {
@@ -1670,8 +1670,8 @@
      "pin": "E-B",
      "quantity": "veb_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.677480183001943,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.677480187534726,
      "violated": false
     },
     {
@@ -1684,8 +1684,8 @@
      "pin": "E-C",
      "quantity": "vec_max",
      "scenario": "short_out_fault",
-     "t_s": 5.483418768785497e-07,
-     "value": 0.7765846091247364,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7765813366916652,
      "violated": false
     },
     {
@@ -1698,8 +1698,8 @@
      "pin": "B-E",
      "quantity": "vbe_max",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": -0.6406926237083841,
+     "t_s": 0.05001589767921921,
+     "value": -0.6411834234689073,
      "violated": false
     },
     {
@@ -1712,8 +1712,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 3.924394639656513e-06,
-     "value": 23.998349323445485,
+     "t_s": 3.982535592453126e-06,
+     "value": 23.99889978987536,
      "violated": false
     },
     {
@@ -1726,8 +1726,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.9974902334638,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997490823090384,
      "violated": false
     },
     {
@@ -1740,8 +1740,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997477454717178,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997478042098948,
      "violated": false
     },
     {
@@ -1754,8 +1754,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997477511361524,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997478102410643,
      "violated": false
     },
     {
@@ -1768,8 +1768,8 @@
      "pin": "S1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.94209034442771,
+     "t_s": 0.05001589767921921,
+     "value": 14.001300389020757,
      "violated": false
     },
     {
@@ -1782,8 +1782,8 @@
      "pin": "S2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.942090350866554,
+     "t_s": 0.05001589767921921,
+     "value": 14.001300397929496,
      "violated": false
     },
     {
@@ -1796,8 +1796,8 @@
      "pin": "S3",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.942090350866556,
+     "t_s": 0.05001589767921921,
+     "value": 14.001300397929493,
      "violated": false
     },
     {
@@ -1810,8 +1810,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.905746750874037,
+     "t_s": 0.05001589767921921,
+     "value": 13.952548955727375,
      "violated": false
     },
     {
@@ -1824,8 +1824,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 9.436509301290112e-06,
-     "value": -7.726386676740473e-05,
+     "t_s": 9.429367458216215e-06,
+     "value": -7.433407173062511e-05,
      "violated": false
     },
     {
@@ -1839,7 +1839,7 @@
      "quantity": "vgs_min",
      "scenario": "short_out_fault",
      "t_s": 3.0000000000000004e-09,
-     "value": -9.950567399562026,
+     "value": -9.950567399517817,
      "violated": false
     },
     {
@@ -1852,8 +1852,8 @@
      "pin": "S1-D",
      "quantity": "vsd_max",
      "scenario": "short_out_fault",
-     "t_s": 6.286065452542998,
-     "value": 23.987222838321262,
+     "t_s": 6.289123984806142,
+     "value": 23.98722284123048,
      "violated": false
     },
     {
@@ -1866,8 +1866,8 @@
      "pin": "S1",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.932489139504346,
+     "t_s": 0.05001589767921921,
+     "value": 13.991792918885167,
      "violated": false
     },
     {
@@ -1880,8 +1880,8 @@
      "pin": "S2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.935103388093047,
+     "t_s": 0.05001589767921921,
+     "value": 13.994381647399873,
      "violated": false
     },
     {
@@ -1894,8 +1894,8 @@
      "pin": "S3",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.935103388093049,
+     "t_s": 0.05001589767921921,
+     "value": 13.99438164739987,
      "violated": false
     },
     {
@@ -1908,8 +1908,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 4.060693995383505,
+     "t_s": 0.05001589767921921,
+     "value": 4.1195834337465564,
      "violated": false
     },
     {
@@ -1922,8 +1922,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.706112372589555,
+     "t_s": 0.05001589767921921,
+     "value": 13.7676282495122,
      "violated": false
     },
     {
@@ -1936,8 +1936,8 @@
      "pin": "G-S1",
      "quantity": "vgs_min",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": -9.998553221554348,
+     "t_s": 7.999123984802157,
+     "value": -9.998553198320622,
      "violated": false
     },
     {
@@ -1950,8 +1950,8 @@
      "pin": "S1-D",
      "quantity": "vsd_max",
      "scenario": "short_out_fault",
-     "t_s": 2.3860531148625523,
-     "value": 0.3505162922301537,
+     "t_s": 2.3860671439439445,
+     "value": 0.350516169524294,
      "violated": false
     },
     {
@@ -1964,8 +1964,8 @@
      "pin": "G",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.967487440133603,
+     "t_s": 7.999123984802157,
+     "value": 9.967487406434763,
      "violated": false
     },
     {
@@ -1978,8 +1978,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 9.436509301290112e-06,
-     "value": -7.704625050686104e-05,
+     "t_s": 9.429367458216215e-06,
+     "value": -7.412217031864952e-05,
      "violated": false
     },
     {
@@ -1992,8 +1992,8 @@
      "pin": "G-S1",
      "quantity": "vgs_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.967487440133603,
+     "t_s": 7.999123984802157,
+     "value": 9.967487406434763,
      "violated": false
     },
     {
@@ -2006,8 +2006,8 @@
      "pin": "D-S1",
      "quantity": "vds_max",
      "scenario": "short_out_fault",
-     "t_s": 5.438874028222934e-06,
-     "value": 24.045518550223626,
+     "t_s": 5.427814074537914e-06,
+     "value": 24.045512716575267,
      "violated": false
     },
     {
@@ -2020,8 +2020,8 @@
      "pin": "G",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.7074542776428222,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7074535902595221,
      "violated": false
     },
     {
@@ -2034,8 +2034,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.705098378836459,
+     "t_s": 0.05001589767921921,
+     "value": 13.76662415427277,
      "violated": false
     },
     {
@@ -2048,8 +2048,8 @@
      "pin": "G-S1",
      "quantity": "vgs_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.7074542776428222,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7074535902595221,
      "violated": false
     },
     {
@@ -2062,8 +2062,8 @@
      "pin": "D-S1",
      "quantity": "vds_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488747611996,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997489354526287,
      "violated": false
     },
     {
@@ -2076,8 +2076,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 23.33617501764194,
+     "t_s": 7.999073984802157,
+     "value": 23.336175052819126,
      "violated": false
     },
     {
@@ -2090,8 +2090,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999415452539005,
-     "value": 23.364064724850735,
+     "t_s": 7.999323984802157,
+     "value": 23.364064402390614,
      "violated": false
     },
     {
@@ -2104,8 +2104,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 23.33617497530732,
+     "t_s": 7.999073984802157,
+     "value": 23.33617501048444,
      "violated": false
     },
     {
@@ -2118,8 +2118,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.967495921699891,
+     "t_s": 7.999123984802157,
+     "value": 9.967495888001254,
      "violated": false
     },
     {
@@ -2132,8 +2132,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 23.33617501939003,
+     "t_s": 7.999073984802157,
+     "value": 23.336175054567548,
      "violated": false
     },
     {
@@ -2146,8 +2146,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 23.336178023610515,
+     "t_s": 7.999073984802157,
+     "value": 23.33617805885464,
      "violated": false
     },
     {
@@ -2160,8 +2160,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999415452539005,
-     "value": 23.36406473938538,
+     "t_s": 7.999323984802157,
+     "value": 23.3640644169251,
      "violated": false
     },
     {
@@ -2174,8 +2174,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 23.3361780250727,
+     "t_s": 7.999073984802157,
+     "value": 23.336178060316847,
      "violated": false
     },
     {
@@ -2188,8 +2188,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.967491755097406,
+     "t_s": 7.999123984802157,
+     "value": 9.967491721398881,
      "violated": false
     },
     {
@@ -2202,8 +2202,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.967496688324458,
+     "t_s": 7.999123984802157,
+     "value": 9.967496654610004,
      "violated": false
     },
     {
@@ -2216,8 +2216,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 23.33617975763842,
+     "t_s": 7.999073984802157,
+     "value": 23.33617979281541,
      "violated": false
     },
     {
@@ -2230,8 +2230,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.96749669049777,
+     "t_s": 7.999123984802157,
+     "value": 9.967496656783315,
      "violated": false
     },
     {
@@ -2244,8 +2244,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999415452539005,
-     "value": 23.364064772504438,
+     "t_s": 7.999323984802157,
+     "value": 23.364064450044093,
      "violated": false
     },
     {
@@ -2258,8 +2258,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488088384788,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997488679525688,
      "violated": false
     },
     {
@@ -2272,8 +2272,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.967487440131414,
+     "t_s": 7.999123984802157,
+     "value": 9.96748740643295,
      "violated": false
     },
     {
@@ -2286,8 +2286,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999415452539005,
-     "value": 23.36406477250274,
+     "t_s": 7.999323984802157,
+     "value": 23.36406445004253,
      "violated": false
     },
     {
@@ -2300,8 +2300,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997486689337236,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997487279776966,
      "violated": false
     },
     {
@@ -2314,8 +2314,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.967487440131618,
+     "t_s": 7.999123984802157,
+     "value": 9.967487406433081,
      "violated": false
     },
     {
@@ -2328,8 +2328,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.483418768785497e-07,
-     "value": 0.7766208714791949,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7766176052295867,
      "violated": false
     },
     {
@@ -2342,8 +2342,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 14.046880989458577,
+     "t_s": 7.1214998264291394e-06,
+     "value": 14.046881569444599,
      "violated": false
     },
     {
@@ -2356,8 +2356,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.483418768785497e-07,
-     "value": 0.7766051922614536,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7766019233681659,
      "violated": false
     },
     {
@@ -2370,8 +2370,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.7074543375077847,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7074536501210572,
      "violated": false
     },
     {
@@ -2384,8 +2384,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.483418768785497e-07,
-     "value": 0.7766208726653453,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7766176064157211,
      "violated": false
     },
     {
@@ -2398,8 +2398,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.483418768785497e-07,
-     "value": 0.77662270661325,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.776619440366409,
      "violated": false
     },
     {
@@ -2412,8 +2412,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 14.04688098800474,
+     "t_s": 7.1214998264291394e-06,
+     "value": 14.04688156799077,
      "violated": false
     },
     {
@@ -2426,8 +2426,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.483418768785497e-07,
-     "value": 0.7766227073772352,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7766194411303952,
      "violated": false
     },
     {
@@ -2440,8 +2440,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.7074543089156557,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7074536215292436,
      "violated": false
     },
     {
@@ -2454,8 +2454,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.7074558256189221,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7074551382122444,
      "violated": false
     },
     {
@@ -2468,8 +2468,8 @@
      "pin": "K",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.483418768785497e-07,
-     "value": 0.7766132520288244,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7766099844946243,
      "violated": false
     },
     {
@@ -2482,8 +2482,8 @@
      "pin": "A",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.70745582657626,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.707455139169574,
      "violated": false
     },
     {
@@ -2496,8 +2496,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 14.046890778193193,
+     "t_s": 7.1214998264291394e-06,
+     "value": 14.046891358180764,
      "violated": false
     },
     {
@@ -2510,8 +2510,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997482361293212,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997482952343756,
      "violated": false
     },
     {
@@ -2524,8 +2524,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.7074542775104321,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7074535901243704,
      "violated": false
     },
     {
@@ -2538,8 +2538,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 14.046899214361488,
+     "t_s": 7.1214998264291394e-06,
+     "value": 14.046899794350399,
      "violated": false
     },
     {
@@ -2552,8 +2552,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.9974854369411,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748602550638,
      "violated": false
     },
     {
@@ -2566,8 +2566,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.7074542775058733,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7074535901194804,
      "violated": false
     },
     {
@@ -2580,8 +2580,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.438874028222934e-06,
-     "value": 24.045518538198564,
+     "t_s": 5.427814074537914e-06,
+     "value": 24.045512703722217,
      "violated": false
     },
     {
@@ -2594,8 +2594,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.447335723958524e-06,
-     "value": 24.045385832147787,
+     "t_s": 5.4408539816967885e-06,
+     "value": 24.045371263452484,
      "violated": false
     },
     {
@@ -2608,8 +2608,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.447335723958524e-06,
-     "value": 24.045385826491685,
+     "t_s": 5.4408539816967885e-06,
+     "value": 24.045371279123465,
      "violated": false
     },
     {
@@ -2622,8 +2622,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.99748874752081,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748935443379,
      "violated": false
     },
     {
@@ -2636,8 +2636,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997483224149345,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997483743414598,
      "violated": false
     },
     {
@@ -2650,8 +2650,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997483223072866,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997483742321016,
      "violated": false
     },
     {
@@ -2664,8 +2664,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565354004457528,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239652009903385,
      "violated": false
     },
     {
@@ -2678,8 +2678,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653539922578297,
+     "t_s": 0.05005952933477467,
+     "value": -0.1623965130626576,
      "violated": false
     },
     {
@@ -2692,8 +2692,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565353986354181,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239651181716783,
      "violated": false
     },
     {
@@ -2706,8 +2706,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.438874028222934e-06,
-     "value": 24.04551677420038,
+     "t_s": 5.427814074537914e-06,
+     "value": 24.04551093806624,
      "violated": false
     },
     {
@@ -2720,8 +2720,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.99748890040693,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.9974895110611,
      "violated": false
     },
     {
@@ -2734,8 +2734,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.438874028222934e-06,
-     "value": 24.045516627666856,
+     "t_s": 5.427814074537914e-06,
+     "value": 24.04551079329763,
      "violated": false
     },
     {
@@ -2748,8 +2748,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 24.04529227890364,
+     "t_s": 7.1214998264291394e-06,
+     "value": 24.0453890968033,
      "violated": false
     },
     {
@@ -2762,8 +2762,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488913292774,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748952427925,
      "violated": false
     },
     {
@@ -2776,8 +2776,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 24.958826384076698,
+     "t_s": 8.872862493653999e-06,
+     "value": 24.92947729061384,
      "violated": false
     },
     {
@@ -2790,8 +2790,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 24.0452922619703,
+     "t_s": 7.1214998264291394e-06,
+     "value": 24.045389078814047,
      "violated": false
     },
     {
@@ -2805,7 +2805,7 @@
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
      "t_s": 0.050000023000000005,
-     "value": 32.869774139376965,
+     "value": 32.869774221870344,
      "violated": false
     },
     {
@@ -2819,7 +2819,7 @@
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
      "t_s": 0.050000023000000005,
-     "value": 32.867472615078476,
+     "value": 32.867472697563386,
      "violated": false
     },
     {
@@ -2832,8 +2832,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 24.958791454834326,
+     "t_s": 8.872862493653999e-06,
+     "value": 24.929442484924415,
      "violated": false
     },
     {
@@ -2846,8 +2846,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 24.045292249095716,
+     "t_s": 7.1214998264291394e-06,
+     "value": 24.045389066820704,
      "violated": false
     },
     {
@@ -2860,8 +2860,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 24.045291449423114,
+     "t_s": 7.1214998264291394e-06,
+     "value": 24.045388262461206,
      "violated": false
     },
     {
@@ -2874,8 +2874,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 24.95881766487587,
+     "t_s": 8.872862493653999e-06,
+     "value": 24.92946833055456,
      "violated": false
     },
     {
@@ -2888,8 +2888,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 24.95858375081745,
+     "t_s": 8.872862493653999e-06,
+     "value": 24.929227954875508,
      "violated": false
     },
     {
@@ -2902,8 +2902,8 @@
      "pin": "IN1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 24.045291428085047,
+     "t_s": 7.1214998264291394e-06,
+     "value": 24.045388240998076,
      "violated": false
     },
     {
@@ -2916,8 +2916,8 @@
      "pin": "IN2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 24.958576092616124,
+     "t_s": 8.872862493653999e-06,
+     "value": 24.929220085124733,
      "violated": false
     },
     {
@@ -2930,8 +2930,8 @@
      "pin": "OUT2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.2118046905799,
+     "t_s": 8.886799275617713e-06,
+     "value": 25.134926029242507,
      "violated": false
     },
     {
@@ -2944,8 +2944,8 @@
      "pin": "OUT1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.4747659254137185e-06,
-     "value": 24.049597407522363,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.049661955030054,
      "violated": false
     },
     {
@@ -2958,8 +2958,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.4747659254137185e-06,
-     "value": 24.04959741231498,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.049661953420784,
      "violated": false
     },
     {
@@ -2972,8 +2972,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653540115449438,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650619398888,
      "violated": false
     },
     {
@@ -2986,8 +2986,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.4747659254137185e-06,
-     "value": 24.049597411451693,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.04966195364233,
      "violated": false
     },
     {
@@ -3000,8 +3000,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653540079783637,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650611166337,
      "violated": false
     },
     {
@@ -3014,8 +3014,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.4747659254137185e-06,
-     "value": 24.049597410398174,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.04966195391231,
      "violated": false
     },
     {
@@ -3028,8 +3028,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653540066374547,
+     "t_s": 0.05005952933477467,
+     "value": -0.1623965061978564,
      "violated": false
     },
     {
@@ -3042,8 +3042,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.21180120749258,
+     "t_s": 8.886799275617713e-06,
+     "value": 25.134922372643768,
      "violated": false
     },
     {
@@ -3056,8 +3056,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.1565353965491381,
+     "t_s": 0.05005952933477467,
+     "value": -0.1623965061251679,
      "violated": false
     },
     {
@@ -3070,8 +3070,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.21180120334648,
+     "t_s": 8.886799275617713e-06,
+     "value": 25.134922359191346,
      "violated": false
     },
     {
@@ -3084,8 +3084,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653539883088052,
+     "t_s": 0.05005952933477467,
+     "value": -0.1623965084671285,
      "violated": false
     },
     {
@@ -3098,8 +3098,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.211801202051266,
+     "t_s": 8.886799275617713e-06,
+     "value": 25.134922354987847,
      "violated": false
     },
     {
@@ -3112,8 +3112,8 @@
      "pin": "2",
      "quantity": "v_pin_min",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": -0.15653539917337211,
+     "t_s": 0.05005952933477467,
+     "value": -0.16239650894174787,
      "violated": false
     },
     {
@@ -3126,8 +3126,8 @@
      "pin": "L1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.4747659254137185e-06,
-     "value": 24.04959740746877,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.049661954552978,
      "violated": false
     },
     {
@@ -3140,8 +3140,8 @@
      "pin": "L2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.4747659254137185e-06,
-     "value": 24.049597407539974,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.04966195462481,
      "violated": false
     },
     {
@@ -3154,8 +3154,8 @@
      "pin": "L3",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.4747659254137185e-06,
-     "value": 24.049597407540183,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.04966195462502,
      "violated": false
     },
     {
@@ -3168,8 +3168,8 @@
      "pin": "L4",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 5.4747659254137185e-06,
-     "value": 24.049597407540112,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.049661954624952,
      "violated": false
     },
     {
@@ -3182,8 +3182,8 @@
      "pin": "L1",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.211800726409212,
+     "t_s": 8.886799275617713e-06,
+     "value": 25.134921978340117,
      "violated": false
     },
     {
@@ -3196,8 +3196,8 @@
      "pin": "L2",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.211801130462344,
+     "t_s": 8.886799275617713e-06,
+     "value": 25.134922389537408,
      "violated": false
     },
     {
@@ -3210,8 +3210,8 @@
      "pin": "L3",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.21180112848542,
+     "t_s": 8.886799275617713e-06,
+     "value": 25.13492238752553,
      "violated": false
     },
     {
@@ -3224,8 +3224,8 @@
      "pin": "L4",
      "quantity": "v_pin_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.21180113071209,
+     "t_s": 8.886799275617713e-06,
+     "value": 25.134922389791566,
      "violated": false
     },
     {
@@ -3238,8 +3238,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.1669987076964,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.034909957417927,
      "violated": false
     },
     {
@@ -3252,8 +3252,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.16699824096498,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.03490978285548,
      "violated": false
     },
     {
@@ -3266,8 +3266,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.166997875012544,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.03490964516961,
      "violated": false
     },
     {
@@ -3280,8 +3280,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.16699790159155,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.034909638035465,
      "violated": false
     },
     {
@@ -3294,8 +3294,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.1669979217153,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.034909636720478,
      "violated": false
     },
     {
@@ -3308,8 +3308,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.7439237881659856,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218376106162099,
      "violated": false
     },
     {
@@ -3322,8 +3322,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.7439237088516492,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218374476042007,
      "violated": false
     },
     {
@@ -3336,8 +3336,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.7439236458791951,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218373180557897,
      "violated": false
     },
     {
@@ -3350,8 +3350,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.7439236378440849,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218373000466087,
      "violated": false
     },
     {
@@ -3364,8 +3364,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.743923634762928,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218372929394197,
      "violated": false
     },
     {
@@ -3378,8 +3378,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.438920578990624,
+     "t_s": 2.3e-08,
+     "value": 12.241234297211081,
      "violated": false
     },
     {
@@ -3392,36 +3392,36 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.438539754248666,
+     "t_s": 2.3e-08,
+     "value": 12.241234213759078,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
-     "mode": "switching/behavioral",
+     "mode": "averaged/behavioral",
      "net": "SIG2_P",
      "part": "CY12",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.9750492569491327,
+     "t_s": 0.05001812972984396,
+     "value": 0.7229093658880025,
      "violated": false
     },
     {
      "basis": "the capacitor's v_rated is its absolute maximum (STRESS-03: the inrush spike)",
      "limit": 100.0,
-     "mode": "switching/behavioral",
+     "mode": "averaged/behavioral",
      "net": "SIG2_P",
      "part": "CY14",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.973596871138466,
+     "t_s": 0.05001812972984396,
+     "value": 0.7229093659854062,
      "violated": false
     },
     {
@@ -3434,8 +3434,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.99614344362697,
+     "t_s": 7.74558320480322e-06,
+     "value": 23.995990954126952,
      "violated": false
     },
     {
@@ -3448,8 +3448,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.996137788966983,
+     "t_s": 7.707093606652685e-06,
+     "value": 23.995990242851065,
      "violated": false
     },
     {
@@ -3462,8 +3462,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.996138436936086,
+     "t_s": 7.707093606652685e-06,
+     "value": 23.995990313366,
      "violated": false
     },
     {
@@ -3476,8 +3476,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.607517191077201e-06,
-     "value": 23.995494489882336,
+     "t_s": 7.59110930209934e-06,
+     "value": 23.99549555678536,
      "violated": false
     },
     {
@@ -3490,8 +3490,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 16.554532604582857,
+     "t_s": 9.976049923333902e-08,
+     "value": 15.52839591125026,
      "violated": false
     },
     {
@@ -3504,8 +3504,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 3.4297966303065036e-08,
-     "value": 7.669222811919932,
+     "t_s": 1.5000000000000002e-08,
+     "value": 8.088414104543823,
      "violated": false
     },
     {
@@ -3518,8 +3518,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 6.3135154525429344,
-     "value": 23.972427105884996,
+     "t_s": 6.3423239848060184,
+     "value": 23.972427066833525,
      "violated": false
     },
     {
@@ -3532,8 +3532,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 0.09996452398137023,
+     "t_s": 7.999123984802157,
+     "value": 0.09996452280002051,
      "violated": false
     },
     {
@@ -3546,8 +3546,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.217174038098205e-06,
-     "value": 23.997493162139666,
+     "t_s": 7.1651003679011325e-06,
+     "value": 23.997489976894695,
      "violated": false
     },
     {
@@ -3560,8 +3560,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.217174038098205e-06,
-     "value": 23.997492090124734,
+     "t_s": 7.1651003679011325e-06,
+     "value": 23.997488851081258,
      "violated": false
     },
     {
@@ -3574,8 +3574,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.1794828869870894e-06,
-     "value": 23.997493562361637,
+     "t_s": 7.1651003679011325e-06,
+     "value": 23.997492278481225,
      "violated": false
     },
     {
@@ -3588,8 +3588,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.1794828869870894e-06,
-     "value": 23.997491525045607,
+     "t_s": 7.1651003679011325e-06,
+     "value": 23.99749024906395,
      "violated": false
     },
     {
@@ -3602,8 +3602,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 23.997488289827327,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997487224910973,
      "violated": false
     },
     {
@@ -3616,8 +3616,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 23.997484717453986,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997483651642526,
      "violated": false
     },
     {
@@ -3630,8 +3630,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488070034333,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997488606474597,
      "violated": false
     },
     {
@@ -3644,8 +3644,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488069085644,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997488605506657,
      "violated": false
     },
     {
@@ -3658,8 +3658,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488104355277,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997488694807465,
      "violated": false
     },
     {
@@ -3672,8 +3672,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488104356393,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748869480866,
      "violated": false
     },
     {
@@ -3687,7 +3687,7 @@
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
      "t_s": 3.0000000000000004e-09,
-     "value": 9.95056739983588,
+     "value": 9.950567399570216,
      "violated": false
     },
     {
@@ -3700,8 +3700,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.967487440130848,
+     "t_s": 7.999123984802157,
+     "value": 9.96748740643231,
      "violated": false
     },
     {
@@ -3714,8 +3714,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.998575449794327,
+     "t_s": 7.999123984802157,
+     "value": 9.998575426552064,
      "violated": false
     },
     {
@@ -3728,8 +3728,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.707454277439709,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7074535900277065,
      "violated": false
     },
     {
@@ -3742,8 +3742,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 5.447335723958524e-06,
-     "value": 24.045387244013355,
+     "t_s": 5.4408539816967885e-06,
+     "value": 24.04537301207059,
      "violated": false
     },
     {
@@ -3756,8 +3756,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 23.9974832215102,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997483719922794,
      "violated": false
     },
     {
@@ -3770,8 +3770,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": 0.1565354131401565,
+     "t_s": 0.05005952933477467,
+     "value": 0.16239658985334357,
      "violated": false
     },
     {
@@ -3784,8 +3784,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": 0.15653540005110927,
+     "t_s": 0.05005952933477467,
+     "value": 0.1623965172992833,
      "violated": false
     },
     {
@@ -3798,8 +3798,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 5.438874028222934e-06,
-     "value": 24.04551837403689,
+     "t_s": 5.427814074537914e-06,
+     "value": 24.045512459852812,
      "violated": false
     },
     {
@@ -3812,8 +3812,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488884743724,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997489488698655,
      "violated": false
     },
     {
@@ -3826,8 +3826,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 9.213322062357987e-06,
-     "value": 24.82487950149144,
+     "t_s": 9.198066419734927e-06,
+     "value": 24.81795606907261,
      "violated": false
     },
     {
@@ -3840,8 +3840,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 24.041673884827144,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.04659839676479,
      "violated": false
     },
     {
@@ -3854,8 +3854,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 24.041673873235627,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.046598173328707,
      "violated": false
     },
     {
@@ -3868,8 +3868,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 24.04167391071701,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.046598165838123,
      "violated": false
     },
     {
@@ -3882,8 +3882,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.22634409953432,
+     "t_s": 8.895923673114986e-06,
+     "value": 25.159226662602432,
      "violated": false
     },
     {
@@ -3896,8 +3896,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.22633793229553,
+     "t_s": 8.895923673114986e-06,
+     "value": 25.159218811431767,
      "violated": false
     },
     {
@@ -3910,8 +3910,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.226336931400105,
+     "t_s": 8.895923673114986e-06,
+     "value": 25.15921759435183,
      "violated": false
     }
    ],
@@ -3932,7 +3932,7 @@
      "quantity": "p_peak",
      "scenario": "short_out_fault",
      "t_s": 1e-09,
-     "value": 3.9483965864884355e-08,
+     "value": 1.056135579475072e-08,
      "violated": false
     },
     {
@@ -3946,7 +3946,7 @@
      "quantity": "i_peak",
      "scenario": "short_out_fault",
      "t_s": 1e-09,
-     "value": 3.285683636433199e-09,
+     "value": 8.798641689461124e-10,
      "violated": false
     },
     {
@@ -3960,7 +3960,7 @@
      "quantity": "p_peak",
      "scenario": "short_out_fault",
      "t_s": 1e-09,
-     "value": 1.1746310770390487e-08,
+     "value": 4.596974814883378e-09,
      "violated": false
     },
     {
@@ -3974,7 +3974,7 @@
      "quantity": "i_peak",
      "scenario": "short_out_fault",
      "t_s": 1e-09,
-     "value": 3.2855053465008084e-09,
+     "value": 8.7969823175383e-10,
      "violated": false
     },
     {
@@ -3987,8 +3987,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "short_out_fault",
-     "t_s": 4.924157754244107e-08,
-     "value": 0.023260852944454704,
+     "t_s": 2.3971924921730632e-08,
+     "value": 1.0329380705218225e-07,
      "violated": false
     },
     {
@@ -4001,8 +4001,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 4.924157754244107e-08,
-     "value": 0.02780961690415324,
+     "t_s": 2.3e-08,
+     "value": 3.2090200451750064e-07,
      "violated": false
     },
     {
@@ -4011,13 +4011,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 69.37235239511152,
+     "peak": 73.12593608882912,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05001540467138034,
+     "t_peak_s": 0.05001307819449498,
      "t_s": 1.0,
-     "value": 0.0009416741799396251,
+     "value": 0.0009180416844180651,
      "violated": false
     },
     {
@@ -4030,8 +4030,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 0.009713192819028896,
+     "t_s": 9.976049923333902e-08,
+     "value": 0.009035341661727363,
      "violated": false
     },
     {
@@ -4044,8 +4044,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 0.001876243193912029,
+     "t_s": 8.998379235602425e-08,
+     "value": 0.001403834383065913,
      "violated": false
     },
     {
@@ -4054,13 +4054,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R1",
-     "peak": 0.14105643568666978,
+     "peak": 0.12240447432554133,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 3.242204832046198e-07,
+     "t_peak_s": 9.976049923333902e-08,
      "t_s": 8.0,
-     "value": 0.0669868655443633,
+     "value": 0.06698629401192074,
      "violated": false
     },
     {
@@ -4069,13 +4069,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R2",
-     "peak": 0.005194768497933128,
+     "peak": 0.002952793331606868,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 3.242204832046198e-07,
+     "t_peak_s": 9.06698791195912e-08,
      "t_s": 1.0,
-     "value": 7.610274535609331e-10,
+     "value": 1.0370536663321631e-10,
      "violated": false
     },
     {
@@ -4088,8 +4088,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 0.009713093447101456,
+     "t_s": 9.976049923333902e-08,
+     "value": 0.009034147787520985,
      "violated": false
     },
     {
@@ -4098,13 +4098,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "U1",
-     "peak": 0.013035617987585287,
+     "peak": 0.01134252361800961,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 3.242204832046198e-07,
+     "t_peak_s": 9.877169220952113e-08,
      "t_s": 8.0,
-     "value": 0.007567724862805817,
+     "value": 0.007567660291248072,
      "violated": false
     },
     {
@@ -4117,8 +4117,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 4.091227240101373e-06,
-     "value": 0.0014458191193267023,
+     "t_s": 4.0817990099431735e-06,
+     "value": 0.0014455700329563028,
      "violated": false
     },
     {
@@ -4127,13 +4127,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R3",
-     "peak": 0.03178479416448114,
+     "peak": 0.031784705389436806,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.143345603225036e-06,
+     "t_peak_s": 7.1651003679011325e-06,
      "t_s": 4.83,
-     "value": 0.031748460641888715,
+     "value": 0.031748460744508857,
      "violated": false
     },
     {
@@ -4142,13 +4142,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R4",
-     "peak": 0.01892136756858124,
+     "peak": 0.01892072191215499,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.143345603225036e-06,
+     "t_peak_s": 7.1214998264291394e-06,
      "t_s": 8.0,
-     "value": 0.018908075217207384,
+     "value": 0.018907913678396802,
      "violated": false
     },
     {
@@ -4157,13 +4157,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.004939455754631384,
+     "peak": 0.004939455755269475,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.0,
+     "t_peak_s": 3.0000000000000004e-09,
      "t_s": 1.0,
-     "value": 8.687524598271128e-09,
+     "value": 8.646708028454852e-09,
      "violated": false
     },
     {
@@ -4172,13 +4172,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.004939762138233996,
+     "peak": 0.004940362569441952,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.152139734360594e-06,
+     "t_peak_s": 7.1651003679011325e-06,
      "t_s": 8.0,
-     "value": 0.0049372742156286505,
+     "value": 0.004937232304274448,
      "violated": false
     },
     {
@@ -4187,13 +4187,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R7",
-     "peak": 0.2855052205752062,
+     "peak": 0.28550522028720904,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 1.5000000000000002e-08,
+     "t_peak_s": 7.000000000000001e-09,
      "t_s": 1.0,
-     "value": 1.1576180879581165e-06,
+     "value": 1.1525832336328848e-06,
      "violated": false
     },
     {
@@ -4202,13 +4202,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R8",
-     "peak": 0.28556173579052957,
+     "peak": 0.2855611740230145,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.143345603225036e-06,
+     "t_peak_s": 7.1214998264291394e-06,
      "t_s": 5.19,
-     "value": 0.2852445934957818,
+     "value": 0.28524459394616924,
      "violated": false
     },
     {
@@ -4217,13 +4217,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "Q1",
-     "peak": 0.03919776539934271,
+     "peak": 0.03972629136108491,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 3.924394639656513e-06,
+     "t_peak_s": 3.923944593166385e-06,
      "t_s": 1.0,
-     "value": 2.4503621075754862e-08,
+     "value": 2.533249646967532e-08,
      "violated": false
     },
     {
@@ -4237,7 +4237,7 @@
      "quantity": "i_peak",
      "scenario": "short_out_fault",
      "t_s": 7.000000000000001e-09,
-     "value": 0.011962053047895905,
+     "value": 0.011962053016744275,
      "violated": false
     },
     {
@@ -4246,13 +4246,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "Q2",
-     "peak": 0.00193071315713948,
+     "peak": 0.0019307131624429505,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.999115452539006,
+     "t_peak_s": 7.9993739848021566,
      "t_s": 8.0,
-     "value": 0.0019307798438308488,
+     "value": 0.0019307633772452635,
      "violated": false
     },
     {
@@ -4265,8 +4265,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.011963239584723749,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.011963240640523438,
      "violated": false
     },
     {
@@ -4275,13 +4275,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "Q3",
-     "peak": 0.3245596919250313,
+     "peak": 0.32452753162989245,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 4.23214222645686e-06,
+     "t_peak_s": 4.22248375822107e-06,
      "t_s": 3.835,
-     "value": 0.0007982131839996211,
+     "value": 0.0007982209892820553,
      "violated": false
     },
     {
@@ -4294,8 +4294,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 4.459873853732085e-06,
-     "value": 0.08535998257947428,
+     "t_s": 4.441990143598485e-06,
+     "value": 0.08537647468959804,
      "violated": false
     },
     {
@@ -4304,13 +4304,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "Q4",
-     "peak": 0.0074591063987762656,
+     "peak": 0.0065580426813487865,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 3.7825057653966632e-06,
+     "t_peak_s": 3.852762594592902e-06,
      "t_s": 1.0,
-     "value": 1.089750779181378e-08,
+     "value": 1.0810495231693757e-08,
      "violated": false
     },
     {
@@ -4324,7 +4324,7 @@
      "quantity": "i_peak",
      "scenario": "short_out_fault",
      "t_s": 7.000000000000001e-09,
-     "value": 0.002801953060728461,
+     "value": 0.0028019530575641278,
      "violated": false
     },
     {
@@ -4333,13 +4333,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "Q5",
-     "peak": 1.107031943218774e-05,
+     "peak": 1.033786314105537e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.050025600428244804,
+     "t_peak_s": 0.05002370985640582,
      "t_s": 3.645,
-     "value": 7.634368842121301e-10,
+     "value": 7.634632730819375e-10,
      "violated": false
     },
     {
@@ -4352,8 +4352,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 0.05000626596785053,
-     "value": 2.06779315771357e-06,
+     "t_s": 0.0500064993968051,
+     "value": 2.063198314160537e-06,
      "violated": false
     },
     {
@@ -4362,13 +4362,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "Q6",
-     "peak": 0.002185903046098813,
+     "peak": 0.0021858948688525696,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.143345603225036e-06,
+     "t_peak_s": 7.1214998264291394e-06,
      "t_s": 3.915,
-     "value": 0.0021743461064008067,
+     "value": 0.002174346201364555,
      "violated": false
     },
     {
@@ -4381,8 +4381,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.0028024336286432347,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.0028024341183087277,
      "violated": false
     },
     {
@@ -4391,13 +4391,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.34229857092153715,
+     "peak": 0.34239172595683537,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 4.459873853732085e-06,
+     "t_peak_s": 4.441990143598485e-06,
      "t_s": 4.19,
-     "value": 8.255923385328645e-05,
+     "value": 8.255923428486781e-05,
      "violated": false
     },
     {
@@ -4406,13 +4406,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 1.9598390412413893e-10,
+     "peak": 2.0002835339428105e-10,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05000626596785053,
+     "t_peak_s": 0.0500064993968051,
      "t_s": 1.0,
-     "value": 1.8109324139079278e-15,
+     "value": 1.7454772496754806e-15,
      "violated": false
     },
     {
@@ -4425,8 +4425,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 4.434133392086947e-06,
-     "value": 0.005948508624830279,
+     "t_s": 4.427203030248489e-06,
+     "value": 0.005950316203094356,
      "violated": false
     },
     {
@@ -4439,8 +4439,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 0.05008693357439985,
-     "value": 36.13569938279371,
+     "t_s": 0.05008854711738071,
+     "value": 36.13941898632437,
      "violated": false
     },
     {
@@ -4453,8 +4453,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "short_out_fault",
-     "t_s": 2.2821084926847233,
-     "value": 5.7820317909727725,
+     "t_s": 2.2820824138427116,
+     "value": 5.782032573532756,
      "violated": false
     },
     {
@@ -4467,8 +4467,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 0.05008693357439985,
-     "value": 36.13569920071375,
+     "t_s": 0.05008854711738071,
+     "value": 36.1394191303352,
      "violated": false
     },
     {
@@ -4481,8 +4481,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "short_out_fault",
-     "t_s": 0.05000626596785053,
-     "value": 4.3544446583728324e-11,
+     "t_s": 0.0500064993968051,
+     "value": 4.373937020132941e-11,
      "violated": false
     },
     {
@@ -4495,8 +4495,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 2.800000877358835,
-     "value": 3.224503944880758e-14,
+     "t_s": 2.800000884789866,
+     "value": 3.224500546562362e-14,
      "violated": false
     },
     {
@@ -4505,13 +4505,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R11",
-     "peak": 0.037455425551379824,
+     "peak": 0.037455425483692524,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 1.5000000000000002e-08,
+     "t_peak_s": 7.000000000000001e-09,
      "t_s": 1.0,
-     "value": 2.8274011781027993e-07,
+     "value": 2.818903970248208e-07,
      "violated": false
     },
     {
@@ -4520,13 +4520,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 0.04605215257201542,
+     "peak": 0.046021878356445306,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 5.590438828020724e-06,
+     "t_peak_s": 5.572173870559887e-06,
      "t_s": 4.17,
-     "value": 0.01791922779517273,
+     "value": 0.017919228088286582,
      "violated": false
     },
     {
@@ -4535,13 +4535,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R19",
-     "peak": 0.07162295693444526,
+     "peak": 0.07167489660583978,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 4.459873853732085e-06,
+     "t_peak_s": 4.441990143598485e-06,
      "t_s": 1.0,
-     "value": 4.121517508765168e-08,
+     "value": 4.121341620489268e-08,
      "violated": false
     },
     {
@@ -4554,8 +4554,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 4.434133392086947e-06,
-     "value": 0.08468215392755006,
+     "t_s": 4.427203030248489e-06,
+     "value": 0.0846777449012242,
      "violated": false
     },
     {
@@ -4564,13 +4564,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 2.431243448045372e-12,
+     "peak": 2.4312299895603295e-12,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
      "t_peak_s": 8.0,
      "t_s": 8.0,
-     "value": 2.4313233917555786e-12,
+     "value": 2.4312892492728147e-12,
      "violated": false
     },
     {
@@ -4583,8 +4583,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 4.928582057624324e-07,
+     "t_s": 7.999123984802157,
+     "value": 4.928578807698742e-07,
      "violated": false
     },
     {
@@ -4593,13 +4593,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.0009901393447611581,
+     "peak": 0.0009901393447288315,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
      "t_peak_s": 3.0000000000000004e-09,
      "t_s": 3.775,
-     "value": 4.001858506277132e-06,
+     "value": 4.001889632003572e-06,
      "violated": false
     },
     {
@@ -4608,13 +4608,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R17",
-     "peak": 0.0009924497932913368,
+     "peak": 0.0009924497870456906,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.999165452539006,
+     "t_peak_s": 7.999173984802157,
      "t_s": 8.0,
-     "value": 0.0009924840704044285,
+     "value": 0.0009924755965576657,
      "violated": false
     },
     {
@@ -4623,13 +4623,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 0.03746804704677886,
+     "peak": 0.03746791455842728,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.143345603225036e-06,
+     "t_peak_s": 7.1214998264291394e-06,
      "t_s": 4.155,
-     "value": 0.0372427555011246,
+     "value": 0.037242756210036025,
      "violated": false
     },
     {
@@ -4638,13 +4638,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 9.819016384843244e-06,
+     "peak": 1.004685579706767e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05001540467138034,
+     "t_peak_s": 0.05001401802273639,
      "t_s": 3.74,
-     "value": 4.74083311061136e-07,
+     "value": 4.740873374185446e-07,
      "violated": false
     },
     {
@@ -4653,13 +4653,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 9.584662931612275e-13,
+     "peak": 9.584647962094482e-13,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.999365452539005,
+     "t_peak_s": 7.999923984802155,
      "t_s": 8.0,
-     "value": 9.584925142415445e-13,
+     "value": 9.584861625631312e-13,
      "violated": false
     },
     {
@@ -4672,8 +4672,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 7.999615452539005,
-     "value": 3.0948232789616204e-07,
+     "t_s": 7.999273984802157,
+     "value": 3.094822363027625e-07,
      "violated": false
     },
     {
@@ -4682,13 +4682,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R22",
-     "peak": 8.295921182633406e-13,
+     "peak": 8.296022750685093e-13,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.999815452539004,
+     "t_peak_s": 7.999273984802157,
      "t_s": 8.0,
-     "value": 8.29613953831512e-13,
+     "value": 8.296070044357563e-13,
      "violated": false
     },
     {
@@ -4701,8 +4701,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 8.0,
-     "value": 2.87905118054069e-07,
+     "t_s": 7.999223984802157,
+     "value": 2.879049708233565e-07,
      "violated": false
     },
     {
@@ -4711,13 +4711,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 0.00099889309042693,
+     "peak": 0.0009988930861847105,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.999165452539006,
+     "t_peak_s": 7.999173984802157,
      "t_s": 8.0,
-     "value": 0.000998927593970369,
+     "value": 0.0009989190669983368,
      "violated": false
     },
     {
@@ -4726,13 +4726,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 5.004915011104356e-06,
+     "peak": 5.004893347195594e-06,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 7.143345603225036e-06,
-     "t_s": 3.7600000000000002,
-     "value": 4.985335122037358e-06,
+     "t_peak_s": 7.1214998264291394e-06,
+     "t_s": 3.765,
+     "value": 4.985378645011598e-06,
      "violated": false
     },
     {
@@ -4741,13 +4741,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R24",
-     "peak": 0.0028015831778240713,
+     "peak": 0.0028024469391696857,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 8.315374653596644e-06,
+     "t_peak_s": 8.25891468853159e-06,
      "t_s": 1.0,
-     "value": 3.8407325222985876e-09,
+     "value": 3.9171964151961195e-09,
      "violated": false
     },
     {
@@ -4756,13 +4756,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R25",
-     "peak": 1.0701664248686759e-05,
+     "peak": 1.0745313577876545e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05000626596785053,
+     "t_peak_s": 0.0500064993968051,
      "t_s": 1.0,
-     "value": 9.356672284321122e-11,
+     "value": 9.064687224169133e-11,
      "violated": false
     },
     {
@@ -4771,13 +4771,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R26",
-     "peak": 2.449950060315213e-08,
+     "peak": 2.6372486443819564e-08,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.050057333667546215,
+     "t_peak_s": 0.05005952933477467,
      "t_s": 1.0,
-     "value": 1.3693942153104058e-09,
+     "value": 1.494905715561591e-09,
      "violated": false
     },
     {
@@ -4790,8 +4790,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "short_out_fault",
-     "t_s": 9.026351178957989e-06,
-     "value": 0.012010312718575,
+     "t_s": 9.01333499424153e-06,
+     "value": 0.010473031252854013,
      "violated": false
     },
     {
@@ -4804,8 +4804,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 9.026351178957989e-06,
-     "value": 0.016258853471203923,
+     "t_s": 9.01333499424153e-06,
+     "value": 0.014371944013750103,
      "violated": false
     },
     {
@@ -4818,8 +4818,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "short_out_fault",
-     "t_s": 6.091015452543453,
-     "value": 1.7966750230936725e-11,
+     "t_s": 6.091023984806604,
+     "value": 1.7966752989795283e-11,
      "violated": false
     },
     {
@@ -4832,8 +4832,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_s": 6.090065452543455,
-     "value": 7.490537619571573e-13,
+     "t_s": 6.090073984806606,
+     "value": 7.490538769906752e-13,
      "violated": false
     },
     {
@@ -4842,13 +4842,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R27",
-     "peak": 18.134510579883294,
+     "peak": 18.1345234440746,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05000002912929803,
+     "t_peak_s": 0.050000029191031324,
      "t_s": 1.0,
-     "value": 3.238779910800598e-06,
+     "value": 3.238950032609535e-06,
      "violated": false
     },
     {
@@ -4861,8 +4861,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "short_out_fault",
-     "t_s": 8.801318999682173e-06,
-     "value": 3.133703252775545e-09,
+     "t_s": 8.805564886658506e-06,
+     "value": 2.6086862797901323e-09,
      "violated": false
     },
     {
@@ -4876,7 +4876,7 @@
      "quantity": "i_peak",
      "scenario": "short_out_fault",
      "t_s": 0.050000001,
-     "value": 1.1437143601248396e-07,
+     "value": 1.1437143304771188e-07,
      "violated": false
     }
    ],
@@ -4896,8 +4896,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.1669987076964,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.034909957417927,
      "violated": false
     },
     {
@@ -4910,8 +4910,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.16699824096498,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.03490978285548,
      "violated": false
     },
     {
@@ -4924,8 +4924,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.166997875012544,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.03490964516961,
      "violated": false
     },
     {
@@ -4938,8 +4938,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.16699790159155,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.034909638035465,
      "violated": false
     },
     {
@@ -4952,8 +4952,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 1.1632456205904364e-06,
-     "value": 24.1669979217153,
+     "t_s": 8.354742382820797e-06,
+     "value": 24.034909636720478,
      "violated": false
     },
     {
@@ -4966,8 +4966,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.7439237881659856,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218376106162099,
      "violated": false
     },
     {
@@ -4980,8 +4980,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.7439237088516492,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218374476042007,
      "violated": false
     },
     {
@@ -4994,8 +4994,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.7439236458791951,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218373180557897,
      "violated": false
     },
     {
@@ -5008,8 +5008,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.7439236378440849,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218373000466087,
      "violated": false
     },
     {
@@ -5022,8 +5022,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 0.05001889674548831,
-     "value": 0.743923634762928,
+     "t_s": 0.05001812972984396,
+     "value": 0.7218372929394197,
      "violated": false
     },
     {
@@ -5036,8 +5036,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.438920578990624,
+     "t_s": 2.3e-08,
+     "value": 12.241234297211081,
      "violated": false
     },
     {
@@ -5050,36 +5050,36 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 4.876988306672317e-08,
-     "value": 12.438539754248666,
+     "t_s": 2.3e-08,
+     "value": 12.241234213759078,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
-     "mode": "switching/behavioral",
+     "mode": "averaged/behavioral",
      "net": "SIG2_P",
      "part": "CY12",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.9750492569491327,
+     "t_s": 0.05001812972984396,
+     "value": 0.7229093658880025,
      "violated": false
     },
     {
      "basis": "DER-01: ceramic (C0G) at or below 50 % of v_rated (NASA/GSFC PD-ED-1201)",
      "limit": 50.0,
-     "mode": "switching/behavioral",
+     "mode": "averaged/behavioral",
      "net": "SIG2_P",
      "part": "CY14",
      "peak": null,
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 1.5000000000000002e-08,
-     "value": 1.973596871138466,
+     "t_s": 0.05001812972984396,
+     "value": 0.7229093659854062,
      "violated": false
     },
     {
@@ -5092,8 +5092,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.99614344362697,
+     "t_s": 7.74558320480322e-06,
+     "value": 23.995990954126952,
      "violated": false
     },
     {
@@ -5106,8 +5106,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.996137788966983,
+     "t_s": 7.707093606652685e-06,
+     "value": 23.995990242851065,
      "violated": false
     },
     {
@@ -5120,8 +5120,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 2.3890885772762806e-06,
-     "value": 23.996138436936086,
+     "t_s": 7.707093606652685e-06,
+     "value": 23.995990313366,
      "violated": false
     },
     {
@@ -5134,8 +5134,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.607517191077201e-06,
-     "value": 23.995494489882336,
+     "t_s": 7.59110930209934e-06,
+     "value": 23.99549555678536,
      "violated": false
     },
     {
@@ -5148,8 +5148,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 3.089456737339253e-07,
-     "value": 16.554532604582857,
+     "t_s": 9.976049923333902e-08,
+     "value": 15.52839591125026,
      "violated": false
     },
     {
@@ -5162,8 +5162,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 3.4297966303065036e-08,
-     "value": 7.669222811919932,
+     "t_s": 1.5000000000000002e-08,
+     "value": 8.088414104543823,
      "violated": false
     },
     {
@@ -5176,8 +5176,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 6.3135154525429344,
-     "value": 23.972427105884996,
+     "t_s": 6.3423239848060184,
+     "value": 23.972427066833525,
      "violated": false
     },
     {
@@ -5190,8 +5190,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 0.09996452398137023,
+     "t_s": 7.999123984802157,
+     "value": 0.09996452280002051,
      "violated": false
     },
     {
@@ -5204,8 +5204,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.217174038098205e-06,
-     "value": 23.997493162139666,
+     "t_s": 7.1651003679011325e-06,
+     "value": 23.997489976894695,
      "violated": false
     },
     {
@@ -5218,8 +5218,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.217174038098205e-06,
-     "value": 23.997492090124734,
+     "t_s": 7.1651003679011325e-06,
+     "value": 23.997488851081258,
      "violated": false
     },
     {
@@ -5232,8 +5232,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.1794828869870894e-06,
-     "value": 23.997493562361637,
+     "t_s": 7.1651003679011325e-06,
+     "value": 23.997492278481225,
      "violated": false
     },
     {
@@ -5246,8 +5246,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.1794828869870894e-06,
-     "value": 23.997491525045607,
+     "t_s": 7.1651003679011325e-06,
+     "value": 23.99749024906395,
      "violated": false
     },
     {
@@ -5260,8 +5260,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 23.997488289827327,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997487224910973,
      "violated": false
     },
     {
@@ -5274,8 +5274,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 23.997484717453986,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997483651642526,
      "violated": false
     },
     {
@@ -5288,8 +5288,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488070034333,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997488606474597,
      "violated": false
     },
     {
@@ -5302,8 +5302,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488069085644,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997488605506657,
      "violated": false
     },
     {
@@ -5316,8 +5316,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488104355277,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997488694807465,
      "violated": false
     },
     {
@@ -5330,8 +5330,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488104356393,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.99748869480866,
      "violated": false
     },
     {
@@ -5345,7 +5345,7 @@
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
      "t_s": 3.0000000000000004e-09,
-     "value": 9.95056739983588,
+     "value": 9.950567399570216,
      "violated": false
     },
     {
@@ -5358,8 +5358,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.967487440130848,
+     "t_s": 7.999123984802157,
+     "value": 9.96748740643231,
      "violated": false
     },
     {
@@ -5372,8 +5372,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.999115452539006,
-     "value": 9.998575449794327,
+     "t_s": 7.999123984802157,
+     "value": 9.998575426552064,
      "violated": false
     },
     {
@@ -5386,8 +5386,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 0.707454277439709,
+     "t_s": 7.1214998264291394e-06,
+     "value": 0.7074535900277065,
      "violated": false
     },
     {
@@ -5400,8 +5400,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 5.447335723958524e-06,
-     "value": 24.045387244013355,
+     "t_s": 5.4408539816967885e-06,
+     "value": 24.04537301207059,
      "violated": false
     },
     {
@@ -5414,8 +5414,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 23.9974832215102,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997483719922794,
      "violated": false
     },
     {
@@ -5428,8 +5428,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": 0.1565354131401565,
+     "t_s": 0.05005952933477467,
+     "value": 0.16239658985334357,
      "violated": false
     },
     {
@@ -5442,8 +5442,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 0.050057333667546215,
-     "value": 0.15653540005110927,
+     "t_s": 0.05005952933477467,
+     "value": 0.1623965172992833,
      "violated": false
     },
     {
@@ -5456,8 +5456,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 5.438874028222934e-06,
-     "value": 24.04551837403689,
+     "t_s": 5.427814074537914e-06,
+     "value": 24.045512459852812,
      "violated": false
     },
     {
@@ -5470,8 +5470,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.997488884743724,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997489488698655,
      "violated": false
     },
     {
@@ -5484,8 +5484,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 9.213322062357987e-06,
-     "value": 24.82487950149144,
+     "t_s": 9.198066419734927e-06,
+     "value": 24.81795606907261,
      "violated": false
     },
     {
@@ -5498,8 +5498,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 24.041673884827144,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.04659839676479,
      "violated": false
     },
     {
@@ -5512,8 +5512,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 24.041673873235627,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.046598173328707,
      "violated": false
     },
     {
@@ -5526,8 +5526,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 7.147718637947184e-06,
-     "value": 24.04167391071701,
+     "t_s": 5.4654297308266435e-06,
+     "value": 24.046598165838123,
      "violated": false
     },
     {
@@ -5540,8 +5540,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.22634409953432,
+     "t_s": 8.895923673114986e-06,
+     "value": 25.159226662602432,
      "violated": false
     },
     {
@@ -5554,8 +5554,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.22633793229553,
+     "t_s": 8.895923673114986e-06,
+     "value": 25.159218811431767,
      "violated": false
     },
     {
@@ -5568,8 +5568,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "short_out_fault",
-     "t_s": 8.890914933776704e-06,
-     "value": 25.226336931400105,
+     "t_s": 8.895923673114986e-06,
+     "value": 25.15921759435183,
      "violated": false
     }
    ],
@@ -5589,8 +5589,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "short_out_fault",
-     "t_s": 7.143345603225036e-06,
-     "value": 23.99749297778595,
+     "t_s": 7.1214998264291394e-06,
+     "value": 23.997493568603158,
      "violated": false
     },
     {
@@ -5603,8 +5603,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "short_out_fault",
-     "t_s": 0.05001540467138034,
-     "value": 13.954461705365476,
+     "t_s": 0.05001589767921921,
+     "value": 14.013896964273352,
      "violated": false
     }
    ],
@@ -5620,13 +5620,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "F1",
-     "peak": 0.835605611766719,
+     "peak": 0.2668338336878846,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
      "t_peak_s": 1e-09,
-     "t_s": 3.665,
-     "value": 0.0066818495888289215,
+     "t_s": 3.66,
+     "value": 0.006681853191726286,
      "violated": false
     },
     {
@@ -5635,13 +5635,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "F1",
-     "peak": 0.835605611766719,
+     "peak": 0.2668338336878846,
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
      "t_peak_s": 1e-09,
      "t_s": 1e-09,
-     "value": 0.835605611766719,
+     "value": 0.2668338336878846,
      "violated": false
     },
     {
@@ -5664,13 +5664,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "F2",
-     "peak": 0.37922956213170633,
+     "peak": 0.1056400264232231,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 1.5000000000000002e-08,
+     "t_peak_s": 7.000000000000001e-09,
      "t_s": 1.0,
-     "value": 6.146428251733943e-05,
+     "value": 1.3137979969646241e-05,
      "violated": false
     },
     {
@@ -5679,13 +5679,13 @@
      "mode": "switching/behavioral",
      "net": "",
      "part": "F2",
-     "peak": 0.37922956213170633,
+     "peak": 0.1056400264232231,
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_peak_s": 1.5000000000000002e-08,
-     "t_s": 1.5000000000000002e-08,
-     "value": 0.37922956213170633,
+     "t_peak_s": 7.000000000000001e-09,
+     "t_s": 7.000000000000001e-09,
+     "value": 0.1056400264232231,
      "violated": false
     },
     {
@@ -5708,13 +5708,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FL1",
-     "peak": 36.139534233633334,
+     "peak": 36.141317159989754,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
+     "t_peak_s": 0.050085796469960316,
      "t_s": 1.05,
-     "value": 35.25349148045037,
+     "value": 35.253305532838475,
      "violated": false
     },
     {
@@ -5723,13 +5723,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FL1",
-     "peak": 36.139534233633334,
+     "peak": 36.141317159989754,
      "pin": "3",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
+     "t_peak_s": 0.050085796469960316,
      "t_s": 1.05,
-     "value": 35.25349148045037,
+     "value": 35.253305532838475,
      "violated": false
     },
     {
@@ -5738,13 +5738,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FL2",
-     "peak": 36.135699173980285,
+     "peak": 36.13941919003668,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
+     "t_peak_s": 0.05008854711738071,
      "t_s": 1.05,
-     "value": 35.250996020631426,
+     "value": 35.25081276933263,
      "violated": false
     },
     {
@@ -5753,13 +5753,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FL2",
-     "peak": 36.135699173980285,
+     "peak": 36.13941919003668,
      "pin": "3",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
+     "t_peak_s": 0.05008854711738071,
      "t_s": 1.05,
-     "value": 35.250996020631426,
+     "value": 35.25081276933263,
      "violated": false
     },
     {
@@ -5768,13 +5768,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FL3",
-     "peak": 36.13569927643561,
+     "peak": 36.139419083290115,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
+     "t_peak_s": 0.05008854711738071,
      "t_s": 1.05,
-     "value": 35.25099601897878,
+     "value": 35.25081276751027,
      "violated": false
     },
     {
@@ -5783,13 +5783,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FL3",
-     "peak": 36.13569927643561,
+     "peak": 36.139419083290115,
      "pin": "3",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
+     "t_peak_s": 0.05008854711738071,
      "t_s": 1.05,
-     "value": 35.25099601897878,
+     "value": 35.25081276751027,
      "violated": false
     },
     {
@@ -5798,13 +5798,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "F3",
-     "peak": 36.1356874568977,
+     "peak": 36.139410307331524,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
+     "t_peak_s": 0.05008854711738071,
      "t_s": 1.05,
-     "value": 35.250995947829686,
+     "value": 35.250812694385544,
      "violated": false
     },
     {
@@ -5813,13 +5813,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "F3",
-     "peak": 36.1356874568977,
+     "peak": 36.139410307331524,
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
-     "t_s": 0.05008693357439985,
-     "value": 36.1356874568977,
+     "t_peak_s": 0.05008854711738071,
+     "t_s": 0.05008854711738071,
+     "value": 36.139410307331524,
      "violated": false
     },
     {
@@ -5842,13 +5842,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "F4",
-     "peak": 36.13568746123842,
+     "peak": 36.139410287443035,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
+     "t_peak_s": 0.05008854711738071,
      "t_s": 1.05,
-     "value": 35.25099594808754,
+     "value": 35.25081269461124,
      "violated": false
     },
     {
@@ -5857,13 +5857,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "F4",
-     "peak": 36.13568746123842,
+     "peak": 36.139410287443035,
      "pin": "",
      "quantity": "i_peak",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.05008693357439985,
-     "t_s": 0.05008693357439985,
-     "value": 36.13568746123842,
+     "t_peak_s": 0.05008854711738071,
+     "t_s": 0.05008854711738071,
+     "value": 36.139410287443035,
      "violated": false
     },
     {
@@ -5886,13 +5886,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "J1",
-     "peak": 2.8564044704451113,
+     "peak": 2.8564043781644965,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.0014667023379807663,
+     "t_peak_s": 0.0014760411499998198,
      "t_s": 1.0,
-     "value": 0.5397543992428137,
+     "value": 0.5397542604833416,
      "violated": false
     },
     {
@@ -5901,13 +5901,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "J3",
-     "peak": 2.8564044704922114,
+     "peak": 2.8564043782115967,
      "pin": "1",
      "quantity": "i_rms",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.0014667023379807663,
+     "t_peak_s": 0.0014760411499998198,
      "t_s": 1.0,
-     "value": 0.5397543992606042,
+     "value": 0.5397542605011322,
      "violated": false
     }
    ],
@@ -5965,13 +5965,13 @@
      "mode": "averaged/behavioral",
      "net": "OUT1_EXT",
      "part": "MOTOR_LEAD_1.1",
-     "peak": 2.8564044704452654,
+     "peak": 2.8564043781646506,
      "pin": "",
      "quantity": "harness_t",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.0014667023379807663,
-     "t_s": 2.9752654525507145,
-     "value": 25.006685419761656,
+     "t_peak_s": 0.0014760411499998198,
+     "t_s": 2.9752239848138653,
+     "value": 25.00668540645016,
      "violated": false
     },
     {
@@ -5980,13 +5980,13 @@
      "mode": "averaged/behavioral",
      "net": "OUT2_EXT",
      "part": "MOTOR_LEAD_2.1",
-     "peak": 2.8564044704688154,
+     "peak": 2.8564043781882007,
      "pin": "",
      "quantity": "harness_t",
      "scenario": "short_out_fault",
-     "t_peak_s": 0.0014667023379807663,
-     "t_s": 2.9752654525507145,
-     "value": 25.00668541976182,
+     "t_peak_s": 0.0014760411499998198,
+     "t_s": 2.9752239848138653,
+     "value": 25.006685406450302,
      "violated": false
     },
     {
@@ -6000,7 +6000,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 36.081734489213396,
+     "value": 36.081728128261055,
      "violated": false
     },
     {
@@ -6014,7 +6014,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 34.01892672888598,
+     "value": 34.018921808293435,
      "violated": false
     },
     {
@@ -6028,7 +6028,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.277603052299277,
+     "value": 25.277602936197813,
      "violated": false
     },
     {
@@ -6042,7 +6042,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 40.80147178732312,
+     "value": 40.80146198447697,
      "violated": false
     },
     {
@@ -6056,7 +6056,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.117070684347162,
+     "value": 25.117070638065357,
      "violated": false
     },
     {
@@ -6070,7 +6070,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.888276306999202,
+     "value": 25.88827591525827,
      "violated": false
     },
     {
@@ -6084,7 +6084,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 26.171815728380118,
+     "value": 26.171815211505542,
      "violated": false
     },
     {
@@ -6098,7 +6098,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 30.14764593878394,
+     "value": 30.147643241755848,
      "violated": false
     },
     {
@@ -6112,7 +6112,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 27.76310673180777,
+     "value": 27.76310536457294,
      "violated": false
     },
     {
@@ -6126,7 +6126,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 28.375338917143374,
+     "value": 28.37533717508568,
      "violated": false
     },
     {
@@ -6140,7 +6140,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 27.726211096916966,
+     "value": 27.72620975290705,
      "violated": false
     },
     {
@@ -6154,7 +6154,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 28.06338596026505,
+     "value": 28.06338441280236,
      "violated": false
     },
     {
@@ -6168,7 +6168,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 28.97151199940557,
+     "value": 28.971509884533926,
      "violated": false
     },
     {
@@ -6182,7 +6182,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 27.667119013445422,
+     "value": 27.667117684046183,
      "violated": false
     },
     {
@@ -6196,7 +6196,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 28.389101768426542,
+     "value": 28.389099996398983,
      "violated": false
     },
     {
@@ -6210,7 +6210,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 27.69997805219847,
+     "value": 27.699976706269887,
      "violated": false
     },
     {
@@ -6224,7 +6224,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 28.083814527374745,
+     "value": 28.083812948867312,
      "violated": false
     },
     {
@@ -6238,7 +6238,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 29.04075085952673,
+     "value": 29.0407486733618,
      "violated": false
     },
     {
@@ -6252,7 +6252,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.227779658600156,
+     "value": 25.22777964760262,
      "violated": false
     },
     {
@@ -6266,7 +6266,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.228143646619095,
+     "value": 25.228143638241743,
      "violated": false
     },
     {
@@ -6280,7 +6280,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.426404165614763,
+     "value": 25.426404151960845,
      "violated": false
     },
     {
@@ -6294,7 +6294,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.413610831371297,
+     "value": 25.413610821124465,
      "violated": false
     },
     {
@@ -6307,8 +6307,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 2.7200003409259836,
-     "value": 51.217044387463396,
+     "t_s": 2.7200002158266248,
+     "value": 51.217028046011286,
      "violated": false
     },
     {
@@ -6321,8 +6321,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.7200003409259836,
-     "value": 51.217044387463396,
+     "t_s": 2.7200002158266248,
+     "value": 51.217028046011286,
      "violated": false
     },
     {
@@ -6335,8 +6335,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.711001380394796,
-     "value": 72.04800009994386,
+     "t_s": 2.7110019032515926,
+     "value": 72.04796785259788,
      "violated": false
     },
     {
@@ -6350,7 +6350,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 28.426180991561623,
+     "value": 28.426179055429557,
      "violated": false
     },
     {
@@ -6364,7 +6364,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 27.852257511735026,
+     "value": 27.852256031299863,
      "violated": false
     },
     {
@@ -6378,7 +6378,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 42.75297910539991,
+     "value": 42.75296660947237,
      "violated": false
     },
     {
@@ -6391,8 +6391,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 2.7100021324046395,
-     "value": 63.74373752947153,
+     "t_s": 2.7100003937664825,
+     "value": 63.743709913291866,
      "violated": false
     },
     {
@@ -6405,8 +6405,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.7100021324046395,
-     "value": 63.74373752947153,
+     "t_s": 2.7100003937664825,
+     "value": 63.743709913291866,
      "violated": false
     },
     {
@@ -6420,7 +6420,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 41.0704870910685,
+     "value": 41.070472565379454,
      "violated": false
     },
     {
@@ -6433,8 +6433,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 7.776015452539526,
-     "value": 41.60529652417788,
+     "t_s": 7.776023984802677,
+     "value": 41.60528141468685,
      "violated": false
     },
     {
@@ -6448,7 +6448,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.552555380611963,
+     "value": 25.552555106569347,
      "violated": false
     },
     {
@@ -6462,7 +6462,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.352198804614858,
+     "value": 25.35219876922872,
      "violated": false
     },
     {
@@ -6476,7 +6476,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.106267604208767,
+     "value": 25.106267565948176,
      "violated": false
     },
     {
@@ -6490,7 +6490,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 26.476488971727363,
+     "value": 26.476488950235762,
      "violated": false
     },
     {
@@ -6504,7 +6504,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.24724603695683,
+     "value": 25.247245933005004,
      "violated": false
     },
     {
@@ -6518,7 +6518,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 28.15761143617955,
+     "value": 28.15761141249305,
      "violated": false
     },
     {
@@ -6532,7 +6532,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 27.021990213833533,
+     "value": 27.021989129392985,
      "violated": false
     },
     {
@@ -6546,7 +6546,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 27.611739767192304,
+     "value": 27.611736579442706,
      "violated": false
     },
     {
@@ -6560,7 +6560,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 31.677193143554366,
+     "value": 31.67718484518977,
      "violated": false
     },
     {
@@ -6574,7 +6574,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 27.65581561027831,
+     "value": 27.655813462786075,
      "violated": false
     },
     {
@@ -6588,7 +6588,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 32.44307460126313,
+     "value": 32.44306586475098,
      "violated": false
     },
     {
@@ -6602,7 +6602,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 28.021528410600506,
+     "value": 28.0215256002518,
      "violated": false
     },
     {
@@ -6616,7 +6616,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 29.709927953987094,
+     "value": 29.709922561853976,
      "violated": false
     },
     {
@@ -6630,7 +6630,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 29.390677620178952,
+     "value": 29.390673766990908,
      "violated": false
     },
     {
@@ -6644,7 +6644,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 29.772260434165617,
+     "value": 29.77225397935844,
      "violated": false
     },
     {
@@ -6658,7 +6658,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 27.92493723718598,
+     "value": 27.924934262910263,
      "violated": false
     },
     {
@@ -6672,7 +6672,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 31.039013579153035,
+     "value": 31.039006434875212,
      "violated": false
     },
     {
@@ -6686,7 +6686,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 28.20969520920977,
+     "value": 28.20969231886692,
      "violated": false
     },
     {
@@ -6700,7 +6700,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 41.173960763946305,
+     "value": 41.17394865852202,
      "violated": false
     },
     {
@@ -6713,8 +6713,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.7090028263664276,
-     "value": 48.827366176110615,
+     "t_s": 2.7090043743999455,
+     "value": 48.82735159167347,
      "violated": false
     },
     {
@@ -6727,8 +6727,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 3.6460154525491513,
-     "value": 53.418105092407856,
+     "t_s": 3.646023984812302,
+     "value": 53.41809282095103,
      "violated": false
     },
     {
@@ -6742,7 +6742,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.506160271337095,
+     "value": 35.506155508670076,
      "violated": false
     },
     {
@@ -6755,8 +6755,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 3.2150154525501558,
-     "value": 38.92357769469762,
+     "t_s": 3.2150239848133064,
+     "value": 38.92357379430063,
      "violated": false
     },
     {
@@ -6770,7 +6770,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 36.4102524858286,
+     "value": 36.41024723109337,
      "violated": false
     },
     {
@@ -6783,8 +6783,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.9710154525507244,
-     "value": 41.5877847595428,
+     "t_s": 2.971023984813875,
+     "value": 41.58778035813879,
      "violated": false
     },
     {
@@ -6798,7 +6798,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 36.903564639393586,
+     "value": 36.90355914121723,
      "violated": false
     },
     {
@@ -6811,8 +6811,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 3.118015452550382,
-     "value": 41.2070525036352,
+     "t_s": 3.1180239848135325,
+     "value": 41.2070478139842,
      "violated": false
     },
     {
@@ -6826,7 +6826,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 37.380098543893624,
+     "value": 37.38009283144258,
      "violated": false
     },
     {
@@ -6839,8 +6839,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 3.614015452549226,
-     "value": 39.56745177257188,
+     "t_s": 3.6140239848123765,
+     "value": 39.56744685113907,
      "violated": false
     },
     {
@@ -6854,7 +6854,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 37.7529713464915,
+     "value": 37.75296551860579,
      "violated": false
     },
     {
@@ -6867,8 +6867,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 4.572015452546993,
-     "value": 37.920290571455595,
+     "t_s": 4.572023984810144,
+     "value": 37.92028533296398,
      "violated": false
     },
     {
@@ -6882,7 +6882,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 37.61027696439136,
+     "value": 37.61026676153458,
      "violated": false
     },
     {
@@ -6896,7 +6896,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.59958446439514,
+     "value": 35.59957552602848,
      "violated": false
     },
     {
@@ -6910,7 +6910,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 32.71635942607576,
+     "value": 32.71635251002392,
      "violated": false
     },
     {
@@ -6924,7 +6924,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 31.25906645238025,
+     "value": 31.259060716203326,
      "violated": false
     },
     {
@@ -6938,7 +6938,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 39.47194423042211,
+     "value": 39.47193305854322,
      "violated": false
     },
     {
@@ -6952,7 +6952,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 29.82039708659774,
+     "value": 29.82039284089748,
      "violated": false
     },
     {
@@ -6966,7 +6966,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 40.10393812878141,
+     "value": 40.103931547087335,
      "violated": false
     },
     {
@@ -6979,8 +6979,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 2.5660109220014475,
-     "value": 83.35727556061937,
+     "t_s": 2.566009056208496,
+     "value": 83.35730167789396,
      "violated": false
     },
     {
@@ -6993,8 +6993,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 2.5880109220013963,
-     "value": 60.36275750847666,
+     "t_s": 2.5880090562084446,
+     "value": 60.362770543996184,
      "violated": false
     },
     {
@@ -7007,8 +7007,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 2.7990008794907006,
-     "value": 54.458240822768914,
+     "t_s": 2.799002775380856,
+     "value": 54.45823266394652,
      "violated": false
     },
     {
@@ -7022,7 +7022,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 37.66550199620803,
+     "value": 37.66549328079655,
      "violated": false
     },
     {
@@ -7036,7 +7036,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 36.28362880065158,
+     "value": 36.283621058217264,
      "violated": false
     },
     {
@@ -7050,7 +7050,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.27719165193945,
+     "value": 35.27718563839531,
      "violated": false
     },
     {
@@ -7064,7 +7064,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 37.356332156229186,
+     "value": 37.3563236475813,
      "violated": false
     },
     {
@@ -7078,7 +7078,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.03781257290916,
+     "value": 35.037806837794065,
      "violated": false
     },
     {
@@ -7092,7 +7092,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.1073580185552,
+     "value": 35.10735103015108,
      "violated": false
     },
     {
@@ -7106,7 +7106,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.38404212402012,
+     "value": 35.38403605626224,
      "violated": false
     },
     {
@@ -7120,7 +7120,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 34.75195459105152,
+     "value": 34.75194912162749,
      "violated": false
     },
     {
@@ -7134,7 +7134,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.293896387441656,
+     "value": 35.29389041683115,
      "violated": false
     },
     {
@@ -7148,7 +7148,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.66380382177438,
+     "value": 35.66379848268148,
      "violated": false
     },
     {
@@ -7162,7 +7162,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 34.96036984195794,
+     "value": 34.9603647894148,
      "violated": false
     },
     {
@@ -7176,7 +7176,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.754782712380624,
+     "value": 35.75477740172219,
      "violated": false
     },
     {
@@ -7190,7 +7190,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 30.980408595349093,
+     "value": 30.980405008500423,
      "violated": false
     },
     {
@@ -7204,7 +7204,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 32.44820900786536,
+     "value": 32.44820394834884,
      "violated": false
     },
     {
@@ -7218,7 +7218,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 32.233069312273756,
+     "value": 32.23306603657064,
      "violated": false
     },
     {
@@ -7232,7 +7232,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 30.268640728312274,
+     "value": 30.268637695814792,
      "violated": false
     },
     {
@@ -7246,7 +7246,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 33.910472786315545,
+     "value": 33.91046799398616,
      "violated": false
     },
     {
@@ -7260,7 +7260,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 31.685064525081106,
+     "value": 31.68506017448336,
      "violated": false
     },
     {
@@ -7274,7 +7274,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 32.850196579123825,
+     "value": 32.85019288618673,
      "violated": false
     },
     {
@@ -7288,7 +7288,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 33.536763931473864,
+     "value": 33.53675950063851,
      "violated": false
     },
     {
@@ -7302,7 +7302,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 33.23757568428334,
+     "value": 33.23757162918591,
      "violated": false
     },
     {
@@ -7316,7 +7316,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.64552540758734,
+     "value": 35.64552032663343,
      "violated": false
     },
     {
@@ -7330,7 +7330,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 34.443860654267326,
+     "value": 34.44385665952777,
      "violated": false
     },
     {
@@ -7344,7 +7344,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 35.47595813939634,
+     "value": 35.47595326514233,
      "violated": false
     },
     {
@@ -7358,7 +7358,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 44.13171904060888,
+     "value": 44.13171092474089,
      "violated": false
     },
     {
@@ -7371,8 +7371,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 5.205015452545518,
-     "value": 45.85278435442747,
+     "t_s": 5.205023984808669,
+     "value": 45.85277445185831,
      "violated": false
     },
     {
@@ -7385,8 +7385,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 3.8820154525486013,
-     "value": 48.664141799565215,
+     "t_s": 3.882023984811752,
+     "value": 48.664131908688766,
      "violated": false
     },
     {
@@ -7399,8 +7399,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 3.360015452549818,
-     "value": 51.86684999668799,
+     "t_s": 3.3600239848129685,
+     "value": 51.86683848628407,
      "violated": false
     },
     {
@@ -7414,7 +7414,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 29.499078358574856,
+     "value": 29.499076919556707,
      "violated": false
     },
     {
@@ -7428,7 +7428,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 31.742384820559366,
+     "value": 31.742382678880226,
      "violated": false
     },
     {
@@ -7442,7 +7442,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 34.99837926157128,
+     "value": 34.99837610315214,
      "violated": false
     },
     {
@@ -7455,8 +7455,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 3.017015452550617,
-     "value": 59.80404375521255,
+     "t_s": 3.017023984813768,
+     "value": 59.80402565096628,
      "violated": false
     },
     {
@@ -7469,8 +7469,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 3.099015452550426,
-     "value": 60.693659265471,
+     "t_s": 3.0990239848135768,
+     "value": 60.693642129447596,
      "violated": false
     },
     {
@@ -7483,8 +7483,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 2.692004000027728,
-     "value": 80.09836119490636,
+     "t_s": 2.692004974765516,
+     "value": 80.0983265903329,
      "violated": false
     },
     {
@@ -7497,8 +7497,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.692004000027728,
-     "value": 80.09836119490636,
+     "t_s": 2.692004974765516,
+     "value": 80.0983265903329,
      "violated": false
     },
     {
@@ -7511,8 +7511,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 2.693002941790212,
-     "value": 80.29021574180183,
+     "t_s": 2.6930048818263437,
+     "value": 80.29018064527465,
      "violated": false
     },
     {
@@ -7525,8 +7525,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.693002941790212,
-     "value": 80.29021574180183,
+     "t_s": 2.6930048818263437,
+     "value": 80.29018064527465,
      "violated": false
     },
     {
@@ -7539,8 +7539,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 5.1970154525455365,
-     "value": 53.1937781336143,
+     "t_s": 5.197023984808688,
+     "value": 53.19376680129322,
      "violated": false
     },
     {
@@ -7553,8 +7553,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 6.090015452543455,
-     "value": 55.613886507806875,
+     "t_s": 6.0900239848066064,
+     "value": 55.613887704788425,
      "violated": false
     },
     {
@@ -7567,8 +7567,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 3.0710154525504914,
-     "value": 68.25924712864618,
+     "t_s": 3.071023984813642,
+     "value": 68.25922674016365,
      "violated": false
     },
     {
@@ -7581,8 +7581,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "short_out_fault",
-     "t_s": 3.0490154525505426,
-     "value": 68.65627363515298,
+     "t_s": 3.0490239848136933,
+     "value": 68.65625370826581,
      "violated": false
     },
     {
@@ -7595,8 +7595,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.7730002872999018,
-     "value": 58.45762682740199,
+     "t_s": 2.7730007716133134,
+     "value": 58.45763083379793,
      "violated": false
     },
     {
@@ -7609,8 +7609,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.9950154525506685,
-     "value": 59.523867347588606,
+     "t_s": 2.995023984813819,
+     "value": 59.52389155093905,
      "violated": false
     },
     {
@@ -7623,8 +7623,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.7080017082722074,
-     "value": 70.49517628624558,
+     "t_s": 2.7080025736405853,
+     "value": 70.49514932290631,
      "violated": false
     },
     {
@@ -7638,7 +7638,7 @@
      "quantity": "tj",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 36.555676297418806,
+     "value": 36.555670759093225,
      "violated": false
     },
     {
@@ -7652,7 +7652,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 25.98768816694063,
+     "value": 25.987687837420005,
      "violated": false
     },
     {
@@ -7666,7 +7666,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 26.187359820669876,
+     "value": 26.18735938885299,
      "violated": false
     },
     {
@@ -7680,7 +7680,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 26.77691401564352,
+     "value": 26.77691330097715,
      "violated": false
     },
     {
@@ -7694,7 +7694,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 26.792763496389952,
+     "value": 26.79276280429358,
      "violated": false
     },
     {
@@ -7708,7 +7708,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 26.201359733288825,
+     "value": 26.20135935019122,
      "violated": false
     },
     {
@@ -7722,7 +7722,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 26.002629560712794,
+     "value": 26.002629313218478,
      "violated": false
     },
     {
@@ -7736,7 +7736,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 33.40129976585079,
+     "value": 33.401295886409535,
      "violated": false
     },
     {
@@ -7750,7 +7750,7 @@
      "quantity": "tc",
      "scenario": "short_out_fault",
      "t_s": 8.0,
-     "value": 33.43292644710028,
+     "value": 33.43292254400411,
      "violated": false
     },
     {
@@ -7763,8 +7763,8 @@
      "pin": "",
      "quantity": "tw",
      "scenario": "short_out_fault",
-     "t_s": 3.1490154525503096,
-     "value": 25.077348663209257,
+     "t_s": 3.1490239848134602,
+     "value": 25.077348513079354,
      "violated": false
     },
     {
@@ -7777,8 +7777,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 3.1250154525503655,
-     "value": 25.065100292997364,
+     "t_s": 3.125023984813516,
+     "value": 25.065100206924118,
      "violated": false
     },
     {
@@ -7791,8 +7791,8 @@
      "pin": "",
      "quantity": "tc",
      "scenario": "short_out_fault",
-     "t_s": 2.7980014173243872,
-     "value": 27.72627451545891,
+     "t_s": 2.7980003018972006,
+     "value": 27.72627293549193,
      "violated": false
     },
     {
@@ -7810,7 +7810,7 @@
      "violated": false
     },
     {
-     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.OUT2_FT.21: T 77.5335 degC, I -22.9112 A, R 0.000130861 ohm; T = cell mean 77.5335 degC + own rise 0 K",
+     "basis": "copper.Tmax against environment.ambient_c.max 70 + trace_rise_c 20 (CUR-01, copper fidelity 1); hottest element cu.OUT2_FT.21: T 77.5334 degC, I -22.9101 A, R 0.000130861 ohm; T = cell mean 77.5334 degC + own rise 0 K",
      "limit": 90.0,
      "mode": "averaged/behavioral",
      "net": "OUT2_FT",
@@ -7819,8 +7819,8 @@
      "pin": "",
      "quantity": "copper_t",
      "scenario": "short_out_fault",
-     "t_s": 2.7090066129517596,
-     "value": 77.53347061144805,
+     "t_s": 2.709009378055614,
+     "value": 77.53344289357378,
      "violated": false
     }
    ],
@@ -7842,7 +7842,7 @@
      "pass": true,
      "probe": "F4",
      "resolved": "F4.trips",
-     "step_max_s": 5.0000000000105516e-05,
+     "step_max_s": 5.000000000032756e-05,
      "value": 1.0,
      "window": [
       0.0,
@@ -7860,7 +7860,7 @@
      "pass": true,
      "probe": "F4.tripped",
      "resolved": "F4.tripped",
-     "step_max_s": 5.0000000000105516e-05,
+     "step_max_s": 5.000000000032756e-05,
      "value": 1.0,
      "window": [
       0.0,
@@ -7878,8 +7878,8 @@
      "pass": true,
      "probe": "F3.i",
      "resolved": "F3.i",
-     "step_max_s": 5.0000000000105516e-05,
-     "value": 0.06417910529190533,
+     "step_max_s": 5.000000000032756e-05,
+     "value": 0.06417909851055364,
      "window": [
       6.0,
       8.0
@@ -7896,8 +7896,8 @@
      "pass": true,
      "probe": "F4.i",
      "resolved": "F4.i",
-     "step_max_s": 5.0000000000105516e-05,
-     "value": 0.06417808816049222,
+     "step_max_s": 5.000000000032756e-05,
+     "value": 0.06417807775439394,
      "window": [
       6.0,
       8.0
@@ -7914,7 +7914,7 @@
      "pass": true,
      "probe": "F1",
      "resolved": "F1.trips",
-     "step_max_s": 5.0000000000105516e-05,
+     "step_max_s": 5.000000000032756e-05,
      "value": 0.0,
      "window": [
       0.0,
@@ -7932,7 +7932,7 @@
      "pass": true,
      "probe": "F2",
      "resolved": "F2.trips",
-     "step_max_s": 5.0000000000105516e-05,
+     "step_max_s": 5.000000000032756e-05,
      "value": 0.0,
      "window": [
       0.0,
@@ -7947,7 +7947,7 @@
    "profile": "fault",
    "seed": 1,
    "start": "dc_op",
-   "steps": 368208.0,
+   "steps": 419892.0,
    "tick_overruns": 0.0
   }
  ],
