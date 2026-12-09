@@ -136,7 +136,7 @@ class CplAdjustment:
 
 
 KIT_SPECS: tuple[BoardKitSpec, ...] = (
-    BoardKitSpec("aircraft_28v_14v_sc",   "ac_28v_14v_sc",   "10A 28V-to-14V Switched-Cap DC/DC Converter (6L 2oz ENIG)"),
+    BoardKitSpec("aircraft_28v_14v_sc",   "ac_28v_14v_sc",   "10A 28V-to-14V Switched-Cap DC/DC Converter (4L 2oz ENIG)"),
     BoardKitSpec("aircraft_40a_bus",      "ac_40a_bus",      "40A 560W 28V-to-14V Main Bus DC/DC Converter (6L All-2oz ENIG)"),
     BoardKitSpec("aircraft_usb_charger",  "ac_usb_charger",  "6-33V Universal USB-C PD 3.0 / QC 3.0 Charger (4L 2oz ENIG)"),
     BoardKitSpec("aircraft_radio_filter", "ac_radio_filter", "6-Channel 11-33V Passive RF Line Filter (4L 2oz Lead-Free HASL)"),
@@ -243,8 +243,9 @@ LCSC_CPL_RULES: dict[str, CplRule] = {
     "C3911753":  CplRule(0,   (0.0, 0.0),     "IND-SMD_L7.5-W7.2 (XAL7070)"),
     "C19188698": CplRule(0,   (0.0, 0.0),     "IND-SMD_L7.8-W7.6 (YJYCOIN YSPIT0770A-6R8M)"),
     "C3911537":  CplRule(0,   (0.0, 0.0),     "IND-SMD_L11.3-W10.0 (XAL1010)"),
-    "C49232951": CplRule(0,   (0.0, 0.0),     "IND-SMD_L10.2-W10.0 (cjiang FEXU1050S1R0MBS)"),
+    "C49232951": CplRule(0,   (0.0, 0.0),     "IND-SMD_L10.2-W10.0_FEXU1050S1R0MBS (cjiang FEXU1050S1R0MBS, native 3D)"),
     "C55109417": CplRule(0,   (0.0, 0.0),     "IND-SMD_L11.9-W11.0 (YJYCOIN YSPIT1010A-1R0M)"),
+    "C19188703": CplRule(0,   (0.0, 0.0),     "IND-SMD_L11.9-W11.0 (YJYCOIN YSPIT1060A-1R0M)"),
     "C238175":  CplRule(0,   (0.0, 0.0),     "TH_L7.9-W7.9-P6.90 (Keystone 8191)"),
     "C315962":  CplRule(0,   (0.0, 0.0),     "FUSE-TH_L24.1-W3.0-P10.20 (RKEF500)"),
 }
