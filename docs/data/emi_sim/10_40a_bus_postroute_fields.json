@@ -1,0 +1,296 @@
+{
+  "schema": "emf-volt-postroute-fields/1.0",
+  "board": "aircraft_40a_bus",
+  "netlist": "L:\\Dev\\emf_volt\\pcb\\aircraft_40a_bus\\aircraft_40a_bus_netlist.json",
+  "tlm_pdn": {
+    "evaluated": true,
+    "pairs": [
+      {
+        "layers": "F.Cu/In1.Cu",
+        "nets": "V14_OUT/GND",
+        "resonances": [
+          {
+            "f_hz": 2223933678.0731077,
+            "port": "P2",
+            "z_ohm": 965.6762506952156
+          }
+        ]
+      },
+      {
+        "layers": "In1.Cu/In2.Cu",
+        "nets": "GND/V14_OUT",
+        "resonances": [
+          {
+            "f_hz": 738382130.6834421,
+            "port": "P2",
+            "z_ohm": 37.332197887671434
+          },
+          {
+            "f_hz": 1593611537.4865184,
+            "port": "P2",
+            "z_ohm": 53.70175366666537
+          },
+          {
+            "f_hz": 1667349054.5705667,
+            "port": "P1",
+            "z_ohm": 59.68640768173573
+          },
+          {
+            "f_hz": 2005983521.7202525,
+            "port": "P3",
+            "z_ohm": 129.73587299224118
+          },
+          {
+            "f_hz": 2449612192.5646973,
+            "port": "P2",
+            "z_ohm": 139.23283540512415
+          }
+        ]
+      },
+      {
+        "layers": "In2.Cu/In3.Cu",
+        "nets": "VIN_SC/GND",
+        "resonances": [
+          {
+            "f_hz": 738382130.6834421,
+            "port": "P2",
+            "z_ohm": 37.332197887671434
+          },
+          {
+            "f_hz": 1593611537.4865184,
+            "port": "P2",
+            "z_ohm": 53.70175366666537
+          },
+          {
+            "f_hz": 1667349054.5705667,
+            "port": "P1",
+            "z_ohm": 59.68640768173573
+          },
+          {
+            "f_hz": 2005983521.7202525,
+            "port": "P3",
+            "z_ohm": 129.73587299224118
+          },
+          {
+            "f_hz": 2449612192.5646973,
+            "port": "P2",
+            "z_ohm": 139.23283540512415
+          }
+        ]
+      },
+      {
+        "layers": "In3.Cu/In4.Cu",
+        "nets": "GND/VIN_DM",
+        "resonances": [
+          {
+            "f_hz": 300058449.7238295,
+            "port": "P3",
+            "z_ohm": 114.92334564388632
+          },
+          {
+            "f_hz": 1019434434.4794008,
+            "port": "P3",
+            "z_ohm": 56.13260775859787
+          },
+          {
+            "f_hz": 1139995749.0786073,
+            "port": "P1",
+            "z_ohm": 120.87336044025368
+          },
+          {
+            "f_hz": 1584271252.039016,
+            "port": "P3",
+            "z_ohm": 24.675302929118512
+          },
+          {
+            "f_hz": 1836293425.0720508,
+            "port": "P2",
+            "z_ohm": 47.35421538084713
+          },
+          {
+            "f_hz": 2536814987.002722,
+            "port": "P3",
+            "z_ohm": 182.78322774563836
+          }
+        ]
+      },
+      {
+        "layers": "In4.Cu/B.Cu",
+        "nets": "V14_DM/VLOW_SC",
+        "resonances": [
+          {
+            "f_hz": 969965828.117614,
+            "port": "P1",
+            "z_ohm": 159.34783438245265
+          },
+          {
+            "f_hz": 1152743500.3043365,
+            "port": "P2",
+            "z_ohm": 29.621046834127306
+          },
+          {
+            "f_hz": 1867757308.7377431,
+            "port": "P3",
+            "z_ohm": 158.6627552474145
+          },
+          {
+            "f_hz": 2387111695.138296,
+            "port": "P1",
+            "z_ohm": 51.218543127630205
+          }
+        ]
+      }
+    ]
+  },
+  "fdtd_re": {
+    "evaluated": true,
+    "backend": "gpu",
+    "backend_why": "CUDA on NVIDIA GeForce RTX 5090",
+    "runtime_s": 238.1,
+    "cells": [
+      248,
+      122,
+      43
+    ],
+    "steps": 3051620,
+    "simulated_distance_m": 3.0,
+    "distance_correction_to_1m_db": 9.54,
+    "fcc_15_109_b_3m_pass": false,
+    "fcc_15_109_b_3m_worst_dbuv_m": 59.91,
+    "fcc_15_109_b_3m_worst_freq_mhz": 744.48,
+    "worst_fdtd_1m_bare_dbuv_m": 69.46,
+    "worst_fdtd_freq_mhz": 744.48,
+    "shield_se_137mhz_db": 34.01,
+    "bare_band_audit_do160g_cat_m": [
+      {
+        "band": "VOR / ILS Localizer (VHF NAV)",
+        "short_label": "VHF NAV",
+        "f_start_mhz": 108.0,
+        "f_stop_mhz": 117.95,
+        "peak_level_db": 33.77566403667734,
+        "peak_freq_mhz": 112.7972599315369,
+        "worst_margin_db": 0.22433596332265893,
+        "worst_margin_freq_mhz": 112.7972599315369,
+        "limit_at_worst_db": 34.0,
+        "level_at_worst_db": 33.77566403667734,
+        "pass": true
+      },
+      {
+        "band": "VHF COM (Air-Band)",
+        "short_label": "VHF COM",
+        "f_start_mhz": 118.0,
+        "f_stop_mhz": 137.0,
+        "peak_level_db": 34.563485323110164,
+        "peak_freq_mhz": 118.34772191593049,
+        "worst_margin_db": -0.5634853231101644,
+        "worst_margin_freq_mhz": 118.34772191593049,
+        "limit_at_worst_db": 34.0,
+        "level_at_worst_db": 34.563485323110164,
+        "pass": false
+      },
+      {
+        "band": "ILS Glideslope",
+        "short_label": "GS",
+        "f_start_mhz": 328.6,
+        "f_stop_mhz": 335.4,
+        "peak_level_db": 41.344054258228034,
+        "peak_freq_mhz": 331.2751722554908,
+        "worst_margin_db": -1.3440542582280344,
+        "worst_margin_freq_mhz": 331.2751722554908,
+        "limit_at_worst_db": 40.0,
+        "level_at_worst_db": 41.344054258228034,
+        "pass": false
+      },
+      {
+        "band": "ADS-B UAT (978 MHz)",
+        "short_label": "ADS-B 978",
+        "f_start_mhz": 975.0,
+        "f_stop_mhz": 981.0,
+        "peak_level_db": 66.86556486183686,
+        "peak_freq_mhz": 979.6240086474049,
+        "worst_margin_db": -12.567284016651023,
+        "worst_margin_freq_mhz": 979.6240086474049,
+        "limit_at_worst_db": 54.298280845185836,
+        "level_at_worst_db": 66.86556486183686,
+        "pass": false
+      }
+    ],
+    "shielded_band_audit_do160g_cat_m": [
+      {
+        "band": "VOR / ILS Localizer (VHF NAV)",
+        "short_label": "VHF NAV",
+        "f_start_mhz": 108.0,
+        "f_stop_mhz": 117.95,
+        "peak_level_db": -1.927243014276506,
+        "peak_freq_mhz": 112.7972599315369,
+        "worst_margin_db": 35.927243014276506,
+        "worst_margin_freq_mhz": 112.7972599315369,
+        "limit_at_worst_db": 34.0,
+        "level_at_worst_db": -1.927243014276506,
+        "pass": true
+      },
+      {
+        "band": "VHF COM (Air-Band)",
+        "short_label": "VHF COM",
+        "f_start_mhz": 118.0,
+        "f_stop_mhz": 137.0,
+        "peak_level_db": -0.7221946743422336,
+        "peak_freq_mhz": 118.34772191593049,
+        "worst_margin_db": 34.722194674342234,
+        "worst_margin_freq_mhz": 118.34772191593049,
+        "limit_at_worst_db": 34.0,
+        "level_at_worst_db": -0.7221946743422336,
+        "pass": true
+      },
+      {
+        "band": "ILS Glideslope",
+        "short_label": "GS",
+        "f_start_mhz": 328.6,
+        "f_stop_mhz": 335.4,
+        "peak_level_db": 14.998953978664147,
+        "peak_freq_mhz": 331.2751722554908,
+        "worst_margin_db": 25.001046021335853,
+        "worst_margin_freq_mhz": 331.2751722554908,
+        "limit_at_worst_db": 40.0,
+        "level_at_worst_db": 14.998953978664147,
+        "pass": true
+      },
+      {
+        "band": "ADS-B UAT (978 MHz)",
+        "short_label": "ADS-B 978",
+        "f_start_mhz": 975.0,
+        "f_stop_mhz": 981.0,
+        "peak_level_db": 49.93787521844883,
+        "peak_freq_mhz": 979.6240086474049,
+        "worst_margin_db": 4.3604056267370055,
+        "worst_margin_freq_mhz": 979.6240086474049,
+        "limit_at_worst_db": 54.298280845185836,
+        "level_at_worst_db": 49.93787521844883,
+        "pass": true
+      }
+    ],
+    "all_shielded_bands_pass_cat_m": true,
+    "dominant_radiators": [
+      {
+        "delta_db": 0.30477599091044283,
+        "element": "cu.V14_SC_EXT.8"
+      },
+      {
+        "delta_db": -0.17078465293636214,
+        "element": "cu.V14_SC_EXT.7"
+      },
+      {
+        "delta_db": -10.961766509775202,
+        "element": "part.Q2.1"
+      },
+      {
+        "delta_db": -11.47957573085013,
+        "element": "part.Q1.5"
+      },
+      {
+        "delta_db": -11.577767976408111,
+        "element": "part.Q2.5"
+      }
+    ]
+  }
+}

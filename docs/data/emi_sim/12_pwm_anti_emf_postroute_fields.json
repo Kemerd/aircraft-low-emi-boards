@@ -261,22 +261,35 @@
     }
   },
   "control_input_edge_2_500ms_audit": {
-    "event": "PWM1 50ns control input edge (2.490-2.510 ms) pumping CY11/CY13 (122pF) + C13 (1nF) into 150x64mm CHASSIS_RF ring",
-    "fcc_15_109_b_3m_pass": false,
-    "fcc_15_109_b_3m_worst_dbuv_m": 49.61,
+    "revision": "Rev A.1c (ec38e54: CY11..CY14=10pF C0G, C13/C14=100pF C0G)",
+    "event": "PWM1 50ns control input edge (2.490-2.510 ms) after zero-copper BOM fix",
+    "backend": "gpu",
+    "backend_why": "CUDA on NVIDIA GeForce RTX 5090",
+    "runtime_s": 25.6,
+    "cells": [
+      186,
+      100,
+      60
+    ],
+    "steps": 358280,
+    "energy_end_frac": 0.0018662545949476729,
+    "fcc_15_109_b_3m_pass": true,
+    "fcc_15_109_b_3m_worst_dbuv_m": 38.42,
     "fcc_15_109_b_3m_worst_freq_mhz": 448.04,
+    "fcc_15_109_b_3m_margin_db": 7.6,
+    "reduction_vs_revA1b_at_448mhz_db": 11.19,
     "bare_band_audit_do160g_cat_m": [
       {
         "band": "VOR / ILS Localizer (VHF NAV)",
         "short_label": "VHF NAV",
         "f_start_mhz": 108.0,
         "f_stop_mhz": 117.95,
-        "peak_level_db": 19.379216316815263,
+        "peak_level_db": 6.700647067631268,
         "peak_freq_mhz": 110.49890393857557,
-        "worst_margin_db": 14.620783683184737,
+        "worst_margin_db": 27.299352932368734,
         "worst_margin_freq_mhz": 110.49890393857557,
         "limit_at_worst_db": 34.0,
-        "level_at_worst_db": 19.379216316815263,
+        "level_at_worst_db": 6.700647067631268,
         "pass": true
       },
       {
@@ -284,12 +297,12 @@
         "short_label": "VHF COM",
         "f_start_mhz": 118.0,
         "f_stop_mhz": 137.0,
-        "peak_level_db": 20.17733711782882,
+        "peak_level_db": 8.140930346191677,
         "peak_freq_mhz": 130.28145732566946,
-        "worst_margin_db": 13.82266288217118,
+        "worst_margin_db": 25.859069653808323,
         "worst_margin_freq_mhz": 130.28145732566946,
         "limit_at_worst_db": 34.0,
-        "level_at_worst_db": 20.17733711782882,
+        "level_at_worst_db": 8.140930346191677,
         "pass": true
       },
       {
@@ -297,12 +310,12 @@
         "short_label": "GS",
         "f_start_mhz": 328.6,
         "f_stop_mhz": 335.4,
-        "peak_level_db": 29.128984450929448,
-        "peak_freq_mhz": 329.0096947317077,
-        "worst_margin_db": 10.871015549070552,
-        "worst_margin_freq_mhz": 329.0096947317077,
+        "peak_level_db": 19.2818930214697,
+        "peak_freq_mhz": 331.2751722554908,
+        "worst_margin_db": 20.7181069785303,
+        "worst_margin_freq_mhz": 331.2751722554908,
         "limit_at_worst_db": 40.0,
-        "level_at_worst_db": 29.128984450929448,
+        "level_at_worst_db": 19.2818930214697,
         "pass": true
       },
       {
@@ -310,35 +323,13 @@
         "short_label": "ADS-B 978",
         "f_start_mhz": 975.0,
         "f_stop_mhz": 981.0,
-        "peak_level_db": 2.4371395744363173,
+        "peak_level_db": -10.091759670654167,
         "peak_freq_mhz": 979.6240086474049,
-        "worst_margin_db": 51.86114127074952,
+        "worst_margin_db": 64.39004051584,
         "worst_margin_freq_mhz": 979.6240086474049,
         "limit_at_worst_db": 54.298280845185836,
-        "level_at_worst_db": 2.4371395744363173,
+        "level_at_worst_db": -10.091759670654167,
         "pass": true
-      }
-    ],
-    "dominant_radiators": [
-      {
-        "delta_db": 0.5139861028197359,
-        "element": "cu.RTN_EXT.6"
-      },
-      {
-        "delta_db": 0.1498615132440264,
-        "element": "cu.CHASSIS_RF.8"
-      },
-      {
-        "delta_db": 0.04254713614438543,
-        "element": "cu.SIG1_EXT.1"
-      },
-      {
-        "delta_db": 0.016924291896309285,
-        "element": "part.J4.1"
-      },
-      {
-        "delta_db": 0.009636847907820822,
-        "element": "part.J5.1"
       }
     ]
   }
