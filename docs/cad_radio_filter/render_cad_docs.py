@@ -44,12 +44,12 @@ ASSEMBLY_ID = "aircraft_radio_filter_enclosure"
 def run_nihil_renders(target_dir: Path) -> list[str]:
     """Invoke Nihil's native GPU 3D viewer renderer (`nihil render --view cad`) for the 6-Ch RF Firewall box."""
     target_dir.mkdir(parents=True, exist_ok=True)
-    # Camera vectors framed cleanly around the 139.4 x 204.0 x 28.6 mm enclosure + 16.5 mm #8-32 stud drop
+    # Camera vectors framed cleanly around the slim Rev B 110.0 x 216.0 x 28.6 mm enclosure + 16.5 mm #8-32 stud drop
     jobs = [
-        ("enclosure_radio_filter_iso_hero.png", ["--view", "cad", "--camera", '{"cam":[-178,-212,182],"target":[0,0,10]}']),
-        ("enclosure_radio_filter_clash_check.png", ["--view", "cad", "--clash", "--camera", '{"cam":[-178,-212,182],"target":[0,0,10]}']),
-        ("enclosure_radio_filter_top_labels.png", ["--view", "cad", "--camera", '{"cam":[0,-3,380],"target":[0,0,12]}']),
-        ("enclosure_radio_filter_bottom_mounts.png", ["--view", "cad", "--camera", '{"cam":[194,-218,-146],"target":[0,0,4]}']),
+        ("enclosure_radio_filter_iso_hero.png", ["--view", "cad", "--camera", '{"cam":[-164,-216,176],"target":[0,0,10]}']),
+        ("enclosure_radio_filter_clash_check.png", ["--view", "cad", "--clash", "--camera", '{"cam":[-164,-216,176],"target":[0,0,10]}']),
+        ("enclosure_radio_filter_top_labels.png", ["--view", "cad", "--camera", '{"cam":[0,-3,388],"target":[0,0,12]}']),
+        ("enclosure_radio_filter_bottom_mounts.png", ["--view", "cad", "--camera", '{"cam":[178,-222,-146],"target":[0,0,4]}']),
     ]
     written = []
     for fname, extra_args in jobs:
@@ -175,7 +175,7 @@ def render_engineering_sheet(target_png: Path) -> None:
                           left=0.04, right=0.97, top=0.91, bottom=0.05)
 
     fig.suptitle(
-        "emf_volt 6-Channel Avionics RF Firewall Enclosure (PA612-CF15 • 24 Isolated #6-32 Barrier Bays • Engraved Lid • Zero Allen Keys)",
+        "emf_volt 6-Channel Avionics RF Firewall Enclosure Rev B (Slim 110 mm PA612-CF15 • 24 #6-32 Barrier Bays • Zero Allen Keys)",
         color="#f1f5f9", fontsize=15.0, fontweight="bold", y=0.965,
     )
 
@@ -200,15 +200,15 @@ def render_engineering_sheet(target_png: Path) -> None:
     draw_dim_line(ax_top, (-sx_pat / 2.0, -oy_all / 2.0), (sx_pat / 2.0, -oy_all / 2.0), f"#8-32 Pitch X = {sx_pat:.1f} mm", offset=-10.0)
     draw_dim_line(ax_top, (-ox_all / 2.0, -sy_pat / 2.0), (-ox_all / 2.0, sy_pat / 2.0), f"#8-32 Stud\nPitch Y\n{sy_pat:.1f} mm", offset=-13.0, vertical=True)
 
-    ax_top.text(-ox_all / 2.0 - 72.0, 0.0, "BUS IN (-X)\n12× #6-32\nBarrier Bays\n+ Lacing Ledge", color="#ff8a65", fontsize=8.0, fontweight="bold",
-                ha="right", va="center", bbox=dict(boxstyle="round,pad=0.24", facecolor="#1c1f29", edgecolor="#ff8a65", lw=0.8))
-    ax_top.text(ox_all / 2.0 + 76.0, 0.0, "RADIO OUT (+X)\n12× #6-32\nBarrier Bays\n+ Lacing Ledge", color="#80ed99", fontsize=8.0, fontweight="bold",
-                ha="left", va="center", bbox=dict(boxstyle="round,pad=0.24", facecolor="#1c1f29", edgecolor="#80ed99", lw=0.8))
+    ax_top.text(-ox_all / 2.0 - 66.0, 0.0, "BUS IN (-X)\n12× #6-32\nBarrier Bays\n+ 4 mm Rail", color="#ff8a65", fontsize=8.0, fontweight="bold",
+                ha="right", va="center", parse_math=False, bbox=dict(boxstyle="round,pad=0.24", facecolor="#1c1f29", edgecolor="#ff8a65", lw=0.8))
+    ax_top.text(ox_all / 2.0 + 70.0, 0.0, "RADIO OUT (+X)\n12× #6-32\nBarrier Bays\n+ 4 mm Rail", color="#80ed99", fontsize=8.0, fontweight="bold",
+                ha="left", va="center", parse_math=False, bbox=dict(boxstyle="round,pad=0.24", facecolor="#1c1f29", edgecolor="#80ed99", lw=0.8))
 
-    ax_top.set_xlim(-ox_all / 2.0 - 148.0, ox_all / 2.0 + 154.0)
+    ax_top.set_xlim(-ox_all / 2.0 - 140.0, ox_all / 2.0 + 146.0)
     ax_top.set_ylim(-oy_all / 2.0 - 26.0, oy_all / 2.0 + 26.0)
     ax_top.set_aspect("equal")
-    ax_top.set_title("A. Top Orthographic Plan — 24 Isolated #6-32 Barrier Bays, Engraved CH1..CH6 Roof & J100 -Y RF Bay", color="#e2e8f0", fontsize=10.6, fontweight="bold", pad=8)
+    ax_top.set_title("A. Top Plan (Slim 110 mm Rev B, -29.4 mm!) — Flush ±Y Pilasters, 24 Barrier Bays & Engraved Roof", color="#e2e8f0", fontsize=10.5, fontweight="bold", pad=8)
     ax_top.tick_params(colors="#94a3b8", labelsize=8.5)
     for sp in ax_top.spines.values():
         sp.set_color("#2d3748")
@@ -266,12 +266,12 @@ def render_engineering_sheet(target_png: Path) -> None:
         return float(rel @ r_vec), float(rel @ u_vec)
 
     callout_tiers = [
-        ((55.0, 60.0, 142.0), "4× #6-32×1\" Phillips Lid + 25× #6-32 Terminal Screws"),
-        ((55.0, 40.0, 112.0), f"Engraved Barrier-Strip Lid (PA612-CF15, {lid_g:.1f} g)"),
-        ((55.0, 50.0,  70.0), "6× #6-32×3/8\" Phillips PCB Screws + #6 Washers"),
-        ((55.0, 20.0,  50.0), f"6-Ch RF Firewall PCBA + 25× Keystone 8191 ({pcba_g:.1f} g)"),
-        ((60.0,  0.0,  10.0), f"Base Tray w/ ±X Lacing Ledges (PA612-CF15, {base_g:.1f} g)"),
-        ((46.0, -95.0, -24.0), "4× Captive #8-32×3/4\" Hex Studs + Washers + Nylocs"),
+        ((44.0, 62.0, 142.0), "4× #6-32×1\" Phillips Lid + 25× #6-32 Terminal Screws"),
+        ((44.0, 40.0, 112.0), f"Slim Engraved Barrier-Strip Lid (PA612-CF15, {lid_g:.1f} g)"),
+        ((43.0, 50.0,  70.0), "6× #6-32×3/8\" Phillips PCB Screws + #6 Washers"),
+        ((42.0, 20.0,  50.0), f"Narrowed 96×168 mm RF Filter PCBA + 25× 8191 ({pcba_g:.1f} g)"),
+        ((51.0,  0.0,  10.0), f"Base Tray w/ Flush ±Y Pilasters & 4 mm Rails ({base_g:.1f} g)"),
+        ((44.0, -101.0, -24.0), "4× Captive #8-32×3/4\" Hex Studs + Washers + Nylocs"),
     ]
     u_label = 128.0
     v_label_slots = np.linspace(98.0, -92.0, len(callout_tiers))
@@ -302,22 +302,24 @@ def render_engineering_sheet(target_png: Path) -> None:
     inter = checks["interference"]
     tool = checks["tool_access"]
 
-    # Realistic sliced mass (4-5 walls solid + 25-35% Gyroid infill in thicker floor/ears)
+    # Realistic sliced mass (4-5 walls solid + 25-35% Gyroid infill) & DIY self-print cost ($0.11/g 1kg + 140W power)
     sliced_poly_g = round(lid_g * 0.94 + base_g * 0.78, 1)
     sliced_unit_g = round(float(totals["mass_g"]) - (poly_g - sliced_poly_g), 1)
+    est_print_hrs = round(sliced_poly_g / 22.0, 1)
+    diy_1kg_usd = round(sliced_poly_g * 0.11 + 0.140 * est_print_hrs * 0.16, 2)
 
     rows_txt = [
-        ("Target Avionics Board", "aircraft_radio_filter Rev A (120×168×1.6 mm, 11–33 VDC, 6 isolated channels)"),
-        ("3D-Printed PA612-CF15", f"HDT 114/175°C — {poly_g:.1f} g solid / ~{sliced_poly_g:.0f} g sliced (4–5 walls + 25–35% Gyroid)"),
-        ("24 Barrier-Strip Cells", f"10.0–10.3 mm wide cells separated by 2.0–2.2 mm fins + ±X 6-ch cable-lacing ledges"),
-        ("Engraved Roof Map", "0.40 mm bed-face CH1 COM1..CH6 AUX, BUS IN, RADIO OUT, +/- & J100 RF (2.0 mm roof under!)"),
-        ("J100 CHASSIS_RF Bay", "Dedicated 16×15 mm -Y open-top bay between ±Y ears for 1/4–3/8\" flat RF copper braid"),
+        ("Target Avionics Board", "aircraft_radio_filter Rev B (96×168×1.6 mm, -24 mm slim, +40.8 dB VHF COM retune)"),
+        ("Slim Width & PA612-CF15", f"110.0 mm wide (-29.4 mm vs Rev A!) — ~{sliced_poly_g:.0f} g sliced ({poly_g:.1f} g solid), ~{est_print_hrs:.1f} h, ~${diy_1kg_usd:.2f} DIY"),
+        ("24 Barrier-Strip Cells", "10.0–10.3 mm wide cells (2.0–2.2 mm fins) + flush ±Y pilasters & 4.0 mm ±X lacing rails"),
+        ("Engraved Roof Map", "0.40 mm bed-face CH1 COM1..CH6 AUX, BUS IN, RADIO OUT, +/- & J100 RF GND (2.0 mm floor)"),
+        ("J100 CHASSIS_RF Bay", "Dedicated 14.4×13.2 mm -Y open-top bay between ±Y ears for 1/4–3/8\" flat RF copper braid"),
         ("Zero Allen Keys (SAE)", "Phillips #2 (25× studs, 6× #6-32 PCB, 4× #6-32×1\" lid) + 11/32\" (#8-32 airframe) ONLY!"),
         ("Flight-Ready Mass", f"~{sliced_unit_g:.0f} g sliced / {totals['mass_g']:.1f} g solid (Polymer + HW {hw_g:.1f} g + PCBA {pcba_g:.1f} g)"),
         ("B-Rep Interference", f"PASS — {len(inter['clashes'])} clashes across {inter['pairs_checked']:,} solid pairs ({len(parts_doc['parts'])} parts; 0 inserts)"),
         ("Tool Access (3D Sweep)", f"PASS — {len(tool['hits'])} hits (Phillips #2 on ALL 25 studs w/ lid ON + 4 lid; 11/32\" ears)"),
         ("Clearances & Recess", f"PASS — {clr['under_board_keystone_pin_clr_mm']:.1f} mm under pins, {clr['tall_cap_roof_headroom_mm']:.1f} mm cap room, {clr['terminal_screw_recess_below_lid_mm']:.1f} mm screw recess"),
-        ("IP2X Passive Vents", f"PASS — {vent['total_open_mm2']:.1f} mm² open (108 roof slots + intake notches, ≤{vent['max_slot_width_mm']:.1f} mm IP2X)"),
+        ("IP2X Passive Vents", f"PASS — {vent['total_open_mm2']:.1f} mm² open (84 roof slots + 9 intake notches, ≤{vent['max_slot_width_mm']:.1f} mm IP2X)"),
         ("FDM Printability (2×)", f"PASS — 0.00 mm² structural overhang; min wall {pr_bas['min_wall_measured_mm']:.2f}/{pr_lid['min_wall_measured_mm']:.2f} mm (0 thin)"),
     ]
 

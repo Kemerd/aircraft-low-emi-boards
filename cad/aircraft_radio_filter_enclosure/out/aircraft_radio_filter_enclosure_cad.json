@@ -1,7 +1,7 @@
 {
  "assembly": {
-  "title": "Aircraft 6-Channel Avionics RF Firewall Enclosure (PA612-CF15 + 24 Barrier Bays + Engraved Lid)",
-  "summary": "Zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) barrier-strip enclosure for the universal 11-33 VDC 6-channel aircraft_radio_filter Rev A PCB (120x168 mm). Features 24 isolated open-top #6-32 Keystone 8191 terminal cells (2.0-2.2 mm dielectric fins, Phillips #2 access w/ lid ON), dedicated -Y J100 CHASSIS_RF copper braid bay, crisp 0.40 mm engraved CH1 COM1..CH6 AUX / BUS IN / RADIO OUT / +/- roof legends, +/-X per-channel cable-lacing ledges, 6x integral #6-32 PCB bosses, 4x #6-32x1 self-tap lid screws, and 4x captive #8-32x3/4 airframe mounting studs on +/-Y ears.",
+  "title": "Aircraft 6-Channel Avionics RF Firewall Enclosure Rev B (Slim 110 mm PA612-CF15 + 24 Barrier Bays)",
+  "summary": "Ultra-slim (-29.4 mm narrower!) zero-CNC, zero-insert, zero-Allen-key Polymaker PA612-CF15 (HDT 114/175 C) barrier-strip enclosure for narrowed aircraft_radio_filter Rev B (96x168 mm, +40.8 dB VHF COM retune). Tucks all 4x #6-32x1 lid pilasters flush onto +/-Y corners (0 mm added width!) and trims side cable-lacing rails to 4.0 mm/side (110.0 mm overall width vs 139.4 mm Rev A!). Features 24 isolated open-top #6-32 Keystone 8191 terminal cells (Phillips #2 access w/ lid ON), dedicated -Y J100 CHASSIS_RF braid bay, crisp 0.40 mm engraved CH1..CH6 / BUS IN / RADIO OUT / +/- roof legends, 6x integral #6-32 PCB bosses, and 4x captive #8-32x3/4 airframe mounting studs on +/-Y ears.",
   "system": "aircraft_radio_filter",
   "contains": [],
   "build_base": "base_tray",
@@ -12,7 +12,7 @@
    "cad/filaments/print_choice.json"
   ]
  },
- "pcb_interface_status": "locked_to_usb_designer_164_and_verifier_165",
+ "pcb_interface_status": "locked_to_usb_designer_220_rev_b",
  "material_primary": {
   "material": "PA612-CF15",
   "catalog_id": "polymaker-fiberon-pa612-cf15",
@@ -27,24 +27,24 @@
  },
  "fastener_standard": "US SAE Phillips #2 + 11/32 in Nut Driver ONLY (6x #6-32x3/8 PCB, 4x #6-32x1 lid, 4x #8-32x3/4 captive studs, 25x #6-32 Keystone 8191 \u2014 ZERO Allen keys, ZERO inserts!)",
  "mass_breakdown_g": {
-  "printed_pa612_cf15_base_tray_g": 93.53,
-  "printed_pa612_cf15_vented_lid_g": 62.83,
-  "printed_pa612_cf15_total_g": 156.36,
+  "printed_pa612_cf15_base_tray_g": 78.56,
+  "printed_pa612_cf15_vented_lid_g": 52.3,
+  "printed_pa612_cf15_total_g": 130.86,
   "sae_fasteners_and_terminal_screws_g": 70.69,
-  "housing_and_hardware_subtotal_g": 227.05,
-  "populated_radio_filter_pcba_g": 337.2,
-  "total_flight_ready_unit_g": 564.257
+  "housing_and_hardware_subtotal_g": 201.55,
+  "populated_radio_filter_pcba_g": 323.68,
+  "total_flight_ready_unit_g": 525.238
  },
  "outline_mm": {
-  "core_shroud_x_mm": 126.0,
+  "core_shroud_x_mm": 102.0,
   "core_shroud_y_mm": 174.0,
-  "overall_x_with_pilasters_and_ledges_mm": 139.4,
-  "overall_y_with_mounting_ears_mm": 204.0,
+  "overall_x_with_pilasters_and_ledges_mm": 110.0,
+  "overall_y_with_mounting_ears_mm": 216.0,
   "height_above_shelf_z_mm": 28.6,
   "mounting_stud_protrusion_below_z0_mm": 16.45,
   "total_z_with_studs_mm": 45.05,
-  "mounting_stud_pattern_x_mm": 92.0,
-  "mounting_stud_pattern_y_mm": 190.0
+  "mounting_stud_pattern_x_mm": 88.0,
+  "mounting_stud_pattern_y_mm": 202.0
  },
  "checks": {
   "pass": true,
@@ -76,9 +76,9 @@
    },
    "thermal_vent_area": {
     "pass": true,
-    "top_exhaust_mm2": 1399.7,
-    "lower_intake_mm2": 156.0,
-    "total_open_mm2": 1555.7,
+    "top_exhaust_mm2": 1266.7,
+    "lower_intake_mm2": 117.0,
+    "total_open_mm2": 1383.7,
     "max_slot_width_mm": 2.6,
     "ip2x_finger_safe": true
    },
@@ -105,7 +105,7 @@
       "bed_engraving_microbridge_mm2": 0.0,
       "worst_overhang_deg": 0.0,
       "min_wall_required_mm": 1.8,
-      "min_wall_measured_mm": 1.977,
+      "min_wall_measured_mm": 1.999,
       "thin_samples": 0,
       "wall_samples": 1400
      },
@@ -114,12 +114,12 @@
       "orientation": "-z",
       "watertight": true,
       "unsupported_mm2": 0.0,
-      "bed_engraving_microbridge_mm2": 769.64,
+      "bed_engraving_microbridge_mm2": 544.0,
       "worst_overhang_deg": 0.0,
       "min_wall_required_mm": 1.8,
-      "min_wall_measured_mm": 1.999,
+      "min_wall_measured_mm": 1.959,
       "thin_samples": 0,
-      "wall_samples": 1356
+      "wall_samples": 1341
      }
     },
     "fits": [
