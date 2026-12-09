@@ -206,6 +206,10 @@ def build(out: str) -> bp.Board:
             {"rect": [8.2, 16.8, 11.6, 21.6], "layers": ["In2.Cu"], "exempt": ["*VIN_EFUSE*"], "vias": True},
             {"rect": [8.2, 17.8, 17.4, 21.6], "layers": ["In2.Cu"], "exempt": ["*VIN_EFUSE*"], "vias": True},
             {"rect": [14.2, 16.8, 17.4, 21.6], "layers": ["In2.Cu"], "exempt": ["*VIN_EFUSE*"], "vias": True},
+            {"rect": [48.2, 10.1, 49.95, 11.0], "layers": ["F.Cu"], "exempt": ["*USB_VBUS*"], "vias": True},
+            {"rect": [48.2, 15.0, 49.95, 15.9], "layers": ["F.Cu"], "exempt": ["*USB_VBUS*"], "vias": True},
+            {"rect": [50.2, 7.6, 56.8, 10.0], "layers": ["F.Cu"], "exempt": ["*USB_GND*"], "vias": True},
+            {"rect": [50.2, 16.0, 56.8, 18.4], "layers": ["F.Cu"], "exempt": ["*USB_GND*"], "vias": True},
         ],
         "clearance": {"*": 0.20},
         "width": {
@@ -1103,7 +1107,7 @@ def build(out: str) -> bp.Board:
     b.place("FB2", 44.4, 14.8, 0)                      # CC1 1 kOhm @ 100 MHz bead across moat
     b.place("FB3", 44.4, 16.8, 0)                      # CC2 1 kOhm @ 100 MHz bead across moat
     b.place("C36", 52.2, 5.6, 0)                       # 10 uF 50V 1210 USB-C port bulk damper (clear of L4, USB_GND vias & H2!)
-    b.place("J2", 53.80, 13.0, 90)                     # Output #1: HRO TYPE-C-31-M-12 (C165948) 5A 20V USB-C (front @ 57.45 mm!)
+    b.place("J2", 54.80, 13.0, 90)                     # Output #1: HRO TYPE-C-31-M-12 (C165948) +0.45mm proud (58.45mm face, #284!)
     b.place("J3", 45.4, 23.6, 90)                      # Output #2: 2x4 2.0 mm external panel USB breakout (all pins on USB_GND!)
     # BOTTOM (B.Cu, side="bottom") — Quiet USB_GND TVS & staggered VHF/ADS-B/GPS/2.4G shunts (clear of J2 THT legs & NPTH pegs!)
     b.place("D2", 48.2, 5.6, 0, side="bottom")         # SMBJ15A output VBUS TVS on USB_GND (clear of top USB_GND vias & H2!)
@@ -1111,9 +1115,9 @@ def build(out: str) -> bp.Board:
     b.place("C32", 47.0, 11.8, 0, side="bottom")       # 33 pF C0G -> ADS-B 978/1090 & GPS L5/L2 shunt
     b.place("C33", 47.0, 14.0, 0, side="bottom")       # 100 pF C0G -> ILS GS & VHF COM shunt
     b.place("C34", 47.0, 16.2, 0, side="bottom")       # 1 nF C0G -> VHF NAV/COM shunt
-    b.place("C35", 53.4, 11.0, 0, side="bottom")       # 10 nF X7R -> HF / Marker shunt (clear of J2 NPTH pegs @ X=51.20!)
-    b.place("C30", 53.4, 13.2, 0, side="bottom")       # CC1 220 pF C0G VHF shunt (between J2 SH slots y=8.68 & 17.32)
-    b.place("C31", 53.4, 15.4, 0, side="bottom")       # CC2 220 pF C0G VHF shunt (clear of J2 NPTH pegs @ X=51.20!)
+    b.place("C35", 54.6, 11.0, 0, side="bottom")       # 10 nF X7R -> HF / Marker shunt (clear of J2 NPTH pegs @ X=52.20!)
+    b.place("C30", 54.6, 13.2, 0, side="bottom")       # CC1 220 pF C0G VHF shunt (between J2 SH slots y=8.68 & 17.32)
+    b.place("C31", 54.6, 15.4, 0, side="bottom")       # CC2 220 pF C0G VHF shunt (clear of J2 NPTH pegs @ X=52.20!)
 
     # ---- Explicit External '+' (Anode) / '-' (Cathode) Silkscreen Polarity Markers for ALL Polarized Diodes & LEDs (#272)
     #      Placed cleanly outside each component courtyard (1.0 mm JLCPCB min text height) so polarity stays visible with parts fitted!
@@ -1279,20 +1283,20 @@ def build(out: str) -> bp.Board:
     b.pour("USB_GND_PRE", ("B.Cu",), outline=_rect(37.2, 1.7, 39.6, 5.1), priority=2, clearance=0.18, connect="solid")
     b.stitch("USB_GND_PRE", [(37.75, 2.20), (38.80, 2.20), (37.75, 3.25), (38.80, 3.25)], via=0.85, drill=0.50)
 
-    # Leg 11 (USB_GND @ L4.4 + ALL 4x J2.SH THT shield slots + A1/A12/B1/B12 + 4x 0.50mm vias behind J2 -> <= 10 C!)
+    # Leg 11 (USB_GND @ L4.4 + ALL 4x J2.SH THT shield slots + A1/A12/B1/B12 + 4x 0.50mm vias between J2.SH slots -> <= 10 C!)
     b.pour("USB_GND", ("F.Cu",), outline=_rect(46.0, 1.2, 51.0, 3.4), priority=2, clearance=0.18, connect="solid")
-    b.pour("USB_GND", ("F.Cu",), outline=_rect(49.0, 7.6, 57.0, 10.02), priority=2, clearance=0.18, connect="solid")
-    b.pour("USB_GND", ("F.Cu",), outline=_rect(49.0, 15.98, 57.0, 18.4), priority=2, clearance=0.18, connect="solid")
+    b.pour("USB_GND", ("F.Cu",), outline=_rect(49.8, 7.6, 57.3, 10.02), priority=2, clearance=0.18, connect="solid")
+    b.pour("USB_GND", ("F.Cu",), outline=_rect(49.8, 15.98, 57.3, 18.4), priority=2, clearance=0.18, connect="solid")
     b.stitch("USB_GND", [
         (49.40, 1.70), (50.45, 1.70), (49.40, 2.75), (50.45, 2.75),  # 4x 0.50mm right beside L4.4!
-        (56.40, 8.15), (56.40, 9.20), (56.40, 16.80), (56.40, 17.85),  # 4x 0.50mm tied cleanly to all 4 J2.SH slots!
+        (53.90, 8.15), (53.90, 9.20), (53.90, 16.80), (53.90, 17.85),  # 4x 0.50mm cleanly between rear/front J2.SH slots!
     ], via=0.85, drill=0.50)
 
     # Leg 10 (USB_VBUS: L4.3 -> C36.1 -> straight F.Cu 2.0 mm bus + twin 0.60 mm fingers onto ALL 4 J2 VBUS pads A9/B4 & A4/B9!)
     b.pour("USB_VBUS", ("F.Cu",), outline=[
         (45.8, 4.8), (51.3, 4.8), (51.3, 6.8), (48.4, 6.8),
-        (48.4, 10.25), (50.55, 10.25), (50.55, 10.85), (48.4, 10.85),
-        (48.4, 15.15), (50.55, 15.15), (50.55, 15.75), (46.4, 15.75),
+        (48.4, 10.25), (51.48, 10.25), (51.48, 10.85), (48.4, 10.85),
+        (48.4, 15.15), (51.48, 15.15), (51.48, 15.75), (46.4, 15.75),
         (46.4, 6.8), (45.8, 6.8),
     ], priority=2, clearance=0.18, connect="solid")
 
