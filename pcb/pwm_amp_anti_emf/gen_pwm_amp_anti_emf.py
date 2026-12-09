@@ -153,7 +153,7 @@ CAP_TABLE = {
                        "Capacitor_SMD:C_0603_1608Metric", 0.90, "100nF 100V"),
     "1n_100v_0603":  ("CC0603JRNPO0BN102",    "C113793",  1.0e-9,  100.0, "C0G", 0.040, 0.60e-9, 0.05,
                       "Capacitor_SMD:C_0603_1608Metric", 0.90, "1.0nF 100V"),
-    "100p_100v_0603": ("CL10C101JC8NNNC",     "C296717", 100.0e-12, 100.0, "C0G", 0.050, 0.55e-9, 0.05,
+    "100p_100v_0603": ("CC0603JRNPO0BN101",   "C107033", 100.0e-12, 100.0, "C0G", 0.050, 0.55e-9, 0.05,
                        "Capacitor_SMD:C_0603_1608Metric", 0.90, "100pF 100V"),
     "22p_100v_0603":  ("CC0603JRNPO0BN220",   "C513605",  22.0e-12, 100.0, "C0G", 0.060, 0.50e-9, 0.05,
                        "Capacitor_SMD:C_0603_1608Metric", 0.90, "22pF 100V"),
@@ -353,7 +353,7 @@ def build(out: str) -> bp.Board:
     b = bp.Board(
         BOARD,
         "Avionics-Grade Anti-EMF Bi-Directional PWM Motor Amplifier",
-        "B.1",
+        "B.2",
         out,
         layers=4,
         thickness=BOARD_T,
@@ -540,22 +540,23 @@ def build(out: str) -> bp.Board:
         },
     )
 
-    # L2: TDK ACM90V-701-2PL-TL00 AEC-Q200 NiZn HF CM Choke (700R @ 100 MHz, 8 A @ 85 C / 5 A @ 125 C, 10 mOhm, 80 V).
+    # L2: SXN SMCM9070-701T HF CM Choke (700R @ 100 MHz, 5 A, 10 mOhm, 80 V, -40..+125 C, active JLCPCB SMT C467043!)
+    # Rev B.2 (#334/#335): replaces C87510 (dropped on live JLCPCB SMT); 99% EasyEDA pad match on TDK_ACM90V_CMChoke (corr=0!).
     b.part(
-        "L2", "700R@100M 5A", "ACM90V-701-2PL-TL00", fp_acm90,
+        "L2", "700R@100M 5A", "SMCM9070-701T", fp_acm90,
         [("1", "IN1", "passive"), ("2", "IN2", "passive"), ("3", "OUT2", "passive"), ("4", "OUT1", "passive")],
         {"1": "VIN_CM1", "4": "VIN_CM2", "2": "RTN_CM1", "3": "GND"},
-        code="C87510", height_mm=4.5, series=True,
+        code="C467043", height_mm=4.8, series=True,
         abs_max_v={p: {"min": -80.0, "max": 80.0} for p in ("1", "2", "3", "4")},
         model={
             "kind": "cm_choke", "l_cm": 7.5e-6, "k": 0.985, "dcr": 0.010, "r_core": 1400.0,
             "c_w": 0.40e-12, "c_inter": 1.8e-12, "i_rated": 5.0, "tc_max_c": 125.0,
             "pins": {"in1": "1", "out1": "4", "in2": "2", "out2": "3"},
-            "src": "TDK ACM90V-701-2PL-TL00 (LCSC C87510): 700R typ @ 100 MHz, 8A@85C/5A@125C, 10 mOhm DCR, 80V AEC-Q200",
+            "src": "SXN SMCM9070-701T p.4/p.6 (LCSC C467043, 1,826 stk, leastPatch=2): 700R typ @ 100 MHz, 5A, 10 mOhm max, 80V, -40..+125C",
         },
         thermal={
             "tc_max_c": 125.0, "rth_ja_k_per_w": 40.0, "c_j_per_k": 0.85, "margin_c": 20.0,
-            "src": "TDK ACM90V-701-2PL-TL00 p.1/p.3: -40..+125 C operating (~1.4 g NiZn+Cu -> 0.85 J/K thermal mass)",
+            "src": "SXN SMCM9070-701T p.1/p.8: -40..+125 C operating incl. self-rise (~1.4 g NiZn+Cu -> 0.85 J/K thermal mass)",
         },
     )
 
@@ -965,22 +966,22 @@ def build(out: str) -> bp.Board:
     add_cap(b, "C31", "10n_100v_1206", "OUT1_LC", "DM_OUT_MID")
     add_res(b, "R27", 22, "1206", "DM_OUT_MID", "OUT2_LC")
 
-    # L6: TDK ACM90V-701-2PL-TL00 Output Motor-Lead NiZn HF CM Choke (700R @ 100 MHz, 8 A @ 85 C / 5 A @ 125 C, 80 V)
+    # L6: SXN SMCM9070-701T Output Motor-Lead HF CM Choke (identical value to L2 -> single unified BOM row "L2,L6"!)
     b.part(
-        "L6", "700R@100M OUT", "ACM90V-701-2PL-TL00", fp_acm90,
+        "L6", "700R@100M 5A", "SMCM9070-701T", fp_acm90,
         [("1", "IN1", "passive"), ("2", "IN2", "passive"), ("3", "OUT2", "passive"), ("4", "OUT1", "passive")],
         {"1": "OUT1_LC", "4": "OUT1_EXT", "2": "OUT2_LC", "3": "OUT2_EXT"},
-        code="C87510", height_mm=4.5, series=True,
+        code="C467043", height_mm=4.8, series=True,
         abs_max_v={p: {"min": -80.0, "max": 80.0} for p in ("1", "2", "3", "4")},
         model={
             "kind": "cm_choke", "l_cm": 7.5e-6, "k": 0.985, "dcr": 0.010, "r_core": 1400.0,
             "c_w": 0.40e-12, "c_inter": 1.8e-12, "i_rated": 5.0, "tc_max_c": 125.0,
             "pins": {"in1": "1", "out1": "4", "in2": "2", "out2": "3"},
-            "src": "TDK ACM90V-701-2PL-TL00 (LCSC C87510): 700R @ 100 MHz, 8A@85C/5A@125C, 10 mOhm DCR, 80V AEC-Q200",
+            "src": "SXN SMCM9070-701T p.4/p.6 (LCSC C467043, 1,826 stk, leastPatch=2): 700R typ @ 100 MHz, 5A, 10 mOhm max, 80V, -40..+125C",
         },
         thermal={
             "tc_max_c": 125.0, "rth_ja_k_per_w": 40.0, "c_j_per_k": 0.85, "margin_c": 20.0,
-            "src": "TDK ACM90V-701-2PL-TL00 p.1/p.3: -40..+125 C operating (~1.4 g NiZn+Cu -> 0.85 J/K thermal mass)",
+            "src": "SXN SMCM9070-701T p.1/p.8: -40..+125 C operating incl. self-rise (~1.4 g NiZn+Cu -> 0.85 J/K thermal mass)",
         },
     )
 
@@ -1157,6 +1158,19 @@ def build(out: str) -> bp.Board:
     b.silk_text("SIG2",  14.4, 57.6, h=0.8)
     b.silk_text("OUT1", 144.0, 13.0, h=0.8)
     b.silk_text("OUT2", 144.0, 57.0, h=0.8)
+    # Explicit crisp +/- polarity marks on all 8 shielded gate-drive diodes D6..D13 (Pin 1 K/- LEFT, Pin 2 A/+ RIGHT;
+    # every single mark verified >= 0.80 mm off all pads and >= 1.13 mm off all vias per #334!)
+    for sign, sx, sy in (
+        ("-", 57.90, 23.80), ("+", 63.70, 23.80),  # D10 BAT46W
+        ("-", 57.90, 30.80), ("+", 63.70, 30.80),  # D12 BAT46W
+        ("-", 57.90, 42.40), ("+", 63.70, 42.40),  # D13 BAT46W
+        ("-", 57.90, 49.20), ("+", 63.70, 49.20),  # D11 BAT46W
+        ("-", 65.15, 24.75), ("+", 68.40, 23.60),  # D6 BZT52C10S
+        ("-", 65.15, 33.10), ("+", 67.25, 33.10),  # D8 BZT52C10S
+        ("-", 65.15, 39.70), ("+", 67.25, 39.70),  # D9 BZT52C10S
+        ("-", 65.15, 47.75), ("+", 68.40, 46.60),  # D7 BZT52C10S
+    ):
+        b.silk_text(sign, sx, sy, h=0.80)
 
     # =================================================================================================================
     #  Hand Placement (150 x 70 mm, strict 5-stage left-to-right EMI segregation, 6/6 #6-32 studs + 90-deg folded PTCs!)

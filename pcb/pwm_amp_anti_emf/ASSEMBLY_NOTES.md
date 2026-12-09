@@ -1,7 +1,7 @@
-# `pwm_amp_anti_emf` Rev B.1 — Manufacturing, Turnkey PCBA & Bench Assembly Notes
+# `pwm_amp_anti_emf` Rev B.2 — Manufacturing, Turnkey PCBA & Bench Assembly Notes
 
-**Board:** `pwm_amp_anti_emf` Rev B.1 (`150.0 × 70.0 × 1.6 mm`, 4-layer `[2.0, 1.0, 1.0, 2.0]` oz FR-4 Tg170 `JLC04161H-7628`)
-**Gate Status:** `14/14` Nihil PCB Gate **GREEN** (`pwm_amp_anti_emf-run-213`, KiCad `10.0.6`) | `4/4` IPC-2221B Copper Chains **PASS** (`<= 11.9 °C` @ `4.69 A`) | `44/44` Unique LCSC SKUs Live Verified (**`123/124` = `99.19%` JLCPCB Turnkey**, `~$21.19/bd` live 10-bd JLCPCB SMT BOM!)
+**Board:** `pwm_amp_anti_emf` Rev B.2 (`150.0 × 70.0 × 1.6 mm`, 4-layer `[2.0, 1.0, 1.0, 2.0]` oz FR-4 Tg170 `JLC04161H-7628`)
+**Gate Status:** `14/14` Nihil PCB Gate **GREEN** (`pwm_amp_anti_emf-run-235`, KiCad `10.0.6`) | `4/4` IPC-2221B Copper Chains **PASS** (`<= 11.9 °C` @ `4.69 A`) | `44/44` Unique LCSC SKUs Live Verified (**`123/124` = `99.19%` JLCPCB Turnkey**, `~$19.30/bd` live 10-bd JLCPCB SMT BOM!)
 
 ---
 
@@ -9,7 +9,7 @@
 
 1. **Upload Fab Files** from [`fab/`](fab/):
    - Gerbers + Drill Zip: [`pwm_amp_anti_emf_gerbers.zip`](fab/pwm_amp_anti_emf_gerbers.zip)
-   - Turnkey BOM: [`BOM_pwm_amp_anti_emf.csv`](fab/BOM_pwm_amp_anti_emf.csv) (`51` rows, `124` placed parts, `44/44` unique LCSC SKUs in stock, all `>= 250` pcs local JLCPCB stock!)
+   - Turnkey BOM: [`BOM_pwm_amp_anti_emf.csv`](fab/BOM_pwm_amp_anti_emf.csv) (`50` rows, `124` placed parts, `44/44` unique LCSC SKUs active JLCPCB SMT in-stock, all `>= 251` pcs!)
    - Turnkey CPL: [`CPL_pwm_amp_anti_emf.csv`](fab/CPL_pwm_amp_anti_emf.csv) (`124` placements)
    - Fab Reference Note: [`FAB_ORDER_NOTE.txt`](fab/FAB_ORDER_NOTE.txt)
 2. **PCB Specification:**

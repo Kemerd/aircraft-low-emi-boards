@@ -1,6 +1,6 @@
-# `pwm_amp_anti_emf` Rev B.1 — Avionics-Grade Anti-EMF PWM Motor Amplifier (`12–30 V` Power / `9–28.8 V` Garmin GSA 28 & Avionics PWM)
+# `pwm_amp_anti_emf` Rev B.2 — Avionics-Grade Anti-EMF PWM Motor Amplifier (`12–30 V` Power / `9–28.8 V` Garmin GSA 28 & Avionics PWM)
 
-**Status:** `14/14` Nihil PCB Gate **GREEN** (`pwm_amp_anti_emf-run-213`, KiCad `10.0.6`) | `4/4` IPC-2221B Copper Chains **PASS** (`<= 11.9 °C` rise @ `4.69 A`) | `8/8` Pre- & Post-Route Native Circuit Scenarios **PASS** (`STRESS-01..05, 08` all **PASS**, **0.00 A shoot-through**) | `44/44` Unique LCSC SKUs Live In-Stock (**`123/124` = `99.19%` JLCPCB Turnkey**, `~$21.19/bd` live 10-bd SMT BOM!) | **All `6/6` Bolted `#6-32` Studs & Half-Height `11.2 mm` Profile (`-61.4%` vs Rev A!)**
+**Status:** `14/14` Nihil PCB Gate **GREEN** (`pwm_amp_anti_emf-run-235`, KiCad `10.0.6`) | `4/4` IPC-2221B Copper Chains **PASS** (`<= 11.9 °C` rise @ `4.69 A`) | `8/8` Pre- & Post-Route Native Circuit Scenarios **PASS** (`STRESS-01..05, 08` all **PASS**, **0.00 A shoot-through**) | `44/44` Unique LCSC SKUs Live In-Stock (**`123/124` = `99.19%` JLCPCB Turnkey**, `~$19.30/bd` live 10-bd SMT BOM!) | **All `6/6` Bolted `#6-32` Studs & Half-Height `11.2 mm` Profile (`-61.4%` vs Rev A!)**
 
 ---
 
@@ -11,12 +11,12 @@
 ### What Changed in Rev B / Rev B.1 (Owner Hardware Polish `#217`/`#222` + Tier 1 Zero-Compromise Cost-Down `#309`/`#310`)
 1. **6 / 6 Unified Bolted `#6-32` Ring-Terminal Studs (Zero Rising-Cage Blocks!):** Replaced Rev A's `J2` 2-pin metric Wuerth rising-cage block (`691137710002`) with **`2×` Keystone `8191` `#6-32` bolted ring-terminal studs** (`J2` `SIG1`, `J6` `SIG2`, LCSC `C238175`), matching `J4` (`PWR+`), `J5` (`PWR-`), `J1` (`OUT1`), and `J3` (`OUT2`). All 4 `-X` input studs align at uniform **`12.40 mm` Y pitch** on `150.0 × 70.0 × 1.6 mm` (giving Enclosure #4 Rev B `2.2 mm` `PA612-CF15` dielectric barrier fins + `10.2 mm` open-top ring-lug cells + `1.5 mm` corner clearance to `H1`/`H2`).
 2. **Half-Height 90°-Folded `F3`/`F4` Output PTCs (`29.0 mm -> 11.2 mm`, `-61.4%` Height!):** Moved `F3`/`F4` (`Littelfuse RKEF500`) pads directly beside `SH1`'s `+X` wall (`X = 103.5 mm`, `Y = 21.5 / 48.5 mm`) so both `24.1 × 29.0 × 3.0 mm` discs fold **90° horizontally (`-X`) over Kapton-taped `SH1` (`5.15 mm`)** with `~1.7 mm` bent-lead air gap (`Z = 6.8 .. 9.8 mm` nom / `10.9 mm` worst-case — cleanly below the `11.18 mm` Keystone `8191` studs!). Slashes Enclosure #4 height nearly in half (`44.8 mm -> 28.0 mm`), with full bench folding & soft silicone bumper instructions in [`pcb/pwm_amp_anti_emf/ASSEMBLY_NOTES.md`](../../pcb/pwm_amp_anti_emf/ASSEMBLY_NOTES.md).
-3. **Rev B.1 Tier 1 Zero-Compromise Cost-Down (`−55%` SMT BOM -> `~$21.19/bd`, 100% Frozen Copper & ZERO Enclosure Change!):** Applied all 8 pad-verified Category A drop-ins (`>= 250` pcs local JLCPCB stock): `L4/L5 -> Bourns SRP5030CA-2R2M` (`C2046809`, AEC-Q200, `13.2/14.5 mΩ`, `10 A Isat`), `L3 -> cjiang FEXU0630S4R7MGS` (`C54140028`, `8.3 A/11 A`, `3.0 mm` H), `Q7/Q8 -> HL S100P06F` (`C41406789`, `-60 V`, **`7.2 mΩ`**, `-100 A`), `Q9/Q10 -> XIN FEI HONG FH3210GS` (`C5453915`, `100 V`, `4.5 mΩ`, `78 A`), `FL1..FL3 -> TDK YFF31AH2A104MT0Y0N` (`C433069`, AEC-Q200, **`100 V, 10 A, 100 nF`**), `C1 -> Lelon HBW330M1JTR-0810` (`C3031615`, `33 µF 63 V 125 °C` hybrid, `4,000 h @ 125 °C`), `C17/C18 -> CCTC TCC1210X7R475K101MT` (`C49451356`), `D3 -> Brightking 5.0SMDJ30CA/TR13` (`C522688`), keeping `L1 = PLT10HH9016R0PNL` (`C2662173`, `251` stk) and `L2/L6 = TDK ACM90V` (`C87510`, `3,404` stk). Re-tuned gate turn-on dead-time resistors (`R11/R12: 4.7k -> 10k C17902`, `R13/R14: 10k -> 18k C17921`, eliminating `C17936` -> `44` unique SKUs!) for the faster low-`Crss` (`48/52 pF`) SGT MOSFETs, cutting worst-case `9 V` GSA 28 `Q9.I` peak from `5.71 A -> 3.06 A` (**0.00 A shoot-through** across all 8/8 scenarios!).
+3. **Rev B.1/B.2 Tier 1 Cost-Down & Live JLCPCB SMT Fixes (`−59%` SMT BOM -> `~$19.30/bd`, 100% Frozen Copper & ZERO Enclosure Change!):** Applied all verified Category A drop-ins (`>= 251` pcs active local JLCPCB SMT stock): `L2/L6 -> SXN SMCM9070-701T` (`C467043`, `1,826` stk, `leastPatch=2`, `-40..+125 °C`, `80 V`, `5 A`, `700 Ω @ 100 MHz`, `10 mΩ`, unified into single BOM row `L2,L6`, `ov=0.99/0.99` EasyEDA fit per `#334/#335`), `14× 100 pF 100 V C0G -> YAGEO CC0603JRNPO0BN101` (`C107033`, `896,528` stk per `#332`), `L4/L5 -> Bourns SRP5030CA-2R2M` (`C2046809`, AEC-Q200, `13.2/14.5 mΩ`, `10 A Isat`), `L3 -> cjiang FEXU0630S4R7MGS` (`C54140028`, `8.3 A/11 A`, `3.0 mm` H), `Q7/Q8 -> HL S100P06F` (`C41406789`, `-60 V`, **`7.2 mΩ`**, `-100 A`), `Q9/Q10 -> XIN FEI HONG FH3210GS` (`C5453915`, `100 V`, `4.5 mΩ`, `78 A`), `FL1..FL3 -> TDK YFF31AH2A104MT0Y0N` (`C433069`, AEC-Q200, **`100 V, 10 A, 100 nF`**), `C1 -> Lelon HBW330M1JTR-0810` (`C3031615`, `33 µF 63 V 125 °C` hybrid, `4,000 h @ 125 °C`), `C17/C18 -> CCTC TCC1210X7R475K101MT` (`C49451356`), `D3 -> Brightking 5.0SMDJ30CA/TR13` (`C522688`), keeping `L1 = PLT10HH9016R0PNL` (`C2662173`, `251` stk). Re-tuned gate turn-on dead-time resistors (`R11/R12: 4.7k -> 10k C17902`, `R13/R14: 10k -> 18k C17921`, `44` unique SKUs) for **0.00 A shoot-through** across all 8/8 scenarios, and added 16 crisp `0.80 mm` `+`/`-` silkscreen polarity marks on `D6..D13` (`>= 0.80 mm` clear of pads / `>= 1.13 mm` clear of vias)!
 4. **Cooler Output Striplines (`13.8 °C -> 8.8 / 9.6 °C`) & Live Sandbox Scopes (`#222`):** Widened buried `In2.Cu` `OUT1_FT`/`OUT2_FT` striplines so all `4/4` chains run `<= 11.9 °C @ 4.69 A`, and added live `ui.watch` scopes (`OUT1_EXT`, `OUT2_EXT`, `VIN_CORE`, `RTN_EXT`) + bar gauges (`M1.rpm`, `M1.i`, `Q7.Tj`, `Q8.Tj`, `M1.Tw`).
 
 | Gate / Audit Metric | Target / Requirement | Achieved (`pwm_amp_anti_emf` Rev B.1) | Verdict |
 | :--- | :--- | :--- | :---: |
-| **Nihil 14-Step PCB Gate** | 14/14 steps green (`run-213`) | `verdict: green`, step 14 (`fab`), KiCad `10.0.6` | **PASS** |
+| **Nihil 14-Step PCB Gate** | 14/14 steps green (`run-235`) | `verdict: green`, step 14 (`fab`), KiCad `10.0.6` | **PASS** |
 | **TVS-02 Protection Coordination** | All `VIN_*`, `SIG_*`, `OUT_*` checked at real `48.4 V` clamp | **`23/23` protected nets truthfully verified at `48.4 V`** (`0` problems; `Q1/Q2` `160 V`, `D4/D5` `SMF30A`, `C1` `63 V`, `FL1..FL3` `100 V`) | **PASS** |
 | **Schematic ERC** | `0` errors / `0` warnings | `0` errors / `0` warnings (`51` nets, `131` symbols) | **PASS** |
 | **Placement DRC** | `0` errors / `0` warnings / `0` overhang | `0` errors / `0` warnings / `0.0 mm` overhang | **PASS** |
@@ -136,15 +136,15 @@ All **8/8 scenarios** pass both pre-route and post-route (`run-213`) with **`STR
 
 ---
 
-## 8. JLCPCB / LCSC Turnkey Manufacturing & SHA-256 Manifest (Rev B.1)
+## 8. JLCPCB / LCSC Turnkey Manufacturing & SHA-256 Manifest (Rev B.2)
 
 - **Fab Package (`pcb/pwm_amp_anti_emf/fab/`):**
-  - Gerbers + Drill Zip: `pwm_amp_anti_emf_gerbers.zip` (`157,584 B`, `sha256:f5701d7551a30eca3990cf7009f8ee32e8331f26afd822b059a9bae13527be27`)
-  - Turnkey BOM: `BOM_pwm_amp_anti_emf.csv` (`3,147 B`, `sha256:8fe239bcf051550ea3929dd9a9bb6b33c3e5abe256a5dbf952c018eab30c228e`, `51` rows / `124` placed / `123` LCSC = `99.19%`)
-  - Turnkey CPL: `CPL_pwm_amp_anti_emf.csv` (`4,285 B`, `sha256:bd9b2cbe07892a58ed77f05405be3725b997b19bfbe467fc49b52e61ed5c5af4`, `124` placements — **bit-for-bit identical to Rev B `286db43`!**)
-  - Board Fab Note: `FAB_ORDER_NOTE.txt` (`1,338 B`, `sha256:0bd5f305ded49a04c543ee780aafd6e74b707276031dd53c9f4cddaedbe15d1c`)
-  - 3-D Mechanical STEP: `pwm_amp_anti_emf.step` (`1,564,308 B`, `sha256:5ae0bd6e48a980a6d0462ac26d3a97fb88b7053b7258fd56767e12fa7cad46e4` — zero Enclosure #4 Rev B impact!)
-  - Verified Netlist & Results: `pwm_amp_anti_emf_netlist.json` (`sha256:47bbefcddbdc54133405ca2843c52b8ea5f6ed6764a587b3d17c53a035e44cb6`), `pwm_amp_anti_emf_results.json` (`sha256:8fce8ef3140d43a76b4763bfdb22fb841afde1004496bad2bf3561e13fcb9e78`)
+  - Gerbers + Drill Zip: `pwm_amp_anti_emf_gerbers.zip` (`157,416 B`, `sha256:5b8ad2443ff9370eae64a692947ddd28e10b4589278135f25acd6745d0687e60`)
+  - Turnkey BOM: `BOM_pwm_amp_anti_emf.csv` (`3,085 B`, `sha256:e118b2212171434ee9cd13c7d7b501a5753f88883603aeaafa21e0eb5b872ebc`, `50` rows / `124` placed / `123` LCSC = `99.19%`, unified `L2,L6` `C467043` + `14×` `C107033`!)
+  - Turnkey CPL: `CPL_pwm_amp_anti_emf.csv` (`4,285 B`, `sha256:bd9b2cbe07892a58ed77f05405be3725b997b19bfbe467fc49b52e61ed5c5af4`, `124` placements — **bit-for-bit identical to Rev B `286db43` & Rev B.1 `d6e0c53`!**)
+  - Board Fab Note: `FAB_ORDER_NOTE.txt` (`1,338 B`, `sha256:3006e61a1158fbfe4ecf5b4acf0a066207e79ce4988dad54732d8f713c856732`)
+  - 3-D Mechanical STEP: `pwm_amp_anti_emf.step` (`1,564,308 B`, `sha256:47532d49b8035ad31e7c47968dd89da680a7fcd1ff6121fe884906c709f279f0` — zero Enclosure #4 Rev B impact!)
+  - Verified Netlist & Results: `pwm_amp_anti_emf_netlist.json` (`sha256:8d1f557829ccb8fc32f5d4a635d805f5fdfc42048252e8da14f44b71454fa7cf`), `pwm_amp_anti_emf_results.json` (`sha256:8d261bfc898c1c95e8c86eccfbfa0878f05e47ff1c01bc10a0958939a77800bc`)
 - **Full Step-by-Step Assembly Instructions:** See [`pcb/pwm_amp_anti_emf/ASSEMBLY_NOTES.md`](../../pcb/pwm_amp_anti_emf/ASSEMBLY_NOTES.md) for JLCPCB settings, ENIG vs HASL option, `SH1` hand-solder + Kapton strip, 90°-folded `F3`/`F4` lead-forming, and soft silicone lid bumper guidance.
 
 ---
@@ -174,7 +174,7 @@ All **8/8 scenarios** pass both pre-route and post-route (`run-213`) with **`STR
 | **`C1`** | Bulk Hybrid Polymer (`HBW330M1JTR-0810`, `63 V`) | `(40.5, 32.5)` | `(-34.5, +2.5)` | `[33.81..47.20] × [26.96..38.05]` | `10.2` | Tallest non-terminal SMT part |
 | **`L1`** | Input LF CM Choke (`PLT10HH9016R0PNL`) | `(22.2, 24.5)` | `(-52.8, +10.5)` | `[18.46..25.95] × [16.06..32.95]` | `9.4` | Input EMI zone |
 | **`L3`** | Input DM Inductor (`FEXU0630S4R7MGS`) | `(43.2, 18.0)` | `(-31.8, +17.0)` | `[39.63..46.78] × [14.33..21.68]` | `3.0` | `3.1 mm` shorter than Rev B `XAL6060` |
-| **`L2`, `L6`** | Input / Output HF CM Chokes (`ACM90V`) | `(32.5, 21.5)` / `(126.2, 35.0)` | `(-42.5, +13.5)` / `(+51.2, 0.0)` | `11.9 × 7.9 mm` each | `4.5` | Moat straddlers |
+| **`L2`, `L6`** | Input / Output HF CM Chokes (`SMCM9070-701T`) | `(32.5, 21.5)` / `(126.2, 35.0)` | `(-42.5, +13.5)` / `(+51.2, 0.0)` | `11.9 × 7.9 mm` each | `4.8` | Moat straddlers (`C467043`, active SMT) |
 | **`L4`, `L5`** | Output Slew Inductors (`SRP5030CA-2R2M`) | `(113.2, 26.5)` / `(113.2, 43.5)` | `(+38.2, +8.5)` / `(+38.2, -8.5)` | `6.1 × 6.3 mm` each | `3.0` | Output EMI zone (AEC-Q200) |
 | **`B.Cu` Bottom Envelope** | `SOT-23` `Q1/Q2`, passives, trimmed THT leads | Bottom side (`-Z`) | — | See `cad_fit.json` | **`1.10` SMD / `<= 1.5–2.0` THT** | Cleared by `>= 3.5 mm` standoff bosses in Enclosure #4 Rev B |
 
@@ -191,4 +191,4 @@ Load `pcb/pwm_amp_anti_emf/pwm_amp_anti_emf_netlist.json` in Nihil Circuit Sandb
 
 ### 10.2 Before-vs-After RTX 5090 CUDA 3-D Yee FDTD `--re` & TLM PDN Comparison (`@emi-sim`)
 - **Baseline Demo:** `L:\Dev\nihil\demo\pcb\example_pwm_amp\pwm_drive_netlist.json` + `kicad/pwm_amp.kicad_pcb`
-- **Upgraded Anti-EMF Board (Rev B.1):** `L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\pwm_amp_anti_emf_netlist.json` (`sha256:47bbefcddbdc54133405ca2843c52b8ea5f6ed6764a587b3d17c53a035e44cb6`) + `L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\kicad\pwm_amp_anti_emf.kicad_pcb` + `scenarios/emissions.cscn` (`fields.re.distance_m = 3.0`, `f_rep = 1000 Hz`)
+- **Upgraded Anti-EMF Board (Rev B.2):** `L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\pwm_amp_anti_emf_netlist.json` (`sha256:8d1f557829ccb8fc32f5d4a635d805f5fdfc42048252e8da14f44b71454fa7cf`) + `L:\Dev\emf_volt\pcb\pwm_amp_anti_emf\kicad\pwm_amp_anti_emf.kicad_pcb` + `scenarios/emissions.cscn` (`fields.re.distance_m = 3.0`, `f_rep = 1000 Hz`)
