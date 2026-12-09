@@ -466,7 +466,18 @@ def run_usb_qc_emi_suite() -> Dict[str, Any]:
     print("[Priority #3] Running Universal 6-33 V USB-C Charger native Nihil EMI (14 V rail & 28 V direct)...")
     usb_bom = json.loads(USB_BOM_PATH.read_text(encoding="utf-8"))
     emi = usb_bom["emi_parameters_for_sim"]
-    ssfm_factor = 10.0 ** (-10.0 / 20.0)  # Conservative -10 dB SSFM spreading (datasheet achieves 12-15 dB)
+    # Honor actual BOM SSFM span strictly: LM61460AANRJRR (C2864505) has 0% SSFM (0 dB credit),
+    # while SSFM-enabled parts (e.g., +/-2% LM61460AFSQRJRRQ1 -> ~6 dB, 20% LT8640SIV -> ~10 dB)
+    # receive conservative datasheet-backed spreading credit only when present.
+    ssfm_span_pct = float(emi.get("ssfm_span_pct", 0.0))
+    if ssfm_span_pct >= 15.0:
+        ssfm_db = 10.0
+    elif ssfm_span_pct >= 1.5:
+        ssfm_db = 6.0
+    else:
+        ssfm_db = 0.0
+    ssfm_factor = 10.0 ** (-ssfm_db / 20.0)
+    ssfm_spread_frac = ssfm_span_pct / 100.0
     z_ant_usb = float(emi["output_quarantine_filter"]["usb_cable_antenna_model"]["z_cm_ohm"])
 
     def _run_usb_rail(tag: str, v_in_v: float, v_out_v: float, i_out_a: float) -> Dict[str, Any]:
@@ -494,8 +505,8 @@ def run_usb_qc_emi_suite() -> Dict[str, Any]:
         _, h_ant_dm = extract_nihil_ac_curve(res_dm, "sweep", "USB_CABLE_ANT")
 
         duty = min(0.95, max(0.10, v_out_v / v_in_v))
-        v_sw = _trap_env(f_hz, v_in_v, float(emi["f_sw_hz"]), duty, float(emi["t_rise_ns"]) * 1e-9, ssfm_spread_frac=0.20) * ssfm_factor
-        i_dm = _trap_env(f_hz, i_out_a, float(emi["f_sw_hz"]), duty, float(emi["t_rise_ns"]) * 1e-9, ssfm_spread_frac=0.20) * ssfm_factor
+        v_sw = _trap_env(f_hz, v_in_v, float(emi["f_sw_hz"]), duty, float(emi["t_rise_ns"]) * 1e-9, ssfm_spread_frac=ssfm_spread_frac) * ssfm_factor
+        i_dm = _trap_env(f_hz, i_out_a, float(emi["f_sw_hz"]), duty, float(emi["t_rise_ns"]) * 1e-9, ssfm_spread_frac=ssfm_spread_frac) * ssfm_factor
 
         i_cable_a = np.hypot(np.abs(h_ant_cm) * v_sw, np.abs(h_ant_dm) * i_dm) / z_ant_usb
         e_cable_dbuv_m = efield_to_dbuv_m(cm_current_to_harness_efield_1m(f_hz, i_cable_a, cable_length_m=1.0))
