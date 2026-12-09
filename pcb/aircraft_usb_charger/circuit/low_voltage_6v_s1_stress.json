@@ -16,8 +16,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 6.68469593568591,
+     "t_s": 0.0010000390793259396,
+     "value": 6.628332547721839,
      "violated": false
     },
     {
@@ -44,8 +44,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 6.68469593568591,
+     "t_s": 0.0010000390793259396,
+     "value": 6.628332547721839,
      "violated": false
     },
     {
@@ -72,8 +72,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 6.68469593568591,
+     "t_s": 0.0010000390793259396,
+     "value": 6.628332547721839,
      "violated": false
     },
     {
@@ -100,8 +100,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 6.682596778277564,
+     "t_s": 0.0010000390793259396,
+     "value": 6.626648264668482,
      "violated": false
     },
     {
@@ -198,8 +198,8 @@
      "pin": "S",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 6.682596778277564,
+     "t_s": 0.0010000390793259396,
+     "value": 6.626648264668482,
      "violated": false
     },
     {
@@ -217,7 +217,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -231,7 +231,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -245,7 +245,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DRV",
@@ -259,21 +259,21 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
-     "limit": -60.0,
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
+     "limit": 60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "U1",
      "peak": null,
      "pin": "IN_SYS",
-     "quantity": "v_pin_min",
+     "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.0010000390793259396,
+     "value": 6.626648264668482,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -287,7 +287,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_OVP",
@@ -301,7 +301,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DVDT",
@@ -315,7 +315,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -329,7 +329,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_SHDN",
@@ -343,7 +343,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_FLT",
@@ -357,7 +357,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_PGTH",
@@ -371,7 +371,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "BUCK_EN",
@@ -385,7 +385,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -399,7 +399,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -455,7 +455,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23040 / UNI-ROYAL 0603WAF4021T5E: 4.02k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25981 / UNI-ROYAL 0603WAF8201T5E: 8.2k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -492,8 +492,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 6.68259509837062,
+     "t_s": 0.0010000390793259396,
+     "value": 6.626646983433072,
      "violated": false
     },
     {
@@ -506,8 +506,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 1.5421301564468064,
+     "t_s": 0.0010000390793259396,
+     "value": 1.529225096643047,
      "violated": false
     },
     {
@@ -520,8 +520,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 1.5421301564468064,
+     "t_s": 0.0010000390793259396,
+     "value": 1.529225096643047,
      "violated": false
     },
     {
@@ -534,8 +534,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 0.23365590672502104,
+     "t_s": 0.0010000390793259396,
+     "value": 0.23170074423006753,
      "violated": false
     },
     {
@@ -548,8 +548,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 0.23365590672502104,
+     "t_s": 0.0010000390793259396,
+     "value": 0.23170074423006753,
      "violated": false
     },
     {
@@ -562,8 +562,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 6.192408117197835,
+     "t_s": 0.0021264642079740002,
+     "value": 6.142538044533396,
      "violated": false
     },
     {
@@ -576,8 +576,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 1.4981632360988208,
+     "t_s": 0.0021264642079740002,
+     "value": 1.4860978961207127,
      "violated": false
     },
     {
@@ -590,8 +590,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 1.4981632360988208,
+     "t_s": 0.0021264642079740002,
+     "value": 1.4860978961207127,
      "violated": false
     },
     {
@@ -604,8 +604,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 6.68259509837062,
+     "t_s": 0.0010000390793259396,
+     "value": 6.626646983433072,
      "violated": false
     },
     {
@@ -618,8 +618,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 6.682549155925275,
+     "t_s": 0.0010000390793259396,
+     "value": 6.62663357264237,
      "violated": false
     },
     {
@@ -632,8 +632,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 6.192408117197835,
+     "t_s": 0.0021264642079740002,
+     "value": 6.142538044533396,
      "violated": false
     },
     {
@@ -646,8 +646,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 6.192408117197835,
+     "t_s": 0.0021264642079740002,
+     "value": 6.142538044533396,
      "violated": false
     },
     {
@@ -660,8 +660,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 6.192408117197835,
+     "t_s": 0.0021264642079740002,
+     "value": 6.142538044533396,
      "violated": false
     },
     {
@@ -674,8 +674,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -688,8 +688,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -702,8 +702,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102622675277664,
-     "value": 6.402012467333027,
+     "t_s": 0.012102308575840314,
+     "value": 6.403369168990917,
      "violated": false
     },
     {
@@ -716,8 +716,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102622675277664,
-     "value": 6.402012467333027,
+     "t_s": 0.012102308575840314,
+     "value": 6.403369168990917,
      "violated": false
     },
     {
@@ -730,8 +730,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102622675277664,
-     "value": 6.402012467333027,
+     "t_s": 0.012102308575840314,
+     "value": 6.403369168990917,
      "violated": false
     },
     {
@@ -744,8 +744,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102622675277664,
-     "value": 6.402012467333027,
+     "t_s": 0.012102308575840314,
+     "value": 6.403369168990917,
      "violated": false
     },
     {
@@ -758,8 +758,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -772,8 +772,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -786,8 +786,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -800,8 +800,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -926,8 +926,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -940,8 +940,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -954,8 +954,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -968,8 +968,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -996,8 +996,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015004716021414484,
-     "value": 6.0334626870787975,
+     "t_s": 0.015004950876287552,
+     "value": 6.036392717563358,
      "violated": false
     },
     {
@@ -1010,8 +1010,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015004716021414484,
-     "value": 6.033464740797251,
+     "t_s": 0.015004950876287552,
+     "value": 6.036394774818945,
      "violated": false
     },
     {
@@ -1024,8 +1024,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015004716021414484,
-     "value": 6.0334626870787975,
+     "t_s": 0.015004950876287552,
+     "value": 6.036392717563358,
      "violated": false
     },
     {
@@ -1038,8 +1038,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015004716021414484,
-     "value": 6.033462686463915,
+     "t_s": 0.015004950876287552,
+     "value": 6.03639271695604,
      "violated": false
     },
     {
@@ -1066,8 +1066,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448497282135,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376601195844,
      "violated": false
     },
     {
@@ -1080,8 +1080,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 2.0758167900805438,
+     "t_s": 0.012097859692147895,
+     "value": 2.0757938036721097,
      "violated": false
     },
     {
@@ -1094,8 +1094,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 2.0758167900805438,
+     "t_s": 0.012097859692147895,
+     "value": 2.0757938036721097,
      "violated": false
     },
     {
@@ -1136,8 +1136,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015004716021414484,
-     "value": 6.033464740797251,
+     "t_s": 0.015004950876287552,
+     "value": 6.036394774818945,
      "violated": false
     },
     {
@@ -1150,8 +1150,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1164,8 +1164,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1178,8 +1178,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1192,8 +1192,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1206,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1220,8 +1220,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1234,8 +1234,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 2.0447749239918775,
+     "t_s": 0.012088125450795111,
+     "value": 2.044666998695506,
      "violated": false
     },
     {
@@ -1248,8 +1248,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 2.0447749239918775,
+     "t_s": 0.012088125450795111,
+     "value": 2.044666998695506,
      "violated": false
     },
     {
@@ -1262,8 +1262,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012086109112104755,
-     "value": 1.0212163617428598,
+     "t_s": 0.012086115351388104,
+     "value": 1.0212184243336553,
      "violated": false
     },
     {
@@ -1276,8 +1276,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1290,8 +1290,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012086109112104755,
-     "value": 1.0212163617428598,
+     "t_s": 0.012086115351388104,
+     "value": 1.0212184243336553,
      "violated": false
     },
     {
@@ -1304,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012086109112104755,
-     "value": 1.0212163617428598,
+     "t_s": 0.012086115351388104,
+     "value": 1.0212184243336553,
      "violated": false
     },
     {
@@ -1318,8 +1318,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1374,8 +1374,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015009229301109303,
-     "value": -0.1879048365504576,
+     "t_s": 0.015009680486057735,
+     "value": -0.1859209527724587,
      "violated": false
     },
     {
@@ -1388,8 +1388,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012047687273044134,
-     "value": -6.267625548416182e-283,
+     "t_s": 0.012047687250981457,
+     "value": -6.267625536941992e-283,
      "violated": false
     },
     {
@@ -1402,8 +1402,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1416,8 +1416,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0068647800234634595,
-     "value": 5.007090696273808,
+     "t_s": 0.00685362367334639,
+     "value": 5.007090696242979,
      "violated": false
     },
     {
@@ -1430,8 +1430,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0068647800234634595,
-     "value": 5.007090696273808,
+     "t_s": 0.00685362367334639,
+     "value": 5.007090696242979,
      "violated": false
     },
     {
@@ -1444,8 +1444,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0068647800234634595,
-     "value": 5.007090670491099,
+     "t_s": 0.00685362367334639,
+     "value": 5.007090670460288,
      "violated": false
     },
     {
@@ -1458,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1472,8 +1472,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0068647800234634595,
-     "value": 5.007090670491099,
+     "t_s": 0.00685362367334639,
+     "value": 5.007090670460288,
      "violated": false
     },
     {
@@ -1486,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1542,8 +1542,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012076580218536326,
-     "value": 0.021288703995492722,
+     "t_s": 0.012076580189188148,
+     "value": 0.021288708846382478,
      "violated": false
     },
     {
@@ -1556,8 +1556,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012076580218536326,
-     "value": 0.021288703995492722,
+     "t_s": 0.012076580189188148,
+     "value": 0.021288708846382478,
      "violated": false
     },
     {
@@ -1570,8 +1570,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012076580218536326,
-     "value": 0.021278896246658855,
+     "t_s": 0.012076580189188148,
+     "value": 0.021278900284683565,
      "violated": false
     },
     {
@@ -1584,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012076580218536326,
-     "value": 0.021278896246658855,
+     "t_s": 0.012076580189188148,
+     "value": 0.021278900284683565,
      "violated": false
     },
     {
@@ -1598,8 +1598,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -1612,8 +1612,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 2.6608042499833506,
+     "t_s": 0.012088125450795111,
+     "value": 2.66080045328637,
      "violated": false
     },
     {
@@ -1626,8 +1626,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012085147807271438,
-     "value": 5.164323128658356,
+     "t_s": 0.012085148259525946,
+     "value": 5.164323614400195,
      "violated": false
     },
     {
@@ -1640,8 +1640,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082667134380071,
-     "value": 5.187671110880117,
+     "t_s": 0.01208266714161046,
+     "value": 5.187671277414009,
      "violated": false
     },
     {
@@ -1654,8 +1654,8 @@
      "pin": "IN-",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012076580218536326,
-     "value": 0.021288703995492722,
+     "t_s": 0.012076580189188148,
+     "value": 0.021288708846382478,
      "violated": false
     },
     {
@@ -1668,8 +1668,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082667134380071,
-     "value": 5.187671110880117,
+     "t_s": 0.01208266714161046,
+     "value": 5.187671277414009,
      "violated": false
     },
     {
@@ -1682,8 +1682,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082667134380071,
-     "value": 5.252592993899684,
+     "t_s": 0.01208266714161046,
+     "value": 5.252593076581533,
      "violated": false
     },
     {
@@ -1697,7 +1697,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2747449902475667,
+     "value": 0.2747449972301295,
      "violated": false
     },
     {
@@ -1767,7 +1767,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27474152955398845,
+     "value": 0.27474153930523926,
      "violated": false
     },
     {
@@ -1781,7 +1781,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27474490621433373,
+     "value": 0.27474491596566947,
      "violated": false
     },
     {
@@ -1795,7 +1795,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27474153548357677,
+     "value": 0.2747415401960437,
      "violated": false
     },
     {
@@ -1809,7 +1809,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27474491214392044,
+     "value": 0.2747449168564746,
      "violated": false
     },
     {
@@ -1823,7 +1823,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27474490621433373,
+     "value": 0.27474491596566947,
      "violated": false
     },
     {
@@ -1837,7 +1837,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2747449902475667,
+     "value": 0.2747449972301295,
      "violated": false
     },
     {
@@ -1851,7 +1851,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.27474491214392044,
+     "value": 0.2747449168564746,
      "violated": false
     },
     {
@@ -1865,7 +1865,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2747449902475667,
+     "value": 0.2747449972301295,
      "violated": false
     },
     {
@@ -1878,8 +1878,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082667134380071,
-     "value": 5.252592993899684,
+     "t_s": 0.01208266714161046,
+     "value": 5.252593076581533,
      "violated": false
     },
     {
@@ -1893,7 +1893,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2747449902475667,
+     "value": 0.2747449972301295,
      "violated": false
     },
     {
@@ -1906,8 +1906,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082667134380071,
-     "value": 5.252592993899684,
+     "t_s": 0.01208266714161046,
+     "value": 5.252593076581533,
      "violated": false
     },
     {
@@ -1921,7 +1921,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2747449902475667,
+     "value": 0.2747449972301295,
      "violated": false
     },
     {
@@ -1934,8 +1934,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082667134380071,
-     "value": 5.252592993899684,
+     "t_s": 0.01208266714161046,
+     "value": 5.252593076581533,
      "violated": false
     },
     {
@@ -1949,7 +1949,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2747449902475667,
+     "value": 0.2747449972301295,
      "violated": false
     },
     {
@@ -1962,8 +1962,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082667134380071,
-     "value": 5.252592993899684,
+     "t_s": 0.01208266714161046,
+     "value": 5.252593076581533,
      "violated": false
     },
     {
@@ -1977,7 +1977,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2747449902475667,
+     "value": 0.2747449972301295,
      "violated": false
     },
     {
@@ -1990,8 +1990,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082667134380071,
-     "value": 5.252592993899684,
+     "t_s": 0.01208266714161046,
+     "value": 5.252593076581533,
      "violated": false
     },
     {
@@ -2005,7 +2005,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2747449902475667,
+     "value": 0.2747449972301295,
      "violated": false
     },
     {
@@ -2018,8 +2018,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012082667134380071,
-     "value": 5.252592993899684,
+     "t_s": 0.01208266714161046,
+     "value": 5.252593076581533,
      "violated": false
     },
     {
@@ -2033,7 +2033,7 @@
      "quantity": "v_pin_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 0.2747449902475667,
+     "value": 0.2747449972301295,
      "violated": false
     },
     {
@@ -2060,8 +2060,8 @@
      "pin": "VBUS_C_MON_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012047687273044134,
-     "value": -6.267625548416182e-283,
+     "t_s": 0.012047687250981457,
+     "value": -6.267625536941992e-283,
      "violated": false
     },
     {
@@ -2074,8 +2074,8 @@
      "pin": "CC2",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012080996142501745,
-     "value": -0.09935543558491759,
+     "t_s": 0.012080996078164754,
+     "value": -0.09935581315502308,
      "violated": false
     },
     {
@@ -2088,8 +2088,8 @@
      "pin": "CC1",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012080996142501745,
-     "value": -0.09935543770561354,
+     "t_s": 0.012080996078164754,
+     "value": -0.09935581345300097,
      "violated": false
     },
     {
@@ -2144,8 +2144,8 @@
      "pin": "CSP",
      "quantity": "v_pin_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012084309607478336,
-     "value": -0.004545930673543482,
+     "t_s": 0.01208430973591384,
+     "value": -0.004545974034211786,
      "violated": false
     },
     {
@@ -2200,8 +2200,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000286902139667,
-     "value": 7.4825856078662705,
+     "t_s": 0.0010000281259367524,
+     "value": 7.519371668923134,
      "violated": false
     },
     {
@@ -2214,8 +2214,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0010000406902139667,
-     "value": 6.925366011583905,
+     "t_s": 0.0010000341259367525,
+     "value": 6.866421686500577,
      "violated": false
     },
     {
@@ -2256,8 +2256,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 6.194168561651313,
+     "t_s": 0.0021264642079740002,
+     "value": 6.144467820912452,
      "violated": false
     },
     {
@@ -2270,8 +2270,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 6.192461907378108,
+     "t_s": 0.0021264642079740002,
+     "value": 6.142615791597691,
      "violated": false
     },
     {
@@ -2284,8 +2284,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102622675277664,
-     "value": 6.402015658838605,
+     "t_s": 0.012102308575840314,
+     "value": 6.403319899326676,
      "violated": false
     },
     {
@@ -2298,8 +2298,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102622675277664,
-     "value": 6.402015658838605,
+     "t_s": 0.012102308575840314,
+     "value": 6.403319899326676,
      "violated": false
     },
     {
@@ -2312,8 +2312,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012102622675277664,
-     "value": 6.402015658838605,
+     "t_s": 0.012102308575840314,
+     "value": 6.403319899326676,
      "violated": false
     },
     {
@@ -2326,8 +2326,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492350198631237,
+     "t_s": 0.012097859692147895,
+     "value": 6.492491147487351,
      "violated": false
     },
     {
@@ -2340,8 +2340,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448397689385,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376727458041,
      "violated": false
     },
     {
@@ -2354,8 +2354,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.49244848134777,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376621398192,
      "violated": false
     },
     {
@@ -2368,8 +2368,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492448494493226,
+     "t_s": 0.012097859692147895,
+     "value": 6.492376604730863,
      "violated": false
     },
     {
@@ -2382,8 +2382,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492350198631237,
+     "t_s": 0.012097859692147895,
+     "value": 6.492491147487351,
      "violated": false
     },
     {
@@ -2396,8 +2396,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492442502991678,
+     "t_s": 0.012097859692147895,
+     "value": 6.492384160374522,
      "violated": false
     },
     {
@@ -2410,8 +2410,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492350198631237,
+     "t_s": 0.012097859692147895,
+     "value": 6.492491147487351,
      "violated": false
     },
     {
@@ -2424,8 +2424,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012096726089090156,
-     "value": 6.492442502991678,
+     "t_s": 0.012097859692147895,
+     "value": 6.492384160374522,
      "violated": false
     },
     {
@@ -2453,7 +2453,7 @@
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 5.1050518603545925e-06,
+     "value": 5.109925180768471e-06,
      "violated": false
     },
     {
@@ -2466,8 +2466,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.12491590965722,
+     "t_s": 0.012088125450795111,
+     "value": 5.12477983615539,
      "violated": false
     },
     {
@@ -2480,8 +2480,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.12491590965722,
+     "t_s": 0.012088125450795111,
+     "value": 5.12477983615539,
      "violated": false
     },
     {
@@ -2494,8 +2494,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834904819032,
+     "t_s": 0.012088125450795111,
+     "value": 5.124685247805833,
      "violated": false
     },
     {
@@ -2508,8 +2508,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834288168907,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684304752402,
      "violated": false
     },
     {
@@ -2522,8 +2522,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 4.10469233015537,
+     "t_s": 0.012088125450795111,
+     "value": 4.104636273292115,
      "violated": false
     },
     {
@@ -2536,8 +2536,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.12491590965722,
+     "t_s": 0.012088125450795111,
+     "value": 5.12477983615539,
      "violated": false
     },
     {
@@ -2550,8 +2550,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012799889046468478,
-     "value": 5.095821592201527,
+     "t_s": 0.01283328496065073,
+     "value": 5.09578221740569,
      "violated": false
     },
     {
@@ -2564,8 +2564,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834904819032,
+     "t_s": 0.012088125450795111,
+     "value": 5.124685247805833,
      "violated": false
     },
     {
@@ -2620,8 +2620,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012076580218536326,
-     "value": 0.02127889235465393,
+     "t_s": 0.012076580189188148,
+     "value": 0.021278896392346733,
      "violated": false
     },
     {
@@ -2635,7 +2635,7 @@
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 1.9212025490704387e-05,
+     "value": 1.9214573073543517e-05,
      "violated": false
     },
     {
@@ -2649,7 +2649,7 @@
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 1.9207177696906053e-05,
+     "value": 1.9205147143978862e-05,
      "violated": false
     },
     {
@@ -2662,8 +2662,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081845897830939,
-     "value": 5.33720477363404,
+     "t_s": 0.01208184584445877,
+     "value": 5.337204475076692,
      "violated": false
     },
     {
@@ -2676,8 +2676,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081845897830939,
-     "value": 5.337204773513289,
+     "t_s": 0.01208184584445877,
+     "value": 5.3372044749526575,
      "violated": false
     },
     {
@@ -2690,8 +2690,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081845897830939,
-     "value": 5.337204773295538,
+     "t_s": 0.01208184584445877,
+     "value": 5.3372044747258345,
      "violated": false
     },
     {
@@ -2704,8 +2704,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081845897830939,
-     "value": 5.33720478551597,
+     "t_s": 0.01208184584445877,
+     "value": 5.337204486865497,
      "violated": false
     },
     {
@@ -2719,7 +2719,7 @@
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000025038729046,
-     "value": 5.352263221421578,
+     "value": 5.352263341212379,
      "violated": false
     },
     {
@@ -2732,8 +2732,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012081845897830939,
-     "value": 5.337711829941504,
+     "t_s": 0.01208184584445877,
+     "value": 5.337711387376827,
      "violated": false
     }
    ],
@@ -2807,13 +2807,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R2",
-     "peak": 0.00011673280631287041,
+     "peak": 0.00011786473298492573,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.0010000486902139666,
+     "t_peak_s": 0.0010000390793259396,
      "t_s": 0.03,
-     "value": 8.990674290695576e-05,
+     "value": 8.990636036542129e-05,
      "violated": false
     },
     {
@@ -2822,13 +2822,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R3",
-     "peak": 2.971369248493706e-05,
+     "peak": 3.0001700125336307e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.0010000486902139666,
+     "t_peak_s": 0.0010000390793259396,
      "t_s": 0.03,
-     "value": 2.2885349626109648e-05,
+     "value": 2.288525225203457e-05,
      "violated": false
     },
     {
@@ -2837,13 +2837,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R4",
-     "peak": 5.306013464225008e-06,
+     "peak": 5.357440176048357e-06,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.0010000486902139666,
+     "t_peak_s": 0.0010000390793259396,
      "t_s": 0.03,
-     "value": 4.086669430817538e-06,
+     "value": 4.08665204255431e-06,
      "violated": false
     },
     {
@@ -2852,13 +2852,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.00046830354729284396,
+     "peak": 0.00046047938996074075,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.002088380286558769,
+     "t_peak_s": 0.0021264642079740002,
      "t_s": 0.03,
-     "value": 0.00039775556261921144,
+     "value": 0.00039775381577925744,
      "violated": false
     },
     {
@@ -2867,13 +2867,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.00014945857370113712,
+     "peak": 0.00014696150232135035,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.002088380286558769,
+     "t_peak_s": 0.0021264642079740002,
      "t_s": 0.03,
-     "value": 0.00012694325730393485,
+     "value": 0.00012694269980295908,
      "violated": false
     },
     {
@@ -2888,7 +2888,7 @@
      "scenario": "low_voltage_6v",
      "t_peak_s": 0.001000003,
      "t_s": 0.03,
-     "value": 7.330515299230813e-18,
+     "value": 7.325889511307193e-18,
      "violated": false
     },
     {
@@ -2925,13 +2925,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 0.7316848231293827,
+     "peak": 0.7259672685341964,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012089436445739388,
+     "t_peak_s": 0.012089432524717387,
      "t_s": 0.03,
-     "value": 2.2848264369012466e-05,
+     "value": 2.1477849195809857e-05,
      "violated": false
     },
     {
@@ -2940,13 +2940,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R24",
-     "peak": 6.2234085758566826e-15,
+     "peak": 6.223408580364602e-15,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
      "t_peak_s": 0.012000003,
      "t_s": 0.03,
-     "value": 2.629150089199501e-21,
+     "value": 2.6291929075365436e-21,
      "violated": false
     },
     {
@@ -2970,13 +2970,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.0001948757243073018,
+     "peak": 0.00019503014704259295,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012098640173093034,
+     "t_peak_s": 0.012097859692147895,
      "t_s": 0.03,
-     "value": 0.00014575260192993664,
+     "value": 0.00014575193853740215,
      "violated": false
     },
     {
@@ -2985,13 +2985,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 9.159158118634777e-05,
+     "peak": 9.166415982457596e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012098640173093034,
+     "t_peak_s": 0.012097859692147895,
      "t_s": 0.03,
-     "value": 6.85038160138485e-05,
+     "value": 6.850350422740314e-05,
      "violated": false
     },
     {
@@ -3015,13 +3015,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 6.323061983864608e-05,
+     "peak": 6.322062603991355e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012089436445739388,
+     "t_peak_s": 0.012089432524717387,
      "t_s": 0.03,
-     "value": 6.02476548468286e-05,
+     "value": 6.0248326127055676e-05,
      "violated": false
     },
     {
@@ -3030,13 +3030,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 2.1034715314072114e-05,
+     "peak": 2.1031390714324537e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012089436445739388,
+     "t_peak_s": 0.012089432524717387,
      "t_s": 0.03,
-     "value": 2.0042382560320203e-05,
+     "value": 2.004260587273448e-05,
      "violated": false
     },
     {
@@ -3049,8 +3049,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 2.0447053674382462e-14,
+     "t_s": 0.012088125450795111,
+     "value": 2.044657712913043e-14,
      "violated": false
     },
     {
@@ -3059,13 +3059,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 2.0899229469778734e-05,
+     "peak": 2.0899194270643085e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012086774578831682,
+     "t_peak_s": 0.012086785384523773,
      "t_s": 0.03,
-     "value": 2.004195553521367e-05,
+     "value": 2.004217903345359e-05,
      "violated": false
     },
     {
@@ -3074,13 +3074,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 0.0002600157957330382,
+     "peak": 0.00026001585830148115,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012399335086960669,
+     "t_peak_s": 0.0123910707907377,
      "t_s": 0.03,
-     "value": 0.00025010304234880106,
+     "value": 0.00025011228271809875,
      "violated": false
     },
     {
@@ -3089,13 +3089,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.0024515291661657197,
+     "peak": 0.002451529166155093,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
      "t_peak_s": 0.012000003,
      "t_s": 0.03,
-     "value": 1.2596172276144887e-07,
+     "value": 1.259609689784613e-07,
      "violated": false
     },
     {
@@ -3104,13 +3104,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.09037566436857916,
+     "peak": 0.09037582486442317,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012077008346144688,
+     "t_peak_s": 0.01207700832131105,
      "t_s": 0.03,
-     "value": 0.03988105434549357,
+     "value": 0.039882527802075136,
      "violated": false
     },
     {
@@ -3119,13 +3119,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 2.8781909200267186e-11,
+     "peak": 2.8782137785174545e-11,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012080996142501745,
+     "t_peak_s": 0.012080996078164754,
      "t_s": 0.03,
-     "value": 2.407825545803388e-16,
+     "value": 2.395179347105582e-16,
      "violated": false
     },
     {
@@ -3134,13 +3134,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 0.0018378710655644866,
+     "peak": 0.0018371664742564064,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012089436445739388,
+     "t_peak_s": 0.012089432524717387,
      "t_s": 0.03,
-     "value": 0.0016714051254669206,
+     "value": 0.0016714237207220183,
      "violated": false
     },
     {
@@ -3153,8 +3153,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012089436445739388,
-     "value": 0.0019856734811148948,
+     "t_s": 0.012089432524717387,
+     "value": 0.001985283506508482,
      "violated": false
     },
     {
@@ -3167,8 +3167,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 0.0007466757303934201,
+     "t_s": 0.012088125450795111,
+     "value": 0.0007466314295950571,
      "violated": false
     },
     {
@@ -3177,13 +3177,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB1",
-     "peak": 4.257740897307412,
+     "peak": 4.2577418674935155,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.012076580218536326,
+     "t_peak_s": 0.012076580189188148,
      "t_s": 0.03,
-     "value": 2.824214608573323,
+     "value": 2.824266780275388,
      "violated": false
     },
     {
@@ -3192,13 +3192,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB2",
-     "peak": 2.7477113513767063e-09,
+     "peak": 2.7477114018413895e-09,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "low_voltage_6v",
      "t_peak_s": 0.015000000999999999,
      "t_s": 0.03,
-     "value": 1.3145297117596572e-13,
+     "value": 1.314499501963735e-13,
      "violated": false
     },
     {
@@ -3207,13 +3207,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB3",
-     "peak": 2.7477113009120235e-09,
+     "peak": 2.7477113513767063e-09,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "low_voltage_6v",
      "t_peak_s": 0.015000000999999999,
      "t_s": 0.03,
-     "value": 1.314529713831574e-13,
+     "value": 1.3144994647362745e-13,
      "violated": false
     },
     {
@@ -3227,7 +3227,7 @@
      "quantity": "p_peak",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000007,
-     "value": 2.3525736567555135e-09,
+     "value": 2.352573709409296e-09,
      "violated": false
     },
     {
@@ -3241,7 +3241,7 @@
      "quantity": "i_peak",
      "scenario": "low_voltage_6v",
      "t_s": 0.015000000999999999,
-     "value": 2.747735647648086e-09,
+     "value": 2.7477358311797602e-09,
      "violated": false
     }
    ],
@@ -3261,8 +3261,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021233668927848576,
-     "value": 6.0223035205098805,
+     "t_s": 0.002160827283982019,
+     "value": 6.017311353408,
      "violated": false
     },
     {
@@ -3275,8 +3275,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021233668927848576,
-     "value": 6.022303076188394,
+     "t_s": 0.002160827283982019,
+     "value": 6.017311206368027,
      "violated": false
     },
     {
@@ -3289,7 +3289,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002024449664732426,
+     "t_s": 0.0020132933108354947,
      "value": 0.0,
      "violated": false
     },
@@ -3303,7 +3303,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002024449664732426,
+     "t_s": 0.0020132933108354947,
      "value": 0.0,
      "violated": false
     },
@@ -3317,8 +3317,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 6.194168561651313,
+     "t_s": 0.0021264642079740002,
+     "value": 6.144467820912452,
      "violated": false
     },
     {
@@ -3331,8 +3331,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002088380286558769,
-     "value": 6.192461907378108,
+     "t_s": 0.0021264642079740002,
+     "value": 6.142615791597691,
      "violated": false
     },
     {
@@ -3345,8 +3345,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021148222087742394,
-     "value": 6.190876161873522,
+     "t_s": 0.0021535369133906215,
+     "value": 6.148720419720141,
      "violated": false
     },
     {
@@ -3359,8 +3359,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021148222087742394,
-     "value": 6.190876161873522,
+     "t_s": 0.0021535369133906215,
+     "value": 6.148720419720141,
      "violated": false
     },
     {
@@ -3373,8 +3373,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021148222087742394,
-     "value": 6.190876161873522,
+     "t_s": 0.0021535369133906215,
+     "value": 6.148720419720141,
      "violated": false
     },
     {
@@ -3387,8 +3387,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021100681237878915,
-     "value": 6.234417179693222,
+     "t_s": 0.0021472596609593115,
+     "value": 6.182627279924899,
      "violated": false
     },
     {
@@ -3401,8 +3401,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021100681237878915,
-     "value": 6.234370835250509,
+     "t_s": 0.0021472596609593115,
+     "value": 6.182645584504025,
      "violated": false
     },
     {
@@ -3415,8 +3415,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021100681237878915,
-     "value": 6.2343707920864855,
+     "t_s": 0.0021472596609593115,
+     "value": 6.182645599424315,
      "violated": false
     },
     {
@@ -3429,8 +3429,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021100681237878915,
-     "value": 6.234370785303119,
+     "t_s": 0.0021472596609593115,
+     "value": 6.182645601768521,
      "violated": false
     },
     {
@@ -3443,8 +3443,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021100681237878915,
-     "value": 6.234417179693222,
+     "t_s": 0.0021472596609593115,
+     "value": 6.182627279924899,
      "violated": false
     },
     {
@@ -3457,8 +3457,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021100681237878915,
-     "value": 6.23437385939394,
+     "t_s": 0.0021472596609593115,
+     "value": 6.18264453003557,
      "violated": false
     },
     {
@@ -3471,8 +3471,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021100681237878915,
-     "value": 6.234417179693222,
+     "t_s": 0.0021472596609593115,
+     "value": 6.182627279924899,
      "violated": false
     },
     {
@@ -3485,8 +3485,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.0021100681237878915,
-     "value": 6.23437385939394,
+     "t_s": 0.0021472596609593115,
+     "value": 6.18264453003557,
      "violated": false
     },
     {
@@ -3499,7 +3499,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002024449664732426,
+     "t_s": 0.0020132933108354947,
      "value": 0.0,
      "violated": false
     },
@@ -3514,7 +3514,7 @@
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 5.1050518603545925e-06,
+     "value": 5.109925180768471e-06,
      "violated": false
     },
     {
@@ -3527,8 +3527,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098318130331245,
+     "t_s": 0.013033284960650728,
+     "value": 5.098494743582891,
      "violated": false
     },
     {
@@ -3541,8 +3541,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098318130331245,
+     "t_s": 0.013033284960650728,
+     "value": 5.098494743582891,
      "violated": false
     },
     {
@@ -3555,8 +3555,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098317444724394,
+     "t_s": 0.013033284960650728,
+     "value": 5.098494057929841,
      "violated": false
     },
     {
@@ -3569,8 +3569,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098317429045676,
+     "t_s": 0.013033284960650728,
+     "value": 5.098494042250067,
      "violated": false
     },
     {
@@ -3583,8 +3583,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 4.0829503490385175,
+     "t_s": 0.013033284960650728,
+     "value": 4.083097553929451,
      "violated": false
     },
     {
@@ -3597,8 +3597,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098318130331245,
+     "t_s": 0.013033284960650728,
+     "value": 5.098494743582891,
      "violated": false
     },
     {
@@ -3611,8 +3611,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.094225688784236,
+     "t_s": 0.013033284960650728,
+     "value": 5.0944027752584615,
      "violated": false
     },
     {
@@ -3625,8 +3625,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098317444724394,
+     "t_s": 0.013033284960650728,
+     "value": 5.098494057929841,
      "violated": false
     },
     {
@@ -3639,7 +3639,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002024449664732426,
+     "t_s": 0.0020132933108354947,
      "value": 0.0,
      "violated": false
     },
@@ -3653,7 +3653,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002024449664732426,
+     "t_s": 0.0020132933108354947,
      "value": 0.0,
      "violated": false
     },
@@ -3667,7 +3667,7 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.002024449664732426,
+     "t_s": 0.0020132933108354947,
      "value": 0.0,
      "violated": false
     },
@@ -3681,8 +3681,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.016138679100149867,
-     "value": 0.014121047776874864,
+     "t_s": 0.016101732384866032,
+     "value": 0.014121048256195269,
      "violated": false
     },
     {
@@ -3696,7 +3696,7 @@
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 1.9212025490704387e-05,
+     "value": 1.9214573073543517e-05,
      "violated": false
     },
     {
@@ -3710,7 +3710,7 @@
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 1.9207177696906053e-05,
+     "value": 1.9205147143978862e-05,
      "violated": false
     },
     {
@@ -3723,8 +3723,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098325080771011,
+     "t_s": 0.013033284960650728,
+     "value": 5.098501694392635,
      "violated": false
     },
     {
@@ -3737,8 +3737,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098325080780352,
+     "t_s": 0.013033284960650728,
+     "value": 5.098501694401977,
      "violated": false
     },
     {
@@ -3751,8 +3751,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098325080805434,
+     "t_s": 0.013033284960650728,
+     "value": 5.0985016944270605,
      "violated": false
     },
     {
@@ -3765,8 +3765,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098325081028808,
+     "t_s": 0.013033284960650728,
+     "value": 5.098501694650449,
      "violated": false
     },
     {
@@ -3779,8 +3779,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098325082889038,
+     "t_s": 0.013033284960650728,
+     "value": 5.098501696510805,
      "violated": false
     },
     {
@@ -3793,8 +3793,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "low_voltage_6v",
-     "t_s": 0.013049889046468477,
-     "value": 5.098325505946885,
+     "t_s": 0.013033284960650728,
+     "value": 5.098502119597159,
      "violated": false
     }
    ],
@@ -3814,8 +3814,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "low_voltage_6v",
-     "t_s": 0.012088105512285535,
-     "value": 5.124834279765326,
+     "t_s": 0.012088125450795111,
+     "value": 5.124684290633333,
      "violated": false
     },
     {
@@ -3828,8 +3828,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "low_voltage_6v",
-     "t_s": 0.015009229301109303,
-     "value": 4.877174933092114,
+     "t_s": 0.015009680486057735,
+     "value": 4.878326367228709,
      "violated": false
     }
    ],
@@ -3841,17 +3841,17 @@
    "findings": [
     {
      "basis": "model.i_limit (efuse continuous rating) against the 1 s sliding RMS, normal profiles",
-     "limit": 4.48,
+     "limit": 4.45,
      "mode": "averaged/behavioral",
      "net": "",
      "part": "U1",
-     "peak": 4.48,
+     "peak": 4.45,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "low_voltage_6v",
-     "t_peak_s": 0.015024611621789525,
+     "t_peak_s": 0.01502444585248047,
      "t_s": 0.03,
-     "value": 2.6278138211212063,
+     "value": 2.6278623646707904,
      "violated": false
     },
     {
@@ -3928,7 +3928,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.04092682527518,
+     "value": 25.04094183737827,
      "violated": false
     },
     {
@@ -3942,7 +3942,7 @@
      "quantity": "tj",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.00401060721301,
+     "value": 25.004009522067726,
      "violated": false
     },
     {
@@ -3956,7 +3956,7 @@
      "quantity": "tj",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.06241584688708,
+     "value": 25.06244599636088,
      "violated": false
     },
     {
@@ -3970,7 +3970,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.039857689821392,
+     "value": 25.03985167487049,
      "violated": false
     },
     {
@@ -3984,7 +3984,7 @@
      "quantity": "tj",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.053704048501178,
+     "value": 25.053705933670376,
      "violated": false
     },
     {
@@ -3998,7 +3998,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.061061723900593,
+     "value": 25.061061988430936,
      "violated": false
     },
     {
@@ -4012,7 +4012,7 @@
      "quantity": "tj",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.05134478797856,
+     "value": 25.051344478553617,
      "violated": false
     },
     {
@@ -4026,7 +4026,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.02118503465551,
+     "value": 25.02118469035041,
      "violated": false
     },
     {
@@ -4040,7 +4040,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.020191777243795,
+     "value": 25.020191430478594,
      "violated": false
     },
     {
@@ -4054,7 +4054,7 @@
      "quantity": "tc",
      "scenario": "low_voltage_6v",
      "t_s": 0.03,
-     "value": 25.000401070094497,
+     "value": 25.00040105759031,
      "violated": false
     }
    ],
@@ -4077,7 +4077,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 4.857621548663304,
+     "value": 4.857621548746571,
      "window": [
       0.018,
       0.03
@@ -4095,7 +4095,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 4.857637551008365,
+     "value": 4.857637551154308,
      "window": [
       0.018,
       0.03
@@ -4127,7 +4127,7 @@
    "profile": "normal",
    "seed": 1,
    "start": "uic",
-   "steps": 1592.0,
+   "steps": 1606.0,
    "tick_overruns": 0.0
   }
  ],

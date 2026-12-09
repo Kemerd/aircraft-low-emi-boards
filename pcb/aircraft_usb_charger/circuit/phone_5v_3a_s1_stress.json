@@ -217,7 +217,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -231,7 +231,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -245,22 +245,22 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
-     "limit": -60.0,
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
+     "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DRV",
      "part": "U1",
      "peak": null,
      "pin": "DRV",
-     "quantity": "v_pin_min",
+     "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.0010000386210838837,
+     "value": 15.582966422043478,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
-     "limit": 67.0,
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
+     "limit": 60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "U1",
@@ -273,7 +273,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -287,7 +287,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_OVP",
@@ -301,7 +301,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DVDT",
@@ -315,7 +315,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -329,7 +329,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_SHDN",
@@ -343,7 +343,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_FLT",
@@ -357,7 +357,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_PGTH",
@@ -371,7 +371,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "BUCK_EN",
@@ -385,7 +385,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -399,7 +399,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -455,7 +455,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23040 / UNI-ROYAL 0603WAF4021T5E: 4.02k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25981 / UNI-ROYAL 0603WAF8201T5E: 8.2k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -562,8 +562,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 14.092565075390247,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311705648275,
      "violated": false
     },
     {
@@ -576,8 +576,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 3.4094915054630897,
+     "t_s": 0.0031529347704174924,
+     "value": 3.4101560127840695,
      "violated": false
     },
     {
@@ -590,8 +590,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 3.4094915054630897,
+     "t_s": 0.0031529347704174924,
+     "value": 3.4101560127840695,
      "violated": false
     },
     {
@@ -632,8 +632,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 14.092565075390247,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311705648275,
      "violated": false
     },
     {
@@ -646,8 +646,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 14.092565075390247,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311705648275,
      "violated": false
     },
     {
@@ -660,8 +660,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 14.092565075390247,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311705648275,
      "violated": false
     },
     {
@@ -674,8 +674,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -688,8 +688,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -702,8 +702,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331567459758581,
+     "t_s": 0.0031480823132181398,
+     "value": 14.34764521502011,
      "violated": false
     },
     {
@@ -716,8 +716,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331567459758581,
+     "t_s": 0.0031480823132181398,
+     "value": 14.34764521502011,
      "violated": false
     },
     {
@@ -730,8 +730,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331567459758581,
+     "t_s": 0.0031480823132181398,
+     "value": 14.34764521502011,
      "violated": false
     },
     {
@@ -744,8 +744,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331567459758581,
+     "t_s": 0.0031480823132181398,
+     "value": 14.34764521502011,
      "violated": false
     },
     {
@@ -758,8 +758,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -772,8 +772,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -786,8 +786,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -800,8 +800,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -926,8 +926,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -940,8 +940,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -954,8 +954,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -968,8 +968,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -996,8 +996,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.015003812517679108,
-     "value": 8.014955014855795,
+     "t_s": 0.015004887882536658,
+     "value": 7.929126474057419,
      "violated": false
     },
     {
@@ -1010,8 +1010,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.015003812517679108,
-     "value": 8.01495707205104,
+     "t_s": 0.015004887882536658,
+     "value": 7.929128532590771,
      "violated": false
     },
     {
@@ -1024,8 +1024,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.015003812517679108,
-     "value": 8.014955014855795,
+     "t_s": 0.015004887882536658,
+     "value": 7.929126474057419,
      "violated": false
     },
     {
@@ -1038,8 +1038,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.015003812517679108,
-     "value": 8.014955012248258,
+     "t_s": 0.015004887882536658,
+     "value": 7.929126471766068,
      "violated": false
     },
     {
@@ -1066,8 +1066,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -1080,8 +1080,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 4.607123677685834,
+     "t_s": 0.0031434817125357705,
+     "value": 4.613007896252239,
      "violated": false
     },
     {
@@ -1094,8 +1094,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 4.607123677685834,
+     "t_s": 0.0031434817125357705,
+     "value": 4.613007896252239,
      "violated": false
     },
     {
@@ -1136,8 +1136,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.015003812517679108,
-     "value": 8.01495707205104,
+     "t_s": 0.015004887882536658,
+     "value": 7.929128532590771,
      "violated": false
     },
     {
@@ -1150,8 +1150,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1164,8 +1164,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1178,8 +1178,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1192,8 +1192,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1206,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1220,8 +1220,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1234,8 +1234,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012096345655353944,
-     "value": 2.0509833416504195,
+     "t_s": 0.01209634537689311,
+     "value": 2.0509832782826067,
      "violated": false
     },
     {
@@ -1248,8 +1248,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012096345655353944,
-     "value": 2.0509833416504195,
+     "t_s": 0.01209634537689311,
+     "value": 2.0509832782826067,
      "violated": false
     },
     {
@@ -1262,8 +1262,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012095433398802568,
-     "value": 1.0236352437388707,
+     "t_s": 0.012095433176346797,
+     "value": 1.0236352258048897,
      "violated": false
     },
     {
@@ -1276,8 +1276,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1290,8 +1290,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012095433398802568,
-     "value": 1.0236352437388707,
+     "t_s": 0.012095433176346797,
+     "value": 1.0236352258048897,
      "violated": false
     },
     {
@@ -1304,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012095433398802568,
-     "value": 1.0236352437388707,
+     "t_s": 0.012095433176346797,
+     "value": 1.0236352258048897,
      "violated": false
     },
     {
@@ -1318,8 +1318,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1374,8 +1374,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "phone_5v_3a",
-     "t_s": 0.01500785253313537,
-     "value": -0.13146650325033385,
+     "t_s": 0.015008378386006877,
+     "value": -0.1304436809674402,
      "violated": false
     },
     {
@@ -1388,8 +1388,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012048696757278723,
-     "value": -6.268150715458133e-283,
+     "t_s": 0.012048696748562087,
+     "value": -6.2681507109080165e-283,
      "violated": false
     },
     {
@@ -1402,8 +1402,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1416,8 +1416,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.006862290559238335,
-     "value": 5.007090152921544,
+     "t_s": 0.0068622905605618114,
+     "value": 5.007090152908073,
      "violated": false
     },
     {
@@ -1430,8 +1430,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.006862290559238335,
-     "value": 5.007090152921544,
+     "t_s": 0.0068622905605618114,
+     "value": 5.007090152908073,
      "violated": false
     },
     {
@@ -1444,8 +1444,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.006862290559238335,
-     "value": 5.0070901271377215,
+     "t_s": 0.0068622905605618114,
+     "value": 5.007090127124253,
      "violated": false
     },
     {
@@ -1458,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1472,8 +1472,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.006862290559238335,
-     "value": 5.0070901271377215,
+     "t_s": 0.0068622905605618114,
+     "value": 5.007090127124253,
      "violated": false
     },
     {
@@ -1486,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1542,8 +1542,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.01207722347358545,
-     "value": 0.020639564575714857,
+     "t_s": 0.01207722335945237,
+     "value": 0.02063972471975811,
      "violated": false
     },
     {
@@ -1556,8 +1556,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.01207722347358545,
-     "value": 0.020639564575714857,
+     "t_s": 0.01207722335945237,
+     "value": 0.02063972471975811,
      "violated": false
     },
     {
@@ -1570,8 +1570,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.01207722347358545,
-     "value": 0.020628897556399222,
+     "t_s": 0.01207722335945237,
+     "value": 0.020629057039169594,
      "violated": false
     },
     {
@@ -1584,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.01207722347358545,
-     "value": 0.020628897556399222,
+     "t_s": 0.01207722335945237,
+     "value": 0.020629057039169594,
      "violated": false
     },
     {
@@ -1598,8 +1598,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -1612,8 +1612,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 2.661208387399317,
+     "t_s": 0.012097075137330158,
+     "value": 2.661208384630942,
      "violated": false
     },
     {
@@ -1626,8 +1626,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012094938014158747,
-     "value": 5.163648092409944,
+     "t_s": 0.012094937811371805,
+     "value": 5.163648444091849,
      "violated": false
     },
     {
@@ -1640,8 +1640,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012091653402368379,
-     "value": 5.183177318045797,
+     "t_s": 0.012091653227765295,
+     "value": 5.183178583516454,
      "violated": false
     },
     {
@@ -1654,8 +1654,8 @@
      "pin": "IN-",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.01207722347358545,
-     "value": 0.020639564575714857,
+     "t_s": 0.01207722335945237,
+     "value": 0.02063972471975811,
      "violated": false
     },
     {
@@ -1668,8 +1668,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012091653402368379,
-     "value": 5.183177318045797,
+     "t_s": 0.012091653227765295,
+     "value": 5.183178583516454,
      "violated": false
     },
     {
@@ -1683,7 +1683,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000025038729046,
-     "value": 5.21361543646457,
+     "value": 5.2136151701539255,
      "violated": false
     },
     {
@@ -1697,7 +1697,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275787788701363,
+     "value": 0.2757877801663707,
      "violated": false
     },
     {
@@ -1767,7 +1767,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.27578430882251237,
+     "value": 0.275784298179707,
      "violated": false
     },
     {
@@ -1781,7 +1781,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.2757876982991122,
+     "value": 0.27578768765620326,
      "violated": false
     },
     {
@@ -1795,7 +1795,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275784309631316,
+     "value": 0.27578430478107246,
      "violated": false
     },
     {
@@ -1809,7 +1809,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.2757876991079154,
+     "value": 0.27578769425756683,
      "violated": false
     },
     {
@@ -1823,7 +1823,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.2757876982991122,
+     "value": 0.27578768765620326,
      "violated": false
     },
     {
@@ -1837,7 +1837,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275787788701363,
+     "value": 0.2757877801663707,
      "violated": false
     },
     {
@@ -1851,7 +1851,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.2757876991079154,
+     "value": 0.27578769425756683,
      "violated": false
     },
     {
@@ -1865,7 +1865,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275787788701363,
+     "value": 0.2757877801663707,
      "violated": false
     },
     {
@@ -1879,7 +1879,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000025038729046,
-     "value": 5.21361543646457,
+     "value": 5.2136151701539255,
      "violated": false
     },
     {
@@ -1893,7 +1893,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275787788701363,
+     "value": 0.2757877801663707,
      "violated": false
     },
     {
@@ -1907,7 +1907,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000025038729046,
-     "value": 5.21361543646457,
+     "value": 5.2136151701539255,
      "violated": false
     },
     {
@@ -1921,7 +1921,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275787788701363,
+     "value": 0.2757877801663707,
      "violated": false
     },
     {
@@ -1935,7 +1935,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000025038729046,
-     "value": 5.21361543646457,
+     "value": 5.2136151701539255,
      "violated": false
     },
     {
@@ -1949,7 +1949,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275787788701363,
+     "value": 0.2757877801663707,
      "violated": false
     },
     {
@@ -1963,7 +1963,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000025038729046,
-     "value": 5.21361543646457,
+     "value": 5.2136151701539255,
      "violated": false
     },
     {
@@ -1977,7 +1977,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275787788701363,
+     "value": 0.2757877801663707,
      "violated": false
     },
     {
@@ -1991,7 +1991,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000025038729046,
-     "value": 5.21361543646457,
+     "value": 5.2136151701539255,
      "violated": false
     },
     {
@@ -2005,7 +2005,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275787788701363,
+     "value": 0.2757877801663707,
      "violated": false
     },
     {
@@ -2019,7 +2019,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000025038729046,
-     "value": 5.21361543646457,
+     "value": 5.2136151701539255,
      "violated": false
     },
     {
@@ -2033,7 +2033,7 @@
      "quantity": "v_pin_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000000999999999,
-     "value": 0.275787788701363,
+     "value": 0.2757877801663707,
      "violated": false
     },
     {
@@ -2060,8 +2060,8 @@
      "pin": "VBUS_C_MON_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012048696757278723,
-     "value": -6.268150715458133e-283,
+     "t_s": 0.012048696748562087,
+     "value": -6.2681507109080165e-283,
      "violated": false
     },
     {
@@ -2074,8 +2074,8 @@
      "pin": "CC2",
      "quantity": "v_pin_min",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012084438437976915,
-     "value": -0.07966349504580607,
+     "t_s": 0.012084438293608833,
+     "value": -0.07966324876637704,
      "violated": false
     },
     {
@@ -2088,8 +2088,8 @@
      "pin": "CC1",
      "quantity": "v_pin_min",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012084438437976915,
-     "value": -0.07966349491506,
+     "t_s": 0.012084438293608833,
+     "value": -0.07966324885998782,
      "violated": false
     },
     {
@@ -2144,8 +2144,8 @@
      "pin": "CSP",
      "quantity": "v_pin_min",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012091653402368379,
-     "value": -0.004423537257317724,
+     "t_s": 0.012091653227765295,
+     "value": -0.004423543800397492,
      "violated": false
     },
     {
@@ -2256,8 +2256,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 14.0925700720819,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095309152177917,
      "violated": false
     },
     {
@@ -2270,8 +2270,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 14.09256496312122,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311211642604,
      "violated": false
     },
     {
@@ -2284,8 +2284,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -2298,8 +2298,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -2312,8 +2312,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -2326,8 +2326,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -2340,8 +2340,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514978287449,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918895543081,
      "violated": false
     },
     {
@@ -2354,8 +2354,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514958747078,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918804680678,
      "violated": false
     },
     {
@@ -2368,8 +2368,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.40951495567552,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42791879040139,
      "violated": false
     },
     {
@@ -2382,8 +2382,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -2396,8 +2396,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409516336251276,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427925263561793,
      "violated": false
     },
     {
@@ -2410,8 +2410,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -2424,8 +2424,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409516336251276,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427925263561793,
      "violated": false
     },
     {
@@ -2453,7 +2453,7 @@
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 5.110497919069701e-06,
+     "value": 5.109251939749981e-06,
      "violated": false
     },
     {
@@ -2466,8 +2466,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140913401170977,
+     "t_s": 0.012097075137330158,
+     "value": 5.140913256924527,
      "violated": false
     },
     {
@@ -2480,8 +2480,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140913401170977,
+     "t_s": 0.012097075137330158,
+     "value": 5.140913256924527,
      "violated": false
     },
     {
@@ -2494,8 +2494,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.14084431132342,
+     "t_s": 0.012097075137330158,
+     "value": 5.1408442005367565,
      "violated": false
     },
     {
@@ -2508,8 +2508,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843699036681,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843589059099,
      "violated": false
     },
     {
@@ -2522,8 +2522,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097440363215596,
-     "value": 4.118230192348008,
+     "t_s": 0.012097440017548682,
+     "value": 4.118230111388231,
      "violated": false
     },
     {
@@ -2536,8 +2536,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140913401170977,
+     "t_s": 0.012097075137330158,
+     "value": 5.140913256924527,
      "violated": false
     },
     {
@@ -2550,8 +2550,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.01282070501209026,
-     "value": 5.115184850634591,
+     "t_s": 0.012820698493745092,
+     "value": 5.115184594151672,
      "violated": false
     },
     {
@@ -2564,8 +2564,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.14084431132342,
+     "t_s": 0.012097075137330158,
+     "value": 5.1408442005367565,
      "violated": false
     },
     {
@@ -2620,8 +2620,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.01207722347358545,
-     "value": 0.02062889329261126,
+     "t_s": 0.01207722335945237,
+     "value": 0.020629052775116452,
      "violated": false
     },
     {
@@ -2635,7 +2635,7 @@
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 1.92105812118204e-05,
+     "value": 1.9227404202300236e-05,
      "violated": false
     },
     {
@@ -2649,7 +2649,7 @@
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 1.9199932971898648e-05,
+     "value": 1.9219047227292396e-05,
      "violated": false
     },
     {
@@ -2662,8 +2662,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012084438437976915,
-     "value": 5.2891629253092445,
+     "t_s": 0.012084438293608833,
+     "value": 5.28915932808335,
      "violated": false
     },
     {
@@ -2676,8 +2676,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012084438437976915,
-     "value": 5.289162872296847,
+     "t_s": 0.012084438293608833,
+     "value": 5.289159275067467,
      "violated": false
     },
     {
@@ -2690,8 +2690,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012084438437976915,
-     "value": 5.289162725859794,
+     "t_s": 0.012084438293608833,
+     "value": 5.289159128620778,
      "violated": false
     },
     {
@@ -2704,8 +2704,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012084438437976915,
-     "value": 5.289161432728246,
+     "t_s": 0.012084438293608833,
+     "value": 5.289157835403211,
      "violated": false
     },
     {
@@ -2719,7 +2719,7 @@
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000025038729046,
-     "value": 5.372576290474681,
+     "value": 5.372576020496369,
      "violated": false
     },
     {
@@ -2732,8 +2732,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012084438437976915,
-     "value": 5.287190415330634,
+     "t_s": 0.012084438293608833,
+     "value": 5.287186657162656,
      "violated": false
     }
    ],
@@ -2813,7 +2813,7 @@
      "scenario": "phone_5v_3a",
      "t_peak_s": 0.0010000386210838837,
      "t_s": 0.03,
-     "value": 0.0005205665470835627,
+     "value": 0.0005205741321856632,
      "violated": false
     },
     {
@@ -2828,7 +2828,7 @@
      "scenario": "phone_5v_3a",
      "t_peak_s": 0.0010000386210838837,
      "t_s": 0.03,
-     "value": 0.0001325078238001694,
+     "value": 0.00013250975455222466,
      "violated": false
     },
     {
@@ -2843,7 +2843,7 @@
      "scenario": "phone_5v_3a",
      "t_peak_s": 0.0010000386210838837,
      "t_s": 0.03,
-     "value": 2.366211020884191e-05,
+     "value": 2.3662454986243293e-05,
      "violated": false
     },
     {
@@ -2852,13 +2852,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.002428118255629077,
+     "peak": 0.002429041560166364,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.0031548756123402546,
+     "t_peak_s": 0.0031544975857314447,
      "t_s": 0.03,
-     "value": 0.0023557806181238997,
+     "value": 0.0023558150961008038,
      "violated": false
     },
     {
@@ -2867,13 +2867,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.000774931333059827,
+     "peak": 0.0007752260047120626,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.0031548756123402546,
+     "t_peak_s": 0.0031544975857314447,
      "t_s": 0.03,
-     "value": 0.0007518447390340091,
+     "value": 0.0007518557426429382,
      "violated": false
     },
     {
@@ -2888,7 +2888,7 @@
      "scenario": "phone_5v_3a",
      "t_peak_s": 0.0010000019999999998,
      "t_s": 0.03,
-     "value": 4.4160719194779937e-17,
+     "value": 4.416075016980195e-17,
      "violated": false
     },
     {
@@ -2925,13 +2925,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 2.8100786196480216,
+     "peak": 2.755897941481302,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.0031155270673187637,
+     "t_peak_s": 0.003114871958642836,
      "t_s": 0.03,
-     "value": 4.276441721165842e-05,
+     "value": 4.169127535708523e-05,
      "violated": false
     },
     {
@@ -2940,13 +2940,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R24",
-     "peak": 8.382977077719244e-15,
+     "peak": 8.382977062235422e-15,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
      "t_peak_s": 0.012000003,
      "t_s": 0.03,
-     "value": 2.6369830951052412e-21,
+     "value": 2.6368864646147093e-21,
      "violated": false
     },
     {
@@ -2970,13 +2970,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.0009606875460349299,
+     "peak": 0.0009633031369875381,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.003143021747770818,
+     "t_peak_s": 0.0031434817125357705,
      "t_s": 0.03,
-     "value": 0.0008868992518232671,
+     "value": 0.000886912303818594,
      "violated": false
     },
     {
@@ -2985,13 +2985,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 0.0004515231034447588,
+     "peak": 0.000452752431131005,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.003143021747770818,
+     "t_peak_s": 0.0031434817125357705,
      "t_s": 0.03,
-     "value": 0.0004168430174801218,
+     "value": 0.00041684915193735604,
      "violated": false
     },
     {
@@ -3015,13 +3015,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 6.366150925433148e-05,
+     "peak": 6.366150400499881e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.012097440363215596,
+     "t_peak_s": 0.012097440017548682,
      "t_s": 0.03,
-     "value": 6.0248577229330255e-05,
+     "value": 6.0248577930924996e-05,
      "violated": false
     },
     {
@@ -3030,13 +3030,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 2.1178057838399e-05,
+     "peak": 2.1178056092109642e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.012097440363215596,
+     "t_peak_s": 0.012097440017548682,
      "t_s": 0.03,
-     "value": 2.004268938615665e-05,
+     "value": 2.0042689619562612e-05,
      "violated": false
     },
     {
@@ -3049,8 +3049,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012096710557974495,
-     "value": 2.0509492969179087e-14,
+     "t_s": 0.012096710257111634,
+     "value": 2.050949267360963e-14,
      "violated": false
     },
     {
@@ -3059,13 +3059,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 2.099854664111975e-05,
+     "peak": 2.099854614545259e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.012095615850112844,
+     "t_peak_s": 0.01209561561645606,
      "t_s": 0.03,
-     "value": 2.004216449490017e-05,
+     "value": 2.004216454155173e-05,
      "violated": false
     },
     {
@@ -3074,13 +3074,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 0.00026200233357836995,
+     "peak": 0.00026200230701181766,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.012400404427815146,
+     "t_peak_s": 0.0124004005369205,
      "t_s": 0.03,
-     "value": 0.00025010541411804897,
+     "value": 0.00025010596709452206,
      "violated": false
     },
     {
@@ -3089,13 +3089,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.0024515337482996116,
+     "peak": 0.002451533748300155,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
      "t_peak_s": 0.012000003,
      "t_s": 0.03,
-     "value": 1.2633514238796884e-07,
+     "value": 1.263349036471745e-07,
      "violated": false
     },
     {
@@ -3104,13 +3104,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.07266447023819365,
+     "peak": 0.07385568810094019,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.015007044977133744,
+     "t_peak_s": 0.0150076745160333,
      "t_s": 0.03,
-     "value": 0.03988143312624325,
+     "value": 0.03988152130100129,
      "violated": false
     },
     {
@@ -3119,13 +3119,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 2.3469153526452832e-11,
+     "peak": 2.1594216035415645e-11,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.015003000490781212,
+     "t_peak_s": 0.015003494565788337,
      "t_s": 0.03,
-     "value": 2.4674295204742074e-16,
+     "value": 2.525348760634935e-16,
      "violated": false
     },
     {
@@ -3134,13 +3134,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 0.0018631084700107292,
+     "peak": 0.0018631081711040507,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.012097075460595045,
+     "t_peak_s": 0.012097075137330158,
      "t_s": 0.03,
-     "value": 0.0016714720568245384,
+     "value": 0.0016714720903147503,
      "violated": false
     },
     {
@@ -3153,8 +3153,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 0.001999588771080427,
+     "t_s": 0.012097075137330158,
+     "value": 0.0019995886068171547,
      "violated": false
     },
     {
@@ -3167,8 +3167,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 0.0007514046007989883,
+     "t_s": 0.012097075137330158,
+     "value": 0.0007514045683155058,
      "violated": false
     },
     {
@@ -3177,13 +3177,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB1",
-     "peak": 4.127913021937503,
+     "peak": 4.127945050752955,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.01207722347358545,
+     "t_peak_s": 0.01207722335945237,
      "t_s": 0.03,
-     "value": 2.824228019506309,
+     "value": 2.824231141449953,
      "violated": false
     },
     {
@@ -3192,13 +3192,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB2",
-     "peak": 2.7581403827525715e-09,
+     "peak": 2.7581403322878887e-09,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "phone_5v_3a",
      "t_peak_s": 0.015000000999999999,
      "t_s": 0.03,
-     "value": 1.318554997093199e-13,
+     "value": 1.3185886661352815e-13,
      "violated": false
     },
     {
@@ -3207,13 +3207,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB3",
-     "peak": 2.7581403827525715e-09,
+     "peak": 2.758140281823206e-09,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "phone_5v_3a",
      "t_peak_s": 0.015000000999999999,
      "t_s": 0.03,
-     "value": 1.3185550128388052e-13,
+     "value": 1.3186152784171215e-13,
      "violated": false
     },
     {
@@ -3227,7 +3227,7 @@
      "quantity": "p_peak",
      "scenario": "phone_5v_3a",
      "t_s": 0.015000007,
-     "value": 2.370463445441664e-09,
+     "value": 2.3704633820402772e-09,
      "violated": false
     },
     {
@@ -3261,8 +3261,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031561421189693355,
-     "value": 14.038923901854838,
+     "t_s": 0.003155509926643356,
+     "value": 14.0401966811305,
      "violated": false
     },
     {
@@ -3275,8 +3275,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031561421189693355,
-     "value": 14.03892373847467,
+     "t_s": 0.003155509926643356,
+     "value": 14.040196881153758,
      "violated": false
     },
     {
@@ -3317,8 +3317,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 14.0925700720819,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095309152177917,
      "violated": false
     },
     {
@@ -3331,8 +3331,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003153898380688646,
-     "value": 14.09256496312122,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311211642604,
      "violated": false
     },
     {
@@ -3345,8 +3345,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -3359,8 +3359,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -3373,8 +3373,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -3387,8 +3387,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -3401,8 +3401,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514978287449,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918895543081,
      "violated": false
     },
     {
@@ -3415,8 +3415,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514958747078,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918804680678,
      "violated": false
     },
     {
@@ -3429,8 +3429,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.40951495567552,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42791879040139,
      "violated": false
     },
     {
@@ -3443,8 +3443,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -3457,8 +3457,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409516336251276,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427925263561793,
      "violated": false
     },
     {
@@ -3471,8 +3471,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -3485,8 +3485,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.003143021747770818,
-     "value": 14.409516336251276,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427925263561793,
      "violated": false
     },
     {
@@ -3514,7 +3514,7 @@
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 5.110497919069701e-06,
+     "value": 5.109251939749981e-06,
      "violated": false
     },
     {
@@ -3527,8 +3527,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118054752584688,
+     "t_s": 0.01302069849374509,
+     "value": 5.118054564195324,
      "violated": false
     },
     {
@@ -3541,8 +3541,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118054752584688,
+     "t_s": 0.01302069849374509,
+     "value": 5.118054564195324,
      "violated": false
     },
     {
@@ -3555,8 +3555,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118054061807995,
+     "t_s": 0.01302069849374509,
+     "value": 5.1180538734186785,
      "violated": false
     },
     {
@@ -3569,8 +3569,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118054046011052,
+     "t_s": 0.01302069849374509,
+     "value": 5.118053857621736,
      "violated": false
     },
     {
@@ -3583,8 +3583,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 4.099400570856893,
+     "t_s": 0.01302069849374509,
+     "value": 4.099400413836863,
      "violated": false
     },
     {
@@ -3597,8 +3597,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118054752584688,
+     "t_s": 0.01302069849374509,
+     "value": 5.118054564195324,
      "violated": false
     },
     {
@@ -3611,8 +3611,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.113936370585038,
+     "t_s": 0.01302069849374509,
+     "value": 5.113936176290722,
      "violated": false
     },
     {
@@ -3625,8 +3625,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118054061807995,
+     "t_s": 0.01302069849374509,
+     "value": 5.1180538734186785,
      "violated": false
     },
     {
@@ -3681,8 +3681,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.01712926644566612,
-     "value": 0.01412104738526936,
+     "t_s": 0.01612705541382611,
+     "value": 0.014121048283335788,
      "violated": false
     },
     {
@@ -3696,7 +3696,7 @@
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 1.92105812118204e-05,
+     "value": 1.9227404202300236e-05,
      "violated": false
     },
     {
@@ -3710,7 +3710,7 @@
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 1.9199932971898648e-05,
+     "value": 1.9219047227292396e-05,
      "violated": false
     },
     {
@@ -3723,8 +3723,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118061744467296,
+     "t_s": 0.01302069849374509,
+     "value": 5.118061556077549,
      "violated": false
     },
     {
@@ -3737,8 +3737,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118061744476706,
+     "t_s": 0.01302069849374509,
+     "value": 5.11806155608696,
      "violated": false
     },
     {
@@ -3751,8 +3751,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.1180617445019765,
+     "t_s": 0.01302069849374509,
+     "value": 5.11806155611223,
      "violated": false
     },
     {
@@ -3765,8 +3765,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118061744727034,
+     "t_s": 0.01302069849374509,
+     "value": 5.118061556337287,
      "violated": false
     },
     {
@@ -3779,8 +3779,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118061746601291,
+     "t_s": 0.01302069849374509,
+     "value": 5.1180615582115445,
      "violated": false
     },
     {
@@ -3793,8 +3793,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "phone_5v_3a",
-     "t_s": 0.013020705012090258,
-     "value": 5.118062172849227,
+     "t_s": 0.01302069849374509,
+     "value": 5.118061984459449,
      "violated": false
     }
    ],
@@ -3814,8 +3814,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "phone_5v_3a",
-     "t_s": 0.012097075460595045,
-     "value": 5.140843690267295,
+     "t_s": 0.012097075137330158,
+     "value": 5.140843580303511,
      "violated": false
     },
     {
@@ -3828,8 +3828,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "phone_5v_3a",
-     "t_s": 0.015009191227108873,
-     "value": 4.956036512997422,
+     "t_s": 0.015009082255980454,
+     "value": 4.956006974206593,
      "violated": false
     }
    ],
@@ -3841,17 +3841,17 @@
    "findings": [
     {
      "basis": "model.i_limit (efuse continuous rating) against the 1 s sliding RMS, normal profiles",
-     "limit": 4.48,
+     "limit": 4.45,
      "mode": "averaged/behavioral",
      "net": "",
      "part": "U1",
-     "peak": 4.48,
+     "peak": 4.45,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "phone_5v_3a",
-     "t_peak_s": 0.003102119933493672,
+     "t_peak_s": 0.0031021178677860636,
      "t_s": 0.03,
-     "value": 1.058662568854901,
+     "value": 1.0586637391011757,
      "violated": false
     },
     {
@@ -3928,7 +3928,7 @@
      "quantity": "tc",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.024981785101826,
+     "value": 25.024968129266277,
      "violated": false
     },
     {
@@ -3942,7 +3942,7 @@
      "quantity": "tj",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.00069739125653,
+     "value": 25.000697400811408,
      "violated": false
     },
     {
@@ -3956,7 +3956,7 @@
      "quantity": "tj",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.043256640118866,
+     "value": 25.04323188402908,
      "violated": false
     },
     {
@@ -3970,7 +3970,7 @@
      "quantity": "tc",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.00705021985911,
+     "value": 25.00704684448244,
      "violated": false
     },
     {
@@ -3984,7 +3984,7 @@
      "quantity": "tj",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.03962184839363,
+     "value": 25.03962331374641,
      "violated": false
     },
     {
@@ -3998,7 +3998,7 @@
      "quantity": "tc",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.060373885363813,
+     "value": 25.060374315107232,
      "violated": false
     },
     {
@@ -4012,7 +4012,7 @@
      "quantity": "tj",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.05123338934656,
+     "value": 25.05123426215133,
      "violated": false
     },
     {
@@ -4026,7 +4026,7 @@
      "quantity": "tc",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.021188545763625,
+     "value": 25.021189156509518,
      "violated": false
     },
     {
@@ -4040,7 +4040,7 @@
      "quantity": "tc",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.02019605764185,
+     "value": 25.020196667399006,
      "violated": false
     },
     {
@@ -4054,7 +4054,7 @@
      "quantity": "tc",
      "scenario": "phone_5v_3a",
      "t_s": 0.03,
-     "value": 25.000401253269274,
+     "value": 25.000401275294244,
      "violated": false
     }
    ],
@@ -4095,7 +4095,7 @@
      "probe": "VBUS_SW",
      "resolved": "VBUS_SW",
      "step_max_s": 5.000000000000143e-05,
-     "value": 5.006011946024512,
+     "value": 5.006011945982914,
      "window": [
       0.018,
       0.03
@@ -4113,7 +4113,7 @@
      "probe": "VBUS_SW",
      "resolved": "VBUS_SW",
      "step_max_s": 5.000000000000143e-05,
-     "value": 5.006012504064918,
+     "value": 5.00601250405856,
      "window": [
       0.018,
       0.03
@@ -4131,7 +4131,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 4.857621757673146,
+     "value": 4.8576217572989995,
      "window": [
       0.018,
       0.03
@@ -4149,7 +4149,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 4.857637564369802,
+     "value": 4.857637564008367,
      "window": [
       0.018,
       0.03
@@ -4181,7 +4181,7 @@
    "profile": "normal",
    "seed": 1,
    "start": "uic",
-   "steps": 1574.0,
+   "steps": 1577.0,
    "tick_overruns": 0.0
   }
  ],

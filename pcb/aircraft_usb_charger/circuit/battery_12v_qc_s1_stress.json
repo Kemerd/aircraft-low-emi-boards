@@ -31,7 +31,7 @@
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
      "t_s": 0.0027610510715659377,
-     "value": -1.6356011361450284,
+     "value": -1.635601136144925,
      "violated": false
     },
     {
@@ -59,7 +59,7 @@
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
      "t_s": 0.0027610510715659377,
-     "value": -1.6356011361450284,
+     "value": -1.635601136144925,
      "violated": false
     },
     {
@@ -87,7 +87,7 @@
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
      "t_s": 0.0027610510715659377,
-     "value": -1.6356011361450284,
+     "value": -1.635601136144925,
      "violated": false
     },
     {
@@ -217,7 +217,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -231,7 +231,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -245,7 +245,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -60.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DRV",
@@ -259,8 +259,8 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
-     "limit": 67.0,
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
+     "limit": 60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "U1",
@@ -273,7 +273,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -287,7 +287,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_OVP",
@@ -301,7 +301,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DVDT",
@@ -315,7 +315,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -329,7 +329,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_SHDN",
@@ -343,7 +343,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_FLT",
@@ -357,7 +357,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_PGTH",
@@ -371,7 +371,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "BUCK_EN",
@@ -385,7 +385,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -399,7 +399,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -455,7 +455,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23040 / UNI-ROYAL 0603WAF4021T5E: 4.02k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25981 / UNI-ROYAL 0603WAF8201T5E: 8.2k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -562,8 +562,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 11.838966529546386,
+     "t_s": 0.0027811044331555687,
+     "value": 11.843250113475158,
      "violated": false
     },
     {
@@ -576,8 +576,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 2.864266056271991,
+     "t_s": 0.0027811044331555687,
+     "value": 2.865302407121731,
      "violated": false
     },
     {
@@ -590,8 +590,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 2.864266056271991,
+     "t_s": 0.0027811044331555687,
+     "value": 2.865302407121731,
      "violated": false
     },
     {
@@ -632,8 +632,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 11.838966529546386,
+     "t_s": 0.0027811044331555687,
+     "value": 11.843250113475158,
      "violated": false
     },
     {
@@ -646,8 +646,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 11.838966529546386,
+     "t_s": 0.0027811044331555687,
+     "value": 11.843250113475158,
      "violated": false
     },
     {
@@ -660,8 +660,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 11.838966529546386,
+     "t_s": 0.0027811044331555687,
+     "value": 11.843250113475158,
      "violated": false
     },
     {
@@ -674,8 +674,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -688,8 +688,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -702,8 +702,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974284532189852,
+     "t_s": 0.002804561771284954,
+     "value": 11.975261756168129,
      "violated": false
     },
     {
@@ -716,8 +716,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974284532189852,
+     "t_s": 0.002804561771284954,
+     "value": 11.975261756168129,
      "violated": false
     },
     {
@@ -730,8 +730,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974284532189852,
+     "t_s": 0.002804561771284954,
+     "value": 11.975261756168129,
      "violated": false
     },
     {
@@ -744,8 +744,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974284532189852,
+     "t_s": 0.002804561771284954,
+     "value": 11.975261756168129,
      "violated": false
     },
     {
@@ -758,8 +758,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -772,8 +772,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -786,8 +786,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -800,8 +800,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -926,8 +926,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -940,8 +940,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -954,8 +954,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -968,8 +968,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -996,8 +996,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.014500345181310055,
-     "value": 11.76415840847198,
+     "t_s": 0.014500345181234697,
+     "value": 11.764158408611683,
      "violated": false
     },
     {
@@ -1010,8 +1010,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.014500345181310055,
-     "value": 11.764160360650989,
+     "t_s": 0.014500345181234697,
+     "value": 11.76416036000975,
      "violated": false
     },
     {
@@ -1024,8 +1024,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.014500345181310055,
-     "value": 11.76415840847198,
+     "t_s": 0.014500345181234697,
+     "value": 11.764158408611683,
      "violated": false
     },
     {
@@ -1038,8 +1038,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.014500345181310055,
-     "value": 11.764158407287717,
+     "t_s": 0.014500345181234697,
+     "value": 11.76415840742742,
      "violated": false
     },
     {
@@ -1066,8 +1066,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645494352741,
+     "t_s": 0.0027988871172843037,
+     "value": 12.03201755713619,
      "violated": false
     },
     {
@@ -1080,8 +1080,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 3.846852517591495,
+     "t_s": 0.0027988871172843037,
+     "value": 3.8469714760780804,
      "violated": false
     },
     {
@@ -1094,8 +1094,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 3.846852517591495,
+     "t_s": 0.0027988871172843037,
+     "value": 3.8469714760780804,
      "violated": false
     },
     {
@@ -1136,8 +1136,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.014500345181310055,
-     "value": 11.764160360650989,
+     "t_s": 0.014500345181234697,
+     "value": 11.76416036000975,
      "violated": false
     },
     {
@@ -1150,8 +1150,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1164,8 +1164,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1178,8 +1178,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1192,8 +1192,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1206,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1220,8 +1220,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1234,8 +1234,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 3.65163013697127,
+     "t_s": 0.038567740243967266,
+     "value": 3.6516301344549933,
      "violated": false
     },
     {
@@ -1248,8 +1248,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 3.65163013697127,
+     "t_s": 0.038567740243967266,
+     "value": 3.6516301344549933,
      "violated": false
     },
     {
@@ -1262,8 +1262,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03752180684647874,
-     "value": 1.0175254677830352,
+     "t_s": 0.03752180684633755,
+     "value": 1.017525467634565,
      "violated": false
     },
     {
@@ -1276,8 +1276,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1290,8 +1290,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03752180684647874,
-     "value": 1.0175254677830352,
+     "t_s": 0.03752180684633755,
+     "value": 1.017525467634565,
      "violated": false
     },
     {
@@ -1304,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03752180684647874,
-     "value": 1.0175254677830352,
+     "t_s": 0.03752180684633755,
+     "value": 1.017525467634565,
      "violated": false
     },
     {
@@ -1318,8 +1318,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1374,8 +1374,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.012008867406196997,
-     "value": -0.06170878369545728,
+     "t_s": 0.012008751744488313,
+     "value": -0.058694348046117624,
      "violated": false
     },
     {
@@ -1388,8 +1388,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010048044597107534,
-     "value": -5.227345404934808e-283,
+     "t_s": 0.010048044599289303,
+     "value": -5.227345406071004e-283,
      "violated": false
     },
     {
@@ -1402,8 +1402,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1416,8 +1416,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.006886183431049283,
-     "value": 5.007090153530158,
+     "t_s": 0.006886183429773028,
+     "value": 5.007090153545198,
      "violated": false
     },
     {
@@ -1430,8 +1430,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.006886183431049283,
-     "value": 5.007090153530158,
+     "t_s": 0.006886183429773028,
+     "value": 5.007090153545198,
      "violated": false
     },
     {
@@ -1444,8 +1444,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.006886183431049283,
-     "value": 5.007090127746369,
+     "t_s": 0.006886183429773028,
+     "value": 5.007090127761419,
      "violated": false
     },
     {
@@ -1458,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1472,8 +1472,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.006886183431049283,
-     "value": 5.007090127746369,
+     "t_s": 0.006886183429773028,
+     "value": 5.007090127761419,
      "violated": false
     },
     {
@@ -1486,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1542,8 +1542,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.017345426673668278,
+     "t_s": 0.010073492223129194,
+     "value": 0.01734543784550967,
      "violated": false
     },
     {
@@ -1556,8 +1556,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.017345426673668278,
+     "t_s": 0.010073492223129194,
+     "value": 0.01734543784550967,
      "violated": false
     },
     {
@@ -1570,8 +1570,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.01733174104052686,
+     "t_s": 0.010073492223129194,
+     "value": 0.017331752210144172,
      "violated": false
     },
     {
@@ -1584,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.01733174104052686,
+     "t_s": 0.010073492223129194,
+     "value": 0.017331752210144172,
      "violated": false
     },
     {
@@ -1598,8 +1598,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -1612,8 +1612,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 2.7526463931039213,
+     "t_s": 0.038567740243967266,
+     "value": 2.752646393022295,
      "violated": false
     },
     {
@@ -1626,8 +1626,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.589632662332253,
+     "t_s": 0.038567740243967266,
+     "value": 11.589632652924253,
      "violated": false
     },
     {
@@ -1640,8 +1640,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.57058898525122,
+     "t_s": 0.038567740243967266,
+     "value": 11.57058897616924,
      "violated": false
     },
     {
@@ -1654,8 +1654,8 @@
      "pin": "IN-",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.017345426673668278,
+     "t_s": 0.010073492223129194,
+     "value": 0.01734543784550967,
      "violated": false
     },
     {
@@ -1668,8 +1668,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.57058898525122,
+     "t_s": 0.038567740243967266,
+     "value": 11.57058897616924,
      "violated": false
     },
     {
@@ -1682,8 +1682,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.5387266669583,
+     "t_s": 0.038567740243967266,
+     "value": 11.538726657734452,
      "violated": false
     },
     {
@@ -1696,8 +1696,8 @@
      "pin": "OUT-",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018057487726811,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018062456313959,
      "violated": false
     },
     {
@@ -1766,8 +1766,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018053193288043,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018058162333052,
      "violated": false
     },
     {
@@ -1780,8 +1780,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018053193307691,
+     "t_s": 0.010073492223129194,
+     "value": 0.100180581623527,
      "violated": false
     },
     {
@@ -1794,8 +1794,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018053193824229,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018058160238469,
      "violated": false
     },
     {
@@ -1808,8 +1808,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018053193843877,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018058160258118,
      "violated": false
     },
     {
@@ -1822,8 +1822,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018053193307691,
+     "t_s": 0.010073492223129194,
+     "value": 0.100180581623527,
      "violated": false
     },
     {
@@ -1836,8 +1836,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018057487726811,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018062456313959,
      "violated": false
     },
     {
@@ -1850,8 +1850,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018053193843877,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018058160258118,
      "violated": false
     },
     {
@@ -1864,8 +1864,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018057487726811,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018062456313959,
      "violated": false
     },
     {
@@ -1878,8 +1878,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.5387266669583,
+     "t_s": 0.038567740243967266,
+     "value": 11.538726657734452,
      "violated": false
     },
     {
@@ -1892,8 +1892,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018057487726811,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018062456313959,
      "violated": false
     },
     {
@@ -1906,8 +1906,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.5387266669583,
+     "t_s": 0.038567740243967266,
+     "value": 11.538726657734452,
      "violated": false
     },
     {
@@ -1920,8 +1920,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018057487726811,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018062456313959,
      "violated": false
     },
     {
@@ -1934,8 +1934,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.5387266669583,
+     "t_s": 0.038567740243967266,
+     "value": 11.538726657734452,
      "violated": false
     },
     {
@@ -1948,8 +1948,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018057487726811,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018062456313959,
      "violated": false
     },
     {
@@ -1962,8 +1962,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.5387266669583,
+     "t_s": 0.038567740243967266,
+     "value": 11.538726657734452,
      "violated": false
     },
     {
@@ -1976,8 +1976,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018057487726811,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018062456313959,
      "violated": false
     },
     {
@@ -1990,8 +1990,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.5387266669583,
+     "t_s": 0.038567740243967266,
+     "value": 11.538726657734452,
      "violated": false
     },
     {
@@ -2004,8 +2004,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018057487726811,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018062456313959,
      "violated": false
     },
     {
@@ -2018,8 +2018,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.5387266669583,
+     "t_s": 0.038567740243967266,
+     "value": 11.538726657734452,
      "violated": false
     },
     {
@@ -2032,8 +2032,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.10018057487726811,
+     "t_s": 0.010073492223129194,
+     "value": 0.10018062456313959,
      "violated": false
     },
     {
@@ -2060,8 +2060,8 @@
      "pin": "VBUS_C_MON_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010048044597107534,
-     "value": -5.227345404934808e-283,
+     "t_s": 0.010048044599289303,
+     "value": -5.227345406071004e-283,
      "violated": false
     },
     {
@@ -2074,8 +2074,8 @@
      "pin": "CC2",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010082489779871218,
-     "value": -0.0743858749977179,
+     "t_s": 0.010082489786279748,
+     "value": -0.07438584200826151,
      "violated": false
     },
     {
@@ -2088,8 +2088,8 @@
      "pin": "CC1",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010082489779871218,
-     "value": -0.07438587480420546,
+     "t_s": 0.010082489786279748,
+     "value": -0.07438584189090014,
      "violated": false
     },
     {
@@ -2144,8 +2144,8 @@
      "pin": "CSP",
      "quantity": "v_pin_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010086351388159283,
-     "value": -0.004178976823857661,
+     "t_s": 0.010086527812223385,
+     "value": -0.004182557647817498,
      "violated": false
     },
     {
@@ -2256,8 +2256,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 11.83812870068459,
+     "t_s": 0.0027811044331555687,
+     "value": 11.842358393013471,
      "violated": false
     },
     {
@@ -2270,8 +2270,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 11.83884223137915,
+     "t_s": 0.0027811044331555687,
+     "value": 11.843121623127159,
      "violated": false
     },
     {
@@ -2284,8 +2284,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974250592345975,
+     "t_s": 0.002804561771284954,
+     "value": 11.975250092143844,
      "violated": false
     },
     {
@@ -2298,8 +2298,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974250592345975,
+     "t_s": 0.002804561771284954,
+     "value": 11.975250092143844,
      "violated": false
     },
     {
@@ -2312,8 +2312,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974250592345975,
+     "t_s": 0.002804561771284954,
+     "value": 11.975250092143844,
      "violated": false
     },
     {
@@ -2326,8 +2326,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031672770553222,
+     "t_s": 0.0027988871172843037,
+     "value": 12.031962043600904,
      "violated": false
     },
     {
@@ -2340,8 +2340,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645526346574,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032017501285047,
      "violated": false
     },
     {
@@ -2354,8 +2354,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645499471745,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032017548200031,
      "violated": false
     },
     {
@@ -2368,8 +2368,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645495247819,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032017555571612,
      "violated": false
     },
     {
@@ -2382,8 +2382,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031672770553222,
+     "t_s": 0.0027988871172843037,
+     "value": 12.031962043600904,
      "violated": false
     },
     {
@@ -2396,8 +2396,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031647402798882,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032014194020434,
      "violated": false
     },
     {
@@ -2410,8 +2410,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031672770553222,
+     "t_s": 0.0027988871172843037,
+     "value": 12.031962043600904,
      "violated": false
     },
     {
@@ -2424,8 +2424,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031647402798882,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032014194020434,
      "violated": false
     },
     {
@@ -2453,7 +2453,7 @@
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 1.793789823523184e-05,
+     "value": 1.792495907260161e-05,
      "violated": false
     },
     {
@@ -2466,8 +2466,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625876695534984,
+     "t_s": 0.038567740243967266,
+     "value": 11.625876686539439,
      "violated": false
     },
     {
@@ -2480,8 +2480,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625876695534984,
+     "t_s": 0.038567740243967266,
+     "value": 11.625876686539439,
      "violated": false
     },
     {
@@ -2494,8 +2494,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625874773335688,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874764566177,
      "violated": false
     },
     {
@@ -2508,8 +2508,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625874745492077,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736727818,
      "violated": false
     },
     {
@@ -2523,7 +2523,7 @@
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
      "t_s": 0.03950312699999999,
-     "value": 10.676237666814517,
+     "value": 10.676237666818318,
      "violated": false
     },
     {
@@ -2536,8 +2536,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625876695534984,
+     "t_s": 0.038567740243967266,
+     "value": 11.625876686539439,
      "violated": false
     },
     {
@@ -2551,7 +2551,7 @@
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
      "t_s": 0.054114071000000416,
-     "value": 11.593470188205817,
+     "value": 11.593470188209489,
      "violated": false
     },
     {
@@ -2564,8 +2564,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625874773335688,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874764566177,
      "violated": false
     },
     {
@@ -2620,8 +2620,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.010073492214822545,
-     "value": 0.01733173556502238,
+     "t_s": 0.010073492223129194,
+     "value": 0.017331746734638807,
      "violated": false
     },
     {
@@ -2635,7 +2635,7 @@
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 3.40765601034021e-05,
+     "value": 3.4116765338085275e-05,
      "violated": false
     },
     {
@@ -2649,7 +2649,7 @@
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 3.418780780524433e-05,
+     "value": 3.417161804508684e-05,
      "violated": false
     },
     {
@@ -2662,8 +2662,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.496221188046192,
+     "t_s": 0.038567740243967266,
+     "value": 11.496221178507794,
      "violated": false
     },
     {
@@ -2676,8 +2676,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.496221188074951,
+     "t_s": 0.038567740243967266,
+     "value": 11.496221178536551,
      "violated": false
     },
     {
@@ -2690,8 +2690,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.49622118815286,
+     "t_s": 0.038567740243967266,
+     "value": 11.496221178614451,
      "violated": false
     },
     {
@@ -2704,8 +2704,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.496221188858184,
+     "t_s": 0.038567740243967266,
+     "value": 11.496221179319699,
      "violated": false
     },
     {
@@ -2718,8 +2718,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.496221194801771,
+     "t_s": 0.038567740243967266,
+     "value": 11.49622118526266,
      "violated": false
     },
     {
@@ -2732,8 +2732,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.4962228920407,
+     "t_s": 0.038567740243967266,
+     "value": 11.496222882361012,
      "violated": false
     }
    ],
@@ -2813,7 +2813,7 @@
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.001000039375340705,
      "t_s": 0.055,
-     "value": 0.0003587570021747649,
+     "value": 0.0003587527737763432,
      "violated": false
     },
     {
@@ -2828,7 +2828,7 @@
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.001000039375340705,
      "t_s": 0.055,
-     "value": 9.131994794827222e-05,
+     "value": 9.131887162923588e-05,
      "violated": false
     },
     {
@@ -2843,7 +2843,7 @@
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.001000039375340705,
      "t_s": 0.055,
-     "value": 1.6307132229120165e-05,
+     "value": 1.6306940029167943e-05,
      "violated": false
     },
     {
@@ -2852,13 +2852,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.0017115306333202818,
+     "peak": 0.001712855127196328,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0027819005904877784,
+     "t_peak_s": 0.0027818668778718803,
      "t_s": 0.055,
-     "value": 0.0016126983756347127,
+     "value": 0.00161267915540578,
      "violated": false
     },
     {
@@ -2867,13 +2867,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.000546233162831064,
+     "peak": 0.0005466558736010998,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0027819005904877784,
+     "t_peak_s": 0.0027818668778718803,
      "t_s": 0.055,
-     "value": 0.0005146908694997564,
+     "value": 0.0005146847353843071,
      "violated": false
     },
     {
@@ -2888,7 +2888,7 @@
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.0010000019999999998,
      "t_s": 0.055,
-     "value": 3.0184009598227185e-17,
+     "value": 3.0185386968980256e-17,
      "violated": false
     },
     {
@@ -2925,13 +2925,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 2.855747731638028,
+     "peak": 2.8238511868894838,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0027723524578677195,
+     "t_peak_s": 0.002772781976128594,
      "t_s": 0.055,
-     "value": 0.00010609329135167594,
+     "value": 0.00010585144649196905,
      "violated": false
     },
     {
@@ -2940,13 +2940,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R24",
-     "peak": 2.5131784206609723e-14,
+     "peak": 2.5131784182848905e-14,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.014500003000000001,
      "t_s": 0.055,
-     "value": 1.5352023051792205e-20,
+     "value": 1.5352022986420768e-20,
      "violated": false
     },
     {
@@ -2970,13 +2970,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.0006698916622575786,
+     "peak": 0.000669936823857012,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0027994141792125663,
+     "t_peak_s": 0.0027998678571001267,
      "t_s": 0.055,
-     "value": 0.0006023569241603969,
+     "value": 0.0006023496496272264,
      "violated": false
     },
     {
@@ -2985,13 +2985,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 0.0003148490515393861,
+     "peak": 0.0003148702775187433,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0027994141792125663,
+     "t_peak_s": 0.0027998678571001267,
      "t_s": 0.055,
-     "value": 0.0002831081884901756,
+     "value": 0.0002831047694601936,
      "violated": false
     },
     {
@@ -3015,13 +3015,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 0.00042786041929122307,
+     "peak": 0.0004278604192916863,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.03950517499999999,
      "t_s": 0.055,
-     "value": 0.00042787575932412466,
+     "value": 0.00042787575932471864,
      "violated": false
     },
     {
@@ -3030,13 +3030,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 0.00014233487915913247,
+     "peak": 0.0001423348791592284,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.03950517499999999,
      "t_s": 0.055,
-     "value": 0.00014233998353722457,
+     "value": 0.0001423399835373675,
      "violated": false
     },
     {
@@ -3049,8 +3049,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0385758711495415,
-     "value": 3.6514432886641026e-14,
+     "t_s": 0.038575871078672684,
+     "value": 3.6514432883788095e-14,
      "violated": false
     },
     {
@@ -3059,13 +3059,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 2.072069910645423e-05,
+     "peak": 2.0720698968370967e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.03701756754494301,
+     "t_peak_s": 0.03701756753993004,
      "t_s": 0.055,
-     "value": 1.7371643468437815e-05,
+     "value": 1.7371555429869927e-05,
      "violated": false
     },
     {
@@ -3074,13 +3074,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 0.001348526188666006,
+     "peak": 0.0013485261892898289,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0385758711495415,
+     "t_peak_s": 0.038575871078672684,
      "t_s": 0.055,
-     "value": 0.001344128117657531,
+     "value": 0.0013441281176658083,
      "violated": false
     },
     {
@@ -3089,13 +3089,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.0024515337621360475,
+     "peak": 0.002451533762136654,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.010000003,
      "t_s": 0.055,
-     "value": 1.3204628978315934e-07,
+     "value": 1.320396981436126e-07,
      "violated": false
     },
     {
@@ -3104,13 +3104,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.05898892624295539,
+     "peak": 0.05898889256800975,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.010078579315873264,
+     "t_peak_s": 0.010078579323633683,
      "t_s": 0.055,
-     "value": 0.02258098162428132,
+     "value": 0.02258098162423746,
      "violated": false
     },
     {
@@ -3119,13 +3119,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 1.6126845378087286e-11,
+     "peak": 1.6126826163323765e-11,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.010082489779871218,
+     "t_peak_s": 0.010082489786279748,
      "t_s": 0.055,
-     "value": 2.3452265724386414e-16,
+     "value": 2.333376140820665e-16,
      "violated": false
     },
     {
@@ -3134,13 +3134,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 0.02385660660985495,
+     "peak": 0.023856606628401063,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0385758711495415,
+     "t_peak_s": 0.038575871078672684,
      "t_s": 0.055,
-     "value": 0.023748893069453124,
+     "value": 0.023748893069476,
      "violated": false
     },
     {
@@ -3153,8 +3153,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0385758711495415,
-     "value": 0.007401111409002927,
+     "t_s": 0.038575871078672684,
+     "value": 0.00740111141196711,
      "violated": false
     },
     {
@@ -3167,8 +3167,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 0.002688854130277374,
+     "t_s": 0.038567740243967266,
+     "value": 0.0026888541276461455,
      "violated": false
     },
     {
@@ -3177,13 +3177,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB1",
-     "peak": 3.4690854716870554,
+     "peak": 3.4690877060553014,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.010073492214822545,
+     "t_peak_s": 0.010073492223129194,
      "t_s": 0.055,
-     "value": 2.125130944850499,
+     "value": 2.125130944856031,
      "violated": false
     },
     {
@@ -3198,7 +3198,7 @@
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.012000001,
      "t_s": 0.055,
-     "value": 5.937631245709808e-14,
+     "value": 5.939186211710435e-14,
      "violated": false
     },
     {
@@ -3207,13 +3207,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB3",
-     "peak": 9.56866808010659e-10,
+     "peak": 9.568668206268297e-10,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "battery_12v_qc",
      "t_peak_s": 0.012000001,
      "t_s": 0.055,
-     "value": 5.937200619213785e-14,
+     "value": 5.939616821882204e-14,
      "violated": false
     },
     {
@@ -3227,7 +3227,7 @@
      "quantity": "p_peak",
      "scenario": "battery_12v_qc",
      "t_s": 0.012000007,
-     "value": 8.851710370814704e-10,
+     "value": 8.851710063297931e-10,
      "violated": false
     },
     {
@@ -3241,7 +3241,7 @@
      "quantity": "i_peak",
      "scenario": "battery_12v_qc",
      "t_s": 0.012000001,
-     "value": 9.568687650344566e-10,
+     "value": 9.568688109173752e-10,
      "violated": false
     }
    ],
@@ -3261,8 +3261,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002811923549794677,
-     "value": 11.75850988392821,
+     "t_s": 0.0028122655674000445,
+     "value": 11.758644647876467,
      "violated": false
     },
     {
@@ -3275,8 +3275,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.002811923549794677,
-     "value": 11.758510187203546,
+     "t_s": 0.0028122655674000445,
+     "value": 11.758644720501607,
      "violated": false
     },
     {
@@ -3317,8 +3317,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 11.83812870068459,
+     "t_s": 0.0027811044331555687,
+     "value": 11.842358393013471,
      "violated": false
     },
     {
@@ -3331,8 +3331,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027811405720123074,
-     "value": 11.83884223137915,
+     "t_s": 0.0027811044331555687,
+     "value": 11.843121623127159,
      "violated": false
     },
     {
@@ -3345,8 +3345,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974250592345975,
+     "t_s": 0.002804561771284954,
+     "value": 11.975250092143844,
      "violated": false
     },
     {
@@ -3359,8 +3359,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974250592345975,
+     "t_s": 0.002804561771284954,
+     "value": 11.975250092143844,
      "violated": false
     },
     {
@@ -3373,8 +3373,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0028041321406567315,
-     "value": 11.974250592345975,
+     "t_s": 0.002804561771284954,
+     "value": 11.975250092143844,
      "violated": false
     },
     {
@@ -3387,8 +3387,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031672770553222,
+     "t_s": 0.0027988871172843037,
+     "value": 12.031962043600904,
      "violated": false
     },
     {
@@ -3401,8 +3401,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645526346574,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032017501285047,
      "violated": false
     },
     {
@@ -3415,8 +3415,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645499471745,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032017548200031,
      "violated": false
     },
     {
@@ -3429,8 +3429,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031645495247819,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032017555571612,
      "violated": false
     },
     {
@@ -3443,8 +3443,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031672770553222,
+     "t_s": 0.0027988871172843037,
+     "value": 12.031962043600904,
      "violated": false
     },
     {
@@ -3457,8 +3457,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031647402798882,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032014194020434,
      "violated": false
     },
     {
@@ -3471,8 +3471,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031672770553222,
+     "t_s": 0.0027988871172843037,
+     "value": 12.031962043600904,
      "violated": false
     },
     {
@@ -3485,8 +3485,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.0027994141792125663,
-     "value": 12.031647402798882,
+     "t_s": 0.0027988871172843037,
+     "value": 12.032014194020434,
      "violated": false
     },
     {
@@ -3514,7 +3514,7 @@
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 1.793789823523184e-05,
+     "value": 1.792495907260161e-05,
      "violated": false
     },
     {
@@ -3527,8 +3527,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625876695534984,
+     "t_s": 0.038567740243967266,
+     "value": 11.625876686539439,
      "violated": false
     },
     {
@@ -3541,8 +3541,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625876695534984,
+     "t_s": 0.038567740243967266,
+     "value": 11.625876686539439,
      "violated": false
     },
     {
@@ -3555,8 +3555,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625874773335688,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874764566177,
      "violated": false
     },
     {
@@ -3569,8 +3569,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625874745492077,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736727818,
      "violated": false
     },
     {
@@ -3584,7 +3584,7 @@
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
      "t_s": 0.03950312699999999,
-     "value": 10.676237666814517,
+     "value": 10.676237666818318,
      "violated": false
     },
     {
@@ -3597,8 +3597,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625876695534984,
+     "t_s": 0.038567740243967266,
+     "value": 11.625876686539439,
      "violated": false
     },
     {
@@ -3612,7 +3612,7 @@
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
      "t_s": 0.054114071000000416,
-     "value": 11.593470188205817,
+     "value": 11.593470188209489,
      "violated": false
     },
     {
@@ -3625,8 +3625,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.625874773335688,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874764566177,
      "violated": false
     },
     {
@@ -3681,8 +3681,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.035508172811394734,
-     "value": 0.011988175810057925,
+     "t_s": 0.03550817282335048,
+     "value": 0.011988176468824968,
      "violated": false
     },
     {
@@ -3696,7 +3696,7 @@
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 3.40765601034021e-05,
+     "value": 3.4116765338085275e-05,
      "violated": false
     },
     {
@@ -3710,7 +3710,7 @@
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 3.418780780524433e-05,
+     "value": 3.417161804508684e-05,
      "violated": false
     },
     {
@@ -3723,8 +3723,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.496221188046192,
+     "t_s": 0.038567740243967266,
+     "value": 11.496221178507794,
      "violated": false
     },
     {
@@ -3737,8 +3737,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.496221188074951,
+     "t_s": 0.038567740243967266,
+     "value": 11.496221178536551,
      "violated": false
     },
     {
@@ -3751,8 +3751,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.49622118815286,
+     "t_s": 0.038567740243967266,
+     "value": 11.496221178614451,
      "violated": false
     },
     {
@@ -3765,8 +3765,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.496221188858184,
+     "t_s": 0.038567740243967266,
+     "value": 11.496221179319699,
      "violated": false
     },
     {
@@ -3779,8 +3779,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.496221194801771,
+     "t_s": 0.038567740243967266,
+     "value": 11.49622118526266,
      "violated": false
     },
     {
@@ -3793,8 +3793,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.4962228920407,
+     "t_s": 0.038567740243967266,
+     "value": 11.496222882361012,
      "violated": false
     }
    ],
@@ -3814,8 +3814,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "battery_12v_qc",
-     "t_s": 0.03856774029869667,
-     "value": 11.62587474504818,
+     "t_s": 0.038567740243967266,
+     "value": 11.625874736284013,
      "violated": false
     },
     {
@@ -3828,8 +3828,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "battery_12v_qc",
-     "t_s": 0.012009387580304877,
-     "value": 4.988931461762872,
+     "t_s": 0.012008751744488313,
+     "value": 4.992401856739033,
      "violated": false
     }
    ],
@@ -3841,17 +3841,17 @@
    "findings": [
     {
      "basis": "model.i_limit (efuse continuous rating) against the 1 s sliding RMS, normal profiles",
-     "limit": 4.48,
+     "limit": 4.45,
      "mode": "averaged/behavioral",
      "net": "",
      "part": "U1",
-     "peak": 4.48,
+     "peak": 4.45,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "battery_12v_qc",
-     "t_peak_s": 0.0027613782830572375,
+     "t_peak_s": 0.0027613757258715646,
      "t_s": 0.055,
-     "value": 2.1963639717534322,
+     "value": 2.1963639717569605,
      "violated": false
     },
     {
@@ -3928,7 +3928,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.05587202445134,
+     "value": 25.05587543338781,
      "violated": false
     },
     {
@@ -3942,7 +3942,7 @@
      "quantity": "tj",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.00472168139285,
+     "value": 25.00472155612524,
      "violated": false
     },
     {
@@ -3956,7 +3956,7 @@
      "quantity": "tj",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.0867122899607,
+     "value": 25.086718619048945,
      "violated": false
     },
     {
@@ -3970,7 +3970,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.04570114488431,
+     "value": 25.045700604165205,
      "violated": false
     },
     {
@@ -3984,7 +3984,7 @@
      "quantity": "tj",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.06019609313961,
+     "value": 25.060195990743953,
      "violated": false
     },
     {
@@ -3998,7 +3998,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.062945400829456,
+     "value": 25.062945280726353,
      "violated": false
     },
     {
@@ -4012,7 +4012,7 @@
      "quantity": "tj",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.044731640001785,
+     "value": 25.04473148944501,
      "violated": false
     },
     {
@@ -4026,7 +4026,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.022667525994247,
+     "value": 25.022667476606824,
      "violated": false
     },
     {
@@ -4040,7 +4040,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.0228431556762,
+     "value": 25.022843102473256,
      "violated": false
     },
     {
@@ -4054,7 +4054,7 @@
      "quantity": "tc",
      "scenario": "battery_12v_qc",
      "t_s": 0.055,
-     "value": 25.000883934633567,
+     "value": 25.000883929913492,
      "violated": false
     }
    ],
@@ -4077,7 +4077,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.963096707140934,
+     "value": 8.96309670717077,
      "window": [
       0.025,
       0.031
@@ -4095,7 +4095,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.963097635084816,
+     "value": 8.963097633962427,
      "window": [
       0.025,
       0.031
@@ -4113,7 +4113,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.518002809568793,
+     "value": 11.518002809598762,
      "window": [
       0.042,
       0.055
@@ -4131,7 +4131,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.51800591940808,
+     "value": 11.518005919441332,
      "window": [
       0.042,
       0.055
@@ -4163,7 +4163,7 @@
    "profile": "normal",
    "seed": 1,
    "start": "uic",
-   "steps": 8110.0,
+   "steps": 8096.0,
    "tick_overruns": 0.0
   }
  ],

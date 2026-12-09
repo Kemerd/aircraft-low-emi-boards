@@ -1,12 +1,12 @@
 %TF.GenerationSoftware,KiCad,Pcbnew,10.0.6*%
-%TF.CreationDate,2026-12-08T20:50:11-08:00*%
+%TF.CreationDate,2026-12-08T21:02:33-08:00*%
 %TF.ProjectId,aircraft_usb_charger,61697263-7261-4667-945f-7573625f6368,rev?*%
 %TF.SameCoordinates,Original*%
 %TF.FileFunction,Soldermask,Top*%
 %TF.FilePolarity,Negative*%
 %FSLAX46Y46*%
 G04 Gerber Fmt 4.6, Leading zero omitted, Abs format (unit mm)*
-G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-08 20:50:11*
+G04 Created by KiCad (PCBNEW 10.0.6) date 2026-12-08 21:02:33*
 %MOMM*%
 %LPD*%
 G01*

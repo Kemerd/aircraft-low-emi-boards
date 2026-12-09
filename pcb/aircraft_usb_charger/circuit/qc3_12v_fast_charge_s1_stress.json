@@ -217,7 +217,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -231,7 +231,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -245,22 +245,22 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
-     "limit": -60.0,
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
+     "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DRV",
      "part": "U1",
      "peak": null,
      "pin": "DRV",
-     "quantity": "v_pin_min",
+     "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0,
-     "value": 0.0,
+     "t_s": 0.0010000386210838837,
+     "value": 15.582966422043478,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
-     "limit": 67.0,
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
+     "limit": 60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "U1",
@@ -273,7 +273,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -287,7 +287,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_OVP",
@@ -301,7 +301,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DVDT",
@@ -315,7 +315,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -329,7 +329,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_SHDN",
@@ -343,7 +343,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_FLT",
@@ -357,7 +357,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_PGTH",
@@ -371,7 +371,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "BUCK_EN",
@@ -385,7 +385,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -399,7 +399,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -455,7 +455,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23040 / UNI-ROYAL 0603WAF4021T5E: 4.02k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25981 / UNI-ROYAL 0603WAF8201T5E: 8.2k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -562,8 +562,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 14.092565075390247,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311705648275,
      "violated": false
     },
     {
@@ -576,8 +576,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 3.4094915054630897,
+     "t_s": 0.0031529347704174924,
+     "value": 3.4101560127840695,
      "violated": false
     },
     {
@@ -590,8 +590,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 3.4094915054630897,
+     "t_s": 0.0031529347704174924,
+     "value": 3.4101560127840695,
      "violated": false
     },
     {
@@ -632,8 +632,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 14.092565075390247,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311705648275,
      "violated": false
     },
     {
@@ -646,8 +646,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 14.092565075390247,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311705648275,
      "violated": false
     },
     {
@@ -660,8 +660,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 14.092565075390247,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311705648275,
      "violated": false
     },
     {
@@ -674,8 +674,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -688,8 +688,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -702,8 +702,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331567459758581,
+     "t_s": 0.0031480823132181398,
+     "value": 14.34764521502011,
      "violated": false
     },
     {
@@ -716,8 +716,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331567459758581,
+     "t_s": 0.0031480823132181398,
+     "value": 14.34764521502011,
      "violated": false
     },
     {
@@ -730,8 +730,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331567459758581,
+     "t_s": 0.0031480823132181398,
+     "value": 14.34764521502011,
      "violated": false
     },
     {
@@ -744,8 +744,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331567459758581,
+     "t_s": 0.0031480823132181398,
+     "value": 14.34764521502011,
      "violated": false
     },
     {
@@ -758,8 +758,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -772,8 +772,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -786,8 +786,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -800,8 +800,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -898,8 +898,8 @@
      "pin": "SW",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014501193816337061,
-     "value": -8.158991926418342e-05,
+     "t_s": 0.014501193818956447,
+     "value": -8.160890491134491e-05,
      "violated": false
     },
     {
@@ -926,8 +926,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -940,8 +940,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -954,8 +954,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -968,8 +968,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -996,8 +996,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014500288164932502,
-     "value": 14.01787824028136,
+     "t_s": 0.014500288164907962,
+     "value": 14.017878236699842,
      "violated": false
     },
     {
@@ -1010,8 +1010,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014500288164932502,
-     "value": 14.017880200265147,
+     "t_s": 0.014500288164907962,
+     "value": 14.017880199930245,
      "violated": false
     },
     {
@@ -1024,8 +1024,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014500288164932502,
-     "value": 14.01787824028136,
+     "t_s": 0.014500288164907962,
+     "value": 14.017878236699842,
      "violated": false
     },
     {
@@ -1038,8 +1038,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014500288164932502,
-     "value": 14.017878238856865,
+     "t_s": 0.014500288164907962,
+     "value": 14.017878235275347,
      "violated": false
     },
     {
@@ -1066,8 +1066,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514955025061,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918787373535,
      "violated": false
     },
     {
@@ -1080,8 +1080,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 4.607123677685834,
+     "t_s": 0.0031434817125357705,
+     "value": 4.613007896252239,
      "violated": false
     },
     {
@@ -1094,8 +1094,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 4.607123677685834,
+     "t_s": 0.0031434817125357705,
+     "value": 4.613007896252239,
      "violated": false
     },
     {
@@ -1136,8 +1136,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.014500288164932502,
-     "value": 14.017880200265147,
+     "t_s": 0.014500288164907962,
+     "value": 14.017880199930245,
      "violated": false
     },
     {
@@ -1150,8 +1150,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1164,8 +1164,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1178,8 +1178,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1192,8 +1192,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1206,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1220,8 +1220,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1234,8 +1234,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 3.769832299677858,
+     "t_s": 0.03951137898017166,
+     "value": 3.769482978582781,
      "violated": false
     },
     {
@@ -1248,8 +1248,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 3.769832299677858,
+     "t_s": 0.03951137898017166,
+     "value": 3.769482978582781,
      "violated": false
     },
     {
@@ -1262,8 +1262,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.01009543306845723,
-     "value": 1.0236352237037127,
+     "t_s": 0.010095433079540746,
+     "value": 1.0236352255235592,
      "violated": false
     },
     {
@@ -1276,8 +1276,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1290,8 +1290,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.01009543306845723,
-     "value": 1.0236352237037127,
+     "t_s": 0.010095433079540746,
+     "value": 1.0236352255235592,
      "violated": false
     },
     {
@@ -1304,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.01009543306845723,
-     "value": 1.0236352237037127,
+     "t_s": 0.010095433079540746,
+     "value": 1.0236352255235592,
      "violated": false
     },
     {
@@ -1318,8 +1318,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1374,8 +1374,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.012011839727384262,
-     "value": -0.10263581767627028,
+     "t_s": 0.012011356154594772,
+     "value": -0.10263400626807324,
      "violated": false
     },
     {
@@ -1388,8 +1388,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010048696709074968,
-     "value": -5.227684655114496e-283,
+     "t_s": 0.010048696706256523,
+     "value": -5.227684653646815e-283,
      "violated": false
     },
     {
@@ -1402,8 +1402,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1416,8 +1416,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.006862290559238335,
-     "value": 5.007090152921544,
+     "t_s": 0.0068622905605618114,
+     "value": 5.007090152908073,
      "violated": false
     },
     {
@@ -1430,8 +1430,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.006862290559238335,
-     "value": 5.007090152921544,
+     "t_s": 0.0068622905605618114,
+     "value": 5.007090152908073,
      "violated": false
     },
     {
@@ -1444,8 +1444,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.006862290559238335,
-     "value": 5.0070901271377215,
+     "t_s": 0.0068622905605618114,
+     "value": 5.007090127124253,
      "violated": false
     },
     {
@@ -1458,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1472,8 +1472,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.006862290559238335,
-     "value": 5.0070901271377215,
+     "t_s": 0.0068622905605618114,
+     "value": 5.007090127124253,
      "violated": false
     },
     {
@@ -1486,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1542,8 +1542,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.020639826496138054,
+     "t_s": 0.010077223291515459,
+     "value": 0.020639820695496337,
      "violated": false
     },
     {
@@ -1556,8 +1556,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.020639826496138054,
+     "t_s": 0.010077223291515459,
+     "value": 0.020639820695496337,
      "violated": false
     },
     {
@@ -1570,8 +1570,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.020629158391933758,
+     "t_s": 0.010077223291515459,
+     "value": 0.020629152614942907,
      "violated": false
     },
     {
@@ -1584,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.020629158391933758,
+     "t_s": 0.010077223291515459,
+     "value": 0.020629152614942907,
      "violated": false
     },
     {
@@ -1598,8 +1598,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -1612,8 +1612,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 2.756754730345159,
+     "t_s": 0.03951355973190318,
+     "value": 2.7567532160180144,
      "violated": false
     },
     {
@@ -1626,8 +1626,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039513367300342,
-     "value": 12.039119602603124,
+     "t_s": 0.03951355973190318,
+     "value": 12.039275699330002,
      "violated": false
     },
     {
@@ -1640,8 +1640,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 12.043673171459604,
+     "t_s": 0.03951137898017166,
+     "value": 12.041500999256394,
      "violated": false
     },
     {
@@ -1654,8 +1654,8 @@
      "pin": "IN-",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.020639826496138054,
+     "t_s": 0.010077223291515459,
+     "value": 0.020639820695496337,
      "violated": false
     },
     {
@@ -1668,8 +1668,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 12.043673171459604,
+     "t_s": 0.03951137898017166,
+     "value": 12.041500999256394,
      "violated": false
     },
     {
@@ -1682,8 +1682,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 12.026444071904386,
+     "t_s": 0.03951137898017166,
+     "value": 12.024042304253877,
      "violated": false
     },
     {
@@ -1696,8 +1696,8 @@
      "pin": "OUT-",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654754647728551,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654746995125834,
      "violated": false
     },
     {
@@ -1766,8 +1766,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654749432289572,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654741773462947,
      "violated": false
     },
     {
@@ -1780,8 +1780,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654749432304807,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654741773478184,
      "violated": false
     },
     {
@@ -1794,8 +1794,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654749440471166,
+     "t_s": 0.010077223291515459,
+     "value": 0.1065474177875693,
      "violated": false
     },
     {
@@ -1808,8 +1808,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654749440486401,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654741778772167,
      "violated": false
     },
     {
@@ -1822,8 +1822,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654749432304807,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654741773478184,
      "violated": false
     },
     {
@@ -1836,8 +1836,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654754647728551,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654746995125834,
      "violated": false
     },
     {
@@ -1850,8 +1850,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654749440486401,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654741778772167,
      "violated": false
     },
     {
@@ -1864,8 +1864,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654754647728551,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654746995125834,
      "violated": false
     },
     {
@@ -1878,8 +1878,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 12.026444071904386,
+     "t_s": 0.03951137898017166,
+     "value": 12.024042304253877,
      "violated": false
     },
     {
@@ -1892,8 +1892,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654754647728551,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654746995125834,
      "violated": false
     },
     {
@@ -1906,8 +1906,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 12.026444071904386,
+     "t_s": 0.03951137898017166,
+     "value": 12.024042304253877,
      "violated": false
     },
     {
@@ -1920,8 +1920,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654754647728551,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654746995125834,
      "violated": false
     },
     {
@@ -1934,8 +1934,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 12.026444071904386,
+     "t_s": 0.03951137898017166,
+     "value": 12.024042304253877,
      "violated": false
     },
     {
@@ -1948,8 +1948,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654754647728551,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654746995125834,
      "violated": false
     },
     {
@@ -1962,8 +1962,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 12.026444071904386,
+     "t_s": 0.03951137898017166,
+     "value": 12.024042304253877,
      "violated": false
     },
     {
@@ -1976,8 +1976,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654754647728551,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654746995125834,
      "violated": false
     },
     {
@@ -1990,8 +1990,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 12.026444071904386,
+     "t_s": 0.03951137898017166,
+     "value": 12.024042304253877,
      "violated": false
     },
     {
@@ -2004,8 +2004,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654754647728551,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654746995125834,
      "violated": false
     },
     {
@@ -2018,8 +2018,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 12.026444071904386,
+     "t_s": 0.03951137898017166,
+     "value": 12.024042304253877,
      "violated": false
     },
     {
@@ -2032,8 +2032,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.10654754647728551,
+     "t_s": 0.010077223291515459,
+     "value": 0.10654746995125834,
      "violated": false
     },
     {
@@ -2060,8 +2060,8 @@
      "pin": "VBUS_C_MON_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010048696709074968,
-     "value": -5.227684655114496e-283,
+     "t_s": 0.010048696706256523,
+     "value": -5.227684653646815e-283,
      "violated": false
     },
     {
@@ -2074,8 +2074,8 @@
      "pin": "CC2",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010084438214622267,
-     "value": -0.07966308264144611,
+     "t_s": 0.010084438220991986,
+     "value": -0.07966309081994791,
      "violated": false
     },
     {
@@ -2088,8 +2088,8 @@
      "pin": "CC1",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010084438214622267,
-     "value": -0.07966308283934981,
+     "t_s": 0.010084438220991986,
+     "value": -0.0796630909547439,
      "violated": false
     },
     {
@@ -2144,8 +2144,8 @@
      "pin": "CSP",
      "quantity": "v_pin_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010091653141881101,
-     "value": -0.0044235463269981365,
+     "t_s": 0.010091653150468513,
+     "value": -0.004423545941552122,
      "violated": false
     },
     {
@@ -2256,8 +2256,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 14.0925700720819,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095309152177917,
      "violated": false
     },
     {
@@ -2270,8 +2270,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 14.09256496312122,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311211642604,
      "violated": false
     },
     {
@@ -2284,8 +2284,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -2298,8 +2298,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -2312,8 +2312,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -2326,8 +2326,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -2340,8 +2340,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514978287449,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918895543081,
      "violated": false
     },
     {
@@ -2354,8 +2354,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514958747078,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918804680678,
      "violated": false
     },
     {
@@ -2368,8 +2368,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.40951495567552,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42791879040139,
      "violated": false
     },
     {
@@ -2382,8 +2382,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -2396,8 +2396,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409516336251276,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427925263561793,
      "violated": false
     },
     {
@@ -2410,8 +2410,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -2424,8 +2424,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409516336251276,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427925263561793,
      "violated": false
     },
     {
@@ -2453,7 +2453,7 @@
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 1.8233408543011365e-05,
+     "value": 1.823404095979697e-05,
      "violated": false
     },
     {
@@ -2466,8 +2466,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074323799752475,
+     "t_s": 0.03951355973190318,
+     "value": 12.074236231104129,
      "violated": false
     },
     {
@@ -2480,8 +2480,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074323799752475,
+     "t_s": 0.03951355973190318,
+     "value": 12.074236231104129,
      "violated": false
     },
     {
@@ -2494,8 +2494,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074316857078964,
+     "t_s": 0.03951355973190318,
+     "value": 12.074150771034962,
      "violated": false
     },
     {
@@ -2508,8 +2508,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074317109086865,
+     "t_s": 0.03951355973190318,
+     "value": 12.074149156776533,
      "violated": false
     },
     {
@@ -2522,8 +2522,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039513367300342,
-     "value": 11.067311199473258,
+     "t_s": 0.03951355973190318,
+     "value": 11.067384896185725,
      "violated": false
     },
     {
@@ -2536,8 +2536,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074323799752475,
+     "t_s": 0.03951355973190318,
+     "value": 12.074236231104129,
      "violated": false
     },
     {
@@ -2550,8 +2550,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.041057832643404714,
-     "value": 12.020476970873228,
+     "t_s": 0.04107036414704021,
+     "value": 12.020476966539153,
      "violated": false
     },
     {
@@ -2564,8 +2564,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074316857078964,
+     "t_s": 0.03951355973190318,
+     "value": 12.074150771034962,
      "violated": false
     },
     {
@@ -2620,8 +2620,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.010077223287363433,
-     "value": 0.020629154127710738,
+     "t_s": 0.010077223291515459,
+     "value": 0.02062914835072937,
      "violated": false
     },
     {
@@ -2635,7 +2635,7 @@
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 3.46602497336701e-05,
+     "value": 3.464325415235281e-05,
      "violated": false
     },
     {
@@ -2649,7 +2649,7 @@
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 3.4791011712040354e-05,
+     "value": 3.479760352654432e-05,
      "violated": false
     },
     {
@@ -2662,8 +2662,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991884399719,
+     "t_s": 0.03951137898017166,
+     "value": 11.99492629682324,
      "violated": false
     },
     {
@@ -2676,8 +2676,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991883098075,
+     "t_s": 0.03951137898017166,
+     "value": 11.994926288161398,
      "violated": false
     },
     {
@@ -2690,8 +2690,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991879519821,
+     "t_s": 0.03951137898017166,
+     "value": 11.994926264236147,
      "violated": false
     },
     {
@@ -2704,8 +2704,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991850228313,
+     "t_s": 0.03951137898017166,
+     "value": 11.994926053337506,
      "violated": false
     },
     {
@@ -2718,8 +2718,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991623173208,
+     "t_s": 0.03951137898017166,
+     "value": 11.994924314263844,
      "violated": false
     },
     {
@@ -2732,8 +2732,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.998025253502458,
+     "t_s": 0.03951137898017166,
+     "value": 11.994619878006977,
      "violated": false
     }
    ],
@@ -2813,7 +2813,7 @@
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.0010000386210838837,
      "t_s": 0.055,
-     "value": 0.0005150808275679752,
+     "value": 0.0005150884123172093,
      "violated": false
     },
     {
@@ -2828,7 +2828,7 @@
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.0010000386210838837,
      "t_s": 0.055,
-     "value": 0.00013111145611396647,
+     "value": 0.00013111338677466972,
      "violated": false
     },
     {
@@ -2843,7 +2843,7 @@
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.0010000386210838837,
      "t_s": 0.055,
-     "value": 2.341275791828688e-05,
+     "value": 2.341310267985608e-05,
      "violated": false
     },
     {
@@ -2852,13 +2852,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.002428118255629077,
+     "peak": 0.002429041560166364,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0031548756123402546,
+     "t_peak_s": 0.0031544975857314447,
      "t_s": 0.055,
-     "value": 0.002322047001593404,
+     "value": 0.0023220814772863143,
      "violated": false
     },
     {
@@ -2867,13 +2867,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.000774931333059827,
+     "peak": 0.0007752260047120626,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0031548756123402546,
+     "t_peak_s": 0.0031544975857314447,
      "t_s": 0.055,
-     "value": 0.0007410786312941535,
+     "value": 0.0007410896341749217,
      "violated": false
     },
     {
@@ -2888,7 +2888,7 @@
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.0010000019999999998,
      "t_s": 0.055,
-     "value": 4.371550746556777e-17,
+     "value": 4.371609857461148e-17,
      "violated": false
     },
     {
@@ -2925,13 +2925,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 2.8100786196480216,
+     "peak": 2.755897941481302,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.0031155270673187637,
+     "t_peak_s": 0.003114871958642836,
      "t_s": 0.055,
-     "value": 9.586806741843742e-05,
+     "value": 9.49087296551485e-05,
      "violated": false
     },
     {
@@ -2940,13 +2940,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R24",
-     "peak": 2.5131784234459372e-14,
+     "peak": 2.5131784171037095e-14,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.014500003000000001,
      "t_s": 0.055,
-     "value": 1.7716153644263544e-20,
+     "value": 1.7716186449464604e-20,
      "violated": false
     },
     {
@@ -2970,13 +2970,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.0009606875460349299,
+     "peak": 0.0009633031369875381,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.003143021747770818,
+     "t_peak_s": 0.0031434817125357705,
      "t_s": 0.055,
-     "value": 0.0008702530819183623,
+     "value": 0.0008702661326922259,
      "violated": false
     },
     {
@@ -2985,13 +2985,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 0.0004515231034447588,
+     "peak": 0.000452752431131005,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.003143021747770818,
+     "t_peak_s": 0.0031434817125357705,
      "t_s": 0.055,
-     "value": 0.000409019541686506,
+     "value": 0.000409025675529036,
      "violated": false
     },
     {
@@ -3015,13 +3015,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 0.0004597729199254877,
+     "peak": 0.0004596660338594767,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.039513367300342,
+     "t_peak_s": 0.03951355973190318,
      "t_s": 0.055,
-     "value": 0.00045691096706823353,
+     "value": 0.00045690524153064744,
      "violated": false
     },
     {
@@ -3030,13 +3030,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 0.00015295110259257505,
+     "peak": 0.0001529155451249572,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.039513367300342,
+     "t_peak_s": 0.03951355973190318,
      "t_s": 0.055,
-     "value": 0.00015199902750455098,
+     "value": 0.0001519971228093841,
      "violated": false
     },
     {
@@ -3049,8 +3049,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 3.7698248616204515e-14,
+     "t_s": 0.03951355973190318,
+     "value": 3.769476100328301e-14,
      "violated": false
     },
     {
@@ -3059,13 +3059,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 2.0998546194803895e-05,
+     "peak": 2.0998546255187823e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.010095615503087189,
+     "t_peak_s": 0.01009561551472145,
      "t_s": 0.055,
-     "value": 2.0041511961495936e-05,
+     "value": 2.004151194948632e-05,
      "violated": false
     },
     {
@@ -3074,13 +3074,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 0.0014544256777218937,
+     "peak": 0.0014541436585592134,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.039513367300342,
+     "t_peak_s": 0.03951355973190318,
      "t_s": 0.055,
-     "value": 0.0014449730653997663,
+     "value": 0.0014449549585590796,
      "violated": false
     },
     {
@@ -3089,13 +3089,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.0024515337611331275,
+     "peak": 0.002451533761133699,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.010000003,
      "t_s": 0.055,
-     "value": 1.3343669981691444e-07,
+     "value": 1.334370898675448e-07,
      "violated": false
     },
     {
@@ -3104,13 +3104,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.05908330478494772,
+     "peak": 0.059083286939724575,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.010077223287363433,
+     "t_peak_s": 0.010077223291515459,
      "t_s": 0.055,
-     "value": 0.024277132179363652,
+     "value": 0.02427682796305328,
      "violated": false
     },
     {
@@ -3119,13 +3119,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 9.077205045682334e-12,
+     "peak": 9.077197581936062e-12,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.010084438214622267,
+     "t_peak_s": 0.010084438220991986,
      "t_s": 0.055,
-     "value": 3.1545539133796587e-16,
+     "value": 3.1531052680847407e-16,
      "violated": false
     },
     {
@@ -3134,13 +3134,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 0.02630775475168451,
+     "peak": 0.026301210306826875,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.039513367300342,
+     "t_peak_s": 0.03951355973190318,
      "t_s": 0.055,
-     "value": 0.026075695949051902,
+     "value": 0.026075369195291142,
      "violated": false
     },
     {
@@ -3153,8 +3153,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039513367300342,
-     "value": 0.007783639162450793,
+     "t_s": 0.03951355973190318,
+     "value": 0.007782641138723956,
      "violated": false
     },
     {
@@ -3167,8 +3167,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 0.002823500397467704,
+     "t_s": 0.03951355973190318,
+     "value": 0.0028234499521572866,
      "violated": false
     },
     {
@@ -3177,13 +3177,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB1",
-     "peak": 4.127965406033379,
+     "peak": 4.127964245904497,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.010077223287363433,
+     "t_peak_s": 0.010077223291515459,
      "t_s": 0.055,
-     "value": 2.2034994692649894,
+     "value": 2.2034856632359596,
      "violated": false
     },
     {
@@ -3192,13 +3192,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB2",
-     "peak": 9.662856752119934e-10,
+     "peak": 9.662856625958227e-10,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.012000001,
      "t_s": 0.055,
-     "value": 6.07893709264138e-14,
+     "value": 6.077064650346384e-14,
      "violated": false
     },
     {
@@ -3213,7 +3213,7 @@
      "scenario": "qc3_12v_fast_charge",
      "t_peak_s": 0.012000001,
      "t_s": 0.055,
-     "value": 6.078500239634602e-14,
+     "value": 6.077501168478056e-14,
      "violated": false
     },
     {
@@ -3227,7 +3227,7 @@
      "quantity": "p_peak",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.012000007,
-     "value": 9.026802731446472e-10,
+     "value": 9.026802190792422e-10,
      "violated": false
     },
     {
@@ -3261,8 +3261,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031561421189693355,
-     "value": 14.038923901854838,
+     "t_s": 0.003155509926643356,
+     "value": 14.0401966811305,
      "violated": false
     },
     {
@@ -3275,8 +3275,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031561421189693355,
-     "value": 14.03892373847467,
+     "t_s": 0.003155509926643356,
+     "value": 14.040196881153758,
      "violated": false
     },
     {
@@ -3317,8 +3317,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 14.0925700720819,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095309152177917,
      "violated": false
     },
     {
@@ -3331,8 +3331,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003153898380688646,
-     "value": 14.09256496312122,
+     "t_s": 0.0031529347704174924,
+     "value": 14.095311211642604,
      "violated": false
     },
     {
@@ -3345,8 +3345,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -3359,8 +3359,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -3373,8 +3373,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.0031480349907789945,
-     "value": 14.331529677535098,
+     "t_s": 0.0031480823132181398,
+     "value": 14.347618788558918,
      "violated": false
     },
     {
@@ -3387,8 +3387,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -3401,8 +3401,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514978287449,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918895543081,
      "violated": false
     },
     {
@@ -3415,8 +3415,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409514958747078,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427918804680678,
      "violated": false
     },
     {
@@ -3429,8 +3429,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.40951495567552,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42791879040139,
      "violated": false
     },
     {
@@ -3443,8 +3443,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -3457,8 +3457,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409516336251276,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427925263561793,
      "violated": false
     },
     {
@@ -3471,8 +3471,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.40953318566887,
+     "t_s": 0.0031434817125357705,
+     "value": 14.42801696480325,
      "violated": false
     },
     {
@@ -3485,8 +3485,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.003143021747770818,
-     "value": 14.409516336251276,
+     "t_s": 0.0031434817125357705,
+     "value": 14.427925263561793,
      "violated": false
     },
     {
@@ -3514,7 +3514,7 @@
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 1.8233408543011365e-05,
+     "value": 1.823404095979697e-05,
      "violated": false
     },
     {
@@ -3527,8 +3527,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074323799752475,
+     "t_s": 0.03951355973190318,
+     "value": 12.074236231104129,
      "violated": false
     },
     {
@@ -3541,8 +3541,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074323799752475,
+     "t_s": 0.03951355973190318,
+     "value": 12.074236231104129,
      "violated": false
     },
     {
@@ -3555,8 +3555,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074316857078964,
+     "t_s": 0.03951355973190318,
+     "value": 12.074150771034962,
      "violated": false
     },
     {
@@ -3569,8 +3569,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074317109086865,
+     "t_s": 0.03951355973190318,
+     "value": 12.074149156776533,
      "violated": false
     },
     {
@@ -3583,8 +3583,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039513367300342,
-     "value": 11.067311199473258,
+     "t_s": 0.03951355973190318,
+     "value": 11.067384896185725,
      "violated": false
     },
     {
@@ -3597,8 +3597,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074323799752475,
+     "t_s": 0.03951355973190318,
+     "value": 12.074236231104129,
      "violated": false
     },
     {
@@ -3611,8 +3611,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.041057832643404714,
-     "value": 12.020476970873228,
+     "t_s": 0.04107036414704021,
+     "value": 12.020476966539153,
      "violated": false
     },
     {
@@ -3625,8 +3625,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.074316857078964,
+     "t_s": 0.03951355973190318,
+     "value": 12.074150771034962,
      "violated": false
     },
     {
@@ -3681,8 +3681,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.039507449636785805,
-     "value": 0.013504497510644023,
+     "t_s": 0.039507449636793854,
+     "value": 0.013504497511086183,
      "violated": false
     },
     {
@@ -3696,7 +3696,7 @@
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 3.46602497336701e-05,
+     "value": 3.464325415235281e-05,
      "violated": false
     },
     {
@@ -3710,7 +3710,7 @@
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 3.4791011712040354e-05,
+     "value": 3.479760352654432e-05,
      "violated": false
     },
     {
@@ -3723,8 +3723,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991884399719,
+     "t_s": 0.03951137898017166,
+     "value": 11.99492629682324,
      "violated": false
     },
     {
@@ -3737,8 +3737,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991883098075,
+     "t_s": 0.03951137898017166,
+     "value": 11.994926288161398,
      "violated": false
     },
     {
@@ -3751,8 +3751,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991879519821,
+     "t_s": 0.03951137898017166,
+     "value": 11.994926264236147,
      "violated": false
     },
     {
@@ -3765,8 +3765,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991850228313,
+     "t_s": 0.03951137898017166,
+     "value": 11.994926053337506,
      "violated": false
     },
     {
@@ -3779,8 +3779,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.997991623173208,
+     "t_s": 0.03951137898017166,
+     "value": 11.994924314263844,
      "violated": false
     },
     {
@@ -3793,8 +3793,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951204175355446,
-     "value": 11.998025253502458,
+     "t_s": 0.03951137898017166,
+     "value": 11.994619878006977,
      "violated": false
     }
    ],
@@ -3814,8 +3814,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.03951270452694823,
-     "value": 12.07431711406264,
+     "t_s": 0.03951355973190318,
+     "value": 12.07414913001336,
      "violated": false
     },
     {
@@ -3828,8 +3828,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "qc3_12v_fast_charge",
-     "t_s": 0.01201348411237802,
-     "value": 4.994141052765449,
+     "t_s": 0.012014524603594631,
+     "value": 4.9936755567011355,
      "violated": false
     }
    ],
@@ -3841,17 +3841,17 @@
    "findings": [
     {
      "basis": "model.i_limit (efuse continuous rating) against the 1 s sliding RMS, normal profiles",
-     "limit": 4.48,
+     "limit": 4.45,
      "mode": "averaged/behavioral",
      "net": "",
      "part": "U1",
-     "peak": 4.48,
+     "peak": 4.45,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "qc3_12v_fast_charge",
-     "t_peak_s": 0.003102119933493672,
+     "t_peak_s": 0.0031021178677860636,
      "t_s": 0.055,
-     "value": 1.96349495305097,
+     "value": 1.9634826507703758,
      "violated": false
     },
     {
@@ -3928,7 +3928,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.050973948870016,
+     "value": 25.05096137990452,
      "violated": false
     },
     {
@@ -3942,7 +3942,7 @@
      "quantity": "tj",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.003636380871097,
+     "value": 25.00363631670937,
      "violated": false
     },
     {
@@ -3956,7 +3956,7 @@
      "quantity": "tj",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.08092987028406,
+     "value": 25.080907537081934,
      "violated": false
     },
     {
@@ -3970,7 +3970,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.035263861798455,
+     "value": 25.0352610489857,
      "violated": false
     },
     {
@@ -3984,7 +3984,7 @@
      "quantity": "tj",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.059110633333468,
+     "value": 25.059109418945177,
      "violated": false
     },
     {
@@ -3998,7 +3998,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.065177447917954,
+     "value": 25.065177097515733,
      "violated": false
     },
     {
@@ -4012,7 +4012,7 @@
      "quantity": "tj",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.046257916965764,
+     "value": 25.04625768806292,
      "violated": false
     },
     {
@@ -4026,7 +4026,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.02361268887377,
+     "value": 25.023612570480953,
      "violated": false
     },
     {
@@ -4040,7 +4040,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.023754925613787,
+     "value": 25.02375480271572,
      "violated": false
     },
     {
@@ -4054,7 +4054,7 @@
      "quantity": "tc",
      "scenario": "qc3_12v_fast_charge",
      "t_s": 0.055,
-     "value": 25.00090327779322,
+     "value": 25.000903271948133,
      "violated": false
     }
    ],
@@ -4077,7 +4077,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.963096715318088,
+     "value": 8.963096715322482,
      "window": [
       0.025,
       0.031
@@ -4095,7 +4095,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.96309763579366,
+     "value": 8.963097635798814,
      "window": [
       0.025,
       0.031
@@ -4113,7 +4113,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.942715313914068,
+     "value": 11.942715313980928,
      "window": [
       0.042,
       0.055
@@ -4131,7 +4131,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.942719527180179,
+     "value": 11.94271952722465,
      "window": [
       0.042,
       0.055
@@ -4163,7 +4163,7 @@
    "profile": "normal",
    "seed": 1,
    "start": "uic",
-   "steps": 8473.0,
+   "steps": 8536.0,
    "tick_overruns": 0.0
   }
  ],

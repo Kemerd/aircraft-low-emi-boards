@@ -76,8 +76,8 @@ W, H = 58.0, 26.0  # Thumb-drive-scale avionics envelope (58 x 26 mm, 1,508 mm2,
 RES = {
     100: ("0603WAF1000T5E", "C22775"),
     3300: ("0603WAF3301T5E", "C22978"),
-    4020: ("0603WAF4021T5E", "C23040"),
     6800: ("0603WAF6801T5E", "C23212"),
+    8200: ("0603WAF8201T5E", "C25981"),
     10000: ("0603WAF1002T5E", "C25804"),
     15000: ("0603WAF1502T5E", "C22809"),
     24900: ("0603WAF2492T5E", "C25962"),
@@ -385,19 +385,20 @@ def build(out: str) -> bp.Board:
         },
         code="C52940996", height_mm=0.90,
         abs_max_v={
-            "1": {"min": -0.3, "max": 67.0}, "2": {"min": -0.3, "max": 67.0}, "4": {"min": -60.0, "max": 81.0},
-            "5": {"min": -60.0, "max": 67.0}, "6": {"min": -0.3, "max": 67.0}, "7": {"min": -0.3, "max": 5.5},
+            "1": {"min": -0.3, "max": 60.0}, "2": {"min": -0.3, "max": 60.0}, "4": {"min": -60.0, "max": 75.0},
+            "5": {"min": -60.0, "max": 60.0}, "6": {"min": -0.3, "max": 60.0}, "7": {"min": -0.3, "max": 5.5},
             "9": {"min": -0.3, "max": 5.5}, "10": {"min": -0.3, "max": 5.5}, "12": {"min": -0.3, "max": 5.5},
-            "14": {"min": -0.3, "max": 67.0}, "15": {"min": -0.3, "max": 67.0}, "16": {"min": -0.3, "max": 67.0},
-            "17": {"min": -0.3, "max": 67.0}, "18": {"min": -0.3, "max": 67.0},
+            "14": {"min": -0.3, "max": 60.0}, "15": {"min": -0.3, "max": 60.0}, "16": {"min": -0.3, "max": 60.0},
+            "17": {"min": -0.3, "max": 60.0}, "18": {"min": -0.3, "max": 60.0},
         },
         model={
-            "kind": "efuse", "i_limit": 4.48, "tol": 0.08, "dvdt_v_per_s": 4800.0, "r_on": 0.030,
-            "uvlo_on": 4.3, "uvlo_off": 4.0, "en_on": 1.20, "en_off": 1.12, "v_in_max": 40.0,
+            "kind": "efuse", "i_limit": 4.45, "tol": 0.10, "dvdt_v_per_s": 4800.0, "r_on": 0.030,
+            "uvlo_on": 4.3, "uvlo_off": 4.0, "en_on": 1.21, "en_off": 1.12, "v_in_max": 40.0,
             "retry": "auto", "t_retry_s": 0.050, "t_sd_c": 150.0, "t_sd_hyst_c": 15.0, "r_flt_ohm": 40.0,
             "pins": {"in": "1", "out": "17", "flt": "14", "en": "6", "ilim": "10", "gnd": "8"},
-            "src": "Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM "
-                   "(4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max",
+            "src": "TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A "
+                   "(R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents "
+                   "MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms)",
         },
         thermal={
             "tj_max_c": 125.0, "rth_ja_k_per_w": 36.2, "margin_c": 25.0,
@@ -428,9 +429,11 @@ def build(out: str) -> bp.Board:
     )
     add_cap(b, "C38", "10n", "EFUSE_SHDN", "GND")
 
-    # eFuse programming network (#150 universal 6-33 V): ILIM (4.02k -> 4.48 A), dV/dt (10 nF -> 4.8 V/ms),
-    # UVLO = 1.20 * 286/66 = 5.20 V (cranking-safe!), OVP = 1.20 * 286/10 = 34.32 V (clears 32.2V abnormal, < 42V LM61460!).
-    add_res(b, "R1", 4020, "EFUSE_ILIM", "GND")
+    # eFuse programming network (#150 universal 6-33 V, #302 TOKMAS C52940996):
+    # ILIM = 8.2 kOhm (JLCPCB Basic C25981 -> I_OL ~4.45 A typ / 4.00-4.90 A, safely inside TOKMAS 6.2-75 kOhm spec and
+    # well above 5 kOhm MODE=GND short-lockout threshold!), dV/dt (10 nF -> 4.8 V/ms),
+    # UVLO = 1.21 * 286/66 = 5.24 V (cranking-safe!), OVP = 1.21 * 286/10 = 34.61 V (clears 32.2V abnormal, < 42V LM61460!).
+    add_res(b, "R1", 8200, "EFUSE_ILIM", "GND")
     add_cap(b, "C3", "10n", "EFUSE_DVDT", "GND")
     add_res(b, "R2", 220000, "VIN_IN", "EFUSE_UVLO")
     add_res(b, "R3", 56000, "EFUSE_UVLO", "EFUSE_OVP")

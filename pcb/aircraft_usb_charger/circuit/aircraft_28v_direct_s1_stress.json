@@ -16,8 +16,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.180163514987015,
+     "t_s": 0.04805987832370529,
+     "value": 32.180618309849756,
      "violated": false
     },
     {
@@ -31,7 +31,7 @@
      "quantity": "v_pin_min",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.005203705976442182,
-     "value": -3.902548737493087,
+     "value": -3.902548737382092,
      "violated": false
     },
     {
@@ -44,8 +44,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.180163514987015,
+     "t_s": 0.04805987832370529,
+     "value": 32.180618309849756,
      "violated": false
     },
     {
@@ -59,7 +59,7 @@
      "quantity": "v_pin_min",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.005203705976442182,
-     "value": -3.902548737493087,
+     "value": -3.902548737382092,
      "violated": false
     },
     {
@@ -72,8 +72,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.180163514987015,
+     "t_s": 0.04805987832370529,
+     "value": 32.180618309849756,
      "violated": false
     },
     {
@@ -87,7 +87,7 @@
      "quantity": "v_pin_min",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.005203705976442182,
-     "value": -3.902548737493087,
+     "value": -3.902548737382092,
      "violated": false
     },
     {
@@ -100,8 +100,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 32.2052915835682,
+     "t_s": 0.048037847202982,
+     "value": 32.2011597062757,
      "violated": false
     },
     {
@@ -184,8 +184,8 @@
      "pin": "G",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 32.20529158025463,
+     "t_s": 0.048037847202982,
+     "value": 32.20115970297359,
      "violated": false
     },
     {
@@ -198,8 +198,8 @@
      "pin": "S",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 32.2052915835682,
+     "t_s": 0.048037847202982,
+     "value": 32.2011597062757,
      "violated": false
     },
     {
@@ -212,12 +212,12 @@
      "pin": "D",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 42.20529157494113,
+     "t_s": 0.048037847202982,
+     "value": 42.20115969767101,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -231,7 +231,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_IN",
@@ -245,8 +245,8 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
-     "limit": 81.0,
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
+     "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DRV",
      "part": "U1",
@@ -254,13 +254,13 @@
      "pin": "DRV",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 32.20529158025463,
+     "t_s": 0.048037847202982,
+     "value": 32.20115970297359,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
-     "limit": 67.0,
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
+     "limit": 60.0,
      "mode": "averaged/behavioral",
      "net": "VIN_CM",
      "part": "U1",
@@ -268,12 +268,12 @@
      "pin": "IN_SYS",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 32.2052915835682,
+     "t_s": 0.048037847202982,
+     "value": 32.2011597062757,
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_UVLO",
@@ -287,7 +287,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_OVP",
@@ -301,7 +301,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_DVDT",
@@ -315,7 +315,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -329,7 +329,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_SHDN",
@@ -343,7 +343,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_FLT",
@@ -357,7 +357,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "EFUSE_PGTH",
@@ -371,7 +371,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "BUCK_EN",
@@ -385,7 +385,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -399,7 +399,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: Tokmas TPS26630RGER(TOKMAS) (LCSC C52940996, pin-for-pin TI TPS26630RGER VQFN-24): R_ILIM=18k/I_LIM (4.02k -> 4.48 A), R_ON 30 mOhm, UVLO/OVP 1.20 V, dVdT 4.8 V/ms @ 10 nF, 4.5-40 V op / 67 V abs max)",
+     "basis": "pin rating as the model holds it after build (model.src: TOKMAS TPS26630RGER(TOKMAS) official PDF (LCSC C52940996, pin-for-pin VQFN-24): GAIN_ILIM 27.9 uA/A (R_ILIM 5-100 kOhm rec / 6.2-75 kOhm char; R1=8.2 kOhm -> I_OL ~4.45 A typ / 4.00-4.90 A, prevents MODE=GND ILIM<5k short-lockout!), R_ON 30 mOhm, UVLO 1.21 V, 4.5-40 V op / 60 V abs max (65 V 10 ms))",
      "limit": -0.3,
      "mode": "averaged/behavioral",
      "net": "VIN_EFUSE",
@@ -455,7 +455,7 @@
      "violated": false
     },
     {
-     "basis": "pin rating as the model holds it after build (model.src: LCSC C23040 / UNI-ROYAL 0603WAF4021T5E: 4.02k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
+     "basis": "pin rating as the model holds it after build (model.src: LCSC C25981 / UNI-ROYAL 0603WAF8201T5E: 8.2k +/-1%, 100 mW, 75 V working, +/-100 ppm/C)",
      "limit": 75.0,
      "mode": "averaged/behavioral",
      "net": "EFUSE_ILIM",
@@ -492,8 +492,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 32.19284076915249,
+     "t_s": 0.048037847202982,
+     "value": 32.188920190464714,
      "violated": false
     },
     {
@@ -506,8 +506,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 7.429114660726812,
+     "t_s": 0.048037847202982,
+     "value": 7.42820991360242,
      "violated": false
     },
     {
@@ -520,8 +520,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 7.429114660726812,
+     "t_s": 0.048037847202982,
+     "value": 7.42820991360242,
      "violated": false
     },
     {
@@ -534,8 +534,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 1.1256232375343092,
+     "t_s": 0.048037847202982,
+     "value": 1.1254861546282564,
      "violated": false
     },
     {
@@ -548,8 +548,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 1.1256232375343092,
+     "t_s": 0.048037847202982,
+     "value": 1.1254861546282564,
      "violated": false
     },
     {
@@ -562,8 +562,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.16608939306146,
+     "t_s": 0.048059342944587725,
+     "value": 32.16699461047317,
      "violated": false
     },
     {
@@ -576,8 +576,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 7.782113032725401,
+     "t_s": 0.048059342944587725,
+     "value": 7.782332036767497,
      "violated": false
     },
     {
@@ -590,8 +590,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 7.782113032725401,
+     "t_s": 0.048059342944587725,
+     "value": 7.782332036767497,
      "violated": false
     },
     {
@@ -604,8 +604,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 32.19284076915249,
+     "t_s": 0.048037847202982,
+     "value": 32.188920190464714,
      "violated": false
     },
     {
@@ -618,8 +618,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04803745984847026,
-     "value": 32.19283831339325,
+     "t_s": 0.048037847202982,
+     "value": 32.18891774339292,
      "violated": false
     },
     {
@@ -632,8 +632,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.16608939306146,
+     "t_s": 0.048059342944587725,
+     "value": 32.16699461047317,
      "violated": false
     },
     {
@@ -646,8 +646,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.16608939306146,
+     "t_s": 0.048059342944587725,
+     "value": 32.16699461047317,
      "violated": false
     },
     {
@@ -660,8 +660,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.16608939306146,
+     "t_s": 0.048059342944587725,
+     "value": 32.16699461047317,
      "violated": false
     },
     {
@@ -674,8 +674,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -688,8 +688,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -702,8 +702,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28993357614919,
+     "t_s": 0.048054010191695355,
+     "value": 32.29099986565615,
      "violated": false
     },
     {
@@ -716,8 +716,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28993357614919,
+     "t_s": 0.048054010191695355,
+     "value": 32.29099986565615,
      "violated": false
     },
     {
@@ -730,8 +730,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28993357614919,
+     "t_s": 0.048054010191695355,
+     "value": 32.29099986565615,
      "violated": false
     },
     {
@@ -744,8 +744,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28993357614919,
+     "t_s": 0.048054010191695355,
+     "value": 32.29099986565615,
      "violated": false
     },
     {
@@ -758,8 +758,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -772,8 +772,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -786,8 +786,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -800,8 +800,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -926,8 +926,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -940,8 +940,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -954,8 +954,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -968,8 +968,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -996,8 +996,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.016000090879490097,
-     "value": 27.977892460356934,
+     "t_s": 0.01600009087949035,
+     "value": 27.97789246379119,
      "violated": false
     },
     {
@@ -1010,8 +1010,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.016000090879490097,
-     "value": 27.977894721012397,
+     "t_s": 0.01600009087949035,
+     "value": 27.977894721019023,
      "violated": false
     },
     {
@@ -1024,8 +1024,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.016000090879490097,
-     "value": 27.977892460356934,
+     "t_s": 0.01600009087949035,
+     "value": 27.97789246379119,
      "violated": false
     },
     {
@@ -1038,8 +1038,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.016000090879490097,
-     "value": 27.977892457550972,
+     "t_s": 0.01600009087949035,
+     "value": 27.977892460985228,
      "violated": false
     },
     {
@@ -1066,8 +1066,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132425194263,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534895815,
      "violated": false
     },
     {
@@ -1080,8 +1080,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 10.34042668637586,
+     "t_s": 0.048048911683090854,
+     "value": 10.341053443263617,
      "violated": false
     },
     {
@@ -1094,8 +1094,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 10.34042668637586,
+     "t_s": 0.048048911683090854,
+     "value": 10.341053443263617,
      "violated": false
     },
     {
@@ -1136,8 +1136,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.016000090879490097,
-     "value": 27.977894721012397,
+     "t_s": 0.01600009087949035,
+     "value": 27.977894721019023,
      "violated": false
     },
     {
@@ -1150,8 +1150,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1164,8 +1164,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1178,8 +1178,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1192,8 +1192,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1206,8 +1206,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1220,8 +1220,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1234,8 +1234,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 3.762944501165615,
+     "t_s": 0.04101280576462634,
+     "value": 3.7629438734827354,
      "violated": false
     },
     {
@@ -1248,8 +1248,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 3.762944501165615,
+     "t_s": 0.04101280576462634,
+     "value": 3.7629438734827354,
      "violated": false
     },
     {
@@ -1262,8 +1262,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012087015107755521,
-     "value": 1.0212865642053088,
+     "t_s": 0.012089153470568851,
+     "value": 1.0155146329043347,
      "violated": false
     },
     {
@@ -1276,8 +1276,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1290,8 +1290,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012087015107755521,
-     "value": 1.0212865642053088,
+     "t_s": 0.012089153470568851,
+     "value": 1.0155146329043347,
      "violated": false
     },
     {
@@ -1304,8 +1304,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012087015107755521,
-     "value": 1.0212865642053088,
+     "t_s": 0.012089153470568851,
+     "value": 1.0155146329043347,
      "violated": false
     },
     {
@@ -1318,8 +1318,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1374,8 +1374,8 @@
      "pin": "G",
      "quantity": "v_pin_min",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.014010126892124858,
-     "value": -0.07797254941291594,
+     "t_s": 0.014009881154077869,
+     "value": -0.05814823281444842,
      "violated": false
     },
     {
@@ -1388,8 +1388,8 @@
      "pin": "D",
      "quantity": "v_pin_min",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012047633829070972,
-     "value": -6.267597745115413e-283,
+     "t_s": 0.012051546118478198,
+     "value": -6.269633047250637e-283,
      "violated": false
     },
     {
@@ -1402,8 +1402,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1416,8 +1416,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.006880051670428817,
-     "value": 5.007090150628042,
+     "t_s": 0.006880051674525855,
+     "value": 5.007090150620559,
      "violated": false
     },
     {
@@ -1430,8 +1430,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.006880051670428817,
-     "value": 5.007090150628042,
+     "t_s": 0.006880051674525855,
+     "value": 5.007090150620559,
      "violated": false
     },
     {
@@ -1444,8 +1444,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.006880051670428817,
-     "value": 5.007090124844319,
+     "t_s": 0.006880051674525855,
+     "value": 5.007090124836836,
      "violated": false
     },
     {
@@ -1458,8 +1458,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1472,8 +1472,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.006880051670428817,
-     "value": 5.007090124844319,
+     "t_s": 0.006880051674525855,
+     "value": 5.007090124836836,
      "violated": false
     },
     {
@@ -1486,8 +1486,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1542,8 +1542,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.02134488704029488,
+     "t_s": 0.012074816282267704,
+     "value": 0.01911848173983052,
      "violated": false
     },
     {
@@ -1556,8 +1556,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.02134488704029488,
+     "t_s": 0.012074816282267704,
+     "value": 0.01911848173983052,
      "violated": false
     },
     {
@@ -1570,8 +1570,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076963954398988,
-     "value": 0.021338272450827755,
+     "t_s": 0.012074816282267704,
+     "value": 0.019104451894899364,
      "violated": false
     },
     {
@@ -1584,8 +1584,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076963954398988,
-     "value": 0.021338272450827755,
+     "t_s": 0.012074816282267704,
+     "value": 0.019104451894899364,
      "violated": false
     },
     {
@@ -1598,8 +1598,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -1612,8 +1612,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 2.7565874608746106,
+     "t_s": 0.04101280576462634,
+     "value": 2.756587364295979,
      "violated": false
     },
     {
@@ -1626,8 +1626,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.021492335248741,
+     "t_s": 0.04101280576462634,
+     "value": 12.021477661224887,
      "violated": false
     },
     {
@@ -1640,8 +1640,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101133956375132,
-     "value": 12.015155598942858,
+     "t_s": 0.04101133292090444,
+     "value": 12.015162086248377,
      "violated": false
     },
     {
@@ -1654,8 +1654,8 @@
      "pin": "IN-",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.02134488704029488,
+     "t_s": 0.012074816282267704,
+     "value": 0.01911848173983052,
      "violated": false
     },
     {
@@ -1668,8 +1668,8 @@
      "pin": "IN+",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101133956375132,
-     "value": 12.015155598942858,
+     "t_s": 0.04101133292090444,
+     "value": 12.015162086248377,
      "violated": false
     },
     {
@@ -1682,8 +1682,8 @@
      "pin": "OUT+",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.995111187963037,
+     "t_s": 0.04100986007718254,
+     "value": 11.995098095273233,
      "violated": false
     },
     {
@@ -1696,8 +1696,8 @@
      "pin": "OUT-",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538645858328042,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804627932415456,
      "violated": false
     },
     {
@@ -1766,8 +1766,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.1153864037880123,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804623138987939,
      "violated": false
     },
     {
@@ -1780,8 +1780,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538640378817863,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804623139008464,
      "violated": false
     },
     {
@@ -1794,8 +1794,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538640362790668,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804623194972411,
      "violated": false
     },
     {
@@ -1808,8 +1808,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538640362807301,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804623194992936,
      "violated": false
     },
     {
@@ -1822,8 +1822,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538640378817863,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804623139008464,
      "violated": false
     },
     {
@@ -1836,8 +1836,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538645858328042,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804627932415456,
      "violated": false
     },
     {
@@ -1850,8 +1850,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538640362807301,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804623194992936,
      "violated": false
     },
     {
@@ -1864,8 +1864,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538645858328042,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804627932415456,
      "violated": false
     },
     {
@@ -1878,8 +1878,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.995111187963037,
+     "t_s": 0.04100986007718254,
+     "value": 11.995098095273233,
      "violated": false
     },
     {
@@ -1892,8 +1892,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538645858328042,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804627932415456,
      "violated": false
     },
     {
@@ -1906,8 +1906,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.995111187963037,
+     "t_s": 0.04100986007718254,
+     "value": 11.995098095273233,
      "violated": false
     },
     {
@@ -1920,8 +1920,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538645858328042,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804627932415456,
      "violated": false
     },
     {
@@ -1934,8 +1934,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.995111187963037,
+     "t_s": 0.04100986007718254,
+     "value": 11.995098095273233,
      "violated": false
     },
     {
@@ -1948,8 +1948,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538645858328042,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804627932415456,
      "violated": false
     },
     {
@@ -1962,8 +1962,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.995111187963037,
+     "t_s": 0.04100986007718254,
+     "value": 11.995098095273233,
      "violated": false
     },
     {
@@ -1976,8 +1976,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538645858328042,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804627932415456,
      "violated": false
     },
     {
@@ -1990,8 +1990,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.995111187963037,
+     "t_s": 0.04100986007718254,
+     "value": 11.995098095273233,
      "violated": false
     },
     {
@@ -2004,8 +2004,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538645858328042,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804627932415456,
      "violated": false
     },
     {
@@ -2018,8 +2018,8 @@
      "pin": "1",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.995111187963037,
+     "t_s": 0.04100986007718254,
+     "value": 11.995098095273233,
      "violated": false
     },
     {
@@ -2032,8 +2032,8 @@
      "pin": "2",
      "quantity": "v_pin_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 0.11538645858328042,
+     "t_s": 0.012074816282267704,
+     "value": 0.10804627932415456,
      "violated": false
     },
     {
@@ -2060,8 +2060,8 @@
      "pin": "VBUS_C_MON_DISCHARGE",
      "quantity": "v_pin_min",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012047633829070972,
-     "value": -6.267597745115413e-283,
+     "t_s": 0.012051546118478198,
+     "value": -6.269633047250637e-283,
      "violated": false
     },
     {
@@ -2074,8 +2074,8 @@
      "pin": "CC2",
      "quantity": "v_pin_min",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012080415771059142,
-     "value": -0.10025706774066483,
+     "t_s": 0.012084041007582386,
+     "value": -0.07043473499568986,
      "violated": false
     },
     {
@@ -2088,8 +2088,8 @@
      "pin": "CC1",
      "quantity": "v_pin_min",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012080415771059142,
-     "value": -0.10025707098427906,
+     "t_s": 0.012084041007582386,
+     "value": -0.07043473590507826,
      "violated": false
     },
     {
@@ -2144,8 +2144,8 @@
      "pin": "CSP",
      "quantity": "v_pin_min",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012085373137138339,
-     "value": -0.005893938915971419,
+     "t_s": 0.012087160773129409,
+     "value": -0.003924116979210842,
      "violated": false
     },
     {
@@ -2214,8 +2214,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.048000035785575434,
-     "value": 32.86323684998527,
+     "t_s": 0.04800003591426365,
+     "value": 32.94792895595316,
      "violated": false
     },
     {
@@ -2256,8 +2256,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.166113482682796,
+     "t_s": 0.048059342944587725,
+     "value": 32.16699462761748,
      "violated": false
     },
     {
@@ -2270,8 +2270,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.16609044644647,
+     "t_s": 0.048059342944587725,
+     "value": 32.1669939398738,
      "violated": false
     },
     {
@@ -2284,8 +2284,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28995873556083,
+     "t_s": 0.048054010191695355,
+     "value": 32.2909645697024,
      "violated": false
     },
     {
@@ -2298,8 +2298,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28995873556083,
+     "t_s": 0.048054010191695355,
+     "value": 32.2909645697024,
      "violated": false
     },
     {
@@ -2312,8 +2312,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28995873556083,
+     "t_s": 0.048054010191695355,
+     "value": 32.2909645697024,
      "violated": false
     },
     {
@@ -2326,8 +2326,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34130860460694,
+     "t_s": 0.048048911683090854,
+     "value": 32.34327099051547,
      "violated": false
     },
     {
@@ -2340,8 +2340,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.341324238202745,
+     "t_s": 0.048048911683090854,
+     "value": 32.34328452353219,
      "violated": false
     },
     {
@@ -2354,8 +2354,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.3413242497435,
+     "t_s": 0.048048911683090854,
+     "value": 32.34328453307691,
      "violated": false
     },
     {
@@ -2368,8 +2368,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.341324251555754,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534575474,
      "violated": false
     },
     {
@@ -2382,8 +2382,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34130860460694,
+     "t_s": 0.048048911683090854,
+     "value": 32.34327099051547,
      "violated": false
     },
     {
@@ -2396,8 +2396,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132341668535,
+     "t_s": 0.048048911683090854,
+     "value": 32.343283841677284,
      "violated": false
     },
     {
@@ -2410,8 +2410,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34130860460694,
+     "t_s": 0.048048911683090854,
+     "value": 32.34327099051547,
      "violated": false
     },
     {
@@ -2424,8 +2424,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132341668535,
+     "t_s": 0.048048911683090854,
+     "value": 32.343283841677284,
      "violated": false
     },
     {
@@ -2453,7 +2453,7 @@
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 2.0180046069739888e-05,
+     "value": 2.017589038416645e-05,
      "violated": false
     },
     {
@@ -2466,8 +2466,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05575155498158,
+     "t_s": 0.04101280576462634,
+     "value": 12.055739846390306,
      "violated": false
     },
     {
@@ -2480,8 +2480,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05575155498158,
+     "t_s": 0.04101280576462634,
+     "value": 12.055739846390306,
      "violated": false
     },
     {
@@ -2494,8 +2494,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577355514311,
+     "t_s": 0.04101280576462634,
+     "value": 12.055762830038802,
      "violated": false
     },
     {
@@ -2508,8 +2508,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.055774454414019,
+     "t_s": 0.04101280576462634,
+     "value": 12.05576375228977,
      "violated": false
     },
     {
@@ -2522,8 +2522,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101429438196452,
-     "value": 11.051868006827602,
+     "t_s": 0.04101427860834824,
+     "value": 11.051873897403453,
      "violated": false
     },
     {
@@ -2536,8 +2536,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05575155498158,
+     "t_s": 0.04101280576462634,
+     "value": 12.055739846390306,
      "violated": false
     },
     {
@@ -2550,8 +2550,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04302714218577664,
-     "value": 12.0204769674837,
+     "t_s": 0.04300729364398437,
+     "value": 12.020476967339178,
      "violated": false
     },
     {
@@ -2564,8 +2564,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577355514311,
+     "t_s": 0.04101280576462634,
+     "value": 12.055762830038802,
      "violated": false
     },
     {
@@ -2620,8 +2620,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076963954398988,
-     "value": 0.021338273624087297,
+     "t_s": 0.012074816282267704,
+     "value": 0.01910444628190991,
      "violated": false
     },
     {
@@ -2635,7 +2635,7 @@
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 3.7973835976930215e-05,
+     "value": 3.805401363099481e-05,
      "violated": false
     },
     {
@@ -2649,7 +2649,7 @@
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 3.81102738288841e-05,
+     "value": 3.805807970934383e-05,
      "violated": false
     },
     {
@@ -2662,8 +2662,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964975354228303,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960816408105,
      "violated": false
     },
     {
@@ -2676,8 +2676,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964975351136374,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960813299001,
      "violated": false
     },
     {
@@ -2690,8 +2690,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964975342606653,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960804721802,
      "violated": false
     },
     {
@@ -2704,8 +2704,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964975268844055,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960730535458,
      "violated": false
     },
     {
@@ -2718,8 +2718,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964974669776362,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960127939811,
      "violated": false
     },
     {
@@ -2732,8 +2732,8 @@
      "pin": "",
      "quantity": "v_cap_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964916865586483,
+     "t_s": 0.04100986007718254,
+     "value": 11.964901535412912,
      "violated": false
     }
    ],
@@ -2807,13 +2807,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R2",
-     "peak": 0.0027873721522408534,
+     "peak": 0.002784825296773529,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.04803792677699054,
+     "t_peak_s": 0.04805987832370529,
      "t_s": 0.06,
-     "value": 0.002776613521186021,
+     "value": 0.0027766330186732727,
      "violated": false
     },
     {
@@ -2822,13 +2822,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R3",
-     "peak": 0.0007095125838145889,
+     "peak": 0.0007088642950432576,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.04803792677699054,
+     "t_peak_s": 0.04805987832370529,
      "t_s": 0.06,
-     "value": 0.0007067739658909666,
+     "value": 0.0007067789289245146,
      "violated": false
     },
     {
@@ -2837,13 +2837,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R4",
-     "peak": 0.00012669864842606679,
+     "peak": 0.00012658288262771357,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.04803792677699054,
+     "t_peak_s": 0.04805987832370529,
      "t_s": 0.06,
-     "value": 0.00012620960298482625,
+     "value": 0.0001262104892282383,
      "violated": false
     },
     {
@@ -2852,13 +2852,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R5",
-     "peak": 0.012650534560203184,
+     "peak": 0.012651223188273306,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.04805936123112684,
+     "t_peak_s": 0.04805987832370529,
      "t_s": 0.06,
-     "value": 0.012602564186028484,
+     "value": 0.012602652682730189,
      "violated": false
     },
     {
@@ -2867,13 +2867,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R6",
-     "peak": 0.0040374009119442614,
+     "peak": 0.004037620686696518,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.04805936123112684,
+     "t_peak_s": 0.04805987832370529,
      "t_s": 0.06,
-     "value": 0.004022090333112515,
+     "value": 0.004022118576755383,
      "violated": false
     },
     {
@@ -2888,7 +2888,7 @@
      "scenario": "aircraft_28v_direct",
      "t_peak_s": 0.0010000019999999998,
      "t_s": 0.06,
-     "value": 2.352739994363175e-16,
+     "value": 2.3520422435538387e-16,
      "violated": false
     },
     {
@@ -2925,13 +2925,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R23",
-     "peak": 2.8192227582204676,
+     "peak": 2.831508114832015,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.00521594393391726,
+     "t_peak_s": 0.005216920509773349,
      "t_s": 0.06,
-     "value": 0.00012743714632138997,
+     "value": 0.000125903875645881,
      "violated": false
     },
     {
@@ -2940,13 +2940,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R24",
-     "peak": 2.5131777715565337e-14,
+     "peak": 2.5131777699993125e-14,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
      "t_peak_s": 0.016000003,
      "t_s": 0.06,
-     "value": 2.1264881640002002e-20,
+     "value": 2.127176261782995e-20,
      "violated": false
     },
     {
@@ -2970,13 +2970,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R9",
-     "peak": 0.0048403698497816285,
+     "peak": 0.004840786483608842,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.048049006997596004,
+     "t_peak_s": 0.04804977002953433,
      "t_s": 0.06,
-     "value": 0.004761147646651995,
+     "value": 0.004761181080162442,
      "violated": false
     },
     {
@@ -2985,13 +2985,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R10",
-     "peak": 0.0022749747852461154,
+     "peak": 0.002275170603120363,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.048049006997596004,
+     "t_peak_s": 0.04804977002953433,
      "t_s": 0.06,
-     "value": 0.0022377411752692537,
+     "value": 0.002237756888926821,
      "violated": false
     },
     {
@@ -3015,13 +3015,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R12",
-     "peak": 0.0004584855497366398,
+     "peak": 0.0004584852371680192,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.04101429438196452,
+     "t_peak_s": 0.04101427860834824,
      "t_s": 0.06,
-     "value": 0.00045690729836776354,
+     "value": 0.00045691120002548267,
      "violated": false
     },
     {
@@ -3030,13 +3030,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R20",
-     "peak": 0.00015252283771290874,
+     "peak": 0.00015252273373103252,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.04101429438196452,
+     "t_peak_s": 0.04101427860834824,
      "t_s": 0.06,
-     "value": 0.0001519978081461651,
+     "value": 0.00015199910608822552,
      "violated": false
     },
     {
@@ -3049,8 +3049,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101429438196452,
-     "value": 3.7626854608545236e-14,
+     "t_s": 0.04101427860834824,
+     "value": 3.762689471093992e-14,
      "violated": false
     },
     {
@@ -3059,13 +3059,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R13",
-     "peak": 2.0899958943573885e-05,
+     "peak": 2.0658864699666532e-05,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.012087836093064111,
+     "t_peak_s": 0.012090044436373916,
      "t_s": 0.06,
-     "value": 2.0041406129302558e-05,
+     "value": 2.0041091587384534e-05,
      "violated": false
     },
     {
@@ -3074,13 +3074,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R14",
-     "peak": 0.0014499889831558629,
+     "peak": 0.0014499892041419946,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.04101429438196452,
+     "t_peak_s": 0.04101427860834824,
      "t_s": 0.06,
-     "value": 0.0014449607789604752,
+     "value": 0.001444973130115946,
      "violated": false
     },
     {
@@ -3089,13 +3089,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R21",
-     "peak": 0.002451533741217685,
+     "peak": 0.002451533741244873,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
      "t_peak_s": 0.012000003,
      "t_s": 0.06,
-     "value": 1.3290143949833567e-07,
+     "value": 1.3229217316042168e-07,
      "violated": false
     },
     {
@@ -3104,13 +3104,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R15",
-     "peak": 0.0910819620580278,
+     "peak": 0.056606632977699814,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.012076963954398988,
+     "t_peak_s": 0.012079930820720286,
      "t_s": 0.06,
-     "value": 0.024276943434166805,
+     "value": 0.02427715056471954,
      "violated": false
     },
     {
@@ -3119,13 +3119,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R16",
-     "peak": 2.923412295881637e-11,
+     "peak": 1.2967275908967884e-11,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.012080415771059142,
+     "t_peak_s": 0.012084041007582386,
      "t_s": 0.06,
-     "value": 3.094593118624772e-16,
+     "value": 2.4277254054445635e-16,
      "violated": false
     },
     {
@@ -3134,13 +3134,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "R18",
-     "peak": 0.026203600600552678,
+     "peak": 0.026203607289069293,
      "pin": "",
      "quantity": "p_avg",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.04101429438196452,
+     "t_peak_s": 0.04101427860834824,
      "t_s": 0.06,
-     "value": 0.02607547838008697,
+     "value": 0.02607570119371699,
      "violated": false
     },
     {
@@ -3153,8 +3153,8 @@
      "pin": "",
      "quantity": "p_peak",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101429438196452,
-     "value": 0.007767742103231154,
+     "t_s": 0.04101427860834824,
+     "value": 0.007767743126159998,
      "violated": false
     },
     {
@@ -3167,8 +3167,8 @@
      "pin": "",
      "quantity": "i_peak",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 0.002817931945396035,
+     "t_s": 0.04101280576462634,
+     "value": 0.0028179287323819137,
      "violated": false
     },
     {
@@ -3177,13 +3177,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB1",
-     "peak": 4.268977541599384,
+     "peak": 3.823696488373083,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.012076477125099997,
+     "t_peak_s": 0.012074816282267704,
      "t_s": 0.06,
-     "value": 2.2034904752581186,
+     "value": 2.2034998854753454,
      "violated": false
     },
     {
@@ -3192,13 +3192,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB2",
-     "peak": 9.61241465212804e-10,
+     "peak": 9.566853496269865e-10,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "aircraft_28v_direct",
      "t_peak_s": 0.014000001,
      "t_s": 0.06,
-     "value": 6.062200564261652e-14,
+     "value": 6.042923051363851e-14,
      "violated": false
     },
     {
@@ -3207,13 +3207,13 @@
      "mode": "averaged/behavioral",
      "net": "",
      "part": "FB3",
-     "peak": 9.61241465212804e-10,
+     "peak": 9.566853496269865e-10,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "aircraft_28v_direct",
      "t_peak_s": 0.014000001,
      "t_s": 0.06,
-     "value": 6.061764682625658e-14,
+     "value": 6.043359556470002e-14,
      "violated": false
     },
     {
@@ -3227,7 +3227,7 @@
      "quantity": "p_peak",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.014000007,
-     "value": 8.932819708092391e-10,
+     "value": 8.848354169039592e-10,
      "violated": false
     },
     {
@@ -3241,7 +3241,7 @@
      "quantity": "i_peak",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.014000001,
-     "value": 9.612435177815627e-10,
+     "value": 9.566873439747158e-10,
      "violated": false
     }
    ],
@@ -3262,7 +3262,7 @@
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.048000028934660405,
-     "value": 33.22779032759925,
+     "value": 33.22777267788223,
      "violated": false
     },
     {
@@ -3275,8 +3275,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.048000035785575434,
-     "value": 32.86323684998527,
+     "t_s": 0.04800003591426365,
+     "value": 32.94792895595316,
      "violated": false
     },
     {
@@ -3317,8 +3317,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.166113482682796,
+     "t_s": 0.048059342944587725,
+     "value": 32.16699462761748,
      "violated": false
     },
     {
@@ -3331,8 +3331,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805936123112684,
-     "value": 32.16609044644647,
+     "t_s": 0.048059342944587725,
+     "value": 32.1669939398738,
      "violated": false
     },
     {
@@ -3345,8 +3345,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28995873556083,
+     "t_s": 0.048054010191695355,
+     "value": 32.2909645697024,
      "violated": false
     },
     {
@@ -3359,8 +3359,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28995873556083,
+     "t_s": 0.048054010191695355,
+     "value": 32.2909645697024,
      "violated": false
     },
     {
@@ -3373,8 +3373,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04805455902470803,
-     "value": 32.28995873556083,
+     "t_s": 0.048054010191695355,
+     "value": 32.2909645697024,
      "violated": false
     },
     {
@@ -3387,8 +3387,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34130860460694,
+     "t_s": 0.048048911683090854,
+     "value": 32.34327099051547,
      "violated": false
     },
     {
@@ -3401,8 +3401,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.341324238202745,
+     "t_s": 0.048048911683090854,
+     "value": 32.34328452353219,
      "violated": false
     },
     {
@@ -3415,8 +3415,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.3413242497435,
+     "t_s": 0.048048911683090854,
+     "value": 32.34328453307691,
      "violated": false
     },
     {
@@ -3429,8 +3429,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.341324251555754,
+     "t_s": 0.048048911683090854,
+     "value": 32.343284534575474,
      "violated": false
     },
     {
@@ -3443,8 +3443,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34130860460694,
+     "t_s": 0.048048911683090854,
+     "value": 32.34327099051547,
      "violated": false
     },
     {
@@ -3457,8 +3457,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132341668535,
+     "t_s": 0.048048911683090854,
+     "value": 32.343283841677284,
      "violated": false
     },
     {
@@ -3471,8 +3471,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34130860460694,
+     "t_s": 0.048048911683090854,
+     "value": 32.34327099051547,
      "violated": false
     },
     {
@@ -3485,8 +3485,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04804860953204234,
-     "value": 32.34132341668535,
+     "t_s": 0.048048911683090854,
+     "value": 32.343283841677284,
      "violated": false
     },
     {
@@ -3514,7 +3514,7 @@
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 2.0180046069739888e-05,
+     "value": 2.017589038416645e-05,
      "violated": false
     },
     {
@@ -3527,8 +3527,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05575155498158,
+     "t_s": 0.04101280576462634,
+     "value": 12.055739846390306,
      "violated": false
     },
     {
@@ -3541,8 +3541,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05575155498158,
+     "t_s": 0.04101280576462634,
+     "value": 12.055739846390306,
      "violated": false
     },
     {
@@ -3555,8 +3555,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577355514311,
+     "t_s": 0.04101280576462634,
+     "value": 12.055762830038802,
      "violated": false
     },
     {
@@ -3569,8 +3569,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.055774454414019,
+     "t_s": 0.04101280576462634,
+     "value": 12.05576375228977,
      "violated": false
     },
     {
@@ -3583,8 +3583,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101429438196452,
-     "value": 11.051868006827602,
+     "t_s": 0.04101427860834824,
+     "value": 11.051873897403453,
      "violated": false
     },
     {
@@ -3597,8 +3597,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05575155498158,
+     "t_s": 0.04101280576462634,
+     "value": 12.055739846390306,
      "violated": false
     },
     {
@@ -3611,8 +3611,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04302714218577664,
-     "value": 12.0204769674837,
+     "t_s": 0.04300729364398437,
+     "value": 12.020476967339178,
      "violated": false
     },
     {
@@ -3625,8 +3625,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577355514311,
+     "t_s": 0.04101280576462634,
+     "value": 12.055762830038802,
      "violated": false
     },
     {
@@ -3681,8 +3681,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.0410052734316725,
-     "value": 0.013314370243223028,
+     "t_s": 0.04100527630952211,
+     "value": 0.01331469497014635,
      "violated": false
     },
     {
@@ -3696,7 +3696,7 @@
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 3.7973835976930215e-05,
+     "value": 3.805401363099481e-05,
      "violated": false
     },
     {
@@ -3710,7 +3710,7 @@
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 3.81102738288841e-05,
+     "value": 3.805807970934383e-05,
      "violated": false
     },
     {
@@ -3723,8 +3723,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964975354228303,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960816408105,
      "violated": false
     },
     {
@@ -3737,8 +3737,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964975351136374,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960813299001,
      "violated": false
     },
     {
@@ -3751,8 +3751,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964975342606653,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960804721802,
      "violated": false
     },
     {
@@ -3765,8 +3765,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964975268844055,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960730535458,
      "violated": false
     },
     {
@@ -3779,8 +3779,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964974669776362,
+     "t_s": 0.04100986007718254,
+     "value": 11.964960127939811,
      "violated": false
     },
     {
@@ -3793,8 +3793,8 @@
      "pin": "",
      "quantity": "v_cap_derated",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.041009862154644715,
-     "value": 11.964916865586483,
+     "t_s": 0.04100986007718254,
+     "value": 11.964901535412912,
      "violated": false
     }
    ],
@@ -3814,8 +3814,8 @@
      "pin": "",
      "quantity": "rail_max",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.04101281697285792,
-     "value": 12.05577447034109,
+     "t_s": 0.04101280576462634,
+     "value": 12.055763768607248,
      "violated": false
     },
     {
@@ -3828,8 +3828,8 @@
      "pin": "",
      "quantity": "rail_min",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.012076477125099997,
-     "value": 4.970219801488659,
+     "t_s": 0.012074816282267704,
+     "value": 4.972105942128268,
      "violated": false
     }
    ],
@@ -3841,17 +3841,17 @@
    "findings": [
     {
      "basis": "model.i_limit (efuse continuous rating) against the 1 s sliding RMS, normal profiles",
-     "limit": 4.48,
+     "limit": 4.45,
      "mode": "averaged/behavioral",
      "net": "",
      "part": "U1",
-     "peak": 4.48,
+     "peak": 4.45,
      "pin": "",
      "quantity": "i_rms",
      "scenario": "aircraft_28v_direct",
-     "t_peak_s": 0.005203832706283131,
+     "t_peak_s": 0.0052038316525092835,
      "t_s": 0.06,
-     "value": 0.8396592788867266,
+     "value": 0.8396571474724231,
      "violated": false
     },
     {
@@ -3928,7 +3928,7 @@
      "quantity": "tc",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 25.083390708032496,
+     "value": 25.083441789475486,
      "violated": false
     },
     {
@@ -3942,7 +3942,7 @@
      "quantity": "tj",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 25.001293286317107,
+     "value": 25.00129279326378,
      "violated": false
     },
     {
@@ -3955,8 +3955,8 @@
      "pin": "",
      "quantity": "tj",
      "scenario": "aircraft_28v_direct",
-     "t_s": 0.006024103040217672,
-     "value": 25.15356831809985,
+     "t_s": 0.006023720299521373,
+     "value": 25.15364502068566,
      "violated": false
     },
     {
@@ -3970,7 +3970,7 @@
      "quantity": "tc",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 25.01233511826356,
+     "value": 25.012322010653936,
      "violated": false
     },
     {
@@ -3984,7 +3984,7 @@
      "quantity": "tj",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 25.052016570212984,
+     "value": 25.052015627448565,
      "violated": false
     },
     {
@@ -3998,7 +3998,7 @@
      "quantity": "tc",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 25.071175569352288,
+     "value": 25.07118347871774,
      "violated": false
     },
     {
@@ -4012,7 +4012,7 @@
      "quantity": "tj",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 25.05089962412496,
+     "value": 25.050916089385353,
      "violated": false
     },
     {
@@ -4026,7 +4026,7 @@
      "quantity": "tc",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 25.026051548880034,
+     "value": 25.02605154412736,
      "violated": false
     },
     {
@@ -4040,7 +4040,7 @@
      "quantity": "tc",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 25.026425272818646,
+     "value": 25.026424032217964,
      "violated": false
     },
     {
@@ -4054,7 +4054,7 @@
      "quantity": "tc",
      "scenario": "aircraft_28v_direct",
      "t_s": 0.06,
-     "value": 25.001079619159675,
+     "value": 25.00107952165169,
      "violated": false
     }
    ],
@@ -4077,7 +4077,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.963096630034322,
+     "value": 8.963096626930371,
      "window": [
       0.027,
       0.033
@@ -4095,7 +4095,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 8.963097557137322,
+     "value": 8.96309755394455,
      "window": [
       0.027,
       0.033
@@ -4113,7 +4113,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.942714360308813,
+     "value": 11.942714357116177,
      "window": [
       0.044,
       0.06
@@ -4131,7 +4131,7 @@
      "probe": "USB_VBUS",
      "resolved": "USB_VBUS",
      "step_max_s": 5.000000000000143e-05,
-     "value": 11.942719413138274,
+     "value": 11.942719409682086,
      "window": [
       0.044,
       0.06
@@ -4163,7 +4163,7 @@
    "profile": "normal",
    "seed": 1,
    "start": "uic",
-   "steps": 8819.0,
+   "steps": 8855.0,
    "tick_overruns": 0.0
   }
  ],
