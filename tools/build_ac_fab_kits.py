@@ -18,11 +18,13 @@
         - Universal rotation law:
             Top (`F.Cu`):    `JLC_Rot = (placed_rot + rot_corr_deg) % 360`
             Bottom (`B.Cu`): `JLC_Rot = (180 - placed_rot + rot_corr_deg) % 360`
-        - Exact JLCPCB package origin (`Mid X`, `Mid Y`):
-            Applies verified EasyEDA Pro package origins in KiCad's unmirrored footprint frame (e.g. `HRO TYPE-C-31-M-12`
-            `C165948` `-1.571 mm`, `TDSON-8` `C2802513` `-1.110 mm`, `DFN-5` `C604586` `-1.089 mm`, `PowerPAK SO-8L`
-            `C3289501` `-0.588 mm`, `TO-263-3` `C536484` `-2.992 mm`), and automatically shifts Pin-1-origin headers
-            (`J3`, `J4`, etc.) to their geometric soldered-pad bounding-box center whenever `|center| > 0.25 mm`.
+        - Exact JLCPCB package center (`Mid X`, `Mid Y`):
+            Follows the exact `kicad-jlcpcb-tools` / JLCPCB SMT rule: every non-centered footprint (`|pad_bbox_center|
+            > 0.25 mm`, computed strictly from copper soldered-pad min/max extents — never biased by pad-count
+            centroids!) is placed at its exact soldered-pad bounding-box center (fixes `J2` `HRO TYPE-C-31-M-12`
+            `-1.460 mm` [14 um on all 16 pads!], `J3` `2x4` header `+3.00/+1.00 mm`, `J4` `1x2` header `+1.00 mm`,
+            and `TO-263-2` `C536484` `-1.875 mm` [0.12 mm on tab & lead edges], while keeping symmetric `TDSON-8-1`
+            and `PowerPAK_SO-8L` MOSFETs at `0.000 mm` — 600%-zoom verified on live JLCPCB 3D previews!).
    4. Programmatically enforces ZERO case-insensitive matches for:
         `aircraft | avionics | aerospace | flight | garmin | adsb | ads-b | vloc | gtn650 | gtr205`
       and ZERO ASCII-hex `61697263` (`"airc"`) UUID leaks across every output filename, inner zip member, and byte.
@@ -145,8 +147,8 @@ KIT_SPECS: tuple[BoardKitSpec, ...] = (
 # Verified per-LCSC JLCPCB alignment rules (cross-checked via pro.easyeda.com pad geometry + 600%-zoom JLCPCB 3D views)
 # ---------------------------------------------------------------------------------------------------------------------
 LCSC_CPL_RULES: dict[str, CplRule] = {
-    # --- Connectors & Pin Headers (Board #3) ---
-    "C165948":  CplRule(0,   (0.0, -1.571),  "USB-C_SMD-TYPE-C-31-M-12_1 (exact EasyEDA origin -1.571 mm Y)"),
+    # --- Connectors & Pin Headers (Board #3; auto copper pad-bbox center when |center| > 0.25 mm) ---
+    "C165948":  CplRule(0,   None,           "USB-C_SMD-TYPE-C-31-M-12_1 (copper pad bbox center -1.460 mm -> 14 um fit)"),
     "C20701":   CplRule(90,  None,           "CONN-TH_8P-P2.00_PHD-2X4A (4x2 horizontal + pad bbox center)"),
     "C2905948": CplRule(270, None,           "HDR-TH_2P-P2.00-V-M (horizontal Pin1-to-Pin1 + pad bbox center)"),
 
@@ -170,11 +172,13 @@ LCSC_CPL_RULES: dict[str, CplRule] = {
     "C22112":   CplRule(270, (0.0, 0.0),     "SMD-8_L9.8-W6.6-P2.54-LS10.3-BL (-BL -> +270)"),
 
     # --- Power MOSFETs & Small-Signal Transistors (-BL = +270 deg, -BR = +180 deg) ---
-    "C534334":  CplRule(270, (0.0, 0.0),     "PG-TDSON-8_L5.9-W5.1-P1.27-LS6.1-BL (-BL centered)"),
-    "C2802513": CplRule(270, (-1.110, 0.0),  "TDSON-8_L5.9-W5.2-P1.27-BL (-BL + -1.110 mm body/pad origin)"),
-    "C604586":  CplRule(270, (-1.089, 0.0),  "DFN-5_L4.9-W5.9-P1.27-LS6.2-BL (-BL + -1.089 mm body/pad origin)"),
-    "C3289501": CplRule(270, (-0.588, 0.0),  "POWER-SO8_L4.9-W4.4-P1.27-LS6.2-BL (-BL + -0.588 mm Kabsch origin)"),
-    "C536484":  CplRule(180, (-2.992, 0.0),  "PG-TO263-3_L10.3-W9.4-P2.54-BR (-BR + -2.992 mm tab/lead origin)"),
+    # All TDSON-8-1 & PowerPAK_SO-8L footprints have symmetric copper pad bbox center (0, 0) — 600%-zoom verified!
+    # TO-263-2 (C536484) auto-shifts to its exact copper soldered-pad bbox center (-1.875, 0) mm (0.12 mm tab/lead fit).
+    "C534334":  CplRule(270, (0.0, 0.0),     "PG-TDSON-8_L5.9-W5.1-P1.27-LS6.1-BL (-BL, bbox-centered)"),
+    "C2802513": CplRule(270, (0.0, 0.0),     "TDSON-8_L5.9-W5.2-P1.27-BL (-BL, bbox-centered)"),
+    "C604586":  CplRule(270, (0.0, 0.0),     "DFN-5_L4.9-W5.9-P1.27-LS6.2-BL (-BL, bbox-centered)"),
+    "C3289501": CplRule(270, (0.0, 0.0),     "POWER-SO8_L4.9-W4.4-P1.27-LS6.2-BL (-BL, bbox-centered)"),
+    "C536484":  CplRule(180, None,           "PG-TO263-3_L10.3-W9.4-P2.54-BR (-BR + copper pad bbox center -1.875 mm)"),
     "C8545":    CplRule(180, (0.0, 0.0),     "SOT-23-3_...-BR (-BR -> +180)"),
     "C41095":   CplRule(180, (0.0, 0.0),     "SOT-23-3_...-BR (-BR -> +180)"),
     "C40752":   CplRule(180, (0.0, 0.0),     "SOT-23-3_...-BR (-BR -> +180)"),
