@@ -1,7 +1,7 @@
 {
  "schema": "hil-netlist/1",
  "board": "aircraft_usb_charger",
- "rev": "B.3",
+ "rev": "B.4",
  "title": "Ultra-Compact Low-EMI 6-33V QC 3.0 / USB-PD 3.0 Companion Charger",
  "generator": "gen_aircraft_usb_charger.py",
  "environment": {
@@ -1656,9 +1656,9 @@
   },
   {
    "ref": "Q1",
-   "value": "BSC040N10NS5",
-   "mpn": "BSC040N10NS5",
-   "code": "C534334",
+   "value": "FH3210GS",
+   "mpn": "FH3210GS",
+   "code": "C5453915",
    "stage": "IN-PROT",
    "pins": [
     {
@@ -1715,10 +1715,10 @@
    "model": {
     "kind": "mosfet",
     "type": "nmos",
-    "vth": 2.7,
+    "vth": 2.0,
     "kp": 65.0,
     "lambda": 0.01,
-    "rds_on": 0.004,
+    "rds_on": 0.0045,
     "vgs_rds_on": 10.0,
     "v_ds_max": 100.0,
     "v_gs_max": 20.0,
@@ -1727,13 +1727,13 @@
      "g": "4",
      "s": "1"
     },
-    "src": "Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V"
+    "src": "XIN FEI HONG FH3210GS datasheet (LCSC C5453915, live stock 4,805): VDS 100 V, VGS +/-20 V, Vth 2.0 V, RDS(on) 4.5 mOhm @ 10 V, Qg 51.3 nC, 78 A, 76 W"
    },
    "thermal": {
     "tj_max_c": 150.0,
     "rth_ja_k_per_w": 50.0,
     "margin_c": 25.0,
-    "src": "Infineon BSC040N10NS5 datasheet: TJ max 150 C, RthJA 50 K/W on 6 cm2 PCB; DER-01 25 C margin"
+    "src": "XIN FEI HONG FH3210GS PDFN5x6-8L: TJ max 150 C, RthJA 50 K/W on 6 cm2 2 oz PCB; DER-01 25 C margin"
    },
    "place": {
     "x": 13,
@@ -3029,8 +3029,8 @@
   {
    "ref": "C4",
    "value": "4u7_100v",
-   "mpn": "CGA6M3X7S2A475KT0Y0N",
-   "code": "C329955",
+   "mpn": "TCC1210X7R475K101MT",
+   "code": "C49451356",
    "stage": "IN-EMI",
    "pins": [
     {
@@ -3058,10 +3058,10 @@
     "kind": "C",
     "c": 4.7e-06,
     "v_rated": 100.0,
-    "dielectric": "X7S",
+    "dielectric": "X7R",
     "tol": 0.1,
     "esr": 0.005,
-    "src": "LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm",
+    "src": "LCSC C49451356 / TCC1210X7R475K101MT: 4.7e-06 F, 100 V, X7R, +/-10%, ESR 5 mOhm",
     "esl": 8.5e-10
    },
    "place": {
@@ -3180,9 +3180,9 @@
   },
   {
    "ref": "L2",
-   "value": "2.2uH 5.9A",
-   "mpn": "XAL4020-222MEC",
-   "code": "C3151182",
+   "value": "2.2uH 8A",
+   "mpn": "FEXU0420S2R2MBS",
+   "code": "C54777963",
    "stage": "IN-EMI",
    "pins": [
     {
@@ -3209,18 +3209,18 @@
    "model": {
     "kind": "L",
     "l": 2.2e-06,
-    "dcr": 0.0352,
-    "i_sat": 5.9,
+    "dcr": 0.023,
+    "i_sat": 8.0,
     "l_sat_frac": 0.7,
     "tc_max_c": 125.0,
     "tol": 0.2,
-    "src": "Coilcraft XAL4020-222MEC datasheet (LCSC C3151182): 2.2 uH +/-20%, DCR 35.2 mOhm typ, Isat 5.9 A (30%), AEC-Q200"
+    "src": "cjiang FEXU0420S2R2MBS (LCSC C54777963, live stock 2,743): 2.2 uH +/-20%, DCR 23 mOhm, Isat 8.0 A, Irms 8.0 A, 4.1x4.1x2.0 mm bottom-blade"
    },
    "thermal": {
     "tc_max_c": 125.0,
-    "rth_ja_k_per_w": 36.0,
+    "rth_ja_k_per_w": 27.2,
     "margin_c": 25.0,
-    "src": "Coilcraft XAL4020-222MEC: Irms 4.0 A for 20 K rise -> Rth = 20 / (16 * 0.0352) = 35.5 K/W; Tc max 125 C"
+    "src": "cjiang FEXU0420S2R2MBS: Irms 8.0 A (40 K rise) -> Rth = 40 / (64 * 0.023) = 27.2 K/W; Tc max 125 C"
    },
    "place": {
     "x": 17.8,
@@ -3233,7 +3233,7 @@
      20.2,
      -10.6
     ],
-    "height_mm": 2.1,
+    "height_mm": 2,
     "footprint": "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
     "models_3d": [
      {
@@ -3338,8 +3338,8 @@
   {
    "ref": "C6",
    "value": "4u7_100v",
-   "mpn": "CGA6M3X7S2A475KT0Y0N",
-   "code": "C329955",
+   "mpn": "TCC1210X7R475K101MT",
+   "code": "C49451356",
    "stage": "IN-EMI",
    "pins": [
     {
@@ -3367,10 +3367,10 @@
     "kind": "C",
     "c": 4.7e-06,
     "v_rated": 100.0,
-    "dielectric": "X7S",
+    "dielectric": "X7R",
     "tol": 0.1,
     "esr": 0.005,
-    "src": "LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm"
+    "src": "LCSC C49451356 / TCC1210X7R475K101MT: 4.7e-06 F, 100 V, X7R, +/-10%, ESR 5 mOhm"
    },
    "place": {
     "x": 20.4,
@@ -3413,8 +3413,8 @@
   {
    "ref": "C39",
    "value": "4u7_100v",
-   "mpn": "CGA6M3X7S2A475KT0Y0N",
-   "code": "C329955",
+   "mpn": "TCC1210X7R475K101MT",
+   "code": "C49451356",
    "stage": "IN-EMI",
    "pins": [
     {
@@ -3442,10 +3442,10 @@
     "kind": "C",
     "c": 4.7e-06,
     "v_rated": 100.0,
-    "dielectric": "X7S",
+    "dielectric": "X7R",
     "tol": 0.1,
     "esr": 0.005,
-    "src": "LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm"
+    "src": "LCSC C49451356 / TCC1210X7R475K101MT: 4.7e-06 F, 100 V, X7R, +/-10%, ESR 5 mOhm"
    },
    "place": {
     "x": 20.4,
@@ -3488,8 +3488,8 @@
   {
    "ref": "C40",
    "value": "4u7_100v",
-   "mpn": "CGA6M3X7S2A475KT0Y0N",
-   "code": "C329955",
+   "mpn": "TCC1210X7R475K101MT",
+   "code": "C49451356",
    "stage": "IN-EMI",
    "pins": [
     {
@@ -3517,10 +3517,10 @@
     "kind": "C",
     "c": 4.7e-06,
     "v_rated": 100.0,
-    "dielectric": "X7S",
+    "dielectric": "X7R",
     "tol": 0.1,
     "esr": 0.005,
-    "src": "LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm"
+    "src": "LCSC C49451356 / TCC1210X7R475K101MT: 4.7e-06 F, 100 V, X7R, +/-10%, ESR 5 mOhm"
    },
    "place": {
     "x": 20.4,
@@ -3563,8 +3563,8 @@
   {
    "ref": "C7",
    "value": "4u7_100v",
-   "mpn": "CGA6M3X7S2A475KT0Y0N",
-   "code": "C329955",
+   "mpn": "TCC1210X7R475K101MT",
+   "code": "C49451356",
    "stage": "IN-EMI",
    "pins": [
     {
@@ -3592,10 +3592,10 @@
     "kind": "C",
     "c": 4.7e-06,
     "v_rated": 100.0,
-    "dielectric": "X7S",
+    "dielectric": "X7R",
     "tol": 0.1,
     "esr": 0.005,
-    "src": "LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm"
+    "src": "LCSC C49451356 / TCC1210X7R475K101MT: 4.7e-06 F, 100 V, X7R, +/-10%, ESR 5 mOhm"
    },
    "place": {
     "x": 17.6,
@@ -4118,8 +4118,8 @@
   {
    "ref": "C10",
    "value": "4u7_100v",
-   "mpn": "CGA6M3X7S2A475KT0Y0N",
-   "code": "C329955",
+   "mpn": "TCC1210X7R475K101MT",
+   "code": "C49451356",
    "stage": "SW-CORE",
    "pins": [
     {
@@ -4147,10 +4147,10 @@
     "kind": "C",
     "c": 4.7e-06,
     "v_rated": 100.0,
-    "dielectric": "X7S",
+    "dielectric": "X7R",
     "tol": 0.1,
     "esr": 0.005,
-    "src": "LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm"
+    "src": "LCSC C49451356 / TCC1210X7R475K101MT: 4.7e-06 F, 100 V, X7R, +/-10%, ESR 5 mOhm"
    },
    "place": {
     "x": 27.8,
@@ -4268,8 +4268,8 @@
   {
    "ref": "C12",
    "value": "4u7_100v",
-   "mpn": "CGA6M3X7S2A475KT0Y0N",
-   "code": "C329955",
+   "mpn": "TCC1210X7R475K101MT",
+   "code": "C49451356",
    "stage": "SW-CORE",
    "pins": [
     {
@@ -4297,10 +4297,10 @@
     "kind": "C",
     "c": 4.7e-06,
     "v_rated": 100.0,
-    "dielectric": "X7S",
+    "dielectric": "X7R",
     "tol": 0.1,
     "esr": 0.005,
-    "src": "LCSC C329955 / CGA6M3X7S2A475KT0Y0N: 4.7e-06 F, 100 V, X7S, +/-10%, ESR 5 mOhm"
+    "src": "LCSC C49451356 / TCC1210X7R475K101MT: 4.7e-06 F, 100 V, X7R, +/-10%, ESR 5 mOhm"
    },
    "place": {
     "x": 27.8,
@@ -4940,9 +4940,9 @@
   },
   {
    "ref": "L3",
-   "value": "2.2uH 5.9A",
-   "mpn": "XAL4020-222MEC",
-   "code": "C3151182",
+   "value": "2.2uH 8A",
+   "mpn": "FEXU0420S2R2MBS",
+   "code": "C54777963",
    "stage": "SW-CORE",
    "pins": [
     {
@@ -4969,18 +4969,18 @@
    "model": {
     "kind": "L",
     "l": 2.2e-06,
-    "dcr": 0.0352,
-    "i_sat": 5.9,
+    "dcr": 0.023,
+    "i_sat": 8.0,
     "l_sat_frac": 0.7,
     "tc_max_c": 125.0,
     "tol": 0.2,
-    "src": "Coilcraft XAL4020-222MEC datasheet (LCSC C3151182): 2.2 uH +/-20%, DCR 35.2 mOhm typ, Isat 5.9 A (30%), 2.1 mm H, AEC-Q200"
+    "src": "cjiang FEXU0420S2R2MBS (LCSC C54777963, live stock 2,743): 2.2 uH +/-20%, DCR 23 mOhm, Isat 8.0 A, Irms 8.0 A, 2.0 mm H bottom-blade"
    },
    "thermal": {
     "tc_max_c": 125.0,
-    "rth_ja_k_per_w": 36.0,
+    "rth_ja_k_per_w": 27.2,
     "margin_c": 25.0,
-    "src": "Coilcraft XAL4020-222MEC datasheet: Irms 4.0 A (20 K rise) -> Rth 35.5 K/W; Tc max 125 C"
+    "src": "cjiang FEXU0420S2R2MBS: Irms 8.0 A (40 K rise) -> Rth = 40 / (64 * 0.023) = 27.2 K/W; Tc max 125 C"
    },
    "place": {
     "x": 33.2,
@@ -4993,7 +4993,7 @@
      35.6,
      -10.6
     ],
-    "height_mm": 2.1,
+    "height_mm": 2,
     "footprint": "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
     "models_3d": [
      {
@@ -7026,8 +7026,8 @@
   {
    "ref": "FB1",
    "value": "120R@100M 6A",
-   "mpn": "BLM31KN121SN1L",
-   "code": "C337884",
+   "mpn": "BBUP00321611121Y00",
+   "code": "C6751041",
    "stage": "PD-QC",
    "pins": [
     {
@@ -7053,18 +7053,18 @@
    ],
    "model": {
     "kind": "ferrite",
-    "r_dc": 0.009,
+    "r_dc": 0.012,
     "r_ac": 120.0,
     "l": 1.91e-07,
     "i_rated": 4.0,
     "tol": 0.25,
-    "src": "Murata BLM31KN121SN1L datasheet (LCSC C337884): 120 ohm +/-25% @ 100 MHz, 4 A @ 125 C (6 A @ 85 C), 9 mOhm DCR"
+    "src": "Chilisin BBUP00321611121Y00 datasheet (LCSC C6751041, live stock 409): 120 ohm +/-25% @ 100 MHz, 6 A (4 A derated @ 125 C), 12 mOhm DCR, -55..+125 C"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 55.0,
     "margin_c": 25.0,
-    "src": "Murata BLM31KN121SN1L 1206 power bead: 6 A @ 85 C -> 40 K self-rise / (36 * 0.009 W) ~55 K/W on 2 oz copper"
+    "src": "Chilisin BBUP00321611121Y00 1206 power bead: 6 A @ 85 C -> ~55 K/W on 2 oz copper; Tc max 125 C"
    },
    "place": {
     "x": 40.6,
@@ -7077,7 +7077,7 @@
      41.8,
      -9.85
     ],
-    "height_mm": 1.6,
+    "height_mm": 1.3,
     "footprint": "Inductor_SMD:L_1206_3216Metric",
     "models_3d": [
      {
@@ -8087,8 +8087,8 @@
   {
    "ref": "C36",
    "value": "10uF 50V",
-   "mpn": "GRM32ER71H106KA12L",
-   "code": "C77102",
+   "mpn": "CL32B106KBJNNNE",
+   "code": "C138687",
    "stage": "USB-EMI",
    "pins": [
     {
@@ -8119,7 +8119,7 @@
     "dielectric": "X7R",
     "tol": 0.1,
     "esr": 0.004,
-    "src": "LCSC C77102 / GRM32ER71H106KA12L: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm",
+    "src": "LCSC C138687 / CL32B106KBJNNNE: 1e-05 F, 50 V, X7R, +/-10%, ESR 4 mOhm",
     "esl": 8.5e-10
    },
    "place": {

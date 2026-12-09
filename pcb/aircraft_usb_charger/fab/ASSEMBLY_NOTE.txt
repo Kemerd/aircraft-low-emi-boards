@@ -1,0 +1,46 @@
+Assembly note: aircraft_usb_charger rev B.4, for JLCPCB
+Placement file: CPL_aircraft_usb_charger.csv (KiCad's own: aircraft_usb_charger_pos.csv)
+
+1. Parts the assembly would not place
+   SH1 (no code) BMI-S-202-F: has no order code: the assembler does not place it.
+      Options for these: fit it by hand after assembly, or give it a code the assembler stocks.
+   J2 C165948 TYPE-C-31-M-12: has through-hole pads.
+   J3 C20701 PHD-2*4A: has through-hole pads.
+   J4 C2905948 PZ200-1-02-Z: has through-hole pads.
+      Options for these: check that the order assembles it: JLCPCB's Economic order leaves Standard-only parts unplaced, or fit it by hand.
+   Source: JLCPCB, Common BOM / CPL Matching Issues and Explanations (jlcpcb.com/help/article/common-bom-and-cpl-matching-issues-and-explanations, updated 2026-09-09, read 2026-12-08): a shortfall is met with an alternative that has stock, Pre-order, Global Sourcing or Consigned Parts; Standard-only parts on an Economic order can be left unplaced; and FAQ (Part 2): only the lines confirmed at ordering are assembled.
+
+2. Polarity (silk +/-, pin 1, the placement row)
+   4 polarised parts agree; 0 do not.
+   No + or - on the silk: D2, D3, D4, D5 (the assembler cannot read their polarity off the board and asks; Board(polarity_signs=True) draws them).
+   JLCPCB places by the silk when silk and placement file disagree (JLCPCB, PCB Assembly FAQ (Part 2), read 2026-12-08: 'If the silkscreen conflicts with the CPL, we will make the placement according to the silkscreen layer by default'; for diodes "'+' indicates the anode and '-' indicates the cathode").
+
+3. Rows to check in JLCPCB's preview
+   C_0603_1608Metric: C3, C15, C19, C20, C21, C24, C26, C28, C30, C31, C32, C33, C34, C35, C37, C38, C42, C1, C2, C5, C8, C9, C11, C13, C41. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   C_0805_2012Metric: C23, C25, C14. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   C_1210_3225Metric: C6, C22, C39, C40, C4, C7, C10, C12, C17, C18, C36. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   D_SMB: D2, D1. rotation is KiCad's: no footprint source for JLCPCB's library is enabled. Polarised, the - end (a diode's cathode) at: D2 pad 1.
+   D_SOD-123: D5. rotation is KiCad's: no footprint source for JLCPCB's library is enabled. Polarised, the - end (a diode's cathode) at: D5 pad 1.
+   LED_0603_1608Metric: D3, D4. rotation is KiCad's: no footprint source for JLCPCB's library is enabled. Polarised, the - end (a diode's cathode) at: D3 pad 1, D4 pad 1.
+   L_0402_1005Metric: FB4, FB2, FB3. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   L_1206_3216Metric: FB1. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   L_Coilcraft_XAL4020-XXX: L2, L3. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   L_CommonModeChoke_Coilank_ACM2012: L5. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   L_CommonModeChoke_TDK_ACM7060: L1, L4. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   PinHeader_1x02_P2.00mm_Vertical: J4. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   PinHeader_2x04_P2.00mm_Vertical: J3. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   PowerPAK_SO-8L_Single: Q2. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   QFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm: U3. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   R_0603_1608Metric: R1, R2, R3, R4, R5, R6, R8, R9, R10, R11, R12, R13, R14, R16, R20, R21, R24, R7, R18. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   R_0805_2012Metric: R23. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   R_1206_3216Metric: R15. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   SOT-23: Q3. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   TDSON-8-1: Q1. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   TI_VQFN-HR-14_RJR0014A: U2. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   Texas_RGE0024H_VQFN-24-1EP_4x4mm_P0.5mm_EP2.7x2.7mm: U1. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+   USB_C_Receptacle_HRO_TYPE-C-31-M-12: J2. rotation is KiCad's: no footprint source for JLCPCB's library is enabled.
+
+4. Rows changed from KiCad's
+   J3: moved +3.000, +1.000 mm, (b) anchored at pin 1, moved to its courtyard's centre
+   J4: moved +1.000, +0.000 mm, (b) anchored at pin 1, moved to its courtyard's centre
+   Source: JLCPCB, Pick & Place file for PCB assembly (jlcpcb.com/help/article/pick-place-file-for-pcb-assembly, updated 2026-09-09, read 2026-12-08): Mid X/Mid Y is 'The X/Y coordinate of the component centroid'; KiCad Library Conventions F7.2 (klc.kicad.org/footprint/f7/f7.2.html): a through-hole footprint is anchored at pin 1, F6.2: a surface-mount one in the middle of its body.

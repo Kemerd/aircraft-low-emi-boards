@@ -2,37 +2,37 @@
 # -*- coding: utf-8 -*-
 """
 =======================================================================================================================
- gen_aircraft_usb_charger.py - Ultra-Compact Avionics DO-160G Cat M QC 3.0 / USB-PD 3.0 Companion Charger (Rev B.1)
+ gen_aircraft_usb_charger.py - Ultra-Compact Avionics DO-160G Cat M QC 3.0 / USB-PD 3.0 Companion Charger (Rev B.4)
 =======================================================================================================================
  Thumb-drive-scale (58.0 x 26.0 mm, 1,508 mm2, double-sided SMT, max top SMT height 3.60 mm) universal 6-33 V avionics
- USB-C charger (Priority #3, D-009, #150) sized for wing camera bays, overhead cockpit cameras, and flush panel mounts.
- Accepts BOTH direct 28 V aircraft buses (up to 33.0 V continuous / 32.2 V DO-160G abnormal, OVP 34.3 V) AND the primary
+ USB-C charger (Priority #3, D-009, #150, #295/#302/#309) sized for wing camera bays, overhead cameras, & panel mounts.
+ Accepts BOTH direct 28 V aircraft buses (up to 33.0 V continuous / 32.2 V DO-160G abnormal, OVP 34.6 V) AND the primary
  2:1 LTC7820 converter's 12 V / 14 V ultra-quiet rail (and stays rock-solid down to 5.5-6.0 V engine cranking!).
 
  Architecture (58.0 x 26.0 mm, 4-layer 1.6 mm FR-4, 2 oz outer / 1 oz inner, ENIG, double-sided F.Cu + B.Cu SMT):
    1. IN-PROT : J1 18 AWG Tefzel red/black flying-lead solder pads (+14V_IN 6-33V, GND_IN) -> D1 SMBJ33CA bidir surge TVS
                 (33 V VRWM, 53.3 V clamp) -> L1 TDK ACM70V-701-2PL input CM choke (700R @ 100 MHz, 4A @ 125 C, 80V) ->
-                Q1 BSC040N10NS5 (100 V, 4.0 mOhm, Source=VIN_CM, Drain=VIN_IN per TI SLVSE94G Fig. 9-11!) + Q3 2N7002
-                fast B_GATE/DRV pulldown -> U1 TPS26630RGER 60V/6A auto-retry eFuse (4.48A ILIM, 5.20V UVLO, 34.3V OVP,
-                2.9 ms dV/dt, red FLT LED via 24.9k R7 off VIN_IN) + J4 optional 2-pin external ON/OFF switch header
+                Q1 FH3210GS (100 V, 4.5 mOhm, Source=VIN_CM, Drain=VIN_IN per TI SLVSE94G Fig. 9-11!) + Q3 2N7002
+                fast B_GATE/DRV pulldown -> U1 TPS26630RGER(TOKMAS) (C52940996, R1=8.2k Basic C25981 -> 4.45 A ILIM,
+                5.24V UVLO, 34.61V OVP, 4.8 V/ms dV/dt, red FLT LED via 24.9k R7 off VIN_IN) + J4 optional ON/OFF header
                 through FB4 (1 kOhm @ 100 MHz bead) + C38 (10 nF) to U1.SHDN (open = ON; shorted to GND = 21 uA OFF).
-   2. IN-EMI  : L2 Coilcraft XAL4020-222MEC (2.2 uH shielded DM inductor) + all-100V solid-ceramic Middlebrook damper
-                (R23 = 0.33 ohm 0805 + 3x 4.7 uF 100V 1210 X7S, -55..+125 C, 2.50 mm tall, +8.7 dB @ 6V / +27.8 dB @ 28V)
-                + staggered 100 V C0G VHF/UHF/2.4 GHz shunts (10 pF, 100 pF, 1 nF).
+   2. IN-EMI  : L2 cjiang FEXU0420S2R2MBS (2.2 uH, 23 mOhm, 8 A shielded alloy DM inductor) + all-100V ceramic
+                Middlebrook damper (R23 = 0.33 ohm 0805 + 3x 4.7 uF 100V 1210 X7R C49451356, -55..+125 C) + staggered
+                100 V C0G VHF/UHF/2.4 GHz shunts (10 pF, 100 pF, 1 nF).
    3. SW-CORE : Enclosed inside compact SH1 Laird BMI-S-202-F (16.50 x 16.50 x 3.60 mm soldered steel RF shield can +
-                BMI-S-202-C cover + <=2.5 mm GND via fence): U2 ADI LT8640SIV#PBF Silent Switcher 2 (VQFN-24 EP2.45,
-                42V, 6A, 2.00 MHz via 18.2k RT, SSFM/FCCM, 99% LDO) + L3 Coilcraft XAL4020-222MEC (2.2 uH, 5.9A Isat,
-                2.1 mm tall -> 1.50 mm lid air gap) + symmetrical twin 10 uF 50V hot-loop caps + 2x 22 uF 25V output
-                caps + split direct-FB 150k+49.9k/47.5k + low-leakage D5 BZT52C6V8 6.8V Zener TVS-02 clamp.
+                BMI-S-202-C cover + <=2.5 mm GND via fence): U2 TI LM61460AANRJRR HotRod (RJR0014A, C2864505, 3-36V op /
+                42V abs, 6A, 1.858 MHz via R8=6.8k, R24=100R RBOOT -> 2.7 ns rise; drop-in SSFM: C2876600) + L3 cjiang
+                FEXU0420S2R2MBS (2.2 uH, 23 mOhm, 8A Irms/Isat, 2.0 mm H -> 1.60 mm lid gap) + symmetrical twin 4.7 uF
+                100V hot-loop caps + 2x 22 uF 25V output caps + split direct-FB 150k+49.9k/49.9k (5.006 V def) + D5 6.8V.
    4. PD-QC   : U3 Infineon CYPD3175-24LQXQT (exact 002-16951 Table 2 pinout; integrates +/-8/15 kV IEC ESD & 22 V
                 VBUS-short protection on CC1/CC2/DP0/DM0; VDDD strictly unburdened for regulator stability only!)
                 driving U2.FB via Pin 20 IDAC + Q2 Vishay SQJ459EP (-60V 18 mOhm cold-socket P-FET w/ AN218238 RC) +
-                R15 Vishay WSL12065L000FEA (5 mOhm single-ended CSP shunt) + C22 22 uF 25V + FB1 6A VHF bead.
+                R15 Vishay WSL12065L000FEA (5 mOhm single-ended CSP shunt) + C22 22 uF 25V + FB1 Chilisin 6A VHF bead.
    5. USB-EMI : Zero-sneak-path 2.0 mm plane-moat quarantine wall: L4 TDK ACM70V-701-2PL (700R CM on VBUS/USB_GND),
                 L5 TDK ACM2012H-900-2P-T03 (AEC-Q200 +105 C, 90R CM, 0.30R DCR on D+/D- for zero QC 3.0 attenuation),
                 FB2/FB3 Murata BLM15HG102SN1D (1 kOhm @ 100 MHz on CC1/CC2), D2 SMBJ15A, staggered 10p/33p/100p/1n/10n/
-                10u VHF/ADS-B/GPS/2.4G shunts feeding BOTH J2 onboard IPX8 5A USB-C (Amphenol 124019772112A) AND J3
-                compact 2x4 2.0 mm external panel-mount USB breakout (full QC 3.0 & USB-PD 3.0 negotiation; use 1 port).
+                10u (Samsung C138687) shunts feeding J2 JLCPCB-native SMT 5A USB-C (HRO TYPE-C-31-M-12 C165948, +0.45 mm
+                proud) AND J3 compact 2x4 2.0 mm external panel-mount USB breakout (QC 3.0 & USB-PD 3.0; use 1 port).
 
  Run via: nihil --project L:\\Dev\\emf_volt gate pcb aircraft_usb_charger [place|reroute|check] [--offline-ok]
 =======================================================================================================================
@@ -105,8 +105,8 @@ CAP = {
     "100n": ("C0603C104K5RACAUTO", "C129621", 100.0e-9, 50.0, "X7R", 0.10, "0603", 0.015, 0.60e-9),
     "100n100": ("CC0603KRX7R0BB104", "C113803", 100.0e-9, 100.0, "X7R", 0.10, "0603", 0.015, 0.60e-9),
     "1u50": ("GCM21BR71H105KA03L", "C126592", 1.0e-6, 50.0, "X7R", 0.10, "0805", 0.010, 0.70e-9),
-    "4u7_100v": ("CGA6M3X7S2A475KT0Y0N", "C329955", 4.7e-6, 100.0, "X7S", 0.10, "1210", 0.005, 0.85e-9),
-    "10u50": ("GRM32ER71H106KA12L", "C77102", 10.0e-6, 50.0, "X7R", 0.10, "1210", 0.004, 0.85e-9),
+    "4u7_100v": ("TCC1210X7R475K101MT", "C49451356", 4.7e-6, 100.0, "X7R", 0.10, "1210", 0.005, 0.85e-9),
+    "10u50": ("CL32B106KBJNNNE", "C138687", 10.0e-6, 50.0, "X7R", 0.10, "1210", 0.004, 0.85e-9),
     "22u25": ("GRM32ER71E226KE15L", "C21397", 22.0e-6, 25.0, "X7R", 0.10, "1210", 0.003, 0.85e-9),
 }
 
@@ -227,7 +227,7 @@ def build(out: str) -> bp.Board:
     b = bp.Board(
         BOARD,
         "Ultra-Compact Low-EMI 6-33V QC 3.0 / USB-PD 3.0 Companion Charger",
-        "B.3",
+        "B.4",
         out,
         layers=4,
         thickness=1.6,
@@ -235,6 +235,7 @@ def build(out: str) -> bp.Board:
         router_config=route_cfg,
         router_timeout_s=900,
         keep_polarity_marks=True,
+        polarity_signs=False,  # Explicit 8x 1.0 mm '+'/'-' marks placed manually on D2..D5 (zero via collisions!)
     )
 
     # Declare JLCPCB 4-layer stackup (2 oz outer / 1 oz inner, ENIG finish) and FR-4 dielectric for EM/PDN solvers.
@@ -318,28 +319,28 @@ def build(out: str) -> bp.Board:
         },
     )
 
-    # Q1: Infineon BSC040N10NS5 (100 V, 4.0 mOhm max @ 10 V, 136 A, TDSON-8) reverse-polarity & reverse-current N-FET (#150!).
+    # Q1: XIN FEI HONG FH3210GS (LCSC C5453915, 100 V, 4.5 mOhm @ 10 V, 78 A, PDFN5x6/TDSON-8, #309 Tier 1 drop-in!).
     # 100 V VDS gives 1.88x DER-01 margin above SMBJ33CA 53.3 V clamp (>= 1.6x req!) and 3.03x above 33 V bus!
     # Wired strictly per TI SLVSE94G Sec. 8.3.5 / Fig. 9-11: Source (1,2,3) = upstream VIN_CM (+ U1.IN_SYS pin 5),
     # Drain (5) = protected VIN_IN (+ U1.IN pins 1,2 & UVLO divider R2)!
     b.part(
-        "Q1", "BSC040N10NS5", "BSC040N10NS5", "Package_TO_SOT_SMD:TDSON-8-1",
+        "Q1", "FH3210GS", "FH3210GS", "Package_TO_SOT_SMD:TDSON-8-1",
         [("1", "S1", "passive"), ("2", "S2", "passive"), ("3", "S3", "passive"), ("4", "G", "input"), ("5", "D", "passive")],
         {"1": "VIN_CM", "2": "VIN_CM", "3": "VIN_CM", "4": "EFUSE_BGATE", "5": "VIN_IN"},
-        code="C534334", height_mm=1.1, series=True,
+        code="C5453915", height_mm=1.1, series=True,
         abs_max_v={
             "1": {"min": -60.0, "max": 100.0}, "2": {"min": -60.0, "max": 100.0}, "3": {"min": -60.0, "max": 100.0},
             "4": {"min": -60.0, "max": 115.0}, "5": {"min": -0.3, "max": 100.0},
         },
         model={
-            "kind": "mosfet", "type": "nmos", "vth": 2.7, "kp": 65.0, "lambda": 0.01,
-            "rds_on": 0.0040, "vgs_rds_on": 10.0, "v_ds_max": 100.0, "v_gs_max": 20.0,
+            "kind": "mosfet", "type": "nmos", "vth": 2.0, "kp": 65.0, "lambda": 0.01,
+            "rds_on": 0.0045, "vgs_rds_on": 10.0, "v_ds_max": 100.0, "v_gs_max": 20.0,
             "pins": {"d": "5", "g": "4", "s": "1"},
-            "src": "Infineon BSC040N10NS5 datasheet (LCSC C534334, live stock 25,306): VDS 100 V, VGS +/-20 V, Vth 2.7 V, RDS(on) 4.0 mOhm max @ 10 V",
+            "src": "XIN FEI HONG FH3210GS datasheet (LCSC C5453915, live stock 4,805): VDS 100 V, VGS +/-20 V, Vth 2.0 V, RDS(on) 4.5 mOhm @ 10 V, Qg 51.3 nC, 78 A, 76 W",
         },
         thermal={
             "tj_max_c": 150.0, "rth_ja_k_per_w": 50.0, "margin_c": 25.0,
-            "src": "Infineon BSC040N10NS5 datasheet: TJ max 150 C, RthJA 50 K/W on 6 cm2 PCB; DER-01 25 C margin",
+            "src": "XIN FEI HONG FH3210GS PDFN5x6-8L: TJ max 150 C, RthJA 50 K/W on 6 cm2 2 oz PCB; DER-01 25 C margin",
         },
     )
 
@@ -461,20 +462,21 @@ def build(out: str) -> bp.Board:
     add_cap(b, "C4", "4u7_100v", "VIN_EFUSE", "GND")
     add_cap(b, "C5", "100n100", "VIN_EFUSE", "GND")
 
-    # L2: Coilcraft XAL4020-222MEC (2.2 uH, 5.9 A Isat, 35.2 mOhm DCR, 2.1 mm tall, composite shielded, AEC-Q200).
+    # L2: cjiang FEXU0420S2R2MBS (LCSC C54777963, 2.2 uH, 8.0 A Isat / 8.0 A Irms, 23 mOhm DCR, 2.0 mm H, #309 Tier 1!).
+    # Bottom-blade molded alloy clone of XAL4020 (+/-1.24 mm pad match) with 35% lower DCR & 2x Irms!
     b.part(
-        "L2", "2.2uH 5.9A", "XAL4020-222MEC", "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
+        "L2", "2.2uH 8A", "FEXU0420S2R2MBS", "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
         [("1", "1", "passive"), ("2", "2", "passive")],
         {"1": "VIN_EFUSE", "2": "VIN_FILT"},
-        code="C3151182", height_mm=2.1, series=True,
+        code="C54777963", height_mm=2.0, series=True,
         abs_max_v={"1": 60.0, "2": 60.0},
         model={
-            "kind": "L", "l": 2.2e-6, "dcr": 0.0352, "i_sat": 5.9, "l_sat_frac": 0.70, "tc_max_c": 125.0, "tol": 0.20,
-            "src": "Coilcraft XAL4020-222MEC datasheet (LCSC C3151182): 2.2 uH +/-20%, DCR 35.2 mOhm typ, Isat 5.9 A (30%), AEC-Q200",
+            "kind": "L", "l": 2.2e-6, "dcr": 0.023, "i_sat": 8.0, "l_sat_frac": 0.70, "tc_max_c": 125.0, "tol": 0.20,
+            "src": "cjiang FEXU0420S2R2MBS (LCSC C54777963, live stock 2,743): 2.2 uH +/-20%, DCR 23 mOhm, Isat 8.0 A, Irms 8.0 A, 4.1x4.1x2.0 mm bottom-blade",
         },
         thermal={
-            "tc_max_c": 125.0, "rth_ja_k_per_w": 36.0, "margin_c": 25.0,
-            "src": "Coilcraft XAL4020-222MEC: Irms 4.0 A for 20 K rise -> Rth = 20 / (16 * 0.0352) = 35.5 K/W; Tc max 125 C",
+            "tc_max_c": 125.0, "rth_ja_k_per_w": 27.2, "margin_c": 25.0,
+            "src": "cjiang FEXU0420S2R2MBS: Irms 8.0 A (40 K rise) -> Rth = 40 / (64 * 0.023) = 27.2 K/W; Tc max 125 C",
         },
     )
     # Low-profile all-100V ceramic Middlebrook damping branch (DER-01 >= 3.03x @ 33 V, replaces tall wet cans!):
@@ -621,20 +623,20 @@ def build(out: str) -> bp.Board:
     add_res(b, "R10", 47000, "BUCK_EN", "GND")
     add_res(b, "R11", 100000, "BUCK_INTVCC", "BUCK_PG")
 
-    # L3: Coilcraft XAL4020-222MEC (2.2 uH, 5.9 A Isat, 4.0 A Irms @ 20 C rise, 35.2 mOhm, 2.1 mm tall -> 1.50 mm lid gap!).
+    # L3: cjiang FEXU0420S2R2MBS (LCSC C54777963, 2.2 uH, 8.0 A Isat/Irms, 23 mOhm, 2.0 mm H -> 1.60 mm lid air gap!).
     b.part(
-        "L3", "2.2uH 5.9A", "XAL4020-222MEC", "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
+        "L3", "2.2uH 8A", "FEXU0420S2R2MBS", "Inductor_SMD:L_Coilcraft_XAL4020-XXX",
         [("1", "1", "passive"), ("2", "2", "passive")],
         {"1": "BUCK_SW", "2": "VBUS_SW"},
-        code="C3151182", height_mm=2.1, series=True,
+        code="C54777963", height_mm=2.0, series=True,
         abs_max_v={"1": 42.0, "2": 42.0},
         model={
-            "kind": "L", "l": 2.2e-6, "dcr": 0.0352, "i_sat": 5.9, "l_sat_frac": 0.70, "tc_max_c": 125.0, "tol": 0.20,
-            "src": "Coilcraft XAL4020-222MEC datasheet (LCSC C3151182): 2.2 uH +/-20%, DCR 35.2 mOhm typ, Isat 5.9 A (30%), 2.1 mm H, AEC-Q200",
+            "kind": "L", "l": 2.2e-6, "dcr": 0.023, "i_sat": 8.0, "l_sat_frac": 0.70, "tc_max_c": 125.0, "tol": 0.20,
+            "src": "cjiang FEXU0420S2R2MBS (LCSC C54777963, live stock 2,743): 2.2 uH +/-20%, DCR 23 mOhm, Isat 8.0 A, Irms 8.0 A, 2.0 mm H bottom-blade",
         },
         thermal={
-            "tc_max_c": 125.0, "rth_ja_k_per_w": 36.0, "margin_c": 25.0,
-            "src": "Coilcraft XAL4020-222MEC datasheet: Irms 4.0 A (20 K rise) -> Rth 35.5 K/W; Tc max 125 C",
+            "tc_max_c": 125.0, "rth_ja_k_per_w": 27.2, "margin_c": 25.0,
+            "src": "cjiang FEXU0420S2R2MBS: Irms 8.0 A (40 K rise) -> Rth = 40 / (64 * 0.023) = 27.2 K/W; Tc max 125 C",
         },
     )
 
@@ -757,20 +759,20 @@ def build(out: str) -> bp.Board:
         },
     )
 
-    # FB1: Murata BLM31KN121SN1L (120 ohm @ 100 MHz, 6 A @ 85 C / 4 A @ 125 C, 9 mOhm DCR) DM VHF output ferrite bead.
+    # FB1: Chilisin BBUP00321611121Y00 (LCSC C6751041, 120 ohm @ 100 MHz, 6 A, 12 mOhm DCR, -55..+125 C, #309 Tier 1!).
     b.part(
-        "FB1", "120R@100M 6A", "BLM31KN121SN1L", "Inductor_SMD:L_1206_3216Metric",
+        "FB1", "120R@100M 6A", "BBUP00321611121Y00", "Inductor_SMD:L_1206_3216Metric",
         [("1", "1", "passive"), ("2", "2", "passive")],
         {"1": "VBUS_PRE", "2": "VBUS_FB"},
-        code="C337884", height_mm=1.6, series=True,
+        code="C6751041", height_mm=1.3, series=True,
         abs_max_v={"1": 50.0, "2": 50.0},
         model={
-            "kind": "ferrite", "r_dc": 0.009, "r_ac": 120.0, "l": 191e-9, "i_rated": 4.0, "tol": 0.25,
-            "src": "Murata BLM31KN121SN1L datasheet (LCSC C337884): 120 ohm +/-25% @ 100 MHz, 4 A @ 125 C (6 A @ 85 C), 9 mOhm DCR",
+            "kind": "ferrite", "r_dc": 0.012, "r_ac": 120.0, "l": 191e-9, "i_rated": 4.0, "tol": 0.25,
+            "src": "Chilisin BBUP00321611121Y00 datasheet (LCSC C6751041, live stock 409): 120 ohm +/-25% @ 100 MHz, 6 A (4 A derated @ 125 C), 12 mOhm DCR, -55..+125 C",
         },
         thermal={
             "tc_max_c": 125.0, "rth_ja_k_per_w": 55.0, "margin_c": 25.0,
-            "src": "Murata BLM31KN121SN1L 1206 power bead: 6 A @ 85 C -> 40 K self-rise / (36 * 0.009 W) ~55 K/W on 2 oz copper",
+            "src": "Chilisin BBUP00321611121Y00 1206 power bead: 6 A @ 85 C -> ~55 K/W on 2 oz copper; Tc max 125 C",
         },
     )
 
@@ -1096,17 +1098,17 @@ def build(out: str) -> bp.Board:
     b.place("C8", 14.4, 19.4, 90)                      # 1 nF C0G VHF shunt
     b.place("C7", 17.6, 19.8, 90)                      # Post-DM-filter 10 uF 50V 1210
     b.place("C9", 17.6, 23.8, 0)                       # 100 pF C0G VHF shunt
-    # BOTTOM (B.Cu, side="bottom") — Solid-ceramic Middlebrook damper (R23 = 0.33R + C6/C39/C40 = 3x 10u50)
+    # BOTTOM (B.Cu, side="bottom") — Solid-ceramic Middlebrook damper (R23 = 0.33R + C6/C39/C40 = 3x 4.7 uF 100V X7R)
     b.place("R23", 20.4, 3.6, 0, side="bottom")        # 0.33 ohm 0805 Middlebrook damping resistor
-    b.place("C6", 20.4, 7.8, 0, side="bottom")         # 10 uF 50V 1210 damper #1
-    b.place("C39", 20.4, 12.6, 0, side="bottom")       # 10 uF 50V 1210 damper #2
-    b.place("C40", 20.4, 17.4, 0, side="bottom")       # 10 uF 50V 1210 damper #3
+    b.place("C6", 20.4, 7.8, 0, side="bottom")         # 4.7 uF 100V 1210 X7R damper #1
+    b.place("C39", 20.4, 12.6, 0, side="bottom")       # 4.7 uF 100V 1210 X7R damper #2
+    b.place("C40", 20.4, 17.4, 0, side="bottom")       # 4.7 uF 100V 1210 X7R damper #3
 
     # ---- Stage 3: SW-CORE (x = 20.9 .. 38.7 mm top, SH1 centered at (29.8, 13.0); quiet support passives on B.Cu)
     # SH1 (BMI-S-202-F): outer pads x=21.15..38.45, y=4.35..21.65; clear interior x=22.15..37.45, y=5.35..20.65.
     b.place("SH1", 29.8, 13.0, 0)
     b.place("U2", 27.8, 13.0, 0)                       # LM61460AANRJRR (RJR0014A rot=0: SW right to L3, VIN1/2 up/down!)
-    b.place("L3", 33.2, 13.0, 0)                       # XAL4020-222MEC (2.1 mm tall -> 1.50 mm lid air gap under 3.60 mm SH1!)
+    b.place("L3", 33.2, 13.0, 0)                       # FEXU0420S2R2MBS (2.0 mm tall -> 1.60 mm lid air gap under 3.60 mm SH1!)
     b.place("C10", 27.8, 7.6, 180)                     # Top VIN2 hot-loop 4.7 uF 100V (VIN_FILT right -> U2.12!)
     b.place("C11", 23.8, 7.6, 90)                      # Top VIN2 hot-loop 100 nF 100V 0603
     b.place("C12", 27.8, 18.4, 180)                    # Bottom VIN1 hot-loop 4.7 uF 100V (VIN_FILT right -> U2.8!)
@@ -1119,12 +1121,12 @@ def build(out: str) -> bp.Board:
     b.place("R24", 24.8, 7.0, 0, side="bottom")        # RBOOT 100R SW-slew EMI damper (2.7 ns rise, replaces C16!)
     b.place("R9", 24.8, 9.2, 0, side="bottom")         # EN/UV pull-up 100k
     b.place("R10", 24.8, 11.8, 0, side="bottom")       # EN/UV pull-down 47k
-    b.place("R11", 24.8, 14.2, 0, side="bottom")       # PG pull-up 10k
+    b.place("R11", 24.8, 14.2, 0, side="bottom")       # PG pull-up 100k to VCC (TI SNVSBD5D Sec 9.2.2.8)
     b.place("C19", 24.8, 16.8, 0, side="bottom")       # VBUS_SW 100 nF
     b.place("C20", 24.8, 19.4, 0, side="bottom")       # VBUS_SW 1 nF C0G
     b.place("R12", 28.0, 4.8, 0, side="bottom")        # Direct-FB top-upper 150k (leaves x=30.4 clear for VIN_FILT vias!)
     b.place("R20", 28.0, 7.0, 0, side="bottom")        # Direct-FB top-lower 49.9k
-    b.place("R13", 28.0, 9.2, 0, side="bottom")        # Direct-FB bottom 47.5k
+    b.place("R13", 28.0, 9.2, 0, side="bottom")        # Direct-FB bottom 49.9k (V_OUT def = 5.006 V)
     b.place("C21", 28.0, 15.8, 0, side="bottom")       # Feedforward 10 pF C0G (clear of U2 thermal & VIN_FILT vias!)
     b.place("C15", 28.0, 18.0, 0, side="bottom")       # BST 100 nF (leaves x=30.4 clear for bottom VIN_FILT vias!)
     b.place("D5", 28.0, 2.7, 0, side="bottom")         # BZT52C6V8 right above R12 (keeps FB_MID 100% on B.Cu, zero BUCK_SW crossing!)
