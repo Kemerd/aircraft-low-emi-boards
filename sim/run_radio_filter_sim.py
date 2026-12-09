@@ -60,11 +60,11 @@ WORK_DIR = PROJECT_ROOT / ".tmp" / "sim_radio_filter"
 
 def load_synced_radio_filter_bom() -> Dict[str, Any]:
     """
-    Load `BOM_RADIO_FILTER.json` and overlay live Rev B component parameters
-    (`C101..C105` retuned `10 nF // 1.5 nF // 100 pF // 22 pF // 10 pF` Y-shunts
+    Load `BOM_RADIO_FILTER.json` and overlay live Rev B.1 component parameters
+    (`C101..C105` retuned `10 nF // 1.5 nF // 33 pF // 15 pF // 8.2 pF` Y-shunts
     and `NFM31KC153R2A3L` `15 nF` feedthroughs) directly from the routed KiCad
     netlist (`aircraft_radio_filter_netlist.json`) so S21 and crosstalk models
-    always track the exact on-board Rev B silicon/passives 1:1.
+    always track the exact on-board Rev B.1 passives 1:1.
     """
     if not BOM_RF_PATH.is_file():
         raise FileNotFoundError(f"BOM_RADIO_FILTER.json not found: {BOM_RF_PATH}")
@@ -557,7 +557,7 @@ def plot_radio_filter_summary(s21: Dict[str, Any], xtalk: Dict[str, Any]) -> Non
     ax_s21.set_xscale("log")
     ax_s21.set_xlim(10.0, 6200.0)
     ax_s21.set_ylim(0.0, 195.0)
-    ax_s21.set_title("Board #4 Rev B (aircraft_radio_filter, 10 nF // 1.5 nF Retuned): 50 Ω CM & DM RF Attenuation (10 MHz – 6.0 GHz, Native Nihil)", fontsize=10.9)
+    ax_s21.set_title("Board #4 Rev B.1 (aircraft_radio_filter, 10n/1.5n/33p/15p/8.2p): 50 Ω CM & DM RF Attenuation (10 MHz – 6.0 GHz, Native Nihil)", fontsize=10.6)
     ax_s21.set_xlabel("Frequency (MHz)")
     ax_s21.set_ylabel("Insertion Loss |S21| Attenuation (dB)")
     ax_s21.grid(True, which="both", alpha=0.5)
@@ -598,7 +598,7 @@ def plot_radio_filter_summary(s21: Dict[str, Any], xtalk: Dict[str, Any]) -> Non
     ax_xt.grid(True, which="both", alpha=0.5)
     ax_xt.legend(loc="lower left", fontsize=7.6, framealpha=0.93)
 
-    fig.suptitle("Universal 14 V / 28 V 6-Channel Avionics RF Firewall (aircraft_radio_filter Rev B) — Native Nihil Proof",
+    fig.suptitle("Universal 14 V / 28 V 6-Channel Avionics RF Firewall (aircraft_radio_filter Rev B.1) — Native Nihil Proof",
                  fontsize=13.2, fontweight="bold", y=0.985)
     OUT_DATA_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_DATA_DIR / "11_radio_filter_s21_and_isolation.png")
@@ -635,7 +635,8 @@ def main() -> None:
     digest = {
         "schema": "emf-volt-radio-filter-digest/1.0",
         "engine": "Native Nihil Circuit Engine (hil_circuit_run + C++17 cm_choke module)",
-        "bom_source": f"BOM_RADIO_FILTER.json ({bom['document_id']})",
+        "bom_source": f"BOM_RADIO_FILTER.json ({bom['document_id']}) + live routed netlist Rev {bom.get('rev_synced_from_netlist', 'B.1')}",
+        "live_y_shunt_bank_per_line": bom["nihil_native_model_params"]["five_decade_y_shunt_per_line"],
         "model_assumptions": {
             "composite_airframe_strap_nh": 3.0,
             "flush_aluminum_strap_nh": 0.5,

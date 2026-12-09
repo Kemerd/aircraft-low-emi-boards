@@ -608,6 +608,37 @@ def main() -> None:
         },
     }
     _write_json(OUT_DATA_DIR / "metrics_40a_and_usb.json", digest)
+
+    # Export full 150 kHz - 6.0 GHz (800 pts/dec) Native Nihil harness-radiated
+    # EMI spectra so downstream fleet hero charts and audits can overlay all
+    # 10 modern aviation & cockpit wireless bands cleanly alongside FDTD.
+    f40_hz = res40["freqs_hz"]
+    with (OUT_DATA_DIR / "emi_spectrum_40a.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["f_mhz", "i_cm_in_dbua", "i_cm_out_dbua", "e_total_1m_dbuv_m"])
+        for i in range(f40_hz.size):
+            w.writerow([
+                f"{f40_hz[i] / 1e6:.6f}",
+                f"{res40['i_cm_in_dbua'][i]:.3f}",
+                f"{res40['i_cm_out_dbua'][i]:.3f}",
+                f"{res40['e_1m_dbuv_m'][i]:.3f}",
+            ])
+
+    # Export Priority #3 USB-C 1 m cable radiated EMI on both 14 V rail and 28 V direct bus.
+    f_usb_hz = res_usb["freqs_hz"]
+    with (OUT_DATA_DIR / "emi_spectrum_usb_qc.csv").open("w", encoding="utf-8", newline="") as fh:
+        w = csv.writer(fh)
+        w.writerow(["f_mhz", "i_usb_cable_cm_dbua", "e_14v_1m_dbuv_m", "e_28v_1m_dbuv_m", "v_backfeed_14v_dbuv", "v_backfeed_28v_dbuv"])
+        for i in range(f_usb_hz.size):
+            w.writerow([
+                f"{f_usb_hz[i] / 1e6:.6f}",
+                f"{res_usb['i_usb_cable_cm_dbua'][i]:.3f}",
+                f"{res_usb['e_usb_cable_1m_dbuv_m'][i]:.3f}",
+                f"{res_usb['e_usb_cable_28v_1m_dbuv_m'][i]:.3f}",
+                f"{res_usb['v_backfeed_14v_dbuv'][i]:.3f}",
+                f"{res_usb['v_backfeed_28v_dbuv'][i]:.3f}",
+            ])
+
     dt = time.perf_counter() - t0
     print(f"\n=== PRIORITY #2 (40A) & #3 (USB QC) COMPLETE ({dt:.1f} s) ===")
     print(json.dumps({
