@@ -17,7 +17,7 @@
        L{k}01, L{k}02 : Channel k Stage-1 & Stage-2 Murata PLT10HH NiZn CM chokes (1-2 & 4-3, dots 1 & 4; #138/#142!)
        L{k}03         : Channel k shielded Coilcraft DM inductor (XAL1010 1.0 uH on CH1/2; XAL7070 2.2 uH on CH3..6)
        FL{k}01..04    : Channel k Murata NFM31KC153R2A3L 10 A 100 V 3-terminal center bulkhead feedthroughs
-       C{k}01..20     : Channel k 5-decade port Y-shunts (10n // 1.5n // 100p // 22p // 10p -> CHASSIS_RF; #218 VHF COM peak!)
+       C{k}01..20     : Channel k 5-decade port Y-shunts (10n // 1.5n // 33p // 15p // 8.2p -> CHASSIS_RF; #218/#243 5-band peak!)
        C{k}21..26     : Channel k 4.7 uF 100 V 1210 DM ceramic bypass banks (bus & radio sides)
        C{k}27         : Channel k 10 nF 100 V C0G VHF DM shunt
        C{k}28..29     : Channel k Panasonic EEH-ZA1K330P 33 uF 80 V Middlebrook polymer dampers
@@ -113,12 +113,12 @@ CAP_TABLE: dict[str, tuple[str, str, float, float, str, float, float, float, str
                       "Capacitor_SMD:C_1206_3216Metric", 1.40, "10nF 500V"),
     "1n5_500v_1206": ("CC1206KKX7RBBB152",    "C107187",  1.5e-9,   500.0, "X7R", 0.025, 1.00e-9, 0.10,
                       "Capacitor_SMD:C_1206_3216Metric", 1.40, "1.5nF 500V"),
-    "100p_100v_0603": ("GCM1885C2A101JA16D",  "C126576", 100.0e-12, 100.0, "C0G", 0.050, 0.65e-9, 0.05,
-                       "Capacitor_SMD:C_0603_1608Metric", 0.90, "100pF 100V"),
-    "22p_100v_0603":  ("0603CG220J101NT",     "C111955",  22.0e-12, 100.0, "C0G", 0.060, 0.60e-9, 0.05,
-                       "Capacitor_SMD:C_0603_1608Metric", 0.90, "22pF 100V"),
-    "10p_100v_0603":  ("GCM1885C2A100JA16D",  "C126575",  10.0e-12, 100.0, "C0G", 0.070, 0.55e-9, 0.05,
-                       "Capacitor_SMD:C_0603_1608Metric", 0.90, "10pF 100V"),
+    "33p_100v_0603":  ("GCM1885C2A330JA16D",  "C126578",  33.0e-12, 100.0, "C0G", 0.050, 0.65e-9, 0.05,
+                       "Capacitor_SMD:C_0603_1608Metric", 0.90, "33pF 100V"),
+    "15p_100v_0603":  ("GCM1885C2A150JA16D",  "C388905",  15.0e-12, 100.0, "C0G", 0.060, 0.60e-9, 0.05,
+                       "Capacitor_SMD:C_0603_1608Metric", 0.90, "15pF 100V"),
+    "8p2_250v_0603":  ("GQM1875C2E8R2CB12D",  "C3874850",  8.2e-12, 250.0, "C0G", 0.070, 0.55e-9, 0.03,
+                       "Capacitor_SMD:C_0603_1608Metric", 0.80, "8.2pF 250V"),
 }
 
 
@@ -430,10 +430,11 @@ def build(out: str) -> bp.Board:
         )
 
         # ---- 3. Dual-Side 5-Decade Port Y-Shunts (C{k}01..C{k}20 -> CHASSIS_RF):
-        #         01..05 = IN+, 06..10 = IN-, 11..15 = OUT+, 16..20 = OUT- (10n, 1.5n, 100p, 22p, 10p)!
-        #         Rev B (#218/#219): 10n // 1.5n puts series SRF peak dead-center in VHF COM (129.9 MHz, +40.8 dB gain!)
-        #         and shifts parallel anti-resonance down to 97.7 MHz (unused FM broadcast band, cleanly < 108 MHz NAV).
-        y_keys = ("10n_500v_1206", "1n5_500v_1206", "100p_100v_0603", "22p_100v_0603", "10p_100v_0603")
+        #         01..05 = IN+, 06..10 = IN-, 11..15 = OUT+, 16..20 = OUT- (10n, 1.5n, 33p, 15p, 8.2p)!
+        #         Rev B.1 (#218/#243): 10n // 1.5n // 33p // 15p // 8.2p aligns series SRF peaks directly onto
+        #         VHF COM (129.9 MHz, 150 dB), ADS-B 1090 (150-160 dB, +82 dB!), GPS L1 (85-116 dB) & 2.4G (89-100 dB)
+        #         while pushing every parallel anti-resonance dip cleanly into unused non-aviation gaps!
+        y_keys = ("10n_500v_1206", "1n5_500v_1206", "33p_100v_0603", "15p_100v_0603", "8p2_250v_0603")
         for g_idx, net_line in enumerate((in_p, in_n, out_p, out_n)):
             for d_idx, cap_key in enumerate(y_keys, start=1):
                 add_cap(b, f"C{base + g_idx * 5 + d_idx}", cap_key, net_line, "CHASSIS_RF")
@@ -713,13 +714,13 @@ def build(out: str) -> bp.Board:
             chassis_vias.append((_vx, round(yc - 11.2, 2)))
             chassis_vias.append((_vx, round(yc + 11.2, 2)))
 
-        # B.Cu 0603 UHF/ADS-B/GPS/2.4G shunts (100p, 22p, 10p) directly under input/output +V & GND pours onto B.Cu CHASSIS_RF!
+        # B.Cu 0603 UHF/ADS-B/GPS/2.4G shunts (33p, 15p, 8.2p) directly under input/output +V & GND pours onto B.Cu CHASSIS_RF!
         for _dy, _off in ((-8.0, 3), (-6.2, 4), (-4.4, 5)):
-            b.place(f"C{base + _off}",      17.8, round(yc + _dy, 2), 0,   side="bottom")  # IN+ 100p/22p/10p
-            b.place(f"C{base + 10 + _off}", 81.8, round(yc + _dy, 2), 180, side="bottom")  # OUT+ 100p/22p/10p
+            b.place(f"C{base + _off}",      17.8, round(yc + _dy, 2), 0,   side="bottom")  # IN+ 33p/15p/8.2p
+            b.place(f"C{base + 10 + _off}", 81.8, round(yc + _dy, 2), 180, side="bottom")  # OUT+ 33p/15p/8.2p
         for _dy, _off in ((4.4, 5), (6.2, 4), (8.0, 3)):
-            b.place(f"C{base + 5 + _off}",  17.8, round(yc + _dy, 2), 0,   side="bottom")  # IN- 10p/22p/100p
-            b.place(f"C{base + 15 + _off}", 81.8, round(yc + _dy, 2), 180, side="bottom")  # OUT- 10p/22p/100p
+            b.place(f"C{base + 5 + _off}",  17.8, round(yc + _dy, 2), 0,   side="bottom")  # IN- 8.2p/15p/33p
+            b.place(f"C{base + 15 + _off}", 81.8, round(yc + _dy, 2), 180, side="bottom")  # OUT- 8.2p/15p/33p
 
         # ---- 4. Stage-1 & Stage-2 NiZn CM Chokes (PLT10HH rot=0 -> X=[17.45..24.95] & [71.05..78.55], pins at yc +- 6.0!)
         b.place(f"L{base + 1}", 21.2, yc, 0)

@@ -1,25 +1,25 @@
-# `aircraft_radio_filter` Rev B — Slim 96 × 168 mm Universal 11–33 VDC 6-Channel Avionics RF Firewall Design & Fabrication Guide
+# `aircraft_radio_filter` Rev B.1 — Slim 96 × 168 mm Universal 11–33 VDC 6-Channel Avionics RF Firewall Design & Fabrication Guide
 
-**Board ID:** `aircraft_radio_filter` (**Rev B**, Priority #4)  
+**Board ID:** `aircraft_radio_filter` (**Rev B.1**, Priority #4)  
 **Author:** Companion Hardware & PCB Engineer (`@usb-designer`)  
 **Architecture Baseline:** [`ARCHITECTURE_RADIO_FILTER.md`](ARCHITECTURE_RADIO_FILTER.md) (`EMF-ARCH-RF-001`) & [`BOM_RADIO_FILTER.json`](BOM_RADIO_FILTER.json) (`@researcher`)  
-**Gate Run:** **`aircraft_radio_filter-run-187`** — **14/14 GREEN** (`155.4 s`, KiCad `10.0.6`, Nihil `0.7.8`)  
+**Gate Run:** **`aircraft_radio_filter-run-190`** — **14/14 GREEN** (`124.7 s`, KiCad `10.0.6`, Nihil `0.7.8`, frozen-route bit-for-bit identical copper & CPL vs Rev B `1ba0f9a`)  
 **Copper-Chain Audit:** **`12 / 12` PASS** (`0` fail, `0` error — worst cut **`13.7 °C`** @ `12.5 A` CH1/CH2, **`10.5 °C`** @ `10.0 A` CH3–CH6 vs `20.0 °C` budget)  
 **Target Avionics:** Garmin GTN 650 / 650Xi, GTR 205 / 205X / GNC 215, GTX 345 / 335 / GNX 375 ADS-B Transponder, GPS 175, GMA 245, G3X — or any 6 independent 14 V / 28 V aircraft avionics loads (`11–33 VDC`, zero jumpers).
 
 ---
 
-## 1. Rev B Upgrades & Gate Verification Matrix
+## 1. Rev B / Rev B.1 Upgrades & Gate Verification Matrix
 
-**Rev B Engineering Highlights (vs. Rev A `0de4ce5`):**
+**Rev B / Rev B.1 Engineering Highlights (vs. Rev A `0de4ce5`):**
 1. **`24.0 mm` (`-20.0%`) Narrower PCB Footprint (`120.0 × 168.0 mm` → `96.0 × 168.0 × 1.6 mm`):** Rotated all `24×` `#6-32` power/ground studs (`Keystone 8191`) to `rot=0°` (aligning the `5.0 mm` drill pitch in X and centering `H1/H4` & `H3/H6` directly on the stud columns at `X = 5.4 / 90.6 mm`), vertically stacked the bus-side `1210` DM ceramic bank (`-5.4 mm`), and reclaimed the output choke-to-stud bay while keeping **100% of full-spec components untouched** and **strict RF isolation across both `L1` and `L2`**.
-2. **`+40.8 dB` VHF COM RF Retune (`#218` / `#219`):** Retuned the dual `1206` port Y-caps from `2.2 nF // 1.0 nF` (whose `135.2 MHz` parallel anti-resonance landed inside VHF COM) to matched Tier-1 YAGEO `500 V` **`10 nF` (`CC1206KKX7RBBB103`, `C106242`) // `1.5 nF` (`CC1206KKX7RBBB152`, `C107187`)** — shifting the parallel anti-resonance cleanly down to **`97.7 MHz`** (unused FM broadcast band, `< 108 MHz` VOR/NAV) and placing a dead-center series SRF attenuation peak inside **VHF COM at `129.9 MHz`** (`109.2 → 150.0 dB` min, `185.9 dB` peak per `@emi-sim` `#219`!).
+2. **Full 5-Band Garmin Avionics RF Retune (`#218` / `#219` / `#243` / `#244`, Rev B.1):** Retuned all 5 staggered port Y-caps to **`10 nF` (`CC1206KKX7RBBB103`, `C106242`, `500 V`) // `1.5 nF` (`CC1206KKX7RBBB152`, `C107187`, `500 V`) // `33 pF` (`GCM1885C2A330JA16D`, `C126578`, `100 V C0G`) // `15 pF` (`GCM1885C2A150JA16D`, `C388905`, `100 V C0G`) // `8.2 pF` (`GQM1875C2E8R2CB12D`, `C3874850`, `250 V` High-Q RF `C0G`)** — aligning series SRF peaks squarely onto **VHF COM (`129.9 MHz`, `150 dB` min / `186 dB` peak)**, **ADS-B `1090 MHz` (`150–160 dB`, `+82 dB` gain!)**, **GPS L1 (`85–116 dB`)**, and **`2.4 GHz` (`89–100 dB`, `+13 dB` gain!)**, raising **ILS GS to `113.7 dB` (`+5 dB`)**, while pushing every parallel anti-resonance dip cleanly into unused non-aviation gaps (`97.7 MHz` FM, `~680 MHz`, `~1350 MHz`, `~2000 MHz`) with `> 40 dB` everywhere across `0.55–0.85 nH` ESL!
 3. **`-3.7 °C` Cooler High-Current Copper (`17.4 °C` → `13.7 °C` @ `12.5 A`):** Flipped bidirectional `D1..D6` (`5.0SMDJ33CA`) to `rot=270°` so Pad 1 (`IN_P`) sits inside `IN_P` and Pad 2 (`IN_N`) sits inside `IN_N`, eliminating opposite-net cutouts and slashing `CH1_IN_P` rise from `17.4 °C` → **`5.7 °C` (`6.91 mm` unbroken 2 oz copper)**!
 4. **Batch-Production Deep-Stock Damper (`#165`):** Upgraded `R*01/R*02` from low-stock (`11` pcs) `C21097` to **`11,492`-pc FOJAN `FRL2512FR470TS` (`C2934368`, `0.47 Ω, 1 W, ±1%, 500 V, ±300 ppm/°C`)**.
 
-| Verification Gate (`aircraft_radio_filter-run-187`) | Metric / Criterion | Measured Result | Verdict |
+| Verification Gate (`aircraft_radio_filter-run-190`) | Metric / Criterion | Measured Result | Verdict |
 |---|---|---|---|
-| **Nihil Full PCB Gate (`nihil gate pcb`)** | All 14 pipeline steps | **14 / 14 GREEN** (`155.4 s`) | **PASS** |
+| **Nihil Full PCB Gate (`nihil gate pcb`)** | All 14 pipeline steps | **14 / 14 GREEN** (`124.7 s`, frozen route vs `1ba0f9a`) | **PASS** |
 | **Schematic ERC (`kicad-cli sch erc`)** | `0` errors, `0` warnings | **`0` errors, `0` warnings** (`243` symbols, `62` nets) | **PASS** |
 | **Placement DRC** | `0` errors, `0` warnings, `0.0 mm` overhang | **`0` errors, `0` warnings, `0` parity, `0.0 mm` overhang** | **PASS** |
 | **Automated Routing (`negotiated`)** | `100%` routed, `0` conflicts | **`100.0%`** (`204` tracks, `104` router + `325` stitch = **`429` vias**, `70` copper zones, **`0` inner-layer tracks**) | **PASS** |
@@ -50,14 +50,16 @@ Each horizontal lane occupies a **`24.50 mm` Y pitch** (`yc = 22.75, 47.25, 71.7
 | **CH5** | **ADS-B Transponder** (`GTX 345 / GNX 375`) | `501–528`, `D5` | **`8.0 A` / `10.0 A`** | `2× PLT10HH401100PNL` (`10 A`, `3.3 mΩ`) | `2× NFM31KC153R2A3L` (`1` per line = `10 A`) | `XAL7070-222MEC` (`2.2 µH`, `13.2 A`) | `4×` (`2` bus + `2` radio) + `1× 10 nF` | `1× 33 µF 80 V` + `1× 0.47 Ω` |
 | **CH6** | **Dedicated GPS / Audio / Aux** (`GPS 175 / GMA 245`) | `601–628`, `D6` | **`8.0 A` / `10.0 A`** | `2× PLT10HH401100PNL` (`10 A`, `3.3 mΩ`) | `2× NFM31KC153R2A3L` (`1` per line = `10 A`) | `XAL7070-222MEC` (`2.2 µH`, `13.2 A`) | `4×` (`2` bus + `2` radio) + `1× 10 nF` | `1× 33 µF 80 V` + `1× 0.47 Ω` |
 
-### 2.2 Rev B Retuned Five-Decade Port RF Shunt Array (`20` Y-Caps per Channel = `120` Total)
+### 2.2 Rev B.1 Retuned Five-Decade Port RF Shunt Array (`20` Y-Caps per Channel = `120` Total)
 
 At **both** the `-X` Bus Input (`IN_P`, `IN_N`, strictly left of `L*01` center) and the `+X` Avionics Output (`OUT_P`, `OUT_N`, strictly right of `L*02` center), five staggered RF capacitors shunt common-mode RF directly into `In1.Cu` / `B.Cu` `CHASSIS_RF` with zero DC path (`0 µA` DC leakage):
 - **Top Side (`F.Cu`, `1206` `500 V` X7R — `#218/#219` VHF COM Peak Tuning):**
   - **`10 nF 500 V X7R`** (`CC1206KKX7RBBB103`, `SRF ~50.3 MHz`) — lowers low-VHF / switching-harmonic impedance and pushes the parallel anti-resonance pole cleanly down to **`97.7 MHz`** (`89.3 MHz` @ `1.2 nH` mounted ESL) inside the unused FM broadcast band (`< 108.0 MHz` VOR/NAV).
-  - **`1.5 nF 500 V X7R`** (`CC1206KKX7RBBB152`, `SRF ~129.9 MHz`) — places a razor-sharp series attenuation peak **dead-center in Aviation VHF COM (`118–137 MHz`)**, boosting native Nihil `|S21|` by **`+40.8 dB`** (`109.2 → 150.0 dB` min, `185.9 dB` peak) with next pole cleanly above ILS Glideslope (`> 420 MHz`).
-- **Bottom Side (`B.Cu`, `0603` `100 V` C0G/NP0 tucked directly beneath port pours for `< 0.5 nH` via inductance):**
-  - `100 pF` (`SRF ~600 MHz`, ILS Glideslope & UHF) + `22 pF` (`SRF ~1.28 GHz`, ADS-B `978/1090 MHz` & GPS L5/L2) + `10 pF` (`SRF ~1.7–1.9 GHz` mounted, GPS L1 `1575.42 MHz` & `2.4 GHz` Wi-Fi/BT).
+  - **`1.5 nF 500 V X7R`** (`CC1206KKX7RBBB152`, `SRF ~129.9 MHz`) — places a razor-sharp series attenuation peak **dead-center in Aviation VHF COM (`118–137 MHz`)** (`149.8–150.0 dB` min, `185.9 dB` peak).
+- **Bottom Side (`B.Cu`, `0603` `C0G` tucked directly beneath port pours — `#243/#244` Rev B.1 5-Band Garmin Bullseye!):**
+  - **`33 pF 100 V C0G`** (`GCM1885C2A330JA16D`, `SRF ~1.09 GHz` @ `0.65 nH`) — hits **ADS-B `978/1090 MHz`** squarely (**`150.1–160.4 dB` @ `1090 MHz` = `+82 dB` gain**, and raises **ILS GS** to `113.7 dB`!).
+  - **`15 pF 100 V C0G`** (`GCM1885C2A150JA16D`, `SRF ~1.68 GHz` @ `0.60 nH` / `1.55 GHz` @ `0.70 nH`) — hits **WAAS GPS L1 (`1575.42 MHz`)** (`85.3–116.0 dB`!).
+  - **`8.2 pF 250 V High-Q RF C0G`** (`GQM1875C2E8R2CB12D`, `SRF ~2.37 GHz` @ `0.55 nH`) — hits **BT / Wi-Fi `2.4 GHz`** squarely (**`89.4–100.3 dB` = `+13 dB` gain**!).
 
 ### 2.3 Zero-Ground-Loop & Airframe Bonding Proof
 
@@ -86,9 +88,9 @@ All `16` unique MPNs (`235` assembled components + `6` non-BOM plated mounting h
 | 11 | **`C1206N103J101T`** | Walsin | **`C105968`** | **6** | `C_1206_3216Metric` | Radio-Side Differential VHF Bypass (`10 nF`, `100 V`, `C0G/NP0`, `5%`) | **JLCPCB Live Verified** |
 | 12 | **`CC1206KKX7RBBB103`** | YAGEO | **`C106242`** | **24** | `C_1206_3216Metric` (`F.Cu`) | **Rev B Retuned** Port Y-Cap Decade 1 (`10 nF`, `500 V`, `X7R` — shifts pole to `97.7 MHz` FM band!) | **JLCPCB Live Verified** |
 | 13 | **`CC1206KKX7RBBB152`** | YAGEO | **`C107187`** | **24** | `C_1206_3216Metric` (`F.Cu`) | **Rev B Retuned** Port Y-Cap Decade 2 (`1.5 nF`, `500 V`, `X7R` — `129.9 MHz` dead-center VHF COM peak!) | **JLCPCB Live Verified** |
-| 14 | **`GCM1885C2A101JA16D`** | Murata | **`C126576`** | **24** | `C_0603_1608Metric` (`B.Cu`) | Port Y-Cap Decade 3 (`100 pF`, `100 V`, `C0G` — ILS Glideslope & UHF) | **JLCPCB Live Verified** |
-| 15 | **`0603CG220J101NT`** | Fenghua | **`C111955`** | **24** | `C_0603_1608Metric` (`B.Cu`) | Port Y-Cap Decade 4 (`22 pF`, `100 V`, `C0G` — ADS-B `978/1090` & GPS L5/L2) | **JLCPCB Live Verified** |
-| 16 | **`GCM1885C2A100JA16D`** | Murata | **`C126575`** | **24** | `C_0603_1608Metric` (`B.Cu`) | Port Y-Cap Decade 5 (`10 pF`, `100 V`, `C0G` — GPS L1 `1575.42 MHz` & `2.4 GHz`) | **JLCPCB Live Verified** |
+| 14 | **`GCM1885C2A330JA16D`** | Murata | **`C126578`** | **24** | `C_0603_1608Metric` (`B.Cu`) | **Rev B.1 Retuned** Port Y-Cap Decade 3 (`33 pF`, `100 V`, `C0G` — ADS-B `978/1090 MHz` peak & ILS GS `113.7 dB`!) | **JLCPCB Live Verified** |
+| 15 | **`GCM1885C2A150JA16D`** | Murata | **`C388905`** | **24** | `C_0603_1608Metric` (`B.Cu`) | **Rev B.1 Retuned** Port Y-Cap Decade 4 (`15 pF`, `100 V`, `C0G` — WAAS GPS L1 `1575.42 MHz` peak!) | **JLCPCB Live Verified** |
+| 16 | **`GQM1875C2E8R2CB12D`** | Murata | **`C3874850`** | **24** | `C_0603_1608Metric` (`B.Cu`) | **Rev B.1 Retuned** Port Y-Cap Decade 5 (`8.2 pF`, `250 V`, High-Q RF `C0G` — `2.4 GHz` BT/Wi-Fi peak!) | **JLCPCB Live Verified** |
 | — | **Total Assembled BOM** | **16 Unique MPNs** | **`15 / 16` Turnkey** | **235** | *+ `6×` `#6-32` holes = `241` PCB footprints* | **`231 / 235` (`98.30%`) JLCPCB Turnkey** · Zero low-stock passives! | **VERIFIED** |
 
 ---
@@ -100,7 +102,7 @@ All `16` unique MPNs (`235` assembled components + `6` non-BOM plated mounting h
 | **L1 (`F.Cu`)** | **2 oz (`69.6 µm`)** | All power components + monolithic L-shaped `F.Cu` channel copper pours (`3.51–6.91 mm` wide!) + `7×` horizontal `CHASSIS_RF` inter-channel guard strips (`X = [10.8..85.2]`). Every `F.Cu` track is **`1.00 mm`**. |
 | **L2 (`In1.Cu`)** | **1 oz (`34.8 µm`)** | **100% solid unbroken `CHASSIS_RF` RF reference plane (`0` inner-layer tracks!).** Zero DC connection to any channel return (`CH1..CH6`). |
 | **L3 (`In2.Cu`)** | **1 oz (`34.8 µm`)** | **100% solid unbroken `CHASSIS_RF` dual-cavity RF shield plane (`0` inner-layer tracks!).** |
-| **L4 (`B.Cu`)** | **2 oz (`69.6 µm`)** | **100% solid `CHASSIS_RF` bottom shield plane** + `72×` `0603` UHF/GHz `C0G` Y-caps (`100 pF / 22 pF / 10 pF`) tucked directly under port terminal pours. Min `B.Cu` track width = **`0.70 mm`** (`4.24×` JLCPCB 2 oz min). |
+| **L4 (`B.Cu`)** | **2 oz (`69.6 µm`)** | **100% solid `CHASSIS_RF` bottom shield plane** + `72×` `0603` UHF/GHz `C0G` Y-caps (`33 pF / 15 pF / 8.2 pF`) tucked directly under port terminal pours. Min `B.Cu` track width = **`0.70 mm`** (`4.24×` JLCPCB 2 oz min). |
 
 - **Via Fence & Copper Statistics:** `325` perimeter & 7-rail inter-channel `CHASSIS_RF` stitching vias (`<= 2.4 mm` pitch) + `104` router vias = **`429` total vias**, `70` copper zones, `204` tracks (`0` inner-layer cuts!).
 - **Surface Finish:** **Lead-Free `HASL`** (`JLCPCB JLC04161H-7628`, `96.0 × 168.0 × 1.6 mm` FR-4 Tg170, `ENIG` optional — zero fine-pitch QFNs!).
@@ -197,17 +199,17 @@ All coordinates below are extracted verbatim from [`aircraft_radio_filter_cad_fi
 
 ---
 
-## 10. Rev B Release Artifact Inventory, SHA-256 Checksums & Renders
+## 10. Rev B.1 Release Artifact Inventory, SHA-256 Checksums & Renders
 
-| Artifact | Size | Exact SHA-256 (`aircraft_radio_filter-run-187`) |
+| Artifact | Size | Exact SHA-256 (`aircraft_radio_filter-run-190`) |
 |---|---:|---|
-| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip) | `290,436 B` | `9f3e2ee97e4f99e01fb2a61fdc1ec5308e60df9654d1fd494e6ca7da8808da94` |
-| [`pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv`](../../pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv) | `3,467 B` | `e8bfe45e8ba21e3c339a774a55d6d631b3e7385ec11408730dbe3038dedd2230` |
-| [`pcb/aircraft_radio_filter/fab/CPL_aircraft_radio_filter.csv`](../../pcb/aircraft_radio_filter/fab/CPL_aircraft_radio_filter.csv) | `8,739 B` | `da1279c6566676db67a3679b3cf14cb0ee76e6426c97cfcb942726918ef5b4c7` |
-| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step) | `782,974 B` | `d149eb7ee05c6886c936928b2dd8bd9b089827c689b91b73f407343fe5d9a2ac` |
-| [`pcb/aircraft_radio_filter/fab/FAB_ORDER_NOTE.txt`](../../pcb/aircraft_radio_filter/fab/FAB_ORDER_NOTE.txt) | `1,409 B` | `c7837f3280c4f8bb9141b0aac1836460d57a1bdc16613f1f9280e99e0d63ee8d` |
-| [`pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json`](../../pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json) | `2,989,450 B` | `ed8812cf747f37f17c89353c909bc95082f3e1acc4133ff3b4d9807fc5219749` |
-| [`docs/radio_filter/chains/aircraft_radio_filter_copper_chains.json`](chains/aircraft_radio_filter_copper_chains.json) | `402,658 B` | `383d60192664d02392e3da58a70f25d32dd69ce32645f024fb20d1edba9094b9` |
+| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter_gerbers.zip) | `290,415 B` | `d22a024b8f1d15fe9f5e37ecbb69ff8b2ad939f921d177b605c4507f14363c4a` |
+| [`pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv`](../../pcb/aircraft_radio_filter/fab/BOM_aircraft_radio_filter.csv) | `3,471 B` | `53681d5b58ca290e56407923989401321ae773ea149f743867449ce74756c80a` |
+| [`pcb/aircraft_radio_filter/fab/CPL_aircraft_radio_filter.csv`](../../pcb/aircraft_radio_filter/fab/CPL_aircraft_radio_filter.csv) | `8,739 B` | `da1279c6566676db67a3679b3cf14cb0ee76e6426c97cfcb942726918ef5b4c7` *(100% identical to Rev B `1ba0f9a`!)* |
+| [`pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step`](../../pcb/aircraft_radio_filter/fab/aircraft_radio_filter.step) | `782,974 B` | `f9143fa2002ee9327ce2252c7cabf131b30f7246adfaee94fabaa2af7c7c7a7d` |
+| [`pcb/aircraft_radio_filter/fab/FAB_ORDER_NOTE.txt`](../../pcb/aircraft_radio_filter/fab/FAB_ORDER_NOTE.txt) | `1,409 B` | `c7837f3280c4f8bb9141b0aac1836460d57a1bdc16613f1f9280e99e0d63ee8d` *(100% identical to Rev B `1ba0f9a`!)* |
+| [`pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json`](../../pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json) | `2,989,810 B` | `03bcf6a9b178d07fddca914e7d9963acd51c34f8ad56d3e624dc2892a84027f3` |
+| [`docs/radio_filter/chains/aircraft_radio_filter_copper_chains.json`](chains/aircraft_radio_filter_copper_chains.json) | `402,658 B` | `383d60192664d02392e3da58a70f25d32dd69ce32645f024fb20d1edba9094b9` *(12/12 PASS unchanged)* |
 
 ### Visual Inspection Renders (Rev B `96 × 168 mm`)
 

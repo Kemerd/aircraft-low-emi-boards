@@ -4465,9 +4465,9 @@
   },
   {
    "ref": "C103",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -4493,20 +4493,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -4548,9 +4548,9 @@
   },
   {
    "ref": "C104",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -4576,20 +4576,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -4631,9 +4631,9 @@
   },
   {
    "ref": "C105",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -4642,8 +4642,8 @@
      "etype": "passive",
      "net": "CH1_IN_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -4652,27 +4652,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -4685,7 +4685,7 @@
      19.025,
      -17.875
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -4880,9 +4880,9 @@
   },
   {
    "ref": "C108",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -4908,20 +4908,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -4963,9 +4963,9 @@
   },
   {
    "ref": "C109",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -4991,20 +4991,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -5046,9 +5046,9 @@
   },
   {
    "ref": "C110",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -5057,8 +5057,8 @@
      "etype": "passive",
      "net": "CH1_IN_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -5067,27 +5067,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -5100,7 +5100,7 @@
      19.025,
      -26.675
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -5295,9 +5295,9 @@
   },
   {
    "ref": "C113",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -5323,20 +5323,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -5378,9 +5378,9 @@
   },
   {
    "ref": "C114",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -5406,20 +5406,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -5461,9 +5461,9 @@
   },
   {
    "ref": "C115",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -5472,8 +5472,8 @@
      "etype": "passive",
      "net": "CH1_OUT_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -5482,27 +5482,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -5515,7 +5515,7 @@
      83.025,
      -17.875
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -5710,9 +5710,9 @@
   },
   {
    "ref": "C118",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -5738,20 +5738,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -5793,9 +5793,9 @@
   },
   {
    "ref": "C119",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -5821,20 +5821,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -5876,9 +5876,9 @@
   },
   {
    "ref": "C120",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH1-COM1-10A",
    "pins": [
     {
@@ -5887,8 +5887,8 @@
      "etype": "passive",
      "net": "CH1_OUT_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -5897,27 +5897,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -5930,7 +5930,7 @@
      83.025,
      -26.675
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -7959,9 +7959,9 @@
   },
   {
    "ref": "C203",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -7987,20 +7987,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -8042,9 +8042,9 @@
   },
   {
    "ref": "C204",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -8070,20 +8070,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -8125,9 +8125,9 @@
   },
   {
    "ref": "C205",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -8136,8 +8136,8 @@
      "etype": "passive",
      "net": "CH2_IN_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -8146,27 +8146,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -8179,7 +8179,7 @@
      19.025,
      -42.375
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -8374,9 +8374,9 @@
   },
   {
    "ref": "C208",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -8402,20 +8402,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -8457,9 +8457,9 @@
   },
   {
    "ref": "C209",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -8485,20 +8485,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -8540,9 +8540,9 @@
   },
   {
    "ref": "C210",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -8551,8 +8551,8 @@
      "etype": "passive",
      "net": "CH2_IN_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -8561,27 +8561,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -8594,7 +8594,7 @@
      19.025,
      -51.175
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -8789,9 +8789,9 @@
   },
   {
    "ref": "C213",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -8817,20 +8817,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -8872,9 +8872,9 @@
   },
   {
    "ref": "C214",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -8900,20 +8900,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -8955,9 +8955,9 @@
   },
   {
    "ref": "C215",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -8966,8 +8966,8 @@
      "etype": "passive",
      "net": "CH2_OUT_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -8976,27 +8976,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -9009,7 +9009,7 @@
      83.025,
      -42.375
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -9204,9 +9204,9 @@
   },
   {
    "ref": "C218",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -9232,20 +9232,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -9287,9 +9287,9 @@
   },
   {
    "ref": "C219",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -9315,20 +9315,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -9370,9 +9370,9 @@
   },
   {
    "ref": "C220",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH2-COM2-10A",
    "pins": [
     {
@@ -9381,8 +9381,8 @@
      "etype": "passive",
      "net": "CH2_OUT_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -9391,27 +9391,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -9424,7 +9424,7 @@
      83.025,
      -51.175
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -11453,9 +11453,9 @@
   },
   {
    "ref": "C303",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -11481,20 +11481,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -11536,9 +11536,9 @@
   },
   {
    "ref": "C304",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -11564,20 +11564,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -11619,9 +11619,9 @@
   },
   {
    "ref": "C305",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -11630,8 +11630,8 @@
      "etype": "passive",
      "net": "CH3_IN_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -11640,27 +11640,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -11673,7 +11673,7 @@
      19.025,
      -66.875
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -11868,9 +11868,9 @@
   },
   {
    "ref": "C308",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -11896,20 +11896,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -11951,9 +11951,9 @@
   },
   {
    "ref": "C309",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -11979,20 +11979,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -12034,9 +12034,9 @@
   },
   {
    "ref": "C310",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -12045,8 +12045,8 @@
      "etype": "passive",
      "net": "CH3_IN_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -12055,27 +12055,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -12088,7 +12088,7 @@
      19.025,
      -75.675
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -12283,9 +12283,9 @@
   },
   {
    "ref": "C313",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -12311,20 +12311,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -12366,9 +12366,9 @@
   },
   {
    "ref": "C314",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -12394,20 +12394,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -12449,9 +12449,9 @@
   },
   {
    "ref": "C315",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -12460,8 +12460,8 @@
      "etype": "passive",
      "net": "CH3_OUT_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -12470,27 +12470,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -12503,7 +12503,7 @@
      83.025,
      -66.875
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -12698,9 +12698,9 @@
   },
   {
    "ref": "C318",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -12726,20 +12726,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -12781,9 +12781,9 @@
   },
   {
    "ref": "C319",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -12809,20 +12809,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -12864,9 +12864,9 @@
   },
   {
    "ref": "C320",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH3-GPS-8A",
    "pins": [
     {
@@ -12875,8 +12875,8 @@
      "etype": "passive",
      "net": "CH3_OUT_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -12885,27 +12885,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -12918,7 +12918,7 @@
      83.025,
      -75.675
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -14476,9 +14476,9 @@
   },
   {
    "ref": "C403",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -14504,20 +14504,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -14559,9 +14559,9 @@
   },
   {
    "ref": "C404",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -14587,20 +14587,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -14642,9 +14642,9 @@
   },
   {
    "ref": "C405",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -14653,8 +14653,8 @@
      "etype": "passive",
      "net": "CH4_IN_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -14663,27 +14663,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -14696,7 +14696,7 @@
      19.025,
      -91.375
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -14891,9 +14891,9 @@
   },
   {
    "ref": "C408",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -14919,20 +14919,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -14974,9 +14974,9 @@
   },
   {
    "ref": "C409",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -15002,20 +15002,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -15057,9 +15057,9 @@
   },
   {
    "ref": "C410",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -15068,8 +15068,8 @@
      "etype": "passive",
      "net": "CH4_IN_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -15078,27 +15078,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -15111,7 +15111,7 @@
      19.025,
      -100.175
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -15306,9 +15306,9 @@
   },
   {
    "ref": "C413",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -15334,20 +15334,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -15389,9 +15389,9 @@
   },
   {
    "ref": "C414",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -15417,20 +15417,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -15472,9 +15472,9 @@
   },
   {
    "ref": "C415",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -15483,8 +15483,8 @@
      "etype": "passive",
      "net": "CH4_OUT_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -15493,27 +15493,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -15526,7 +15526,7 @@
      83.025,
      -91.375
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -15721,9 +15721,9 @@
   },
   {
    "ref": "C418",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -15749,20 +15749,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -15804,9 +15804,9 @@
   },
   {
    "ref": "C419",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -15832,20 +15832,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -15887,9 +15887,9 @@
   },
   {
    "ref": "C420",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH4-VLOC-8A",
    "pins": [
     {
@@ -15898,8 +15898,8 @@
      "etype": "passive",
      "net": "CH4_OUT_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -15908,27 +15908,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -15941,7 +15941,7 @@
      83.025,
      -100.175
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -17499,9 +17499,9 @@
   },
   {
    "ref": "C503",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -17527,20 +17527,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -17582,9 +17582,9 @@
   },
   {
    "ref": "C504",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -17610,20 +17610,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -17665,9 +17665,9 @@
   },
   {
    "ref": "C505",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -17676,8 +17676,8 @@
      "etype": "passive",
      "net": "CH5_IN_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -17686,27 +17686,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -17719,7 +17719,7 @@
      19.025,
      -115.875
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -17914,9 +17914,9 @@
   },
   {
    "ref": "C508",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -17942,20 +17942,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -17997,9 +17997,9 @@
   },
   {
    "ref": "C509",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -18025,20 +18025,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -18080,9 +18080,9 @@
   },
   {
    "ref": "C510",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -18091,8 +18091,8 @@
      "etype": "passive",
      "net": "CH5_IN_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -18101,27 +18101,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -18134,7 +18134,7 @@
      19.025,
      -124.675
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -18329,9 +18329,9 @@
   },
   {
    "ref": "C513",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -18357,20 +18357,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -18412,9 +18412,9 @@
   },
   {
    "ref": "C514",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -18440,20 +18440,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -18495,9 +18495,9 @@
   },
   {
    "ref": "C515",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -18506,8 +18506,8 @@
      "etype": "passive",
      "net": "CH5_OUT_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -18516,27 +18516,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -18549,7 +18549,7 @@
      83.025,
      -115.875
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -18744,9 +18744,9 @@
   },
   {
    "ref": "C518",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -18772,20 +18772,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -18827,9 +18827,9 @@
   },
   {
    "ref": "C519",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -18855,20 +18855,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -18910,9 +18910,9 @@
   },
   {
    "ref": "C520",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH5-ADSB-8A",
    "pins": [
     {
@@ -18921,8 +18921,8 @@
      "etype": "passive",
      "net": "CH5_OUT_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -18931,27 +18931,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -18964,7 +18964,7 @@
      83.025,
      -124.675
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -20522,9 +20522,9 @@
   },
   {
    "ref": "C603",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -20550,20 +20550,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -20605,9 +20605,9 @@
   },
   {
    "ref": "C604",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -20633,20 +20633,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -20688,9 +20688,9 @@
   },
   {
    "ref": "C605",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -20699,8 +20699,8 @@
      "etype": "passive",
      "net": "CH6_IN_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -20709,27 +20709,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -20742,7 +20742,7 @@
      19.025,
      -140.375
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -20937,9 +20937,9 @@
   },
   {
    "ref": "C608",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -20965,20 +20965,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -21020,9 +21020,9 @@
   },
   {
    "ref": "C609",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -21048,20 +21048,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -21103,9 +21103,9 @@
   },
   {
    "ref": "C610",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -21114,8 +21114,8 @@
      "etype": "passive",
      "net": "CH6_IN_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -21124,27 +21124,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 17.8,
@@ -21157,7 +21157,7 @@
      19.025,
      -149.175
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -21352,9 +21352,9 @@
   },
   {
    "ref": "C613",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -21380,20 +21380,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -21435,9 +21435,9 @@
   },
   {
    "ref": "C614",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -21463,20 +21463,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -21518,9 +21518,9 @@
   },
   {
    "ref": "C615",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -21529,8 +21529,8 @@
      "etype": "passive",
      "net": "CH6_OUT_P",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -21539,27 +21539,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -21572,7 +21572,7 @@
      83.025,
      -140.375
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
@@ -21767,9 +21767,9 @@
   },
   {
    "ref": "C618",
-   "value": "100pF 100V",
-   "mpn": "GCM1885C2A101JA16D",
-   "code": "C126576",
+   "value": "33pF 100V",
+   "mpn": "GCM1885C2A330JA16D",
+   "code": "C126578",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -21795,20 +21795,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 1e-10,
+    "c": 3.3e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.05,
     "esl": 6.5e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A101JA16D (LCSC C126576): 100pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
+    "src": "GCM1885C2A330JA16D (LCSC C126578): 33pF 100V C0G, ESR=50 mOhm, ESL=0.65 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A101JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A330JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -21850,9 +21850,9 @@
   },
   {
    "ref": "C619",
-   "value": "22pF 100V",
-   "mpn": "0603CG220J101NT",
-   "code": "C111955",
+   "value": "15pF 100V",
+   "mpn": "GCM1885C2A150JA16D",
+   "code": "C388905",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -21878,20 +21878,20 @@
    ],
    "model": {
     "kind": "C",
-    "c": 2.2e-11,
+    "c": 1.5e-11,
     "v_rated": 100.0,
     "dielectric": "C0G",
     "esr": 0.06,
     "esl": 6e-10,
     "tol": 0.05,
     "tc_max_c": 125.0,
-    "src": "0603CG220J101NT (LCSC C111955): 22pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
+    "src": "GCM1885C2A150JA16D (LCSC C388905): 15pF 100V C0G, ESR=60 mOhm, ESL=0.6 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "0603CG220J101NT AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GCM1885C2A150JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -21933,9 +21933,9 @@
   },
   {
    "ref": "C620",
-   "value": "10pF 100V",
-   "mpn": "GCM1885C2A100JA16D",
-   "code": "C126575",
+   "value": "8.2pF 250V",
+   "mpn": "GQM1875C2E8R2CB12D",
+   "code": "C3874850",
    "stage": "CH6-AUX-8A",
    "pins": [
     {
@@ -21944,8 +21944,8 @@
      "etype": "passive",
      "net": "CH6_OUT_N",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     },
     {
@@ -21954,27 +21954,27 @@
      "etype": "passive",
      "net": "CHASSIS_RF",
      "abs_max_v": {
-      "min": -100,
-      "max": 100
+      "min": -250,
+      "max": 250
      }
     }
    ],
    "model": {
     "kind": "C",
-    "c": 1e-11,
-    "v_rated": 100.0,
+    "c": 8.2e-12,
+    "v_rated": 250.0,
     "dielectric": "C0G",
     "esr": 0.07,
     "esl": 5.5e-10,
-    "tol": 0.05,
+    "tol": 0.03,
     "tc_max_c": 125.0,
-    "src": "GCM1885C2A100JA16D (LCSC C126575): 10pF 100V C0G, ESR=70 mOhm, ESL=0.55 nH"
+    "src": "GQM1875C2E8R2CB12D (LCSC C3874850): 8.2pF 250V C0G, ESR=70 mOhm, ESL=0.55 nH"
    },
    "thermal": {
     "tc_max_c": 125.0,
     "rth_ja_k_per_w": 180.0,
     "margin_c": 20.0,
-    "src": "GCM1885C2A100JA16D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
+    "src": "GQM1875C2E8R2CB12D AEC-Q200/X7R/C0G MLCC operating range -55..+125 C"
    },
    "place": {
     "x": 81.8,
@@ -21987,7 +21987,7 @@
      83.025,
      -149.175
     ],
-    "height_mm": 0.9,
+    "height_mm": 0.8,
     "footprint": "Capacitor_SMD:C_0603_1608Metric",
     "models_3d": [
      {
