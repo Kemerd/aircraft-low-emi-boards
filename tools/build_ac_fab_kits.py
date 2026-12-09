@@ -155,6 +155,10 @@ LCSC_CPL_RULES: dict[str, CplRule] = {
     # --- Common-Mode Chokes (-TL = 0 deg, -BL = +270 deg) ---
     "C76582":    CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L7.0-W6.0-TL_ACM70V (-TL horizontal)"),
     "C87510":    CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L9.0-W7.0-TL (-TL horizontal)"),
+    "C14594":    CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L9.0-W7.0-TL (TDK ACM9070-701 -TL horizontal, 97% ov)"),
+    "C467043":   CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L9.0-W7.0-LS9.5-1 (SXN SMCM9070-701T horizontal, 99% ov)"),
+    "C2916884":  CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L9.0-W7.0-TL (PROD PCAQ9070MW-701 -TL horizontal, 97% ov)"),
+    "C2981417":  CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L9.0-W7.0_ACM9070F (COILMX MACM9070-701 horizontal, 95% ov)"),
     "C24009256": CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L12.0-W11.0-TL (-TL horizontal TDK ACM12V-351, 100% overlap)"),
     "C136497":   CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L12.0-W11.0-TL (-TL horizontal TDK ACM12V-701, 100% overlap)"),
     "C448605":  CplRule(270, (0.0, 0.0),     "FILTER-SMD_4P-L2.0-W1.2-BL (-BL vertical -> +270)"),
