@@ -934,9 +934,10 @@ def build_hero_banner() -> None:
         x_nudge_mult={"VHF NAV": 0.96, "VHF COM": 1.02, "ADS-B 978": 0.97},
     )
 
-    # Red danger-zone fill above DO-160G Cat M + dashed red limit line
+    # Red danger-zone fill above DO-160G Cat M + subtle green pass-zone ribbon below + dashed red limit line
     valid_lim = np.isfinite(lim_cat_m)
-    ax_re.fill_between(f_re_mhz[valid_lim], lim_cat_m[valid_lim], 78.0, color=COL_LIMIT, alpha=0.075, zorder=2)
+    ax_re.fill_between(f_re_mhz[valid_lim], lim_cat_m[valid_lim], 78.0, color=COL_LIMIT, alpha=0.08, zorder=2)
+    ax_re.fill_between(f_re_mhz[valid_lim], lim_cat_m[valid_lim] - 11.0, lim_cat_m[valid_lim], color=ACCENT_GREEN, alpha=0.065, zorder=2)
     ax_re.plot(f_re_mhz, lim_cat_m, color=COL_LIMIT, lw=2.3, ls="--", zorder=7)
 
     # Unfiltered 2L demo PWM baseline (dashed coral)
@@ -967,10 +968,25 @@ def build_hero_banner() -> None:
         bbox=dict(boxstyle="round,pad=0.28", facecolor="#0C1F17", edgecolor=ACCENT_GREEN, lw=0.85, alpha=0.95),
         zorder=10,
     )
+    # Instant at-a-glance direction cue inside the wide-open 155-315 MHz pocket right below the red Cat M line
+    ax_re.annotate(
+        "",
+        xy=(165.0, 22.0), xytext=(165.0, 42.5),
+        arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.55", color=ACCENT_GREEN, lw=1.7),
+        zorder=10,
+    )
+    ax_re.text(
+        174.0, 32.5,
+        "↓ LOWER = QUIETER\n(PASS ZONE)",
+        color="#86EFAC", fontsize=7.6, fontweight="bold", ha="left", va="center", parse_math=False,
+        linespacing=1.22,
+        bbox=dict(boxstyle="round,pad=0.22", facecolor="#0B1F16", edgecolor=ACCENT_GREEN, lw=0.75, alpha=0.93),
+        zorder=10,
+    )
 
     ax_re.set_ylim(-54.0, 74.0)
     ax_re.set_yticks([-40, -20, 0, 20, 40, 60])
-    ax_re.set_ylabel("Radiated E-Field @ 1 m (dBµV/m)", color=TEXT_SECONDARY, fontsize=8.8, fontweight="bold")
+    ax_re.set_ylabel("Radiated RF @ 1 m (dBµV/m, Lower = Quieter)", color=TEXT_SECONDARY, fontsize=8.4, fontweight="bold")
     ax_re.set_xlabel("Frequency (MHz)", color=TEXT_SECONDARY, fontsize=8.6, fontweight="bold", labelpad=3)
     style_dark_spectrum_axes(ax_re, 30.0, 1055.0, [30, 50, 100, 200, 300, 500, 1000])
 
@@ -1042,10 +1058,23 @@ def build_hero_banner() -> None:
     ax_s21.plot(f_s21, s21["com_cm_comp_db"], color=COL_B4, lw=1.70, ls="--", zorder=5)
     ax_s21.plot(f_s21, s21["nav_dm_db"],      color=COL_B3, lw=1.55, ls="-.", zorder=4)
     ax_s21.plot(f_s21, s21["com_dm_db"],      color=COL_B2, lw=1.45, ls=":",  zorder=4)
+    # Faint red fail tint below 40 dB + faint green pass ribbon above 40 dB + crisp upward direction cue
+    ax_s21.axhspan(0.0, 40.0, color=COL_LIMIT, alpha=0.055, zorder=1)
+    ax_s21.axhspan(40.0, 58.0, color=ACCENT_GREEN, alpha=0.06, zorder=1)
     ax_s21.axhline(40.0, color=COL_LIMIT, lw=1.8, ls="--", zorder=7)
+    ax_s21.annotate(
+        "",
+        xy=(12.2, 86.0), xytext=(12.2, 43.0),
+        arrowprops=dict(arrowstyle="-|>,head_width=0.35,head_length=0.55", color=ACCENT_GREEN, lw=1.7),
+        zorder=10,
+    )
     ax_s21.text(
-        11.2, 43.5, "40 dB target",
-        color="#FCA5A5", fontsize=7.1, fontweight="bold", ha="left", va="bottom", parse_math=False, zorder=8,
+        13.6, 56.5,
+        "↑ HIGHER = MORE RF BLOCKED\n(PASS > 40 dB)",
+        color="#86EFAC", fontsize=7.2, fontweight="bold", ha="left", va="center", parse_math=False,
+        linespacing=1.20,
+        bbox=dict(boxstyle="round,pad=0.20", facecolor="#0B1F16", edgecolor=ACCENT_GREEN, lw=0.75, alpha=0.94),
+        zorder=10,
     )
 
     # Highlight Rev B 185.9 dB VHF COM dead-center SRF bullseye peak cleanly in wide-open 165-305 MHz void!
@@ -1070,7 +1099,7 @@ def build_hero_banner() -> None:
 
     ax_s21.set_ylim(0.0, 206.0)
     ax_s21.set_yticks([0, 40, 80, 120, 160, 200])
-    ax_s21.set_ylabel("Insertion Loss |S21| (dB)", color=TEXT_SECONDARY, fontsize=8.8, fontweight="bold")
+    ax_s21.set_ylabel("RF Noise Blocked |S21| (dB, Higher = Better)", color=TEXT_SECONDARY, fontsize=8.4, fontweight="bold")
     ax_s21.set_xlabel("Frequency (MHz / GHz)", color=TEXT_SECONDARY, fontsize=8.6, fontweight="bold", labelpad=3)
     style_dark_spectrum_axes(ax_s21, 10.0, 6500.0, [10, 30, 100, 300, 1000, 3000, 6000])
 
