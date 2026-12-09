@@ -26,8 +26,9 @@
       F.Cu (max internal height 2.50 mm -> 2.58 mm roof clearance!), ringed by a <= 2.4 mm stitched GND via fence
       (<= lambda/20 up to 5.85 GHz!) and backed by unbroken In1.Cu + B.Cu GND planes underneath.
    3. Low-Inductance Avionics SMD Power Stage: Replaces standing 19 mm TO-220 (IRF9540N, 117 mOhm) & 5.2 mm TO-92 leads
-      with Vishay AEC-Q101 SQD50P08-25L_GE3 (-80V, 25 mOhm, TO-252 2.38 mm), Infineon BSC040N10NS5 (100V, 4.0 mOhm,
-      TDSON-8 1.10 mm), and onsemi SOT-23 BJTs (MMBT2222ALT1G / MMBT5551LT1G / MMBT2907ALT1G) -> slashes stall heat by
+      with onsemi AEC-Q101 NVMFS5A160PLZT1G (-60V, 7.7 mOhm max, TDSON-8 1.10 mm), Infineon BSC040N10NS5 (100V, 4.0 mOhm,
+      TDSON-8 1.10 mm), and onsemi SOT-23 BJTs (MMBT5551LT1G 160V / MMBT2907ALT1G -60V) -> survives 48.4 V TVS clamp and
+      slashes stall heat by > 12x while leaving 3.98 mm roof air gap under SH1!
       > 5x and kills parasitic lead inductance ringing at the source!
    4. Controlled Switching Edges & Ringing Suppression: Separate R_G_ON (4.7k P / 10k N) + controlled R_G_OFF (10R in
       series with BAT46W fast turn-off Schottky) + 47R push-pull collector limit + 10 V BZT52C10S gate clamps -> 0.00 A
@@ -37,7 +38,8 @@
         + cascaded Murata PLT10HH9016R0PNL (14 uH, 900R@10MHz, 6A) + TDK ACM90V-701-2PL-TL00 (700R@100MHz, 8A@85C/5A@125C)
         + Coilcraft XAL6060-103MEC (10 uH DM) + Middlebrook damper (EEHZA1K330P 33 uF 80V polymer + 0.50R 1W 2512)
         + Murata NFM31KC153R2A3L (15 nF 100V 10A) shield entry feedthrough.
-      - Input Signal: SMF15A + C0G Y-caps + Coilank ACM2520T801W2 (800R@100MHz) signal CM choke + true galvanic
+      - Input Signal: SMF30A (30V VRWM / 48.4V clamp -> supports both 12V & 24-28V avionics signals!) + 1.5 kOhm 1W 2512
+        + C0G Y-caps + Coilank ACM2520T801W2 (800R@100MHz) signal CM choke + true galvanic LTV-827S barrier.
         isolation across LTV-827S-TA1 (LED side on RTN_EXT, phototransistor side on internal GND; aligned with L2!).
       - Output Motor Leads (anti-antenna firewall!): 2x NFM31KC153R2A3L shield exit feedthroughs + 2x Coilcraft
         XAL5030-472MEC (4.7 uH 5.9A) DM slew inductors + SMBJ30A internal clamps + damped 10 nF/22R differential RF
@@ -124,9 +126,11 @@ RES_TABLE = {
     (3300,    "1206"): ("1206W4F3301T5E", "C26032",  0.25, 200.0, "Resistor_SMD:R_1206_3216Metric", 0.65),
     (4700,    "1206"): ("1206W4F4701T5E", "C17936",  0.25, 200.0, "Resistor_SMD:R_1206_3216Metric", 0.65),
     (10000,   "1206"): ("1206W4F1002T5E", "C17902",  0.25, 200.0, "Resistor_SMD:R_1206_3216Metric", 0.65),
+    (18000,   "1206"): ("1206W4F1802T5E", "C17921",  0.25, 200.0, "Resistor_SMD:R_1206_3216Metric", 0.65),
     (1000000, "1206"): ("1206W4F1004T5E", "C17927",  0.25, 200.0, "Resistor_SMD:R_1206_3216Metric", 0.65),
     (0.5,     "2512"): ("25121WF500LT4E", "C27777",  1.00, 200.0, "Resistor_SMD:R_2512_6332Metric", 0.65),
     (1000,    "2512"): ("25121WF1001T4E", "C54315",  1.00, 200.0, "Resistor_SMD:R_2512_6332Metric", 0.65),
+    (1500,    "2512"): ("RMCF2512FT1K50", "C2479220", 1.00, 200.0, "Resistor_SMD:R_2512_6332Metric", 0.65),
     (2000,    "2512"): ("25121WF2001T4E", "C150966", 1.00, 200.0, "Resistor_SMD:R_2512_6332Metric", 0.65),
 }
 
@@ -455,9 +459,9 @@ def build(out: str) -> bp.Board:
         )
 
     # Bolted US #6-32 ring-terminal power input studs (#93/#98) + 24 AWG PWM signal input block
-    add_ring_stud("J4", "24V+ #6-32", "VIN_EXT")
-    add_ring_stud("J5", "24V- #6-32", "RTN_EXT")
-    add_sig_block("J2", "SIG IN", {"1": "SIG1_EXT", "2": "SIG2_EXT"})
+    add_ring_stud("J4", "PWR+ #6-32", "VIN_EXT")
+    add_ring_stud("J5", "PWR- #6-32", "RTN_EXT")
+    add_sig_block("J2", "SIG1/2", {"1": "SIG1_EXT", "2": "SIG2_EXT"})
 
     # D3: Littelfuse 5.0SMDJ30CA 5 kW bidirectional SMC TVS across VIN_EXT <-> RTN_EXT (strictly external to L1/L2!)
     b.part(
@@ -477,8 +481,8 @@ def build(out: str) -> bp.Board:
     )
 
     # F1 / F2: Bourns MF-MSMF020/60-2 AEC-Q200 60 V 200 mA Hold / 400 mA Trip SMD 1812 PTC Fuses (#137)!
-    # Placed strictly between J2 and D4/D5 so the avionics/EFIS driver can NEVER see > 400 mA sustained under any fault,
-    # and sustained 28 V miswiring into D4/D5 (SMF15A) self-trips cleanly without thermal damage!
+    # Placed strictly between J2 and D4/D5 so the 12 V or 24-28 V avionics/EFIS driver can NEVER see > 400 mA sustained
+    # under any fault, and overvoltage/short faults self-trip cleanly without thermal damage!
     for fref, n_in, n_out in (("F1", "SIG1_EXT", "SIG1_P"), ("F2", "SIG2_EXT", "SIG2_P")):
         b.part(
             fref, "PTC 60V 0.2A", "MF-MSMF020/60-2", "Fuse:Fuse_1812_4532Metric",
@@ -501,21 +505,23 @@ def build(out: str) -> bp.Board:
             },
         )
 
-    # D4 / D5: Littelfuse SMF15A on PTC-protected SIG1_P & SIG2_P referenced to RTN_EXT (zero CM bypass across L1/L2/L7!)
+    # D4 / D5: SMF30A (30 V VRWM / 48.4 V VC < 50 V L7 & < 60 V F1/F2) on PTC-protected SIG1_P & SIG2_P -> RTN_EXT.
+    # Supports BOTH 12 V AND 24-28.8 V avionics logic signals (#137/#170) without conducting, while truthfully letting
+    # TVS-02 verify every VIN_* and SIG_* component against the real 48.4 V worst-case clamp!
     for ref, net in (("D4", "SIG1_P"), ("D5", "SIG2_P")):
         b.part(
-            ref, "SMF15A", "SMF15A", "Diode_SMD:D_SOD-123F",
+            ref, "SMF30A", "SMF30A", "Diode_SMD:D_SOD-123F",
             [("1", "K", "passive"), ("2", "A", "passive")], {"K": net, "A": "RTN_EXT"},
-            code="C151294", height_mm=1.1,
-            tvs={"vrwm": 15.0, "vbr_min": 16.7, "vc_max": 24.4},
+            code="C1509586", height_mm=1.1,
+            tvs={"vrwm": 30.0, "vbr_min": 33.3, "vc_max": 48.4},
             model={
-                "kind": "tvs", "vrwm": 15.0, "vbr_min": 16.7, "vc_max": 24.4, "ipp": 8.2, "p_max_w": 200.0,
+                "kind": "tvs", "vrwm": 30.0, "vbr_min": 33.3, "vc_max": 48.4, "ipp": 4.1, "p_max_w": 200.0,
                 "it_a": 0.001, "bidirectional": False, "pins": {"a": "2", "k": "1"},
-                "src": "Littelfuse SMF15A (LCSC C151294): VRWM 15 V, VBR 16.7 V min, VC 24.4 V @ 8.2 A, 200 W",
+                "src": "JSCJ/JEDEC SMF30A SOD-123FL (LCSC C1509586): VRWM 30 V, VBR 33.3..36.8 V, VC 48.4 V @ 4.1 A, 200 W",
             },
             thermal={
                 "tj_max_c": 150.0, "rth_ja_k_per_w": 220.0, "margin_c": 20.0,
-                "src": "Littelfuse SMF thermal spec: RthJA 220 C/W, TJmax 150 C",
+                "src": "SOD-123FL SMF30A thermal spec: RthJA 220 C/W, TJmax 150 C",
             },
         )
 
@@ -657,8 +663,10 @@ def build(out: str) -> bp.Board:
                 "src": "Diodes Inc DS30097: RthJA 625 C/W, TJmax 150 C",
             },
         )
-    add_res(b, "R1", 1000, "2512", "SIG1_D", "LED1_A", hot=True)
-    add_res(b, "R2", 1000, "2512", "SIG2_D", "LED2_A", hot=True)
+    # R1 / R2: 1.5 kOhm 1 W 2512 (RMCF2512FT1K50 C2479220) — drives 6.7 mA @ 12 V (CTR>=50% -> 3.37 mA > 3.0 mA @ 30 V)
+    # and 17.9 mA / 0.482 W (<= 50% DER-01 of 1 W!) at continuous 28.8 V aircraft avionics signal levels (#170)!
+    add_res(b, "R1", 1500, "2512", "SIG1_D", "LED1_A", hot=True)
+    add_res(b, "R2", 1500, "2512", "SIG2_D", "LED2_A", hot=True)
 
     # U1: Lite-On LTV-827S-TA1 dual optocoupler (5 kVrms barrier: LEDs on RTN_EXT, phototransistors on internal GND!)
     b.part(
@@ -683,9 +691,13 @@ def build(out: str) -> bp.Board:
         },
     )
 
-    # INVERTER STAGE (exact polarity-restoring inverter upgraded to low-inductance onsemi SOT-23 MMBT2222ALT1G)
-    add_res(b, "R3", 10000, "1206", "ISO1", "VIN_DM")
-    add_res(b, "R4", 10000, "1206", "ISO2", "VIN_DM")
+    # INVERTER STAGE (polarity-restoring inverter upgraded to 160 V onsemi SOT-23 MMBT5551LT1G — survives 48.4 V D3 clamp
+    # on VIN_DM via R7/R8 with > 3.3x VCEO margin AND consolidates BOM SKU with Q3/Q5 per #170 audit!)
+    # R3 / R4 = 18 kOhm (1206W4F1802T5E C17921): guarantees 1.48x worst-case 50%-CTR opto saturation even with a 9.0 V
+    # Garmin GSA 28 signal on a 28.8 V alternator bus (I_pullup=1.60 mA vs I_C,min=2.37 mA) while driving Q1/Q2 with
+    # 6.6x-15x base overdrive down to 12 V bus and limiting U1.C1/C2 to 10.58 V under 48.4 V D3 clamp (#186)!
+    add_res(b, "R3", 18000, "1206", "ISO1", "VIN_DM")
+    add_res(b, "R4", 18000, "1206", "ISO2", "VIN_DM")
     add_res(b, "R5", 4700,  "0603", "ISO1", "INV1_B")
     add_res(b, "R6", 4700,  "0603", "ISO2", "INV2_B")
     add_res(b, "R7", 2000,  "2512", "INV1", "VIN_DM", hot=True)
@@ -704,18 +716,20 @@ def build(out: str) -> bp.Board:
             nets, code=code, height_mm=1.1, model=model, thermal=thermal,
         )
 
-    m_2222 = {
-        "kind": "bjt", "polarity": "npn", "is": 1e-14, "bf": 200.0, "ikf": 0.3, "rc": 1.0, "tf": 5.3e-10,
-        "tol": 0.5, "dist": "uniform", "ic_max_a": 0.6, "vceo_max_v": 40.0, "vbe_max_v": 6.0, "p_rated_w": 0.225,
+    # Shared 160 V NPN Gummel-Poon & thermal spec for Q1/Q2 (inverters) & Q3/Q5 (push-pull high-side followers):
+    # Using MMBT5551LT1G (VCEO = 160 V >> 48.4 V D3 clamp) guarantees zero collector overvoltage on INV1/INV2 (#170)!
+    m_5551 = {
+        "kind": "bjt", "polarity": "npn", "is": 1e-14, "bf": 180.0, "ikf": 0.05, "rc": 2.0, "tf": 1.6e-9, "cjc": 6e-12,
+        "tol": 0.5, "dist": "uniform", "ic_max_a": 0.6, "vceo_max_v": 160.0, "vbe_max_v": 6.0, "p_rated_w": 0.30,
         "tj_max_c": 150.0, "pins": {"b": "1", "e": "2", "c": "3"},
-        "src": "onsemi MMBT2222ALT1G Rev 11 (LCSC C82460, SOT-23 Style 6: 1=B,2=E,3=C): VCEO 40V, IC 600mA, fT 300MHz",
+        "src": "onsemi MMBT5551LT1G (LCSC C41095, SOT-23 Style 6: 1=B,2=E,3=C): VCEO 160V, IC 600mA, PD 300mW",
     }
-    th_2222 = {
+    th_5551 = {
         "tj_max_c": 150.0, "rth_ja_k_per_w": 417.0, "margin_c": 20.0,
-        "src": "onsemi MMBT2222ALT1G Rev 11 p.1: TJmax 150 C, RthJA 417..556 C/W",
+        "src": "onsemi MMBT5551LT1G datasheet: TJmax 150 C, RthJA 417 C/W",
     }
-    add_sot23_bjt("Q1", "MMBT2222A", "MMBT2222ALT1G", "C82460", {"B": "INV1_B", "E": "GND", "C": "INV1"}, dict(m_2222), dict(th_2222))
-    add_sot23_bjt("Q2", "MMBT2222A", "MMBT2222ALT1G", "C82460", {"B": "INV2_B", "E": "GND", "C": "INV2"}, dict(m_2222), dict(th_2222))
+    add_sot23_bjt("Q1", "MMBT5551", "MMBT5551LT1G", "C41095", {"B": "INV1_B", "E": "GND", "C": "INV1"}, dict(m_5551), dict(th_5551))
+    add_sot23_bjt("Q2", "MMBT5551", "MMBT5551LT1G", "C41095", {"B": "INV2_B", "E": "GND", "C": "INV2"}, dict(m_5551), dict(th_5551))
 
     # =================================================================================================================
     #  STAGE 3: SHIELDED-HBRIDGE — Laird BMI-S-230-F RF Shield Can (50.8 x 38.1 x 5.08 mm), Feedthroughs, Push-Pull,
@@ -762,17 +776,7 @@ def build(out: str) -> bp.Board:
     add_cap(b, "C24", "100p_100v_0603", "VIN_CORE", "GND")
     add_cap(b, "C25", "100p_100v_0603", "VIN_CORE", "GND")
 
-    # Complementary Push-Pull Followers inside SH1 (onsemi MMBT5551LT1G 160V NPN + MMBT2907ALT1G -60V PNP, SOT-23)
-    m_5551 = {
-        "kind": "bjt", "polarity": "npn", "is": 1e-14, "bf": 180.0, "ikf": 0.05, "rc": 2.0, "tf": 1.6e-9, "cjc": 6e-12,
-        "tol": 0.5, "dist": "uniform", "ic_max_a": 0.6, "vceo_max_v": 160.0, "vbe_max_v": 6.0, "p_rated_w": 0.30,
-        "tj_max_c": 150.0, "pins": {"b": "1", "e": "2", "c": "3"},
-        "src": "onsemi MMBT5551LT1G (LCSC C41095, SOT-23 Style 6: 1=B,2=E,3=C): VCEO 160V, IC 600mA, PD 300mW",
-    }
-    th_5551 = {
-        "tj_max_c": 150.0, "rth_ja_k_per_w": 417.0, "margin_c": 20.0,
-        "src": "onsemi MMBT5551LT1G datasheet: TJmax 150 C, RthJA 417 C/W",
-    }
+    # Complementary Push-Pull Followers inside SH1 (reuses m_5551/th_5551 160V NPN + MMBT2907ALT1G -60V PNP, SOT-23)
     m_2907 = {
         "kind": "bjt", "polarity": "pnp", "is": 1e-14, "bf": 200.0, "ikf": 0.3, "rc": 1.2, "tf": 8.0e-10,
         "tol": 0.5, "dist": "uniform", "ic_max_a": 0.6, "vceo_max_v": 60.0, "vbe_max_v": 5.0, "p_rated_w": 0.35,
@@ -1128,13 +1132,15 @@ def build(out: str) -> bp.Board:
         basis="Shielded H-bridge rail window (12..30 V + 1 V regen headroom under D3 33.3 V VBR min)",
     )
     for n in ("SIG1_EXT", "SIG2_EXT", "SIG1_P", "SIG2_P", "SIG1_F", "SIG2_F"):
-        b.net_limits(n, operating_max=13.2, basis="12 V PWM clock +10% below D4/D5 SMF15A 15 V stand-off (24.4 V clamp)")
+        b.net_limits(n, operating_max=30.0, basis="12 V or 24-28.8 V avionics PWM logic below D4/D5 SMF30A 30 V stand-off (48.4 V clamp)")
     for n in ("SW_OUT1", "SW_OUT2", "OUT1_FT", "OUT2_FT", "OUT1_LC", "OUT2_LC", "OUT1_F", "OUT2_F", "OUT1_EXT", "OUT2_EXT"):
         b.net_limits(n, operating_max=30.0, net_class="power", basis="H-bridge motor outputs swing 0..30 V below SMBJ30A/CA clamp")
 
     b.scenario_dir(os.path.join(HERE, "scenarios"))
     b.sim_param("VIN_SRC.v",      label="Supply Voltage",          min=12.0,  max=30.0,    step=0.5,   unit="V",    default=24.0,
                 group="POWER",  probes=["VIN_EXT", "VIN_CORE", "RTN_EXT"])
+    b.sim_param("PWM1.v_high",    label="Avionics Signal Level",   min=9.0,   max=28.0,    step=1.0,   unit="V",    default=12.0,
+                group="DRIVE",  probes=["SIG1_EXT", "SIG1_P", "LED1_A", "ISO1"])
     b.sim_param("PWM1.duty",      label="Forward PWM Duty",        min=0.0,   max=1.0,     step=0.05,  default=0.5,
                 group="DRIVE",  probes=["SIG1_EXT", "SW_OUT1", "OUT1_EXT", "M1.rpm"])
     b.sim_param("PWM1.f_hz",      label="PWM Switching Freq",      min=100.0, max=10000.0, step=100.0, unit="Hz",   default=1000.0,
@@ -1154,10 +1160,10 @@ def build(out: str) -> bp.Board:
     #  Board Outline & Crisp Silkscreen Identification (LOOK-01..03)
     # =================================================================================================================
     b.outline([(0.0, 0.0), (BOARD_W, 0.0), (BOARD_W, BOARD_H), (0.0, BOARD_H)])
-    b.silk_text("EMF-VOLT ANTI-EMF PWM AMP REV A", 74.0, 2.5, h=1.0)
-    b.silk_text("24V+",  14.4, 12.6, h=0.8)
-    b.silk_text("24V-",  14.4, 36.0, h=0.8)
-    b.silk_text("SIG IN", 12.2, 53.7, h=0.8)
+    b.silk_text("EMF-VOLT ANTI-EMF PWM AMP 12-30V", 74.0, 2.5, h=1.0)
+    b.silk_text("PWR+",  14.4, 12.6, h=0.8)
+    b.silk_text("PWR-",  14.4, 36.0, h=0.8)
+    b.silk_text("SIG1/2", 12.2, 53.7, h=0.8)
     b.silk_text("OUT1", 144.0, 11.5, h=0.8)
     b.silk_text("OUT2", 144.0, 52.8, h=0.8)
 
@@ -1174,8 +1180,8 @@ def build(out: str) -> bp.Board:
     b.place("J2",     4.6, 48.0, 90)           # SIG IN Wuerth 2-pin 24 AWG block (rot=90 -> -X; Y=[42.75..53.25])
     b.place("F2",    12.2, 45.2, 0)            # Bourns MF-MSMF020/60-2 1812 PTC on SIG2_EXT -> SIG2_P (I_trip 400 mA!)
     b.place("F1",    12.2, 50.8, 0)            # Bourns MF-MSMF020/60-2 1812 PTC on SIG1_EXT -> SIG1_P (I_trip 400 mA!)
-    b.place("D5",    17.2, 45.0, 90)           # SMF15A vertical on PTC-protected SIG2_P (clear of F2 & L7!)
-    b.place("D4",    17.2, 51.0, 90)           # SMF15A vertical on PTC-protected SIG1_P (clear of F1 & L7!)
+    b.place("D5",    17.2, 45.0, 90)           # SMF30A vertical on PTC-protected SIG2_P (clear of F2 & L7!)
+    b.place("D4",    17.2, 51.0, 90)           # SMF30A vertical on PTC-protected SIG1_P (clear of F1 & L7!)
     # Top CHASSIS_RF input Y-cap array (VIN_EXT & RTN_EXT -> CHASSIS_RF near H1)
     b.place("CY1",   13.8,  3.2, 0)            # VIN_EXT 2.2 nF 500V
     b.place("CY3",   13.8,  6.4, 0)            # VIN_EXT 1.0 nF 500V
@@ -1208,18 +1214,18 @@ def build(out: str) -> bp.Board:
     b.place("C13",   25.2, 50.8, 0)            # 1 nF C0G post-CM SIG1_F -> RTN_EXT
     b.place("D2",    25.4, 42.2, 0)            # 1N4148WS SIG2 reverse blocker (2.2 mm clear of U1!)
     b.place("D1",    25.4, 53.3, 0)            # 1N4148WS SIG1 reverse blocker (2.2 mm clear of U1!)
-    b.place("R2",    25.0, 38.0, 0)            # 1 k 1W 2512 LED2 resistor
-    b.place("R1",    25.0, 57.2, 0)            # 1 k 1W 2512 LED1 resistor
+    b.place("R2",    25.0, 38.0, 0)            # 1.5 k 1W 2512 LED2 resistor (supports 12 V & 28.8 V <= 0.48 W!)
+    b.place("R1",    25.0, 57.2, 0)            # 1.5 k 1W 2512 LED1 resistor (supports 12 V & 28.8 V <= 0.48 W!)
     b.place("U1",    35.5, 47.0, 0)            # LTV-827S-TA1 dual optocoupler (barrier centered at X=35.5!)
     # Quiet pre-driver Inverter stage on B.Cu directly inside filtered zone (X=[35..46], Y=[38..58])
-    b.place("R3",    36.0, 39.0, 0, "bottom")  # 10 k 1206 opto ch1 pull-up
+    b.place("R3",    36.0, 39.0, 0, "bottom")  # 18 k 1206 opto ch1 pull-up (9 V GSA 28 + 28.8 V bus 50% CTR safe!)
     b.place("R5",    41.2, 39.0, 0, "bottom")  # 4.7 k 0603 Q1 base resistor
-    b.place("Q1",    44.8, 41.0, 0, "bottom")  # MMBT2222A inverter leg 1
+    b.place("Q1",    44.8, 41.0, 0, "bottom")  # MMBT5551 160V inverter leg 1 (survives 48.4 V D3 clamp!)
     b.place("R7",    43.2, 45.6, 0, "bottom")  # 2 k 1W 2512 inverter leg 1 load
     b.place("C15",   36.5, 43.2, 0, "bottom")  # 100 pF C0G quiet filter on INV1
-    b.place("R4",    36.0, 56.8, 0, "bottom")  # 10 k 1206 opto ch2 pull-up
+    b.place("R4",    36.0, 56.8, 0, "bottom")  # 18 k 1206 opto ch2 pull-up (9 V GSA 28 + 28.8 V bus 50% CTR safe!)
     b.place("R6",    41.2, 56.8, 0, "bottom")  # 4.7 k 0603 Q2 base resistor
-    b.place("Q2",    44.8, 55.0, 0, "bottom")  # MMBT2222A inverter leg 2
+    b.place("Q2",    44.8, 55.0, 0, "bottom")  # MMBT5551 160V inverter leg 2 (survives 48.4 V D3 clamp!)
     b.place("R8",    43.2, 50.6, 0, "bottom")  # 2 k 1W 2512 inverter leg 2 load
     b.place("C16",   36.5, 52.8, 0, "bottom")  # 100 pF C0G quiet filter on INV2
 
@@ -1255,7 +1261,7 @@ def build(out: str) -> bp.Board:
     b.place("R12",   60.8, 43.2, 0)            # 4.7k 1206 Q8 turn-on
     b.place("D11",   60.8, 46.2, 0)            # BAT46W Q8 fast turn-off Schottky
     b.place("R20",   66.2, 46.2, 0)            # 10R 0603 Q8 controlled turn-off
-    b.place("D7",    66.2, 43.4, 0)            # BZT52C10S Q8 10 V gate clamp
+    b.place("D7",    66.2, 43.6, 0)            # BZT52C10S Q8 10 V gate clamp (2.8 mm below R16 -> zero label_pad overlap!)
     b.place("R16",   66.2, 40.8, 0)            # 100k Q8 G-S bleeder
     b.place("C4",    70.4, 46.2, 0)            # 100 pF 100V C0G Q8 G-S damper
     # Tight Hot-Loop VIN_CORE MLCC Bank inside SH1 (mirror-symmetric around Y=32.0 with 2.4 mm GN1/GN2 channels!)

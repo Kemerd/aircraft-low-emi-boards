@@ -11,7 +11,7 @@
       "op": "<=",
       "pass": true,
       "probe": "M1.rpm",
-      "value": -3828.702227373882,
+      "value": -3867.779453225511,
       "window": [
         0.12,
         0.16
@@ -28,7 +28,7 @@
       "op": ">=",
       "pass": true,
       "probe": "M1.rpm",
-      "value": -3828.702227373882,
+      "value": -3867.779453225511,
       "window": [
         0.12,
         0.16
@@ -45,7 +45,7 @@
       "op": "<=",
       "pass": true,
       "probe": "Q8.I",
-      "value": 2.6283013654401524,
+      "value": 2.6357497218563233,
       "window": [
         0.0,
         0.16
@@ -62,7 +62,7 @@
       "op": "<=",
       "pass": true,
       "probe": "Q10.I",
-      "value": 2.5524321635263267,
+      "value": 2.559613717316093,
       "window": [
         0.0,
         0.16
@@ -79,7 +79,7 @@
       "op": "<=",
       "pass": true,
       "probe": "Q7.I",
-      "value": 2.7079753998019815,
+      "value": 2.642186658247145,
       "window": [
         0.0,
         0.16
@@ -96,7 +96,7 @@
       "op": "<=",
       "pass": true,
       "probe": "Q9.I",
-      "value": 4.996089079371128e-16,
+      "value": 4.996131886457145e-16,
       "window": [
         0.0,
         0.16
@@ -113,7 +113,7 @@
       "op": ">=",
       "pass": true,
       "probe": "Q8.vgs",
-      "value": -9.957515517930167,
+      "value": -9.956943995993354,
       "window": [
         0.0,
         0.16
@@ -130,7 +130,7 @@
       "op": "<=",
       "pass": true,
       "probe": "Q10.vgs",
-      "value": 9.915406161083041,
+      "value": 9.913984221489645,
       "window": [
         0.0,
         0.16
@@ -147,7 +147,7 @@
       "op": ">=",
       "pass": true,
       "probe": "Q7.vgs",
-      "value": -9.95351844161869,
+      "value": -9.953390820421763,
       "window": [
         0.0,
         0.16
@@ -164,7 +164,7 @@
       "op": "<=",
       "pass": true,
       "probe": "Q9.vgs",
-      "value": 0.709452094675997,
+      "value": 0.7339040493129695,
       "window": [
         0.0,
         0.16
@@ -181,7 +181,7 @@
       "op": ">=",
       "pass": true,
       "probe": "VIN_CORE",
-      "value": 23.606352396720382,
+      "value": 23.622154099661184,
       "window": [
         0.01,
         0.16
@@ -198,7 +198,7 @@
       "op": "<=",
       "pass": true,
       "probe": "VIN_CORE",
-      "value": 24.548900592431078,
+      "value": 24.55104375220517,
       "window": [
         0.0,
         0.16
@@ -277,140 +277,140 @@
     "no copper network in this run (copper fidelity 0 or no copper section): trace heat is not modelled, only the pours' conduction is in the grid"
   ],
   "heat": {
-    "bench_j": 0.01422647225069664,
+    "bench_j": 0.014398991694779983,
     "boards": [
       {
         "board": "board",
-        "coupled_j": 1.6682112221223,
-        "deposited_j": 1.6682112221223004,
-        "in_j": 1.6682112221223004,
-        "out_j": 0.00033493347922419054,
-        "stored_j": 1.6678762886474967,
-        "t_max_c": 25.52639120181533
+        "coupled_j": 1.6770855969382525,
+        "deposited_j": 1.6770855969382321,
+        "in_j": 1.6770855969382321,
+        "out_j": 0.0003274234907614709,
+        "stored_j": 1.6767581734431514,
+        "t_max_c": 25.52483502074652
       }
     ],
     "by_kind": {
       "C": {
-        "dissipated_j": 7.342849679599954e-05,
+        "dissipated_j": 7.349125800844242e-05,
         "n": 49,
-        "to_grid_j": 7.342849679599954e-05,
+        "to_grid_j": 7.349125800844242e-05,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "L": {
-        "dissipated_j": 0.00679342076924043,
+        "dissipated_j": 0.006874021152720381,
         "n": 3,
-        "to_grid_j": 0.00679342076924043,
+        "to_grid_j": 0.006874021152720381,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "R": {
-        "dissipated_j": 0.101934065740834,
+        "dissipated_j": 0.09379662315393646,
         "n": 27,
-        "to_grid_j": 0.101934065740834,
+        "to_grid_j": 0.09379662315393646,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "bjt": {
-        "dissipated_j": 0.0011106086641665344,
+        "dissipated_j": 0.0011398009249808988,
         "n": 6,
-        "to_grid_j": 0.0011106086641665344,
+        "to_grid_j": 0.0011398009249808988,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "cm_choke": {
-        "dissipated_j": 0.008858080610544748,
+        "dissipated_j": 0.008967506543165873,
         "n": 4,
-        "to_grid_j": 0.008858080610544748,
+        "to_grid_j": 0.008967506543165873,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "connector": {
-        "dissipated_j": 0.0015167907094590163,
+        "dissipated_j": 0.0015347130749410293,
         "n": 8,
-        "to_grid_j": 0.0015167907094590163,
+        "to_grid_j": 0.0015347130749410293,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "dc_source": {
-        "dissipated_j": 0.014180062849034357,
+        "dissipated_j": 0.014374022216191593,
         "n": 1,
         "to_grid_j": 0.0,
-        "to_nothing_j": 0.014180062849034357,
+        "to_nothing_j": 0.014374022216191593,
         "to_own_node_j": 0.0
       },
       "diode": {
-        "dissipated_j": 0.0006828902690972409,
+        "dissipated_j": 0.0004479580746793067,
         "n": 6,
-        "to_grid_j": 0.0006828902690972409,
+        "to_grid_j": 0.0004479580746793067,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "harness_conductor": {
-        "dissipated_j": 0.006356940563816992,
+        "dissipated_j": 0.0064279317488010815,
         "n": 2,
         "to_grid_j": 0.0,
         "to_nothing_j": 0.0,
-        "to_own_node_j": 0.006356940563816992
+        "to_own_node_j": 0.0064279317488010815
       },
       "mosfet": {
-        "dissipated_j": 0.0036261848052637313,
+        "dissipated_j": 0.0035808430242328755,
         "n": 4,
-        "to_grid_j": 0.0036261848052637313,
+        "to_grid_j": 0.0035808430242328755,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "motor": {
-        "dissipated_j": 1.5274015043334799,
+        "dissipated_j": 1.5447405238464234,
         "n": 1,
-        "to_grid_j": 1.5274015043334799,
+        "to_grid_j": 1.5447405238464234,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "optocoupler": {
-        "dissipated_j": 0.0009694912906513343,
+        "dissipated_j": 0.0006279499031792226,
         "n": 1,
-        "to_grid_j": 0.0009694912906513343,
+        "to_grid_j": 0.0006279499031792226,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "ptc": {
-        "dissipated_j": 0.007868449832953458,
+        "dissipated_j": 0.007952807486760291,
         "n": 4,
-        "to_grid_j": 0.007868449832953458,
+        "to_grid_j": 0.007952807486760291,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "pwm_source": {
-        "dissipated_j": 4.640940166228143e-05,
+        "dissipated_j": 2.496947858839138e-05,
         "n": 2,
         "to_grid_j": 0.0,
-        "to_nothing_j": 4.640940166228143e-05,
+        "to_nothing_j": 2.496947858839138e-05,
         "to_own_node_j": 0.0
       },
       "switch": {
-        "dissipated_j": 4.526782361439348e-08,
+        "dissipated_j": 4.5726033111973424e-08,
         "n": 2,
-        "to_grid_j": 4.526782361439348e-08,
+        "to_grid_j": 4.5726033111973424e-08,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "tvs": {
-        "dissipated_j": 6.154716968153273e-05,
+        "dissipated_j": 5.9650686370713446e-05,
         "n": 6,
-        "to_grid_j": 6.154716968153273e-05,
+        "to_grid_j": 5.9650686370713446e-05,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       },
       "zener": {
-        "dissipated_j": 0.007314714162308587,
+        "dissipated_j": 0.007289662082820435,
         "n": 4,
-        "to_grid_j": 0.007314714162308587,
+        "to_grid_j": 0.007289662082820435,
         "to_nothing_j": 0.0,
         "to_own_node_j": 0.0
       }
     },
-    "harness_own_node_j": 0.006356940563816992,
+    "harness_own_node_j": 0.0064279317488010815,
     "notes": [
       "no copper network in this run (copper fidelity 0 or no copper section): trace heat is not modelled, only the pours' conduction is in the grid"
     ],
@@ -420,7 +420,7 @@
   },
   "metrics": {
     "duration_s": 0.16,
-    "steps": 466104,
+    "steps": 458009,
     "tick_overruns": 0
   },
   "name": "reverse",
@@ -431,5 +431,5 @@
     "ringing_rate_abstol": true,
     "vetted_growth": true
   },
-  "trace_fnv1a64": "e8249b5ff7785b41"
+  "trace_fnv1a64": "098216f6c0808b06"
 }

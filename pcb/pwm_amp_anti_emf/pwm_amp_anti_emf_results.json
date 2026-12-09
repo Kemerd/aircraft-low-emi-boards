@@ -206,8 +206,8 @@
     },
     {
      "net": "RTN_CM1",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D3 clamp 48.4 V",
      "rated_pins": [
       "L1.3 100 V",
       "L2.2 80 V"
@@ -215,8 +215,8 @@
     },
     {
      "net": "RTN_EXT",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D3 clamp 48.4 V",
      "rated_pins": [
       "J5.1 300 V",
       "J5.2 300 V",
@@ -234,8 +234,8 @@
     },
     {
      "net": "SIG1_EXT",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D4 clamp 48.4 V",
      "rated_pins": [
       "J2.1 300 V",
       "F1.1 60 V"
@@ -243,8 +243,8 @@
     },
     {
      "net": "SIG1_F",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D4 clamp 48.4 V",
      "rated_pins": [
       "L7.3 50 V",
       "C13.1 100 V",
@@ -253,8 +253,8 @@
     },
     {
      "net": "SIG1_P",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D4 clamp 48.4 V",
      "rated_pins": [
       "F1.2 60 V",
       "CY11.1 100 V",
@@ -264,8 +264,8 @@
     },
     {
      "net": "SIG2_EXT",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D4 clamp 48.4 V",
      "rated_pins": [
       "J2.2 300 V",
       "F2.1 60 V"
@@ -273,8 +273,8 @@
     },
     {
      "net": "SIG2_F",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D4 clamp 48.4 V",
      "rated_pins": [
       "L7.4 50 V",
       "C14.1 100 V",
@@ -283,8 +283,8 @@
     },
     {
      "net": "SIG2_P",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D4 clamp 48.4 V",
      "rated_pins": [
       "F2.2 60 V",
       "CY12.1 100 V",
@@ -316,8 +316,8 @@
     },
     {
      "net": "VIN_CM1",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D3 clamp 48.4 V",
      "rated_pins": [
       "L1.2 100 V",
       "L2.1 80 V"
@@ -325,8 +325,8 @@
     },
     {
      "net": "VIN_CM2",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D3 clamp 48.4 V",
      "rated_pins": [
       "L2.4 80 V",
       "C10.1 100 V",
@@ -337,8 +337,8 @@
     },
     {
      "net": "VIN_CORE",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D3 clamp 48.4 V",
      "rated_pins": [
       "FL1.3 100 V",
       "C17.1 100 V",
@@ -367,8 +367,8 @@
     },
     {
      "net": "VIN_DM",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D3 clamp 48.4 V",
      "rated_pins": [
       "L3.2 100 V",
       "C1.1 80 V",
@@ -381,8 +381,8 @@
     },
     {
      "net": "VIN_EXT",
-     "worst_v": 24.4,
-     "basis": "D4 clamp 24.4 V",
+     "worst_v": 48.4,
+     "basis": "D3 clamp 48.4 V",
      "rated_pins": [
       "J4.1 300 V",
       "J4.2 300 V",
@@ -527,8 +527,8 @@
    "problems": []
   },
   "circuit": {
-   "scenarios": 6,
-   "passed": 6,
+   "scenarios": 8,
+   "passed": 8,
    "sweeps": 0,
    "rules": {
     "STRESS-01": "pass",
@@ -540,10 +540,10 @@
     "STRESS-07": "not_evaluated",
     "STRESS-08": "pass"
    },
-   "seconds": 184.1,
+   "seconds": 178.1,
    "report": "pwm_amp_anti_emf_circuit_report.json",
    "netlist": "pwm_amp_anti_emf_netlist.json",
-   "netlist_sha256": "39afc00d6f03aae89266efd0c7c33f572f9a9f86cdbf15a0558fcabcbf0f885d"
+   "netlist_sha256": "fd6120646f8c84f9415470dbb34b512b76069c5e9f307e012c8e5af163b3a00a"
   },
   "schematic": {
    "symbols": 130,
@@ -796,92 +796,17 @@
    }
   },
   "route": {
-   "router": "negotiated",
-   "passes": [
-    {
-     "pass": 1,
-     "jobs": 110,
-     "tracks": 563,
-     "vias": 47,
-     "conflicts": 0,
-     "unrouted": 0,
-     "widened_mm": {
-      "/DAMP_MID": [
-       1.0,
-       3.5
-      ]
-     }
-    },
-    {
-     "pass": 2,
-     "jobs": 12,
-     "tracks": 152,
-     "vias": 33,
-     "conflicts": 0,
-     "unrouted": 0,
-     "widened_mm": {
-      "/RTN_EXT": [
-       24.1,
-       36.5
-      ],
-      "/VIN_DM": [
-       23.3,
-       14.3
-      ],
-      "/VIN_CORE": [
-       12.3,
-       10.8
-      ],
-      "/VIN_CM2": [
-       3.3,
-       13.9
-      ],
-      "/OUT2_EXT": [
-       0.0,
-       10.7
-      ],
-      "/OUT1_EXT": [
-       0.0,
-       10.7
-      ],
-      "/VIN_EXT": [
-       3.4,
-       7.7
-      ],
-      "/OUT1_LC": [
-       3.7,
-       0.0
-      ],
-      "/OUT2_LC": [
-       2.3,
-       0.0
-      ],
-      "/OUT1_FT": [
-       0.0,
-       1.9
-      ],
-      "/OUT2_FT": [
-       0.0,
-       1.9
-      ],
-      "/CHASSIS_RF": [
-       10.4,
-       0.2
-      ]
-     }
-    }
-   ],
-   "seconds": 19.0,
+   "router": "frozen route JSON (no router run)",
    "route": "pwm_amp_anti_emf_route.json",
-   "route_sha256": "4b72dbb71155668be3e6bc51362644cce4fc6059bc986642900354b3c5f017dd"
+   "route_sha256": "6b1bea295c7ba4e329be3e35ada610019985f7a3e3d29059beed629b3ac0eb3a"
   },
   "cleanup": {
    "removed_remnants": 0,
    "pours": 39
   },
   "circuit_post_route": {
-   "scenarios": 6,
-   "passed": 6,
+   "scenarios": 8,
+   "passed": 8,
    "sweeps": 0,
    "rules": {
     "STRESS-01": "pass",
@@ -893,18 +818,18 @@
     "STRESS-07": "not_evaluated",
     "STRESS-08": "pass"
    },
-   "seconds": 475.9,
+   "seconds": 440.5,
    "report": "pwm_amp_anti_emf_circuit_post_route_report.json",
    "netlist": "pwm_amp_anti_emf_netlist.json",
-   "netlist_sha256": "29a9d9c93ae5ab3b8fe95745263c767d67853b9ec7872ac6ce347233f072e590",
+   "netlist_sha256": "dd7eea5e0ebe598569d70d6d9125f3b6456aaba7b2e9fdcaec302ec08f91e5c1",
    "copper": {
     "pads": 362,
-    "tracks": 712,
+    "tracks": 710,
     "vias": 280,
     "zones": 39,
     "zone_polygons": 40,
     "nets": 51,
-    "netlist_sha256": "29a9d9c93ae5ab3b8fe95745263c767d67853b9ec7872ac6ce347233f072e590"
+    "netlist_sha256": "dd7eea5e0ebe598569d70d6d9125f3b6456aaba7b2e9fdcaec302ec08f91e5c1"
    }
   },
   "labels": {
@@ -931,7 +856,7 @@
    "unverified": 0,
    "warnings": [],
    "pass": true,
-   "date": "2026-12-08T15:21:05-08:00",
+   "date": "2026-12-08T16:24:06-08:00",
    "lines": [
     {
      "refs": "R15,R17,R16,R18",
@@ -941,8 +866,8 @@
      "distributor_mpn": "0603WAF1003T5E",
      "brand": "UNI-ROYAL",
      "package": "0603",
-     "stock": 10298800,
-     "assembly_stock": 19075405,
+     "stock": 10298700,
+     "assembly_stock": 19074426,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -954,7 +879,7 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 232840,
-     "assembly_stock": 4665343,
+     "assembly_stock": 4664361,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -966,11 +891,11 @@
      "brand": "UNI-ROYAL",
      "package": "0603",
      "stock": 7233000,
-     "assembly_stock": 19829588,
+     "assembly_stock": 19829107,
      "assembly_stock_at": "JLCPCB"
     },
     {
-     "refs": "R3,R4,R13,R14",
+     "refs": "R13,R14",
      "mpn": "1206W4F1002T5E",
      "code": "C17902",
      "status": "verified",
@@ -978,7 +903,7 @@
      "brand": "UNI-ROYAL",
      "package": "1206",
      "stock": 700000,
-     "assembly_stock": 2003424,
+     "assembly_stock": 2003384,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -990,7 +915,7 @@
      "brand": "UNI-ROYAL",
      "package": "1206",
      "stock": 917100,
-     "assembly_stock": 2057588,
+     "assembly_stock": 2057543,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1006,6 +931,18 @@
      "assembly_stock_at": "JLCPCB"
     },
     {
+     "refs": "R3,R4",
+     "mpn": "1206W4F1802T5E",
+     "code": "C17921",
+     "status": "verified",
+     "distributor_mpn": "1206W4F1802T5E",
+     "brand": "UNI-ROYAL",
+     "package": "1206",
+     "stock": 11900,
+     "assembly_stock": 17367,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
      "refs": "R27",
      "mpn": "1206W4F220JT5E",
      "code": "C17958",
@@ -1014,7 +951,7 @@
      "brand": "UNI-ROYAL",
      "package": "1206",
      "stock": 124600,
-     "assembly_stock": 424617,
+     "assembly_stock": 423206,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1026,7 +963,7 @@
      "brand": "UNI-ROYAL",
      "package": "1206",
      "stock": 471200,
-     "assembly_stock": 1423135,
+     "assembly_stock": 1423140,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1051,18 +988,6 @@
      "package": "SOD-323",
      "stock": 573780,
      "assembly_stock": 573789,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
-     "refs": "R1,R2",
-     "mpn": "25121WF1001T4E",
-     "code": "C54315",
-     "status": "verified",
-     "distributor_mpn": "25121WF1001T4E",
-     "brand": "UNI-ROYAL",
-     "package": "2512",
-     "stock": 26700,
-     "assembly_stock": 43280,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1348,18 +1273,6 @@
      "assembly_stock_at": "JLCPCB"
     },
     {
-     "refs": "Q1,Q2",
-     "mpn": "MMBT2222ALT1G",
-     "code": "C82460",
-     "status": "verified",
-     "distributor_mpn": "MMBT2222ALT1G",
-     "brand": "onsemi",
-     "package": "SOT-23",
-     "stock": 1076150,
-     "assembly_stock": 1076175,
-     "assembly_stock_at": "JLCPCB"
-    },
-    {
      "refs": "Q4,Q6",
      "mpn": "MMBT2907ALT1G",
      "code": "C40752",
@@ -1372,7 +1285,7 @@
      "assembly_stock_at": "JLCPCB"
     },
     {
-     "refs": "Q3,Q5",
+     "refs": "Q1,Q2,Q3,Q5",
      "mpn": "MMBT5551LT1G",
      "code": "C41095",
      "status": "verified",
@@ -1380,7 +1293,7 @@
      "brand": "onsemi",
      "package": "SOT-23",
      "stock": 930860,
-     "assembly_stock": 932126,
+     "assembly_stock": 933106,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1432,6 +1345,18 @@
      "assembly_stock_at": "JLCPCB"
     },
     {
+     "refs": "R1,R2",
+     "mpn": "RMCF2512FT1K50",
+     "code": "C2479220",
+     "status": "verified",
+     "distributor_mpn": "RMCF2512FT1K50",
+     "brand": "SEI(Stackpole Electronics Inc.)",
+     "package": "2512",
+     "stock": 3980,
+     "assembly_stock": 3984,
+     "assembly_stock_at": "JLCPCB"
+    },
+    {
      "refs": "D14,D15",
      "mpn": "SMBJ30A",
      "code": "C83851",
@@ -1457,14 +1382,14 @@
     },
     {
      "refs": "D4,D5",
-     "mpn": "SMF15A",
-     "code": "C151294",
+     "mpn": "SMF30A",
+     "code": "C1509586",
      "status": "verified",
-     "distributor_mpn": "SMF15A",
-     "brand": "Littelfuse",
+     "distributor_mpn": "SMF30A",
+     "brand": "JSCJ",
      "package": "SOD-123FL",
-     "stock": 20435,
-     "assembly_stock": 20868,
+     "stock": 2600,
+     "assembly_stock": 3033,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1475,8 +1400,8 @@
      "distributor_mpn": "XAL5030-222MEC",
      "brand": "Coilcraft",
      "package": "SMD,5.4x5.2mm",
-     "stock": 1239,
-     "assembly_stock": 1239,
+     "stock": 1244,
+     "assembly_stock": 1244,
      "assembly_stock_at": "JLCPCB"
     },
     {
@@ -1505,55 +1430,55 @@
    "stiffener_file": ""
   },
   "fab_content_sha256": {
-   "BOM_pwm_amp_anti_emf.csv": "4d216a3b5b3324d47611893c2b743d3a01265f93d977469e8c7c2bf3f5fc4ed5",
-   "CPL_pwm_amp_anti_emf.csv": "c2024e2aa4ed96ccc819b9a9addf897c89647cbea3062772e50448504f48bcdd",
+   "BOM_pwm_amp_anti_emf.csv": "7a0903f632a54a0f67b5a1778d8612749d83bf6fdd501bb996f56cb3d16f2c9e",
+   "CPL_pwm_amp_anti_emf.csv": "8c34ef13d3c00ec423f0fe42dae287a66826cb10fb80c556ec4a24e7478767ee",
    "FAB_ORDER_NOTE.txt": "e05340b1de661e51e9a023b7b9d2d9c62c807f83317aff8dfae9b2b0e25d9735",
-   "pwm_amp_anti_emf-B_Cu.gbl": "dab98960b7794e5c8df02a1e4076a322489c5fd08d5058270a42b2bce0901fda",
+   "pwm_amp_anti_emf-B_Cu.gbl": "f701bdac08b123d143b4cf165096c49aa99f7c672fa5c1b1ffdf56b09c0c37fe",
    "pwm_amp_anti_emf-B_Mask.gbs": "adf3d035b5c5aff33ba5f0505a27e7eac35195eaaca723319f929027dea9b93f",
    "pwm_amp_anti_emf-B_Paste.gbp": "233e5eb7104c478b9e60b2b8d952f344e346c49e5c30aeeba852b99282f974a5",
    "pwm_amp_anti_emf-B_Silkscreen.gbo": "6c60665c0457cebefa98d155357ded5e5e7bdac7ec97b08db1c50da78c73b718",
    "pwm_amp_anti_emf-Edge_Cuts.gm1": "12531ceb52c6d8cf0b1b1d093926abac1e261587df44739975f443ded1150049",
-   "pwm_amp_anti_emf-F_Cu.gtl": "6c31e5ed4baef268e70a7ebf9c37662864886f21d15ee133b4cc39587a07959d",
-   "pwm_amp_anti_emf-F_Mask.gts": "6135593e90c02d1d7271f1c841523f93ac6a4d30bb790516b38c94a4f3d0b1a6",
-   "pwm_amp_anti_emf-F_Paste.gtp": "da07e6e8562757d60f269354457e920f7ac1a2bcca946e087e3e38aa91265a36",
-   "pwm_amp_anti_emf-F_Silkscreen.gto": "0a78f6d759beda35a689ab99ccc3df3225cb16960556a97d551f5db4e455daa7",
-   "pwm_amp_anti_emf-In1_Cu.g1": "66f6478b770f402d23ac68b10c98f39ffc829eafc9388e72a52989b87d39e204",
-   "pwm_amp_anti_emf-In2_Cu.g2": "f36db96ca6666226a82d6358af3a5c4767b7cfdb4fd938607c5274ce3371c42e",
+   "pwm_amp_anti_emf-F_Cu.gtl": "e95eaed14e723413123b761abc112d2636c6f522175f05c0578f044ca93990dc",
+   "pwm_amp_anti_emf-F_Mask.gts": "c1c96a21834306c7b1007a628653a225dfec930ca8ff680352e8f7048e108385",
+   "pwm_amp_anti_emf-F_Paste.gtp": "b32667b06f1eca1b674a0e982a701c40570e00735f34086ba85c34a403965f0e",
+   "pwm_amp_anti_emf-F_Silkscreen.gto": "e49c2e25022a5ec25235d5574283569ba7f8b5bb292b3adfbbb7347fd4279508",
+   "pwm_amp_anti_emf-In1_Cu.g1": "0cf8db84e4ed5e1467f1b2f9d268f2633cec5daa34bf9ff252e66678e837c440",
+   "pwm_amp_anti_emf-In2_Cu.g2": "682bd5988a1b59f0f73de9c0be129ba8aaef5afe3c5ddbe72f76a3bfb4586cbd",
    "pwm_amp_anti_emf-job.gbrjob": "109de50cb8c68acfe504e293d7d5277385f5878db50eb9f39314eacbbac3970a",
-   "pwm_amp_anti_emf.drl": "da75eedf5ac6755fa961c4a37feba9840dc03c798081792bed6aa289a373b19e",
-   "pwm_amp_anti_emf_pos.csv": "25f322400d65299b85121fa5dc5c793839d775db0eec376638abe3cd1f600a31"
+   "pwm_amp_anti_emf.drl": "ba19df30164c482cc864b5eacf3c7aac473cfa4992451b273815ba28a71f9feb",
+   "pwm_amp_anti_emf_pos.csv": "4d7cce46bb27e09641bb0fe17b0af334b07b8e0f20095498e39281f5011efd5e"
   },
   "fab": {
    "files": {
-    "BOM_pwm_amp_anti_emf.csv": "4d216a3b5b3324d47611893c2b743d3a01265f93d977469e8c7c2bf3f5fc4ed5",
-    "CPL_pwm_amp_anti_emf.csv": "c2024e2aa4ed96ccc819b9a9addf897c89647cbea3062772e50448504f48bcdd",
+    "BOM_pwm_amp_anti_emf.csv": "7a0903f632a54a0f67b5a1778d8612749d83bf6fdd501bb996f56cb3d16f2c9e",
+    "CPL_pwm_amp_anti_emf.csv": "8c34ef13d3c00ec423f0fe42dae287a66826cb10fb80c556ec4a24e7478767ee",
     "FAB_ORDER_NOTE.txt": "e05340b1de661e51e9a023b7b9d2d9c62c807f83317aff8dfae9b2b0e25d9735",
-    "pwm_amp_anti_emf-B_Cu.gbl": "2cadada69c91a8a0b50183dca3ad24f384cf3fcdb7e479c91d37743866dfbdc7",
-    "pwm_amp_anti_emf-B_Mask.gbs": "931c44847e4090b829c5c718a81e6f72ed4dbd333d2b225b9f6683488197a739",
-    "pwm_amp_anti_emf-B_Paste.gbp": "2c89db83cdc5f03cf3dd1b11a71e958d82cc783e740e7b15b6ffdf777b15adb0",
-    "pwm_amp_anti_emf-B_Silkscreen.gbo": "d40dff6982cf17d1cff8695b100606df3ed3b6eff63d89704be6dadc3ea56649",
-    "pwm_amp_anti_emf-Edge_Cuts.gm1": "c47358faec09e56c31e9aa6468a5c87988def74e1adeede43bbeb1662192a02e",
-    "pwm_amp_anti_emf-F_Cu.gtl": "e8c3baf829fb57243f34dd27d5e5167473316a77ef34a54e4867f1867b12e50b",
-    "pwm_amp_anti_emf-F_Mask.gts": "add250005952e73ff6ed619027dc165b3dc69b87febb0e6beafc552897fde3ce",
-    "pwm_amp_anti_emf-F_Paste.gtp": "ed484c7571ad236f6f04c170455a72bccc46d0f436eae0d9cd753c4f7c36e66d",
-    "pwm_amp_anti_emf-F_Silkscreen.gto": "b03d56e471162f746c4d6afef5ba0e7fe89b52905b0d2ef1af6c1130ca078ece",
-    "pwm_amp_anti_emf-In1_Cu.g1": "d5b6ceb388be8432b680d17dd4bfcb2df18d27ea7548ec853f791676750d0466",
-    "pwm_amp_anti_emf-In2_Cu.g2": "3fb95ad17df096aa42f1fc4e4f44d6d650d1635befc99665e5b6b1fbb85f36a7",
-    "pwm_amp_anti_emf-job.gbrjob": "6e017194c23b4bf70483093a3386e628b15932664432a0de4ad099206ad8acfe",
-    "pwm_amp_anti_emf.drl": "713e0afa3d5e4a2ca1be84544a08fa2a199246714eb7a16c4532dd00891456c3",
-    "pwm_amp_anti_emf_gerbers.zip": "362d283f578a07717b18f450bb67aed69e322b3a70b38a9e53d819b0b606d6a7",
-    "pwm_amp_anti_emf_pos.csv": "25f322400d65299b85121fa5dc5c793839d775db0eec376638abe3cd1f600a31"
+    "pwm_amp_anti_emf-B_Cu.gbl": "2f1a774fe4fa519c323ce5cbb0d16d0f0315578898cb522347a2b009c7e8e72c",
+    "pwm_amp_anti_emf-B_Mask.gbs": "31ca87f09c5e6fcc71dbb0b2c7abf8f097238cb6be0b0e86a0a6678149ce0da7",
+    "pwm_amp_anti_emf-B_Paste.gbp": "b10a887d35d2b04076dff6ba7d3fd1889d82a12f0cdde28f2ad6a98cf67263b9",
+    "pwm_amp_anti_emf-B_Silkscreen.gbo": "7478a5d4c5cdf2a07efc1a3990e834388fd165b28b05f7c9766a5d55533744c3",
+    "pwm_amp_anti_emf-Edge_Cuts.gm1": "911c70e4362695c00e118213df1c64791bf4b5de23f17963113bbbf82d9a5cd8",
+    "pwm_amp_anti_emf-F_Cu.gtl": "21b1a9681d7b183268b036e7a60cc3dd9a651e878b115c007b689dcc2bdadd65",
+    "pwm_amp_anti_emf-F_Mask.gts": "ed09db31d32a1beb09e07dba18a0684e124494fa45a3fcebaaf61dc3b2932773",
+    "pwm_amp_anti_emf-F_Paste.gtp": "4649b222a5f58b466c8b5c7247ee0a01622be9ccd3214d71a928e24634d9c6d1",
+    "pwm_amp_anti_emf-F_Silkscreen.gto": "795f4af4fe84d395dee62e5de23cadba428e37dcf9e495076d2e89723f0c9b34",
+    "pwm_amp_anti_emf-In1_Cu.g1": "41782313d4bf848e44f3fa95e49da70cf7e3e8f87d71e86a23256cb8b9d2c1ed",
+    "pwm_amp_anti_emf-In2_Cu.g2": "c01716f08487a36a786e6fdcfc24baad9221cd7cc88ac6279abc3762aa7b2b27",
+    "pwm_amp_anti_emf-job.gbrjob": "009ca5ee824e1f45ba910c0c690e64598089132d442b7a77d63a0f57a3438d00",
+    "pwm_amp_anti_emf.drl": "5992d9e092b01a8a3e3c38e691fc3c2789245f995d146fc244566e1da0a91413",
+    "pwm_amp_anti_emf_gerbers.zip": "974b8824e63f6d48886e09cd6be367fa413fe291199e3e0141faab5227d0adfd",
+    "pwm_amp_anti_emf_pos.csv": "4d7cce46bb27e09641bb0fe17b0af334b07b8e0f20095498e39281f5011efd5e"
    },
    "count": 18
   },
   "step": {
    "file": "pwm_amp_anti_emf.step",
-   "sha256": "e041ff7447f571184e610e2c8a01486f3ed7912b79b531711d7c0884d22dc55b",
+   "sha256": "a8f4a765288e0cb328219dfa438c4e2f9a251447d3853f83025b67fc830048b8",
    "bytes": 1554139
   }
  },
- "seconds": 783.3,
+ "seconds": 726.7,
  "verdict": "green",
  "kicad": "10.0.6",
- "generated": "2026-12-08T15:22:06-08:00"
+ "generated": "2026-12-08T16:25:05-08:00"
 }
