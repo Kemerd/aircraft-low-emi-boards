@@ -201,7 +201,12 @@ def build(out: str) -> bp.Board:
     _non_qfn_pwr = ["+14V_IN", "GND_IN", "VBUS_FB", "USB_GND_PRE"]
     route_cfg = {
         "routing_layers": ["F.Cu", "In2.Cu", "B.Cu"],
-        "pour_first_nets": ["GND", "USB_GND", "GND_IN", "BUCK_SW", "VBUS_PRE", "VBUS_FB", "USB_GND_PRE"],
+        "pour_first_nets": ["GND", "USB_GND", "GND_IN", "BUCK_SW", "VBUS_FB", "USB_GND_PRE"],
+        "keepouts": [
+            {"rect": [8.2, 16.8, 11.6, 21.6], "layers": ["In2.Cu"], "exempt": ["*VIN_EFUSE*"], "vias": True},
+            {"rect": [8.2, 17.8, 17.4, 21.6], "layers": ["In2.Cu"], "exempt": ["*VIN_EFUSE*"], "vias": True},
+            {"rect": [14.2, 16.8, 17.4, 21.6], "layers": ["In2.Cu"], "exempt": ["*VIN_EFUSE*"], "vias": True},
+        ],
         "clearance": {"*": 0.20},
         "width": {
             "*": 0.18,
@@ -219,7 +224,7 @@ def build(out: str) -> bp.Board:
     b = bp.Board(
         BOARD,
         "Ultra-Compact Low-EMI 6-33V QC 3.0 / USB-PD 3.0 Companion Charger",
-        "B.1",
+        "B.2",
         out,
         layers=4,
         thickness=1.6,
@@ -802,10 +807,11 @@ def build(out: str) -> bp.Board:
     add_cap(b, "C35", "10n", "USB_VBUS", "USB_GND")   # HF / Marker Beacon shunt
     add_cap(b, "C36", "10u50", "USB_VBUS", "USB_GND") # USB-C max 10 uF bulk cap damping L4 load-step transient
 
-    # J2 (Output #1): Amphenol 124019772112A IPX8 5 A 16-pin shielded onboard USB-C receptacle (wing/overhead camera port).
+    # J2 (Output #1): Korean Hroparts Elec TYPE-C-31-M-12 (LCSC C165948, 219k JLCPCB-native SMT stock, leastPatch=2!)
+    # 5 A / 20 V 16-pin shielded onboard USB-C receptacle (10k cycles, -30..+80 C, 4x THT shield slots, single-row SMD).
     b.part(
-        "J2", "USB-C 5A", "124019772112A",
-        "Connector_USB:USB_C_Receptacle_Amphenol_124019772112A",
+        "J2", "USB-C 5A", "TYPE-C-31-M-12",
+        "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12",
         [
             ("A1", "GND_A1", "passive"), ("A4", "VBUS_A4", "passive"), ("A5", "CC1", "passive"),
             ("A6", "DP_A6", "passive"), ("A7", "DN_A7", "passive"), ("A8", "SBU1", "no_connect"),
@@ -821,10 +827,10 @@ def build(out: str) -> bp.Board:
             "A5": "USB_CC1", "B5": "USB_CC2",
             "A6": "USB_DP", "B6": "USB_DP", "A7": "USB_DN", "B7": "USB_DN",
         },
-        code="C5430474", height_mm=3.55,
+        code="C165948", height_mm=3.26,
         model={
             "kind": "connector", "i_rated_a": 5.0, "r_contact": 0.015,
-            "src": "Amphenol 124019772112A datasheet (LCSC C5430474): 5.0 A VBUS, IPX8, 10k cycles, 4x THT stainless shield legs",
+            "src": "Korean Hroparts Elec TYPE-C-31-M-12 datasheet (LCSC C165948, JLCPCB SMT stock 219k): 5.0 A / 20 V, 16-pin, 10k cycles, -30..+80 C",
         },
     )
 
@@ -1015,10 +1021,10 @@ def build(out: str) -> bp.Board:
     # BOTTOM (B.Cu, side="bottom") — ALL post-L1 parts strictly east of X=8.0 mm (zero moat bypass under J1/D1/L1!)
     # U1 rotated 270 deg so U1.1,2 (VIN_IN) face straight UP at Q1.5 (3.4 mm direct 2 oz B.Cu bar, 0 vias!) and
     # U1.19..24 (6x NC) face left toward L1 input moat!
-    b.place("Q1", 13.0, 5.4, 180, side="bottom")       # 60V rev-pol N-FET (S=VIN_CM right, D=VIN_IN straight down to U1!)
+    b.place("Q1", 13.0, 4.9, 180, side="bottom")       # 60V rev-pol N-FET (-0.5 mm up -> opens U1.3..6 escape corridor!)
     b.place("U1", 10.8, 13.0, 270, side="bottom")      # TPS26630RGER (rot=270: VIN_IN top, VIN_EFUSE bot, 6x NC left!)
     b.place("Q3", 15.8, 12.1, 0, side="bottom")        # 2N7002 fast B_GATE pulldown right on clean side (X>=13.87!)
-    b.place("C3", 11.4, 9.3, 0, side="bottom")         # dVdT 10n above U1.9 (y=12.75) -> zero crossing w/ ILIM!
+    b.place("C3", 11.4, 8.7, 0, side="bottom")         # dVdT 10n (-0.6 mm up: 1.45 mm clear above U1.3..6, clear of SHDN!)
     b.place("R1", 15.6, 14.6, 0, side="bottom")        # ILIM 4.02k right/below U1.10 (y=13.25) -> zero crossing w/ dVdT!
     b.place("R2", 9.4, 19.2, 180, side="bottom")       # UVLO/OVP 115k (off VIN_IN, strictly X>=7.92!)
     b.place("R3", 12.6, 19.2, 0, side="bottom")        # UVLO/OVP 24.9k
@@ -1097,17 +1103,29 @@ def build(out: str) -> bp.Board:
     b.place("FB2", 44.4, 14.8, 0)                      # CC1 1 kOhm @ 100 MHz bead across moat
     b.place("FB3", 44.4, 16.8, 0)                      # CC2 1 kOhm @ 100 MHz bead across moat
     b.place("C36", 52.2, 5.6, 0)                       # 10 uF 50V 1210 USB-C port bulk damper (clear of L4, USB_GND vias & H2!)
-    b.place("J2", 53.0, 13.0, 90)                      # Output #1: Amphenol 124019772112A IPX8 5A USB-C flush to right edge!
+    b.place("J2", 53.80, 13.0, 90)                     # Output #1: HRO TYPE-C-31-M-12 (C165948) 5A 20V USB-C (front @ 57.45 mm!)
     b.place("J3", 45.4, 23.6, 90)                      # Output #2: 2x4 2.0 mm external panel USB breakout (all pins on USB_GND!)
-    # BOTTOM (B.Cu, side="bottom") — Quiet USB_GND TVS & staggered VHF/ADS-B/GPS/2.4G shunts (clear of J2 THT shield legs!)
+    # BOTTOM (B.Cu, side="bottom") — Quiet USB_GND TVS & staggered VHF/ADS-B/GPS/2.4G shunts (clear of J2 THT legs & NPTH pegs!)
     b.place("D2", 48.2, 5.6, 0, side="bottom")         # SMBJ15A output VBUS TVS on USB_GND (clear of top USB_GND vias & H2!)
     b.place("C42", 47.0, 9.6, 0, side="bottom")        # 10 pF C0G -> GPS L1 & BT/2.4 GHz Wi-Fi shunt
     b.place("C32", 47.0, 11.8, 0, side="bottom")       # 33 pF C0G -> ADS-B 978/1090 & GPS L5/L2 shunt
     b.place("C33", 47.0, 14.0, 0, side="bottom")       # 100 pF C0G -> ILS GS & VHF COM shunt
     b.place("C34", 47.0, 16.2, 0, side="bottom")       # 1 nF C0G -> VHF NAV/COM shunt
-    b.place("C35", 51.6, 11.0, 0, side="bottom")       # 10 nF X7R -> HF / Marker shunt (between J2 THT slots y=8.55 & 17.45!)
-    b.place("C30", 51.6, 13.2, 0, side="bottom")       # CC1 220 pF C0G VHF shunt
-    b.place("C31", 51.6, 15.4, 0, side="bottom")       # CC2 220 pF C0G VHF shunt
+    b.place("C35", 53.4, 11.0, 0, side="bottom")       # 10 nF X7R -> HF / Marker shunt (clear of J2 NPTH pegs @ X=51.20!)
+    b.place("C30", 53.4, 13.2, 0, side="bottom")       # CC1 220 pF C0G VHF shunt (between J2 SH slots y=8.68 & 17.32)
+    b.place("C31", 53.4, 15.4, 0, side="bottom")       # CC2 220 pF C0G VHF shunt (clear of J2 NPTH pegs @ X=51.20!)
+
+    # ---- Explicit External '+' (Anode) / '-' (Cathode) Silkscreen Polarity Markers for ALL Polarized Diodes & LEDs (#272)
+    #      Placed cleanly outside each component courtyard (1.0 mm JLCPCB min text height) so polarity stays visible with parts fitted!
+    #      Note: D1 (SMBJ33CA) is bidirectional (no +/- needed).
+    b.silk_text("-", 46.05, 2.55, side="bottom", h=1.0)  # D2 SMBJ15A Pad 1 Cathode (- band, USB_VBUS @ 46.05, 5.60)
+    b.silk_text("+", 52.80, 5.60, side="bottom", h=1.0)  # D2 SMBJ15A Pad 2 Anode (+, USB_GND @ 50.35, 5.60)
+    b.silk_text("+", 10.50, 18.20, side="top", h=1.0)    # D3 Red FLT LED Pad 2 Anode (+, LED_FLT_A @ 12.20, 18.21)
+    b.silk_text("-", 10.50, 19.80, side="top", h=1.0)    # D3 Red FLT LED Pad 1 Cathode (-, EFUSE_FLT @ 12.20, 19.79)
+    b.silk_text("+", 42.30, 18.40, side="top", h=1.0)    # D4 Grn PG LED Pad 2 Anode (+, LED_PG_A @ 40.60, 18.41)
+    b.silk_text("-", 42.30, 20.00, side="top", h=1.0)    # D4 Grn PG LED Pad 1 Cathode (-, GND @ 40.60, 19.99)
+    b.silk_text("-", 24.60, 2.70, side="bottom", h=1.0)  # D5 BZT52C6V8 Zener Pad 1 Cathode (- band, FB_MID @ 26.35, 2.70)
+    b.silk_text("+", 31.40, 2.70, side="bottom", h=1.0)  # D5 BZT52C6V8 Zener Pad 2 Anode (+, GND @ 29.65, 2.70)
 
     # =================================================================================================================
     #  Net Classes (JLCPCB 2 oz outer >= 0.18 mm / 7.1 mil track & clearance; CUR-01 IPC-2221B 20 C rise @ 3.75 A)
@@ -1164,7 +1182,7 @@ def build(out: str) -> bp.Board:
     # High-current buried stripline power pours on In2.Cu crossing cleanly UNDER the SH1 steel RF shield walls!
     b.pour(
         "VIN_FILT", ("In2.Cu",),
-        outline=[(18.1, 6.0), (31.8, 6.0), (31.8, 20.0), (18.1, 20.0)],
+        outline=[(18.1, 5.4), (31.8, 5.4), (31.8, 20.6), (18.1, 20.6)],
         priority=2, clearance=0.25, connect="solid",
     )
     b.pour(
@@ -1195,16 +1213,16 @@ def build(out: str) -> bp.Board:
     # Leg 2 (VIN_CM: L1.4 F.Cu -> 4x 0.50mm vias @ (13.8..14.85, 8.7..9.75) -> B.Cu L-pour -> Q1.1..3!)
     b.pour("VIN_CM", ("F.Cu",), outline=_rect(12.3, 8.1, 15.5, 12.3), priority=2, clearance=0.20, connect="solid")
     b.pour("VIN_CM", ("B.Cu",), outline=[
-        (13.2, 8.1), (16.7, 8.1), (16.7, 6.4), (15.4, 6.4), (15.4, 3.1),
-        (18.0, 3.1), (18.0, 10.3), (13.2, 10.3),
+        (13.2, 8.1), (16.7, 8.1), (16.7, 5.9), (15.4, 5.9), (15.4, 2.5),
+        (18.0, 2.5), (18.0, 10.3), (13.2, 10.3),
     ], priority=2, clearance=0.20, connect="solid")
     b.stitch("VIN_CM", [(13.80, 8.70), (14.85, 8.70), (13.80, 9.75), (14.85, 9.75)], via=0.85, drill=0.50)
 
     # Leg 3 (VIN_IN: Q1.5 B.Cu -> direct 1.52 mm 2 oz B.Cu vertical busbar strictly EAST of L1 input moat X >= 8.20 mm!
     # Zero In2.Cu pour, zero vias, zero input-moat capacitance under J1/D1/C1/C2/GND_IN/L1 pins 1-2 -> < 4.5 C @ 3.75 A!)
     b.pour("VIN_IN", ("B.Cu",), outline=[
-        (8.20, 7.00), (9.67, 7.00), (9.67, 5.20), (11.50, 5.20), (11.50, 7.60),
-        (9.72, 7.60), (9.72, 10.35), (10.22, 10.35), (10.22, 11.40), (8.20, 11.40),
+        (8.20, 6.50), (9.67, 6.50), (9.67, 4.70), (11.50, 4.70), (11.50, 7.10),
+        (9.72, 7.10), (9.72, 10.35), (10.22, 10.35), (10.22, 11.40), (8.20, 11.40),
     ], priority=2, clearance=0.18, connect="solid")
 
     # Leg 4 (VIN_EFUSE: U1.17,18 B.Cu -> 4x 0.50mm vias @ (8.65..9.70, 16.30..17.35) strictly X>=8.225 (zero moat bypass!)
@@ -1215,7 +1233,7 @@ def build(out: str) -> bp.Board:
         (17.55, 17.65), (14.7, 17.65), (14.7, 15.10), (15.9, 15.10),
     ], priority=2, clearance=0.18, connect="solid")
     b.pour("VIN_EFUSE", ("B.Cu",), outline=_rect(8.20, 14.75, 10.22, 17.85), priority=2, clearance=0.18, connect="solid")
-    b.pour("VIN_EFUSE", ("In2.Cu",), outline=_rect(8.20, 15.65, 17.00, 20.20), priority=2, clearance=0.22, connect="solid")
+    b.pour("VIN_EFUSE", ("In2.Cu",), outline=_rect(8.20, 15.65, 17.40, 21.70), priority=2, clearance=0.22, connect="solid")
     b.stitch("VIN_EFUSE", [
         (8.65, 16.30), (9.70, 16.30), (8.65, 17.35), (9.70, 17.35),
         (15.25, 16.10), (16.30, 16.10), (15.25, 17.15), (16.30, 17.15),
@@ -1261,20 +1279,20 @@ def build(out: str) -> bp.Board:
     b.pour("USB_GND_PRE", ("B.Cu",), outline=_rect(37.2, 1.7, 39.6, 5.1), priority=2, clearance=0.18, connect="solid")
     b.stitch("USB_GND_PRE", [(37.75, 2.20), (38.80, 2.20), (37.75, 3.25), (38.80, 3.25)], via=0.85, drill=0.50)
 
-    # Leg 11 (USB_GND @ L4.4 + ALL 4x J2.SH THT shield slots + 4x 0.50mm vias behind J2 -> <= 10 C!)
+    # Leg 11 (USB_GND @ L4.4 + ALL 4x J2.SH THT shield slots + A1/A12/B1/B12 + 4x 0.50mm vias behind J2 -> <= 10 C!)
     b.pour("USB_GND", ("F.Cu",), outline=_rect(46.0, 1.2, 51.0, 3.4), priority=2, clearance=0.18, connect="solid")
-    b.pour("USB_GND", ("F.Cu",), outline=_rect(49.0, 7.6, 55.8, 10.25), priority=2, clearance=0.18, connect="solid")
-    b.pour("USB_GND", ("F.Cu",), outline=_rect(49.0, 15.75, 55.8, 18.4), priority=2, clearance=0.18, connect="solid")
+    b.pour("USB_GND", ("F.Cu",), outline=_rect(49.0, 7.6, 57.0, 10.02), priority=2, clearance=0.18, connect="solid")
+    b.pour("USB_GND", ("F.Cu",), outline=_rect(49.0, 15.98, 57.0, 18.4), priority=2, clearance=0.18, connect="solid")
     b.stitch("USB_GND", [
         (49.40, 1.70), (50.45, 1.70), (49.40, 2.75), (50.45, 2.75),  # 4x 0.50mm right beside L4.4!
-        (55.20, 8.05), (55.20, 9.10), (55.20, 16.90), (55.20, 17.95),  # 4x 0.50mm directly tied to all 4 J2.SH slots!
+        (56.40, 8.15), (56.40, 9.20), (56.40, 16.80), (56.40, 17.85),  # 4x 0.50mm tied cleanly to all 4 J2.SH slots!
     ], via=0.85, drill=0.50)
 
-    # Leg 10 (USB_VBUS: L4.3 -> C36.1 -> straight F.Cu 2.2 mm bus + twin 0.75 mm fingers onto ALL 4 J2 VBUS pads A9/B4 & A4/B9!)
+    # Leg 10 (USB_VBUS: L4.3 -> C36.1 -> straight F.Cu 2.0 mm bus + twin 0.60 mm fingers onto ALL 4 J2 VBUS pads A9/B4 & A4/B9!)
     b.pour("USB_VBUS", ("F.Cu",), outline=[
-        (45.8, 4.8), (51.3, 4.8), (51.3, 6.8), (48.7, 6.8),
-        (48.7, 11.20), (51.4, 11.20), (51.4, 11.95), (48.7, 11.95),
-        (48.7, 14.15), (51.4, 14.15), (51.4, 14.90), (46.4, 14.90),
+        (45.8, 4.8), (51.3, 4.8), (51.3, 6.8), (48.4, 6.8),
+        (48.4, 10.25), (50.55, 10.25), (50.55, 10.85), (48.4, 10.85),
+        (48.4, 15.15), (50.55, 15.15), (50.55, 15.75), (46.4, 15.75),
         (46.4, 6.8), (45.8, 6.8),
     ], priority=2, clearance=0.18, connect="solid")
 

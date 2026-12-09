@@ -1,9 +1,9 @@
-# Companion Avionics Ultra-Low-EMI Quick Charge 3.0 / USB-PD 3.0 Charger (`aircraft_usb_charger`, Rev B.1)
+# Companion Avionics Ultra-Low-EMI Quick Charge 3.0 / USB-PD 3.0 Charger (`aircraft_usb_charger`, Rev B.2)
 
-**Document Status:** Rev B.1 — Universal **`6 V – 33 V` (14 V & 28 V Aircraft)** Production Design Specification (Priority #3, aligned with D-009, `REQUIREMENTS.md`, `pcb/DESIGN_STANDARDS.md`, closing all 3 `@verifier` `#120` audit defects + `#150` universal 14V/28V upgrade + `J3` datasheet height)  
-**Target Board:** `L:\Dev\emf_volt\pcb\aircraft_usb_charger\` — **Thumb-drive-sized `58.0 × 26.0 × 1.6 mm` (`1,508 mm²`)**, 4-layer `[2, 1, 1, 2]` oz ENIG FR-4, double-sided SMT, max top SMT height **`3.60 mm`** (`SH1` shield can; optional `J3` `PHD-2*4A` is **`6.60 mm`** unmated / **`11.40 mm`** mated; `J4` is `4.00 mm` unmated), max bottom height **`2.65 mm`**  
+**Document Status:** Rev B.2 — Universal **`6 V – 33 V` (14 V & 28 V Aircraft)** Production Design Specification (Priority #3, aligned with D-009, `REQUIREMENTS.md`, `pcb/DESIGN_STANDARDS.md`, `#150` universal 14V/28V upgrade, `#249` JLCPCB-neutral silkscreen `"AC USB-C REV B"`, and `#272` JLCPCB-native SMT `J2` `TYPE-C-31-M-12` `C165948` + 8× external `1.0 mm` `+`/`-` polarity silkscreen markers on `D2..D5`)  
+**Target Board:** `L:\Dev\emf_volt\pcb\aircraft_usb_charger\` — **Thumb-drive-sized `58.0 × 26.0 × 1.6 mm` (`1,508 mm²`)**, 4-layer `[2, 1, 1, 2]` oz ENIG FR-4, double-sided SMT, max top SMT height **`3.60 mm`** (`SH1` shield can; `J2` `TYPE-C-31-M-12` is **`3.26 mm`**; optional `J3` `PHD-2*4A` is **`6.60 mm`** unmated / **`11.40 mm`** mated; `J4` is `4.00 mm` unmated), max bottom height **`2.65 mm`**  
 **Primary Power Source:** **Universal `6.0 V – 33.0 V` DC** — accepts BOTH the primary 2:1 `LTC7820` converter's ultra-quiet `12–14 V` rail (lowest VHF EMI) **AND** direct `28 V` aircraft buses (`28.8 V` alternator / `32.2 V` DO-160G abnormal, `34.32 V` eFuse OVP), while staying rock-solid down to `5.2–6.0 V` engine cranking!  
-**Verification Verdict:** **`aircraft_usb_charger-run-149` 14/14 GREEN** (`0/0` ERC, `0/0/0/0` final DRC at **`>= 0.18 mm`** 2 oz outer copper rules, **`12/12` pre- & post-route scenarios PASS** incl. direct `28 V -> 9/12 V -> 32.2 V`, **`51/51` JLCPCB/LCSC live in-stock verified**, **`3/3` `nihil pcb current` copper chains PASS** `<= 16.6 °C` @ `3.75 A`, **`$44 / $34 / $28`** production COGS @ Qty 5/25/100)
+**Verification Verdict:** **`aircraft_usb_charger-run-198` 14/14 GREEN** (`0/0` ERC, `0/0/0/0` final DRC at **`>= 0.18 mm`** 2 oz outer copper rules, **`12/12` pre- & post-route scenarios PASS** incl. direct `28 V -> 9/12 V -> 32.2 V`, **`51/51` JLCPCB/LCSC live in-stock verified** incl. `C165948` `leastPatch=2`, **`3/3` `nihil pcb current` copper chains PASS** `<= 16.5 °C` @ `3.75 A`, **`0`** flagged compliance keywords across silkscreen/BOM/CPL)
 
 ---
 
@@ -23,7 +23,7 @@ Less than **1 µA** of VHF CM current on a wingtip camera or cockpit EFB USB cab
    - **`D+` / `D-` (QC 2.0/3.0 & BC1.2):** `TDK ACM2012H-900-2P-T03` (`L5`, AEC-Q200, **`-40..+105 °C`** → `+35 °C` DER-01 margin at `70 °C` ambient, `90 Ω @ 100 MHz` CM, `0.30 Ω` max DCR — zero attenuation on 0.6 V / 3.3 V QC negotiation).
    - **`CC1` / `CC2` (USB-PD 3.0 BMC):** `2× Murata BLM15HG102SN1D` (`FB2/FB3`, `1,000 Ω @ 100 MHz`, `1.1 Ω` DCR) + `2× 220 pF C0G` (`C30/C31`) directly to `USB_GND` (centered inside USB-PD 3.0 `200–600 pF` spec alongside `CYPD3175`'s internal CC capacitance).
    - **Integrated ESD & 22 V VBUS-Short Protection:** `CYPD3175` natively integrates ±8 kV contact / ±15 kV air IEC 61000-4-2 ESD and 22 V short-to-VBUS OVP on `CC1/CC2/DP0/DM0`, eliminating an external `TPD6S300A` (and eliminating any 3.3 V `VPWR` sneak path across the moat!).
-   - **Dual-Option Single-Port Output:** Onboard IPX8 5 A stainless-shielded USB-C receptacle **`J2`** (`Amphenol 124019772112A`, flush right edge) **plus** compact `2×4` `2.00 mm` external panel-mount breakout header **`J3`** (`BOOMELE PHD-2*4A`) carrying full **QC 3.0 + USB-PD 3.0 + PPS** (`2× VBUS`, `2× USB_GND/SHIELD`, `D+`, `D-`, `CC1`, `CC2`; use **either `J2` OR `J3`** per installation — silkscreened `USE J2 OR J3` on bottom face).
+   - **Dual-Option Single-Port Output:** Onboard JLCPCB-native SMT `5 A / 20 V` 16-pin shielded USB-C receptacle **`J2`** (**Korean Hroparts Elec `TYPE-C-31-M-12`, LCSC `C165948`**, `leastPatch=2`, `219k` JLCPCB stock, 4× THT shield slots, flush inside right edge at `X = 57.45 mm`, `0.0 mm` overhang) **plus** compact `2×4` `2.00 mm` external panel-mount breakout header **`J3`** (`BOOMELE PHD-2*4A`) carrying full **QC 3.0 + USB-PD 3.0 + PPS** (`2× VBUS`, `2× USB_GND/SHIELD`, `D+`, `D-`, `CC1`, `CC2`; use **either `J2` OR `J3`** per installation — silkscreened `USE J2 OR J3` on bottom face).
 5. **Universal `6–33 V` Bidirectional Input Isolation, Auto-Retry Protection & Optional Panel ON/OFF (`IN-PROT` + `IN-EMI`, `#150`):** Direct-soldered 18 AWG Tefzel flying-lead pads (`J1`, `#96`) → bidirectional `SMBJ33CA` (`D1`, `C78420`, `33 V` VRWM / `53.3 V` clamp) → input `TDK ACM70V-701-2PL-TL00` (`L1`, `80 V`) → exact **TI SLVSE94G Fig. 9-11** reverse-polarity `100 V` N-FET `Q1` (`BSC040N10NS5`, `C534334`, `1.88×` DER-01 above `53.3 V` clamp, `Source = VIN_CM`, `Drain = VIN_IN`) + `Q3` (`2N7002`) → `TPS26630RGER` (`U1`, `4.48 A` auto-retry eFuse, `5.20 V` UVLO, **`34.32 V` OVP** via `R2=220k / R3=56k / R4=10k` clamping `< 36 V` well below `LT8640S` `42 V` abs max, `R7=24.9k` on `VIN_IN` keeping `D3` live during faults at `<= 38.6 mW @ 33 V`, optional `J4` ON/OFF switch filtered by `FB4 + C38`) → `Coilcraft XAL4020-222MEC` (`L2`, `2.2 µH`) damped by an **all-`100 V` ceramic Middlebrook damper** (`R23 = 0.33 Ω` + `3× 4.7 µF 100 V 1210 X7S` `C329955`, `2.50 mm` tall, `3.03×` DER-01 @ `33 V`) + `100 V` staggered `10 pF / 100 pF / 1 nF` C0G RF shunts.
 
 ---
@@ -44,6 +44,7 @@ Every silicon/datasheet finding from Rev A (`#52`) and all three Rev B physical/
 | **8** | **Input RF moat bypass by `VIN_IN_In2.Cu` under `L1`/`J1`/`GND_IN` (`#120` Defect #2)** | Deleted `VIN_IN_In2.Cu` (`0 mm²` on `In2.Cu`!) and rotated `U1` to `(10.8, 13.0, 270°, B.Cu)` so `Q1.5 -> U1.1,2` runs as a direct `2 oz` `B.Cu` bar strictly **`X >= 8.20 mm`**; moved `Q3` to `(15.8, 12.1)` and `R2` to `(9.4, 19.2)` so **ZERO post-`L1` pours or components exist west of `X = 8.0 mm`**; bridged `VIN_EFUSE` on `In2.Cu` strictly `X >= 8.20 mm` via twin `4× 0.50 mm` via arrays! |
 | **9** | **Dead Red `/FLT` LED `D3` during eFuse shutdown (`#120` Defect #3) + `J3` height** | Rewired `R7` (`24.9 kΩ`, `38.6 mW` @ `33 V <= 50%` DER-01) from `VIN_EFUSE` → **`VIN_IN`** (reverse-polarity protected behind `Q1`, stays energized when `U1` opens `VIN_EFUSE` on OVP/OC/thermal fault so `D3` lights cleanly across `6–33 V`!). Updated `J3` (`PHD-2*4A`) height to exact datasheet **`6.60 mm`** unmated / **`11.40 mm`** mated. |
 | **10** | **Universal `6 V – 33 V` (14 V & 28 V Aircraft) Input Upgrade (`#150`)** | Drop-in same-footprint upgrades (zero PCB/enclosure change!): `D1` → **`SMBJ33CA`** (`C78420`, `53.3 V` clamp), `Q1` → **`BSC040N10NS5`** (`C534334`, `100 V` = `1.88×` clamp), `R2/R3/R4 = 220k/56k/10k` (`5.20 V` UVLO / **`34.32 V` OVP** `< 42 V` `LT8640S`), all 15 input-side MLCCs + `C15` upgraded to live-verified **`100 V`** (`>= 3.03×` DER-01 @ `33 V`), `6–33 V` Sandbox slider, and new **`aircraft_28v_direct.cscn`** scenario (`28 V -> 9/12 V -> 32.2 V` abnormal). |
+| **11** | **JLCPCB-Native SMT `J2` USB-C + External `D2..D5` Polarity Silkscreen (`#272`)** | Swapped `J2` from `124019772112A` (`C5430474`, `leastPatch=0` so JLCPCB SMT dropped it!) → **Korean Hroparts Elec `TYPE-C-31-M-12` (`LCSC C165948`, `219k` JLCPCB-native SMT stock, `leastPatch=2`, `5 A / 20 V`, 16-pin, `3.26 mm` H, `0.0 mm` overhang)** at `(53.80, 13.0, rot=90°)`; shifted `B.Cu` `C35/C30/C31` to `X=53.4` clear of `J2` NPTH pegs; added 8× crisp `1.0 mm` external `+` (Anode) / `-` (Cathode) silkscreen markers outside `D2, D3, D4, D5` (`D1` `SMBJ33CA` is bidirectional); shifted `Q1` `-0.5 mm` (`Y=4.9`) & `C3` `-0.6 mm` (`Y=8.7`) + protected `VIN_EFUSE_In2.Cu` U-channel (`<= 7.0 °C` @ `3.75 A`). |
 
 ---
 
@@ -61,15 +62,15 @@ Every silicon/datasheet finding from Rev A (`#52`) and all three Rev B physical/
 | **Total PCB Copper Drop** | **`9.6 mΩ` round-trip** (`21.2 mV` @ `2.2 A` in `run-149` post-route!) | Verified by **3/3 `nihil pcb current` PASS (`<= 16.6 °C` @ `3.75 A`)** |
 | **Total Series DC Path Resistance** | **~268 mΩ** @ 25 °C / **~308 mΩ** hot @ 85 °C (incl. both `ACM70V` chokes, `XAL4020`, `Q1`, `U1`, `U2`, `Q2`, `FB1`, `R15`) | 12 V battery (`11.73 V`) post-route pass-through = **`11.6306 V`** (well inside `11.40–12.60 V` ±5%!) |
 
-### Operating Corner Matrix (Verified in `run-149` Native Post-Route Simulation — 12/12 PASS)
+### Operating Corner Matrix (Verified in `run-198` Native Post-Route Simulation — 12/12 PASS)
 
 | Aircraft Bus Condition | `+14V_IN` Rail | 5 V / 2.85–3 A | 9 V / 2.8–3 A | 12 V / 2.2 A | `U1` Trips |
 |---|---|---|---|---|---|
-| **Direct 28 V Bus + 32.2 V Abnormal** | **28.0 → 32.2 V** | **`4.8872 V`** (regulated) | **`8.9697 V`** (regulated) | **`11.9461 V`** (regulated, `32.2 V` ride-through!) | `0` |
-| **Post-LTC7820 Alternator (`28.0 V`)** | **14.00 V** | **`4.8872 V`** (`VBUS_SW 5.0522 V`) | **`8.9134 V`** (~25 W iPad) / **`8.9697 V`** | **`11.9461 V`** (regulated) | `0` |
-| **Loaded 24 V Battery (`24.0 V`)** | **11.73 V** | **`4.8872 V`** (regulated) | **`8.9697 V`** (regulated) | **`11.6306 V`** (99% LDO pass-through, inside `11.40–12.60 V` ±5%) | `0` |
-| **Engine Cranking / Low Bus (`12.0 V`)** | **6.00 V** | **`4.8872 V`** (full 2.85 A!) | Falls back cleanly to 5 V / PPS | N/A (negotiates 5 V / PPS) | `0` |
-| **Cold-Socket (No Sink Attached)** | **14.0 / 28.0 V** | **`2.91 × 10⁻²⁸⁷ V`** (`Q2` OFF) | `0 V` (`Q2` OFF) | `0 V` (`Q2` OFF) | `0` |
+| **Direct 28 V Bus + 32.2 V Abnormal** | **28.0 → 32.2 V** | **`4.8801 V`** (regulated) | **`8.9655 V`** (regulated) | **`11.9405 V`** (regulated, `32.2 V` ride-through!) | `0` |
+| **Post-LTC7820 Alternator (`28.0 V`)** | **14.00 V** | **`4.8801 V`** (`VBUS_SW 5.0522 V`) | **`8.9062 V`** (~25 W iPad) / **`8.9655 V`** | **`11.9405 V`** (regulated) | `0` |
+| **Loaded 24 V Battery (`24.0 V`)** | **11.73 V** | **`4.8801 V`** (regulated) | **`8.9655 V`** (regulated) | **`11.6254 V`** (99% LDO pass-through, inside `11.40–12.60 V` ±5%) | `0` |
+| **Engine Cranking / Low Bus (`12.0 V`)** | **6.00 V** | **`4.8801 V`** (full 2.85 A!) | Falls back cleanly to 5 V / PPS | N/A (negotiates 5 V / PPS) | `0` |
+| **Cold-Socket (No Sink Attached)** | **14.0 / 28.0 V** | **`2.86 × 10⁻²⁸⁷ V`** (`Q2` OFF) | `0 V` (`Q2` OFF) | `0 V` (`Q2` OFF) | `0` |
 
 ---
 
@@ -118,7 +119,7 @@ KiCad origin `(0, 0)` at top-left, board center **`(29.0, 13.0)`** (zero mechani
 | **PCB Outline** | `58.0 × 26.0 × 1.6 mm` | Area `1,508 mm²`; STEP: `pcb/aircraft_usb_charger/fab/aircraft_usb_charger.step` |
 | **Mounting Holes (`H1..H4`)** | `(2.4, 2.4)`, `(55.6, 2.4)`, `(2.4, 23.6)`, `(55.6, 23.6)` | `4× Ø2.2 mm` NPTH (`#2-56×1/4"` Phillips pan self-tap into `PA612-CF15` bosses) |
 | **`J1` (18 AWG Flying Leads)** | Pin 1 `+14V` `(3.0, 10.3)`, Pin 2 `GND_IN` `(3.0, 15.7)` | Left-edge `x = 0` strain-relieved flying-lead wire exit (`Ø1.4 mm` drill / `2.75 mm` pads) |
-| **`J2` (Onboard USB-C IPX8)** | Center `(53.0, 13.0)`, rot `90°`, flush right edge `x = 58.0` | Top Z `3.55 mm` (`3.26 mm` receptacle tongue), centered at `y = 13.0` right edge |
+| **`J2` (Onboard USB-C 5 A)** | Center `(53.80, 13.0)`, rot `90°`, front face `X = 57.45 mm` (`0.55 mm` inside `58.0 mm` edge, `0.0 mm` overhang) | **Korean Hroparts `TYPE-C-31-M-12` (`C165948`)**: body `8.94 mm` wide (`Y = [8.53..17.47]`), `7.30 mm` deep, top Z **`3.26 mm`** (`0.29 mm` lower than Rev B.1 Amphenol!) |
 | **`J3` (`2×4` Panel Breakout)** | Center `(45.4, 23.6)`, rot `90°`, `2.00 mm` pitch | **`6.60 mm`** unmated / **`11.40 mm`** mated (`BOOMELE PHD-2*4A` datasheet; Enclosure #3 bay clears both!) |
 | **`J4` (`1×2` ON/OFF Header)** | Center `(7.0, 23.8)`, rot `90°`, `2.00 mm` pitch | `4.00 mm` unmated / `11.40 mm` mated (bottom-left edge wire exit bay) |
 | **`SH1` (`BMI-S-202-F`/`-C`)** | Center `(29.8, 13.0)`, `16.50 × 16.50 × 3.60 mm` | Tallest top SMT component (`L1`/`L4` are `3.50 mm`) |
@@ -161,7 +162,7 @@ Every JLCPCB SMT/THT part (**51/51 LCSC lines, 85 total components, `0` mismatch
 | `L5` | 1 | `ACM2012H-900-2P-T03` | TDK | `C448605` | 0805 4-Pin SMD | `90 Ω @ 100 MHz` CM, `0.30 Ω` DCR, **`-40..+105 °C`** AEC-Q200 |
 | `FB2..FB4` | 3 | `BLM15HG102SN1D` | Murata | `C76889` | 0402 SMD | `1,000 Ω @ 100 MHz`, `250 mA`, `1.1 Ω` DCR (`CC1`, `CC2`, `SHDN`) |
 | `D2` | 1 | `SMBJ15A` | Littelfuse | `C83846` | DO-214AA (SMB) | `15 V` VRWM, `24.4 V` clamp, `600 W` VBUS surge/ESD TVS |
-| `J2` | 1 | `124019772112A` | Amphenol CS | `C5430474` | 16-Pin Hybrid | IPX8 `5 A` USB-C receptacle, 4× THT stainless shield legs |
+| `J2` | 1 | **`TYPE-C-31-M-12`** | Korean Hroparts Elec | **`C165948`** | 16-Pin Hybrid | JLCPCB-native SMT (`leastPatch=2`, `219k` stock), `5 A / 20 V`, `3.26 mm` H, 4× THT shield slots |
 | `J3` | 1 | `PHD-2*4A` | BOOMELE | `C20701` | `2×4` `2.00 mm` THT | External panel-mount QC/PD header (`6.60 mm` unmated / `11.40 mm` mated) |
 | Input `100 V` MLCCs | 16 | `CGA6M3X7S2A475KT0Y0N` (`7×`), `CC0603KRX7R0BB104` (`5×`), `CL10B103KC8NNNC`, `CC0603JRNPO0BN102`, `GCM1885C2A101/100*` | TDK / YAGEO / Samsung / Murata | `C329955`, `C113803`, `C84709`, `C113793`, `C126576`, `C126575` | 1210 / 0603 | **`100 V`** rated (`3.03×` DER-01 @ `33 V`, `1.88×` TVS-02 @ `53.3 V`!) |
 | Output/Ctrl MLCCs | 21 | `GRM32ER71H106KA12L` (`C36`), `GRM32ER71E226KE15L` (`3×`), `GCM21BR71H105KA03L` (`3×`), `C0603C104*`, `CL10B103*`, `CL10C*` | Murata / KEMET / Samsung | See `USB_CHARGER_BOM.json` | 1210 / 0805 / 0603 | `10 µF 50 V`, `22 µF 25 V`, `1 µF 50 V`, `100n/10n/1n/220p/100p/33p/10p` |
@@ -177,42 +178,44 @@ Built with full `b.sim_param(...)` & `b.sim_ui(...)` declarations in `gen_aircra
 - **USB-C Device Controls:** `PD_VBUS_EN.plugged` (cold-socket attach toggle), `PD_FB_IDAC.v` (live QC 3.0 / PD target `0.97 V = 5 V`, `-3.03 V = 9 V`, `-6.03 V = 12 V`), presets `USB_LOAD_5V` (Phone 5 V / 2.85 A), `USB_LOAD_IPAD` (iPad 9 V / 2.8 A ~25 W), `USB_LOAD_QC` (Fast-QC 12 V / 2.2 A), and `USB_LOAD_VAR` (`1.70–50 Ω` custom slider), plus `env.ambient_c` (`-20..+70 °C`).
 - **6 Named Scenarios (`pcb/aircraft_usb_charger/scenarios/MATRIX.txt`, 12/12 PASS across 2 seeds):** `phone_5v_3a`, `ipad_9v_charging`, `qc3_12v_fast_charge`, `low_voltage_6v`, `battery_12v_qc`, and **`aircraft_28v_direct`** (`28.0 V` direct bus → `9 V` → `12 V` → `32.2 V` abnormal!).
 
-### 7.2 Full 14-Step `nihil gate pcb` Verdict (`aircraft_usb_charger-run-191`, GREEN — `#249` JLCPCB-neutral silkscreen `"AC USB-C REV B"`, identical frozen copper/BOM/CPL vs `run-149`)
+### 7.2 Full 14-Step `nihil gate pcb` Verdict (`aircraft_usb_charger-run-198`, Rev B.2 GREEN — `#249` JLCPCB-neutral `"AC USB-C REV B"` + `#272` `J2 = C165948` + 8× `1.0 mm` `+`/`-` Diode/LED Polarity Silkscreen)
 
-| Gate / Audit Step | Status | Exact Verified Metrics (`run-191`) |
+| Gate / Audit Step | Status | Exact Verified Metrics (`run-198`) |
 |---|---|---|
 | **Step 1 (`design`)** | **PASS** | 85 parts, 48 nets; `TVS-02` PASS at **`53.3 V`** `SMBJ33CA` clamp (`Q1` `100 V`, `U1` `67 V`, `C1/C2` `100 V`, `EFUSE_OVP = 1.864 V < 5.5 V`, `VIN_EFUSE/VIN_FILT <= 36 V < 42 V` `LT8640S`, `BUCK_FB <= 3.511 V < 4.0 V`); `R7 = 24.9 kΩ` on `VIN_IN` |
 | **Step 2 (`circuit` pre-route)** | **PASS (12/12)** | 6 scenarios × 2 seeds PASS (incl. `aircraft_28v_direct` `28 V -> 32.2 V`!); `STRESS-01..05, 08 = pass`; `trips(U1) = 0` |
 | **Step 5 (`erc`)** | **PASS** | **0 errors, 0 warnings** |
 | **Step 7 (`placement_drc`)** | **PASS** | **0 errors, 0 warnings, 0 parity, 0.0 mm body overhang** |
-| **Step 8 (`route`)** | **PASS** | **100% closed: 1,550 tracks, 195 vias, 0 open nets** (`negotiated` router; `0` outer tracks `< 0.18 mm`; `0` post-`L1` pours west of `X = 8.0 mm`) |
-| **Step 10 (`pours` & `copper`)** | **PASS** | Extracted into `aircraft_usb_charger_netlist.json` (`sha256: b5cdf565...e66f`): **272 pads, 1,550 tracks, 195 vias, 32 zones (46 polygons) on 48 nets** (`fields.re.distance_m = 3.0`) |
-| **Step 11 (`stages` & `labels`)** | **PASS** | 5 stages (`IN-PROT`, `IN-EMI`, `SW-CORE`, `PD-QC`, `USB-EMI`), `labels: 0 overlaps, no slot []`, `stages draw/check: exit 0` |
-| **Step 12 (`final_drc`)** | **PASS** | **0 errors, 0 warnings, 0 unconnected, 0 parity** (enforcing **`0.18 mm`** 2 oz outer copper clearances!) |
-| **Step 12 (`circuit_post_route`)** | **PASS (12/12)** | Real copper extraction (`STRESS-01..05, 08 = pass`): `phone_5v_3a` cold-socket `2.91e-287 V`, `USB_VBUS = 4.8872 V`; `ipad_9v_charging` `8.9134 V`; `qc3_12v_fast_charge` `8.9697 / 11.9461 V`; `low_voltage_6v` `4.8872 V`; `battery_12v_qc` **`11.6306 V`**; **`aircraft_28v_direct` (`28→32.2 V`) `8.9697 / 11.9461 V`**, `trips(U1) = 0`! |
-| **Step 13 (`distributor`)** | **PASS** | **51/51** JLCPCB/LCSC lines live-verified (`0` mismatch, `0` failed, `0` unverified) |
-| **Step 14 (`fab` & `step`)** | **PASS** | 19 fab files in `pcb/aircraft_usb_charger/fab/` + `fab/aircraft_usb_charger.step` (`2,043,276 B`, `sha256: e1271068...47ff`) |
+| **Step 8 (`route`)** | **PASS** | **100% closed in `21.8 s`: 1,475 track segments, 197 vias, 0 open nets** (`negotiated` router; `0` outer tracks `< 0.18 mm`; `0` post-`L1` pours west of `X = 8.0 mm`; protected `VIN_EFUSE` `In2.Cu` U-channel) |
+| **Step 10 (`pours` & `copper`)** | **PASS** | Extracted into `aircraft_usb_charger_netlist.json` (`sha256: 123bf3b8...7120`): **270 pads, 1,475 tracks, 197 vias, 32 zones (43 polygons) on 48 nets** (`fields.re.distance_m = 3.0`) |
+| **Step 11 (`stages` & `labels`)** | **PASS** | 5 stages (`IN-PROT`, `IN-EMI`, `SW-CORE`, `PD-QC`, `USB-EMI`), `labels: 0 overlaps, no slot []`, `stages draw/check: exit 0`; 8× external `1.0 mm` `+`/`-` polarity markers on `D2..D5`; `0` flagged compliance strings |
+| **Step 12 (`final_drc`)** | **PASS** | **0 errors, 0 warnings, 0 unconnected, 0 parity** (enforcing **`0.18 mm`** 2 oz outer copper clearances & `1.0 mm` silkscreen height!) |
+| **Step 12 (`circuit_post_route`)** | **PASS (12/12)** | Real copper extraction (`STRESS-01..05, 08 = pass`): `phone_5v_3a` cold-socket `2.86e-287 V`, `USB_VBUS = 4.8801 V`; `ipad_9v_charging` `8.9062 V`; `qc3_12v_fast_charge` `8.9655 / 11.9405 V`; `low_voltage_6v` `4.8801 V`; `battery_12v_qc` **`11.6254 V`**; **`aircraft_28v_direct` (`28→32.2 V`) `8.9655 / 11.9405 V`**, `trips(U1) = 0`! |
+| **Step 13 (`distributor`)** | **PASS** | **51/51** JLCPCB/LCSC lines live-verified (`0` mismatch, `0` failed, `0` unverified — incl. **`J2 = C165948` `TYPE-C-31-M-12`**!) |
+| **Step 14 (`fab` & `step`)** | **PASS** | 19 fab files in `pcb/aircraft_usb_charger/fab/` + `fab/aircraft_usb_charger.step` (`2,046,349 B`, `sha256: 969c6ed7...e27a`) |
 
 ### 7.3 `nihil pcb current` 3-Chain IPC-2221B Copper Ampacity Audit (`3.0 A × 1.25 = 3.75 A`, `<= 20 °C` Budget)
 Verified via `nihil --project L:\Dev\emf_volt pcb current aircraft_usb_charger --out L:\Dev\emf_volt\docs\usb_charger\chains` (**exit 0: `3 chains, 3 pass, 0 fail, 0 error`**):
 
 | Copper Chain | Path (`14` Power Legs Total) | Worst Cut / Bottleneck | Verified Rise @ `3.75 A` | Verdict |
 |---|---|---|---|---|
-| **Chain 1: `input_14v_to_buck`** | `J1.1 -> L1.1 (+14V_IN: 0.9 °C) -> Q1 (VIN_CM: 4.7 °C) -> U1 (VIN_IN: 11.5 °C) -> L2.1 (VIN_EFUSE: 16.6 °C) -> U2 (VIN_FILT: 6.5 °C)` | Stage 4 (`VIN_EFUSE` `0.69 mm F.Cu = 0.0479 mm²`) | **`16.6 °C`** (`+3.4 °C` margin) | **PASS** |
-| **Chain 2: `buck_to_usbc_vbus`** | `U2 -> L3.1 (BUCK_SW: 2.2 °C) -> Q2 (VBUS_SW: 7.9 °C) -> FB1.1 (VBUS_PRE: 0.7/16.3/14.5 °C) -> L4.2 (VBUS_FB: 4.5 °C) -> J2 (USB_VBUS: 14.4 °C)` | Stage 4 (`5× 0.40 mm` vias = `0.1257 mm²`) | **`16.3 °C`** (`+3.7 °C` margin) | **PASS** |
-| **Chain 3: `usbc_to_input_gnd_return`** | `J2 -> L4.4 (USB_GND: 13.0 °C) -> R15.1 (USB_GND_PRE: 2.7/16.3 °C) -> L1.3 (GND: 2.3/9.0/7.7 °C) -> J1.2 (GND_IN: 1.3 °C)` | Stage 3 (`4× 0.50 mm` vias = `0.1257 mm²`) | **`16.3 °C`** (`+3.7 °C` margin) | **PASS** |
+| **Chain 1: `input_14v_to_buck`** | `J1.1 -> L1.1 (+14V_IN: 0.9 °C) -> Q1 (VIN_CM: 4.7 °C) -> U1 (VIN_IN: 11.7 °C) -> L2.1 (VIN_EFUSE: 7.0 °C) -> U2 (VIN_FILT: 5.2 °C)` | Stage 3 (`VIN_IN` `0.85 mm B.Cu = 0.0590 mm²`) | **`11.7 °C`** (`+8.3 °C` margin) | **PASS** |
+| **Chain 2: `buck_to_usbc_vbus`** | `U2 -> L3.1 (BUCK_SW: 2.2 °C) -> Q2 (VBUS_SW: 7.9 °C) -> FB1.1 (VBUS_PRE: 13.0 °C) -> L4.2 (VBUS_FB: 4.3 °C) -> J2 (USB_VBUS: 13.6 °C)` | Stage 5 (`USB_VBUS` `0.59 mm F.Cu + 0.19 mm B.Cu = 0.0540 mm²`) | **`13.6 °C`** (`+6.4 °C` margin) | **PASS** |
+| **Chain 3: `usbc_to_input_gnd_return`** | `J2 -> L4.4 (USB_GND: 13.0 °C) -> R15.1 (USB_GND_PRE: 2.7/16.3 °C) -> L1.3 (GND: 2.0/16.5/7.7 °C) -> J1.2 (GND_IN: 1.0 °C)` | Stage 5 (`GND_In1.Cu` `3.58 mm = 0.1248 mm²`) | **`16.5 °C`** (`+3.5 °C` margin) | **PASS** |
 
-### Release Artifact Checksums (`run-191`, `#249` JLCPCB-Neutral Silkscreen)
-- `pcb/aircraft_usb_charger/fab/aircraft_usb_charger_gerbers.zip` (`176,257 B`): `sha256 = 6729539d501b59fa2fab72d0d2c957aceb07a5d4f1953f4041b5c5d8c66ec8f7`
-- `pcb/aircraft_usb_charger/fab/BOM_aircraft_usb_charger.csv` (`3,137 B`): `sha256 = 6ecce36575e833930c97e5a254f56c429f35ce69a06de5efb2eec296cf812f2b` *(unchanged)*
-- `pcb/aircraft_usb_charger/fab/CPL_aircraft_usb_charger.csv` (`3,007 B`): `sha256 = fc2e263f371d4a8cc29a1b3dad10a815911e7fea5d11e10973148123cdaf22a9` *(unchanged)*
-- `pcb/aircraft_usb_charger/fab/aircraft_usb_charger.step` (`2,043,276 B`): `sha256 = cccaf442351a1babda10824fb9eae43aaef43c9af6d694046fbcd3e0a1066f6d`
-- `pcb/aircraft_usb_charger/aircraft_usb_charger_netlist.json` (`1,422,305 B`): `sha256 = edfd6bc7c3a7062abc5cf90dddeb2ebf59653a64d22225de3e1e55914244f2d9`
+### Release Artifact Checksums (`run-198`, Rev B.2)
+- `pcb/aircraft_usb_charger/gen_aircraft_usb_charger.py` (`86,653 B`): `sha256 = af27f15555332313afc06cd6b8604da861910fbe9fd29ffc380cee813b31bf60`
+- `pcb/aircraft_usb_charger/kicad/aircraft_usb_charger.kicad_pcb` (`1,151,474 B`): `sha256 = 45f61f3d20fec6a73fff6c6c1fc97ddf268f1140c37842302ffb728ffa695d60`
+- `pcb/aircraft_usb_charger/fab/aircraft_usb_charger_gerbers.zip` (`176,837 B`): `sha256 = d7a28f09f2b995a8fd979c55b271032246d230739083fa94b59e37016a371ea1`
+- `pcb/aircraft_usb_charger/fab/BOM_aircraft_usb_charger.csv` (`3,133 B`): `sha256 = 6dcff387a96acaa0012a76804d90af3b55d9bb9099da23c3f892bc62a2b12779`
+- `pcb/aircraft_usb_charger/fab/CPL_aircraft_usb_charger.csv` (`3,007 B`): `sha256 = 31d2f0ccd40bc66b3701bc6abfff4a16133768bd553830c4bccd6a9a6f7c6f14`
+- `pcb/aircraft_usb_charger/fab/aircraft_usb_charger.step` (`2,046,349 B`): `sha256 = 969c6ed709e9ac0af03ad02f7efdaceca0c4f7f870ec7f53c11293896f76e27a`
+- `pcb/aircraft_usb_charger/aircraft_usb_charger_netlist.json` (`1,424,282 B`): `sha256 = 123bf3b8df2cdce22b5f9367fea5a828d84bc4e9f592f9eeb7b0b63c965e7120`
 
 ### Visual Renders & Copper-Chain SVGs (`docs/usb_charger/`)
-- `aircraft_usb_charger_top.png` — 1920×1080 KiCad raytraced top assembly view (`F.Cu`)
-- `aircraft_usb_charger_bottom.png` — 1920×1080 KiCad raytraced bottom ground-isolation view (`GND_IN` / `GND` / `USB_GND`)
-- `aircraft_usb_charger_3d_iso.png` — 1920×1080 3-D isometric view
-- `aircraft_usb_charger_layout.svg` — Native Nihil vector layout (58 × 26 mm, 89 parts, 1,550 tracks, 195 vias, 32 zones)
+- `aircraft_usb_charger_top.png` — 1800×1000 KiCad high-quality top assembly view (`F.Cu`, showing `J2 TYPE-C-31-M-12`, `"AC USB-C REV B"`, and `D3`/`D4` `+`/`-` polarity silkscreen)
+- `aircraft_usb_charger_bottom.png` — 1800×1000 KiCad high-quality bottom ground-isolation view (`GND_IN` / `GND` / `USB_GND`, `"USE J2 OR J3"`, and `D2`/`D5` `+`/`-` polarity silkscreen)
+- `aircraft_usb_charger_3d_iso.png` — 1800×1100 3-D isometric view
+- `aircraft_usb_charger_layout.svg` — Vector PCB layout (58 × 26 mm, 85 parts, 1,475 tracks, 197 vias, 32 zones)
 - `aircraft_usb_charger.svg` — Full KiCad schematic vector export
 - `chains/aircraft_usb_charger_copper_chains.json` + 3 per-chain annotated SVGs (`input_14v_to_buck`, `buck_to_usbc_vbus`, `usbc_to_input_gnd_return`)

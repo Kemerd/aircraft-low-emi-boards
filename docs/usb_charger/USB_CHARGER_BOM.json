@@ -1,7 +1,7 @@
 {
   "schema": "emf_volt-bom/1",
   "board": "aircraft_usb_charger",
-  "revision": "B.1",
+  "revision": "B.2",
   "priority": 3,
   "decision_ref": "D-009",
   "dimensions_mm": {
@@ -42,7 +42,7 @@
   },
   "output_interface": {
     "onboard_usbc_ref": "J2",
-    "onboard_usbc_mpn": "124019772112A",
+    "onboard_usbc_mpn": "TYPE-C-31-M-12",
     "external_panel_header_ref": "J3",
     "external_panel_header_mpn": "PHD-2*4A",
     "external_panel_header_pinout": {
@@ -153,7 +153,7 @@
     {"ref": "L5", "qty": 1, "mpn": "ACM2012H-900-2P-T03", "manufacturer": "TDK", "lcsc": "C448605", "footprint": "Inductor_SMD:L_CommonModeChoke_Coilank_ACM2012", "value": "90R@100M 105C", "z_100mhz_ohm": 90.0, "i_rated_a": 0.30, "dcr_max_ohm": 0.30, "temp_max_c": 105.0},
     {"ref": "FB2, FB3, FB4", "qty": 3, "mpn": "BLM15HG102SN1D", "manufacturer": "Murata", "lcsc": "C76889", "footprint": "Inductor_SMD:L_0402_1005Metric", "value": "1k@100M", "z_100mhz_ohm": 1000.0, "i_rated_a": 0.25, "dcr_max_ohm": 1.1},
     {"ref": "D2", "qty": 1, "mpn": "SMBJ15A", "manufacturer": "Littelfuse", "lcsc": "C83846", "footprint": "Diode_SMD:D_SMB", "value": "SMBJ15A", "vrwm_v": 15.0, "vbr_min_v": 16.7, "vc_max_v": 24.4, "p_peak_w": 600.0},
-    {"ref": "J2", "qty": 1, "mpn": "124019772112A", "manufacturer": "Amphenol CS", "lcsc": "C5430474", "footprint": "Connector_USB:USB_C_Receptacle_Amphenol_124019772112A", "value": "USB-C 5A", "i_vbus_a": 5.0, "ip_rating": "IPX8"},
+    {"ref": "J2", "qty": 1, "mpn": "TYPE-C-31-M-12", "manufacturer": "Korean Hroparts Elec", "lcsc": "C165948", "footprint": "Connector_USB:USB_C_Receptacle_HRO_TYPE-C-31-M-12", "value": "USB-C 5A", "i_vbus_a": 5.0, "height_mm": 3.26, "least_patch_number": 2},
     {"ref": "J3", "qty": 1, "mpn": "PHD-2*4A", "manufacturer": "BOOMELE", "lcsc": "C20701", "footprint": "Connector_PinHeader_2.00mm:PinHeader_2x04_P2.00mm_Vertical", "value": "EXT QC/PD USB", "i_pin_a": 2.0, "height_mm": 6.60},
     {"ref": "C4, C6, C39, C40, C7, C10, C12", "qty": 7, "mpn": "CGA6M3X7S2A475KT0Y0N", "manufacturer": "TDK", "lcsc": "C329955", "footprint": "Capacitor_SMD:C_1210_3225Metric", "value": "4.7uF 100V X7S", "c_uf": 4.7, "v_rated_v": 100.0},
     {"ref": "C36", "qty": 1, "mpn": "GRM32ER71H106KA12L", "manufacturer": "Murata", "lcsc": "C77102", "footprint": "Capacitor_SMD:C_1210_3225Metric", "value": "10uF 50V X7R", "c_uf": 10.0, "v_rated_v": 50.0},
