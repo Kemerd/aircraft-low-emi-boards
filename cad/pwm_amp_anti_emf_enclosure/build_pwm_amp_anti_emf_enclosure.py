@@ -59,6 +59,7 @@ if not os.environ.get("NIHIL_FASTENER_TABLE") and _NIHIL_FASTENER_TABLE.is_file(
 
 import cadquery as cq  # noqa: E402
 import cad_export as cx  # noqa: E402
+import cad_fillets as cf  # noqa: E402
 import fastening  # noqa: E402
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -420,11 +421,32 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
     """
     p_fx = fx.part("base_tray", PRIMARY_MATERIAL, assembly=STEM)
 
-    # 1. Core perimeter tray (156.0 x 76.0 x 16.4 mm) & internal under-board/PCB cavity
+    # 1. Core perimeter tray (156.0 x 76.0 x 16.4 mm) + +/-Y mounting ears fused BEFORE hollowing for clean 3D tab fillets!
     base = box_at(-p["out_w"] / 2.0, p["out_w"] / 2.0, -p["out_h"] / 2.0, p["out_h"] / 2.0, p["z_base_bot"], p["z_split"])
-    base = base.cut(box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, p["z_floor_top"], p["z_split"] + 0.3))
 
-    # 2. Fuse 4x integral PA612-CF15 corner PCB bosses at H1..H4 (R = 4.6 mm -> 3.11 mm wall around #6-32 pilot!)
+    # 2. Fuse 4x corner #6-32 self-tap lid pilasters at (+/-80.2, +/-33.5), flush with Y = +/-38.0
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
+            px, py = sx * p["lid_boss_x"], sy * p["lid_boss_y"]
+            base = base.union(cylinder_z(px, py, p["z_base_bot"], p["z_split"], 2.0 * p["lid_boss_r"]))
+            bx0 = p["out_w"] / 2.0 - 0.5 if sx > 0 else px
+            bx1 = px if sx > 0 else -p["out_w"] / 2.0 + 0.5
+            base = base.union(box_at(bx0, bx1, py - p["lid_boss_r"], py + p["lid_boss_r"], p["z_base_bot"], p["z_split"]))
+
+    # 3. Fuse 4x captive #8-32 airframe mounting ears on +/-Y flanks (X = +/-39..+/-53, Y = +/-38..+/-53, Z = 0..5.6 mm)
+    for sx in (-1.0, 1.0):
+        ex0 = sx * p["ear_x"] - p["ear_w"] / 2.0
+        ex1 = sx * p["ear_x"] + p["ear_w"] / 2.0
+        for sy in (-1.0, 1.0):
+            ey0 = p["out_h"] / 2.0 - 0.5 if sy > 0 else -p["ear_y_outer"]
+            ey1 = p["ear_y_outer"] if sy > 0 else -p["out_h"] / 2.0 + 0.5
+            base = base.union(box_at(ex0, ex1, ey0, ey1, p["z_base_bot"], p["ear_h"]))
+
+    # 3b. Surgical R1.5 mm continuous 3D root fillets on all 4 +/-Y mounting tabs (1.33 mm flat rim to #8-32 hex pocket!)
+    base = cf.fillet_ear_roots_y(base, p["out_h"] / 2.0, p["ear_h"], [-p["ear_x"], p["ear_x"]], p["ear_w"] / 2.0, 1.5)
+
+    # 4. Hollow internal PCB cavity & fuse 4x integral PA612-CF15 corner PCB bosses at H1..H4 + cut captive hex pockets
+    base = base.cut(box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, p["z_floor_top"], p["z_split"] + 0.3))
     boss_r = 4.6
     for mh in spec["mounting_holes_mm"]:
         mx, my = float(mh["x"]), float(mh["y"])
@@ -435,24 +457,8 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
         x0_b = mx if mx > 0 else -p["cav_w"] / 2.0 - 0.5
         x1_b = p["cav_w"] / 2.0 + 0.5 if mx > 0 else mx
         base = base.union(box_at(x0_b, x1_b, my - boss_r, my + boss_r, p["z_base_bot"], p["z_pcb_bot"]))
-
-    # 3. Fuse 4x corner #6-32 self-tap lid pilasters at (+/-80.2, +/-33.5), flush with Y = +/-38.0
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
-            px, py = sx * p["lid_boss_x"], sy * p["lid_boss_y"]
-            base = base.union(cylinder_z(px, py, p["z_base_bot"], p["z_split"], 2.0 * p["lid_boss_r"]))
-            bx0 = p["out_w"] / 2.0 - 0.5 if sx > 0 else px
-            bx1 = px if sx > 0 else -p["out_w"] / 2.0 + 0.5
-            base = base.union(box_at(bx0, bx1, py - p["lid_boss_r"], py + p["lid_boss_r"], p["z_base_bot"], p["z_split"]))
-
-    # 4. Fuse 4x captive #8-32 airframe mounting ears on +/-Y flanks (X = +/-39..+/-53, Y = +/-38..+/-53, Z = 0..5.6 mm)
-    for sx in (-1.0, 1.0):
-        ex0 = sx * p["ear_x"] - p["ear_w"] / 2.0
-        ex1 = sx * p["ear_x"] + p["ear_w"] / 2.0
-        for sy in (-1.0, 1.0):
-            ey0 = p["out_h"] / 2.0 - 0.5 if sy > 0 else -p["ear_y_outer"]
-            ey1 = p["ear_y_outer"] if sy > 0 else -p["out_h"] / 2.0 + 0.5
-            base = base.union(box_at(ex0, ex1, ey0, ey1, p["z_base_bot"], p["ear_h"]))
             base = base.cut(hex_prism_z(sx * p["ear_x"], sy * p["ear_y"], p["ear_h"] - p["hex_8_32_depth"], p["ear_h"] + 0.3, p["hex_8_32_af"]))
 
     # 5. Fuse +/-X per-stud strain-relief cable-lacing lips (4 slots on -X under J4/J5/J2/J6; 2 slots on +X under J1/J3!)

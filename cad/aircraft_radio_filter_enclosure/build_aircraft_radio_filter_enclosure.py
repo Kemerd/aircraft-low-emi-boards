@@ -60,6 +60,7 @@ if not os.environ.get("NIHIL_FASTENER_TABLE") and _NIHIL_FASTENER_TABLE.is_file(
 
 import cadquery as cq  # noqa: E402
 import cad_export as cx  # noqa: E402
+import cad_fillets as cf  # noqa: E402
 import fastening  # noqa: E402
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -415,25 +416,10 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
     """
     p_fx = fx.part("base_tray", PRIMARY_MATERIAL, assembly=STEM)
 
-    # 1. Core perimeter tray (102.0 x 174.0 x 16.4 mm) & internal under-board/PCB cavity
+    # 1. Core perimeter tray (102.0 x 174.0 x 16.4 mm) + pilasters & +/-Y mounting tabs fused BEFORE hollowing!
     base = box_at(-p["out_w"] / 2.0, p["out_w"] / 2.0, -p["out_h"] / 2.0, p["out_h"] / 2.0, p["z_base_bot"], p["z_split"])
-    base = base.cut(box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, p["z_floor_top"], p["z_split"] + 0.3))
 
-    # 2. Fuse 6x integral PA612-CF15 PCB standoff bosses at H1..H6 (Z = 0.0 .. 9.0 mm, R = 4.6 mm -> 3.11 mm wall!)
-    boss_r = 4.6
-    for mh in spec["mounting_holes_mm"]:
-        mx, my = float(mh["x"]), float(mh["y"])
-        base = base.union(cylinder_z(mx, my, p["z_base_bot"], p["z_pcb_bot"], 2.0 * boss_r))
-        # Fuse cleanly into nearest +/-Y wall so zero thin sliver gap can exist
-        y0_b = my if my > 0 else -p["cav_h"] / 2.0 - 0.5
-        y1_b = p["cav_h"] / 2.0 + 0.5 if my > 0 else my
-        base = base.union(box_at(mx - boss_r, mx + boss_r, y0_b, y1_b, p["z_base_bot"], p["z_pcb_bot"]))
-        if abs(mx) > 10.0:
-            x0_b = mx if mx > 0 else -p["cav_w"] / 2.0 - 0.5
-            x1_b = p["cav_w"] / 2.0 + 0.5 if mx > 0 else mx
-            base = base.union(box_at(x0_b, x1_b, my - boss_r, my + boss_r, p["z_base_bot"], p["z_pcb_bot"]))
-
-    # 3. Fuse 4x flush-width +/-Y corner #6-32 self-tapping lid pilasters at (+/-46.5, +/-89.2)
+    # 2. Fuse 4x flush-width +/-Y corner #6-32 self-tapping lid pilasters at (+/-46.5, +/-89.2)
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
             px, py = sx * p["lid_boss_x"], sy * p["lid_boss_y"]
@@ -442,7 +428,7 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
             by1 = py if sy > 0 else -p["out_h"] / 2.0 + 0.5
             base = base.union(box_at(px - p["lid_boss_r"], px + p["lid_boss_r"], by0, by1, p["z_base_bot"], p["z_split"]))
 
-    # 4. Fuse 4x captive #8-32 airframe mounting ears on +/-Y ends (X = +/-37..+/-51, Y = +/-87..+/-108, Z = 0..5.6 mm)
+    # 3. Fuse 4x captive #8-32 airframe mounting ears on +/-Y ends (X = +/-37..+/-51, Y = +/-87..+/-108, Z = 0..5.6 mm)
     for sx in (-1.0, 1.0):
         ex0 = sx * p["ear_x"] - p["ear_w"] / 2.0
         ex1 = sx * p["ear_x"] + p["ear_w"] / 2.0
@@ -450,7 +436,40 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
             ey0 = p["out_h"] / 2.0 - 0.5 if sy > 0 else -p["ear_y_outer"]
             ey1 = p["ear_y_outer"] if sy > 0 else -p["out_h"] / 2.0 + 0.5
             base = base.union(box_at(ex0, ex1, ey0, ey1, p["z_base_bot"], p["ear_h"]))
-            # Cut top-open 11/32 in (8.95 mm AF) anti-rotation hex pocket (Z = 2.60 .. 5.60 mm -> 2.60 mm solid floor!)
+
+    # 3b. Surgical R1.4 mm support-free concave root fillets around all 4 +/-Y mounting tabs (pilaster arc + flat wall + inboard side!)
+    ear_x_in = p["ear_x"] - p["ear_w"] / 2.0  # 37.0 mm
+    clip_box = box_at(-p["out_w"] / 2.0, p["out_w"] / 2.0, -p["ear_y_outer"], p["ear_y_outer"], p["z_base_bot"], p["ear_h"] + 2.0)
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
+            px, py = sx * p["lid_boss_x"], sy * p["lid_boss_y"]
+            # Revolved R1.4 mm upward concave fillet collar wrapping the flush corner pilaster (clipped strictly to |X|<=51!)
+            collar = cf.concave_cyl_collar(px, py, p["lid_boss_r"], p["ear_h"], 1.4).intersect(clip_box)
+            base = base.union(collar)
+            # Horizontal R1.4 mm upward fillet along the flat +/-Y wall segment between X = +/-37.0 and pilaster edge +/-42.5
+            fx0, fx1 = (ear_x_in, p["lid_boss_x"] - p["lid_boss_r"] + 0.5) if sx > 0 else (-(p["lid_boss_x"] - p["lid_boss_r"] + 0.5), -ear_x_in)
+            base = base.union(cf.concave_fillet_y(fx0, fx1, sy * p["out_h"] / 2.0, p["ear_h"], 1.4, sy))
+            # Horizontal R1.4 mm upward fillet along the short inboard pilaster bridge (|X| = 42.0, |Y| = 87.0..89.2)
+            by0, by1 = (p["out_h"] / 2.0, p["lid_boss_y"]) if sy > 0 else (-p["lid_boss_y"], -p["out_h"] / 2.0)
+            base = base.union(cf.concave_fillet_x(by0, by1, sx * (p["lid_boss_x"] - p["lid_boss_r"]), p["ear_h"], 1.4, -sx))
+            # Vertical R1.4 mm inboard side root fillet where the ear meets the +/-Y wall at (|X| = 37.0, |Y| = 87.0)
+            base = base.union(cf.vertical_corner_fillet_z(sx * ear_x_in, sy * p["out_h"] / 2.0, p["z_base_bot"], p["ear_h"], 1.4, -sx, sy))
+
+    # 4. Hollow internal PCB cavity, fuse 6x integral PA612-CF15 PCB bosses at H1..H6 & cut captive hex pockets
+    base = base.cut(box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, p["z_floor_top"], p["z_split"] + 0.3))
+    boss_r = 4.6
+    for mh in spec["mounting_holes_mm"]:
+        mx, my = float(mh["x"]), float(mh["y"])
+        base = base.union(cylinder_z(mx, my, p["z_base_bot"], p["z_pcb_bot"], 2.0 * boss_r))
+        y0_b = my if my > 0 else -p["cav_h"] / 2.0 - 0.5
+        y1_b = p["cav_h"] / 2.0 + 0.5 if my > 0 else my
+        base = base.union(box_at(mx - boss_r, mx + boss_r, y0_b, y1_b, p["z_base_bot"], p["z_pcb_bot"]))
+        if abs(mx) > 10.0:
+            x0_b = mx if mx > 0 else -p["cav_w"] / 2.0 - 0.5
+            x1_b = p["cav_w"] / 2.0 + 0.5 if mx > 0 else mx
+            base = base.union(box_at(x0_b, x1_b, my - boss_r, my + boss_r, p["z_base_bot"], p["z_pcb_bot"]))
+    for sx in (-1.0, 1.0):
+        for sy in (-1.0, 1.0):
             base = base.cut(hex_prism_z(sx * p["ear_x"], sy * p["ear_y"], p["ear_h"] - p["hex_8_32_depth"], p["ear_h"] + 0.3, p["hex_8_32_af"]))
 
     # 5. Fuse compact 4.0 mm/side +/-X per-channel cable-lacing rails (overall width 110.0 mm, 2.0 mm outer bar!)

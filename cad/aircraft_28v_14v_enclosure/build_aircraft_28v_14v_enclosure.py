@@ -64,6 +64,7 @@ if not os.environ.get("NIHIL_FASTENER_TABLE"):
 
 import cadquery as cq  # noqa: E402
 import cad_export as cx  # noqa: E402
+import cad_fillets as cf  # noqa: E402
 import fastening  # noqa: E402
 
 # ---------------------------------------------------------------------------------------------------------------------
@@ -378,18 +379,17 @@ def build_base_tray(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wor
     h_lid_pilot = base_fx.hole("self_tap", LID_SCREW_SIZE, face="+z", depth=p["lid_pilot_depth"], feature="lid corner pilaster #6-32 self-tap pilot", count=4)
     h_s8_stud = base_fx.hole("clearance", MOUNT_STUD_SIZE, face="+z", fit="normal", feature="captive #8-32 aircraft mounting stud", count=4)
 
-    # 1. Core slim perimeter shell (2.4 mm walls & floor, 1.2 mm inner corner fillet clears rectangular PCB!)
+    # 1. Core slim perimeter shell fused with mounting ears BEFORE hollowing so continuous 3D tab root fillets wrap cleanly!
     outer_shell = rounded_rect_prism(p["tray_w"], p["tray_h"], 0.0, p["z_split"], r=3.6)
-    inner_cav = rounded_rect_prism(p["cav_w"], p["cav_h"], p["z_floor"], p["z_split"] + 1.0, r=1.2)
-    body = outer_shell.cut(inner_cav)
 
-    # 2. Four tucked corner lid pilasters (R=4.2 mm -> 2.2 mm wall around 4.0 mm CNC Kitchen M3 brass insert!)
+    # 2. Four tucked corner lid pilasters (R=4.5 mm -> 9.0 mm OD > 7.71 mm 2.2D min!)
+    body = outer_shell
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
             pilaster = cylinder_z(sx * p["lid_boss_x"], sy * p["lid_boss_y"], 0.0, p["z_split"], 2.0 * p["lid_boss_r"])
             body = body.union(pilaster)
 
-    # 3. Four sleek, ultra-clean captive #8-32 aircraft mounting ears (138 MPa PA612-CF15 -> zero bulky gussets, 0 overhang!)
+    # 3. Four sleek captive #8-32 aircraft mounting ears (R1.4 mm 3D root fillets eliminate 90-deg Z-layer notch stress!)
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
             ex, ey = sx * p["ear_x"], sy * p["ear_y"]
@@ -406,6 +406,13 @@ def build_base_tray(spec: dict, p: dict, fx: fastening.Standard) -> tuple[cq.Wor
                 .extrude(p["ear_h"])
             )
             body = body.union(lobe).union(neck)
+
+    # 3b. Surgical R1.4 mm continuous 3D root fillets on all 4 mounting ear tabs (top + vertical seams, 0.79 mm flat rim to hex!)
+    body = cf.fillet_ear_roots_y(body, p["tray_h"] / 2.0, p["ear_h"], [-p["ear_x"], p["ear_x"]], p["ear_r"], 1.4)
+
+    # Hollow internal PCB cavity after outer ear root fillets
+    inner_cav = rounded_rect_prism(p["cav_w"], p["cav_h"], p["z_floor"], p["z_split"] + 1.0, r=1.2)
+    body = body.cut(inner_cav)
 
     # 4. Sleek integrated cable-lacing / zip-tie strain-relief lips at -X (28V IN) and +X (14V OUT)
     for sx in (-1.0, 1.0):

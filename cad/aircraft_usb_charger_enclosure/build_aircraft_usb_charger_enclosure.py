@@ -68,6 +68,7 @@ if not os.environ.get("NIHIL_FASTENER_TABLE"):
 
 import cadquery as cq  # noqa: E402
 import cad_export as cx  # noqa: E402
+import cad_fillets as cf  # noqa: E402
 import fastening  # noqa: E402
 
 STEM = "aircraft_usb_charger_enclosure"
@@ -189,7 +190,7 @@ def compute_params(spec: dict, fx) -> dict:
 
     # Two sturdy center-flank #6-32 mounting ears at (0.0, +/-21.4 mm) — 42.8 mm pitch, 5/16 in Nyloc clearance
     ear_x = 0.0
-    ear_y = tray_h / 2.0 + 5.6                   # 21.4 mm (5.6 mm flange reach past outer wall)
+    ear_y = tray_h / 2.0 + 5.6                   # 21.4 mm (5.6 mm flange reach -> R1.2 mm tab fillet leaves 0.97 mm flat screw seat!)
     ear_r = 5.8                                  # 11.6 mm lobe OD -> 3.64 mm solid radial wall around #6-32 bore
     ear_h = 4.6                                  # 4.6 mm solid PA612-CF15 ear thickness (11.28 mm stud drop below Z=0)
 
@@ -309,17 +310,36 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
     """Construct the ultra-compact PA612-CF15 base tray with integral #2-56 corner bosses, #6-32 ears & -X tie lip."""
     p_fx = fx.part("base_tray", PRIMARY_MATERIAL, assembly=STEM)
 
-    # 1. Outer solid shell (63.6 x 31.6 x 10.4 mm) hollowed to leave 2.0 mm walls & floor
-    base = box_at(-p["tray_w"] / 2.0, p["tray_w"] / 2.0, -p["tray_h"] / 2.0, p["tray_h"] / 2.0, 0.0, p["z_split"])
-    cav = box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, p["z_floor"], p["z_split"] + 0.2)
-    base = base.cut(cav)
+    # 1. Outer solid shell (63.6 x 31.6 x 10.4 mm) + external features fused BEFORE hollowing so continuous 3D root fillets wrap cleanly!
+    tw2, th2 = p["tray_w"] / 2.0, p["tray_h"] / 2.0
+    base = box_at(-tw2, tw2, -th2, th2, 0.0, p["z_split"])
 
     # 2. Fuse 4x corner #6-32 self-tapping lid pilasters (R = 4.2 mm -> 8.4 mm OD > 7.71 mm 2.2D min)
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
             base = base.union(cylinder_z(sx * p["lid_boss_x"], sy * p["lid_boss_y"], 0.0, p["z_split"], 2.0 * p["lid_boss_r"]))
 
-    # 3. Fuse 4x integral PA612-CF15 corner PCB standoff shelves (R = 2.85 mm fused into tray walls -> >= 1.92 mm wall!)
+    # 3. Fuse 2x center-flank sturdy #6-32 airframe mounting ears at (0.0, +/-21.4 mm)
+    for sy in (-1.0, 1.0):
+        ey = sy * p["ear_y"]
+        base = base.union(cylinder_z(p["ear_x"], ey, 0.0, p["ear_h"], 2.0 * p["ear_r"]))
+        by0 = th2 - 0.5 if sy > 0 else ey
+        by1 = ey if sy > 0 else -th2 + 0.5
+        base = base.union(box_at(p["ear_x"] - p["ear_r"], p["ear_x"] + p["ear_r"], by0, by1, 0.0, p["ear_h"]))
+
+    # 4. Fuse integrated -X J1 18 AWG flying-lead MIL-STD cable-lacing lip (support-free!)
+    x_lip_out = -tw2 - p["tie_lip_len"]
+    base = base.union(box_at(x_lip_out, -tw2 + 0.5, -p["tie_lip_w"] / 2.0, p["tie_lip_w"] / 2.0, 0.0, p["tie_lip_h"]))
+
+    # 4b. Surgical PA612-CF15 tab stress-relief root fillets (#265: exact footprint untouched, 0.00 mm2 overhang!):
+    #     - Continuous 3D R1.2 mm root fillet wrapping top + vertical seams of both #6-32 ears (0.97 mm flat screw margin!)
+    #     - Continuous 3D R1.0 mm root fillet wrapping top + vertical seams of -X zip-tie tab (1.0 mm clear of slots!)
+    base = cf.fillet_ear_roots_y(base, th2, p["ear_h"], [p["ear_x"]], p["ear_r"], 1.2)
+    base = cf.fillet_ear_roots_x(base, tw2, p["tie_lip_h"], [0.0], p["tie_lip_w"] / 2.0, 1.0, x_signs=(-1.0,))
+
+    # 5. Hollow internal PCB cavity & fuse 4x integral PA612-CF15 corner PCB standoff shelves (R = 2.85 mm -> >= 1.92 mm wall!)
+    cav = box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, p["z_floor"], p["z_split"] + 0.2)
+    base = base.cut(cav)
     for mh in spec["mounting_holes_mm"]:
         mx, my = float(mh["x_mm"]), float(mh["y_mm"])
         base = base.union(cylinder_z(mx, my, 0.0, p["z_pcb_bot"], 2.0 * p["pcb_boss_r"]))
@@ -333,17 +353,6 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
         wy1_b = my if my < 0 else p["cav_h"] / 2.0 + 0.5
         base = base.union(box_at(mx - p["pcb_boss_r"], mx + p["pcb_boss_r"], wy0_b, wy1_b, 0.0, p["z_pcb_bot"]))
 
-    # 4. Fuse 2x center-flank sturdy #6-32 airframe mounting ears at (0.0, +/-21.4 mm)
-    for sy in (-1.0, 1.0):
-        ey = sy * p["ear_y"]
-        base = base.union(cylinder_z(p["ear_x"], ey, 0.0, p["ear_h"], 2.0 * p["ear_r"]))
-        by0 = p["tray_h"] / 2.0 - 0.5 if sy > 0 else ey
-        by1 = ey if sy > 0 else -p["tray_h"] / 2.0 + 0.5
-        base = base.union(box_at(p["ear_x"] - p["ear_r"], p["ear_x"] + p["ear_r"], by0, by1, 0.0, p["ear_h"]))
-
-    # 5. Fuse integrated -X J1 18 AWG flying-lead MIL-STD cable-lacing / zip-tie strain-relief lip (support-free!)
-    x_lip_out = -p["tray_w"] / 2.0 - p["tie_lip_len"]
-    base = base.union(box_at(x_lip_out, -p["tray_w"] / 2.0 + 0.5, -p["tie_lip_w"] / 2.0, p["tie_lip_w"] / 2.0, 0.0, p["tie_lip_h"]))
     # Twin vertical 2.2 x 3.2 mm lacing slots flanking the -X wire exit path (with >= 2.0 mm border on all sides!)
     for ty in (-5.6, 5.6):
         base = base.cut(box_at(x_lip_out + 2.0, x_lip_out + 4.2, ty - 1.6, ty + 1.6, -0.2, p["tie_lip_h"] + 0.2))

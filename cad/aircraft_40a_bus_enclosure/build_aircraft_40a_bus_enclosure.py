@@ -71,6 +71,7 @@ if not os.environ.get("NIHIL_FASTENER_TABLE"):
 
 import cadquery as cq  # noqa: E402
 import cad_export as cx  # noqa: E402
+import cad_fillets as cf  # noqa: E402
 import fastening  # noqa: E402
 
 STEM = "aircraft_40a_bus_enclosure"
@@ -384,22 +385,10 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
     """
     p_fx = fx.part("base_tray", PRIMARY_MATERIAL, assembly=STEM)
 
-    # 1. Core perimeter tray (218.4 x 92.4 x 15.0 mm, Z = 38.0 .. 53.0 mm)
+    # 1. Core perimeter tray (218.4 x 92.4 x 15.0 mm, Z = 38.0 .. 53.0 mm) + +/-X cradle-leg ears BEFORE hollowing
     base = box_at(-p["shroud_w"] / 2.0, p["shroud_w"] / 2.0, -p["shroud_h"] / 2.0, p["shroud_h"] / 2.0, p["z_base_bot"], p["z_split"])
-    # Upper PCB cavity above Z_PCB_BOT = 45.2 mm
-    base = base.cut(box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, p["z_pcb_bot"], p["z_split"] + 0.3))
 
-    # 2. Cut outer THT pin clearance wells under L1 (-X) and L11/L12 (+X) — Z = 41.0..45.2 mm (4.2 mm > 3.2 mm pins!)
-    #    Leaves full solid 7.2 mm plinths under J1..J4 (X = +/-96) and H1..H4 (X = +/-100.5, Y = +/-37.5)!
-    base = base.cut(box_at(-88.5, -62.5, -31.5, 31.5, p["z_tht_floor"], p["z_pcb_bot"] + 0.2))
-    base = base.cut(box_at(62.5, 88.5, -31.5, 31.5, p["z_tht_floor"], p["z_pcb_bot"] + 0.2))
-
-    # 3. Cut center 120.8 x 69.4 mm pass-through window for the 120x69x36 commodity heatsink (0.00 mm2 overhang!)
-    base = base.cut(
-        box_at(-p["hs_win_x"] / 2.0, p["hs_win_x"] / 2.0, -p["hs_win_y"] / 2.0, p["hs_win_y"] / 2.0, p["z_base_bot"] - 0.3, p["z_pcb_bot"] + 0.3)
-    )
-
-    # 4. Fuse 4x corner #6-32 self-tapping lid pilasters (R = 4.5 mm -> 9.0 mm OD > 7.71 mm min!)
+    # 2. Fuse 4x corner #6-32 self-tapping lid pilasters (R = 4.5 mm -> 9.0 mm OD > 7.71 mm min!)
     for sx in (-1.0, 1.0):
         for sy in (-1.0, 1.0):
             base = base.union(cylinder_z(sx * p["lid_boss_x"], sy * p["lid_boss_y"], p["z_base_bot"], p["z_split"], 2.0 * p["lid_boss_r"]))
@@ -408,13 +397,24 @@ def build_base_tray(spec: dict, p: dict, fx) -> tuple[cq.Workplane, dict, float]
             bx1 = sx * p["lid_boss_x"] if sx > 0 else -p["shroud_w"] / 2.0 + 0.5
             base = base.union(box_at(bx0, bx1, sy * p["lid_boss_y"] - p["lid_boss_r"], sy * p["lid_boss_y"] + p["lid_boss_r"], p["z_base_bot"], p["z_split"]))
 
-    # 5. Fuse 4x compact +/-X end ears (X = +/-109.2..+/-123.0, Y = +/-19.5..+/-32.5, Z = 38.0..43.0 mm) for cradle legs!
+    # 3. Fuse 4x compact +/-X end ears (X = +/-109.2..+/-124.5, Y = +/-19.5..+/-32.5, Z = 38.0..43.0 mm) for cradle legs!
     for sx in (-1.0, 1.0):
         ex0 = p["shroud_w"] / 2.0 - 0.5 if sx > 0 else -p["ear_base_x_out"]
         ex1 = p["ear_base_x_out"] if sx > 0 else -p["shroud_w"] / 2.0 + 0.5
         for sy in (-1.0, 1.0):
             ey = sy * p["leg_bolt_y"]
             base = base.union(box_at(ex0, ex1, ey - 6.5, ey + 6.5, p["z_base_bot"], p["ear_base_z_top"]))
+
+    # 3b. Surgical R1.5 mm continuous 3D root fillets on all 4 +/-X cradle-leg mounting tabs (2.54 mm flat margin to #8 washer!)
+    base = cf.fillet_ear_roots_x(base, p["shroud_w"] / 2.0, p["ear_base_z_top"], [-p["leg_bolt_y"], p["leg_bolt_y"]], 6.5, 1.5)
+
+    # 4. Hollow upper PCB cavity above Z_PCB_BOT = 45.2 mm, outer THT wells & center heatsink window
+    base = base.cut(box_at(-p["cav_w"] / 2.0, p["cav_w"] / 2.0, -p["cav_h"] / 2.0, p["cav_h"] / 2.0, p["z_pcb_bot"], p["z_split"] + 0.3))
+    base = base.cut(box_at(-88.5, -62.5, -31.5, 31.5, p["z_tht_floor"], p["z_pcb_bot"] + 0.2))
+    base = base.cut(box_at(62.5, 88.5, -31.5, 31.5, p["z_tht_floor"], p["z_pcb_bot"] + 0.2))
+    base = base.cut(
+        box_at(-p["hs_win_x"] / 2.0, p["hs_win_x"] / 2.0, -p["hs_win_y"] / 2.0, p["hs_win_y"] / 2.0, p["z_base_bot"] - 0.3, p["z_pcb_bot"] + 0.3)
+    )
 
     # 6. Cut 4x top-opening 3/8 in (9.75 mm AF) anti-rotation hex pockets for captive male #10-32 C36000 brass bolts!
     #    Bottom of pocket at Z = 41.70 mm -> 3.70 mm solid PA612-CF15 insulating floor below every brass bolt head!
