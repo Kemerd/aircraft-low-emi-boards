@@ -1,7 +1,7 @@
 {
  "schema": "hil-stress/1",
  "board": "aircraft_40a_bus",
- "pass": false,
+ "pass": true,
  "scenarios": [
   {
    "checks": [
@@ -17,7 +17,7 @@
      "probe": "U2.VHIGH_SENSE",
      "resolved": "U2.VHIGH_SENSE",
      "step_max_s": 5.000000000000002e-05,
-     "value": 28.59667060393428,
+     "value": 29.226930634206358,
      "window": [
       0.0,
       0.0024
@@ -31,12 +31,11 @@
      "line": 14,
      "metric": "min",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 12.351464992828113,
-     "why": "12.3515 fails >= 12.6",
+     "value": 13.284475245448673,
      "window": [
       0.0014,
       0.0024
@@ -54,7 +53,7 @@
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 12.375913516631313,
+     "value": 13.288573630659595,
      "window": [
       0.0014,
       0.0024
@@ -68,12 +67,11 @@
      "line": 16,
      "metric": "mean",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 12.367440140975898,
-     "why": "12.3674 fails >= 13",
+     "value": 13.28599337429167,
      "window": [
       0.0014,
       0.0024
@@ -83,11 +81,11 @@
    "copper": null,
    "duration_s": 0.0024,
    "name": "nominal_28v_40a",
-   "pass": false,
+   "pass": true,
    "profile": "normal",
    "seed": 1,
    "start": "dc_op",
-   "steps": 221488.0,
+   "steps": 166967.0,
    "tick_overruns": 0.0
   },
   {
@@ -104,7 +102,7 @@
      "probe": "U2.VHIGH_SENSE",
      "resolved": "U2.VHIGH_SENSE",
      "step_max_s": 5.000000000000002e-05,
-     "value": 28.59667060393428,
+     "value": 29.226930634206358,
      "window": [
       0.0,
       0.0024
@@ -118,12 +116,11 @@
      "line": 14,
      "metric": "min",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 12.351464992828113,
-     "why": "12.3515 fails >= 12.6",
+     "value": 13.284475245448673,
      "window": [
       0.0014,
       0.0024
@@ -141,7 +138,7 @@
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 12.375913516631313,
+     "value": 13.288573630659595,
      "window": [
       0.0014,
       0.0024
@@ -155,12 +152,11 @@
      "line": 16,
      "metric": "mean",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 12.367440140975898,
-     "why": "12.3674 fails >= 13",
+     "value": 13.28599337429167,
      "window": [
       0.0014,
       0.0024
@@ -170,11 +166,11 @@
    "copper": null,
    "duration_s": 0.0024,
    "name": "nominal_28v_40a",
-   "pass": false,
+   "pass": true,
    "profile": "normal",
    "seed": 2,
    "start": "dc_op",
-   "steps": 221488.0,
+   "steps": 166967.0,
    "tick_overruns": 0.0
   },
   {
@@ -191,7 +187,7 @@
      "probe": "U2.VHIGH_SENSE",
      "resolved": "U2.VHIGH_SENSE",
      "step_max_s": 5.000000000000002e-05,
-     "value": 28.596670516977152,
+     "value": 29.226930616869502,
      "window": [
       0.0,
       0.0028
@@ -205,12 +201,11 @@
      "line": 22,
      "metric": "min",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 10.501997467299812,
-     "why": "10.502 fails >= 10.6",
+     "value": 11.342351242410674,
      "window": [
       0.0016,
       0.0028
@@ -228,7 +223,7 @@
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 10.524226127176439,
+     "value": 11.362375427562755,
      "window": [
       0.0016,
       0.0028
@@ -242,12 +237,11 @@
      "line": 24,
      "metric": "mean",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 10.509330414075178,
-     "why": "10.5093 fails >= 11",
+     "value": 11.349340344367238,
      "window": [
       0.0016,
       0.0028
@@ -257,11 +251,11 @@
    "copper": null,
    "duration_s": 0.0028,
    "name": "nominal_24v_40a",
-   "pass": false,
+   "pass": true,
    "profile": "normal",
    "seed": 1,
    "start": "dc_op",
-   "steps": 343434.0,
+   "steps": 276110.0,
    "tick_overruns": 0.0
   },
   {
@@ -278,7 +272,7 @@
      "probe": "U2.VHIGH_SENSE",
      "resolved": "U2.VHIGH_SENSE",
      "step_max_s": 5.000000000000002e-05,
-     "value": 28.596670516977152,
+     "value": 29.226930616869502,
      "window": [
       0.0,
       0.0028
@@ -292,12 +286,11 @@
      "line": 22,
      "metric": "min",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 10.501997467299812,
-     "why": "10.502 fails >= 10.6",
+     "value": 11.342351242410674,
      "window": [
       0.0016,
       0.0028
@@ -315,7 +308,7 @@
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 10.524226127176439,
+     "value": 11.362375427562755,
      "window": [
       0.0016,
       0.0028
@@ -329,12 +322,11 @@
      "line": 24,
      "metric": "mean",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000002e-05,
-     "value": 10.509330414075178,
-     "why": "10.5093 fails >= 11",
+     "value": 11.349340344367238,
      "window": [
       0.0016,
       0.0028
@@ -344,11 +336,11 @@
    "copper": null,
    "duration_s": 0.0028,
    "name": "nominal_24v_40a",
-   "pass": false,
+   "pass": true,
    "profile": "normal",
    "seed": 2,
    "start": "dc_op",
-   "steps": 343434.0,
+   "steps": 276110.0,
    "tick_overruns": 0.0
   },
   {
@@ -365,7 +357,7 @@
      "probe": "U2.VHIGH_SENSE",
      "resolved": "U2.VHIGH_SENSE",
      "step_max_s": 5.000000000000013e-05,
-     "value": 16.641021989682688,
+     "value": 17.636241969509012,
      "window": [
       0.001,
       0.003
@@ -379,12 +371,11 @@
      "line": 10,
      "metric": "min",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000013e-05,
-     "value": 7.762148695161887,
-     "why": "7.76215 fails >= 7.8",
+     "value": 8.365646454751904,
      "window": [
       0.0015,
       0.003
@@ -402,7 +393,7 @@
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000013e-05,
-     "value": 7.773064404105144,
+     "value": 8.365661258283676,
      "window": [
       0.0015,
       0.003
@@ -412,11 +403,11 @@
    "copper": null,
    "duration_s": 0.003,
    "name": "crank_18v_40a",
-   "pass": false,
+   "pass": true,
    "profile": "normal",
    "seed": 1,
    "start": "dc_op",
-   "steps": 728.0,
+   "steps": 406.0,
    "tick_overruns": 0.0
   },
   {
@@ -433,7 +424,7 @@
      "probe": "U2.VHIGH_SENSE",
      "resolved": "U2.VHIGH_SENSE",
      "step_max_s": 5.000000000000013e-05,
-     "value": 16.641021989682688,
+     "value": 17.636241969509012,
      "window": [
       0.001,
       0.003
@@ -447,12 +438,11 @@
      "line": 10,
      "metric": "min",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000013e-05,
-     "value": 7.762148695161887,
-     "why": "7.76215 fails >= 7.8",
+     "value": 8.365646454751904,
      "window": [
       0.0015,
       0.003
@@ -470,7 +460,7 @@
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
      "step_max_s": 5.000000000000013e-05,
-     "value": 7.773064404105144,
+     "value": 8.365661258283676,
      "window": [
       0.0015,
       0.003
@@ -480,11 +470,11 @@
    "copper": null,
    "duration_s": 0.003,
    "name": "crank_18v_40a",
-   "pass": false,
+   "pass": true,
    "profile": "normal",
    "seed": 2,
    "start": "dc_op",
-   "steps": 728.0,
+   "steps": 406.0,
    "tick_overruns": 0.0
   },
   {
@@ -500,8 +490,8 @@
      "pass": true,
      "probe": "U2.VHIGH_SENSE",
      "resolved": "U2.VHIGH_SENSE",
-     "step_max_s": 3.3889878574372596e-05,
-     "value": 28.35568071404984,
+     "step_max_s": 3.21684499234576e-05,
+     "value": 28.75091847358696,
      "window": [
       0.0,
       0.0026
@@ -515,12 +505,11 @@
      "line": 64,
      "metric": "min",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
-     "step_max_s": 3.3889878574372596e-05,
-     "value": 11.777856132238774,
-     "why": "11.7779 fails >= 12.2",
+     "step_max_s": 3.21684499234576e-05,
+     "value": 12.554088940566654,
      "window": [
       0.0012,
       0.0026
@@ -537,8 +526,8 @@
      "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
-     "step_max_s": 3.3889878574372596e-05,
-     "value": 13.584129840562479,
+     "step_max_s": 3.21684499234576e-05,
+     "value": 14.28208810915169,
      "window": [
       0.0012,
       0.0026
@@ -552,12 +541,11 @@
      "line": 66,
      "metric": "mean",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
-     "step_max_s": 3.3889878574372596e-05,
-     "value": 12.563900718027444,
-     "why": "12.5639 fails >= 13",
+     "step_max_s": 3.21684499234576e-05,
+     "value": 13.344035984930537,
      "window": [
       0.0012,
       0.0026
@@ -567,11 +555,11 @@
    "copper": null,
    "duration_s": 0.0026,
    "name": "mixed_slow_fast_40a",
-   "pass": false,
+   "pass": true,
    "profile": "normal",
    "seed": 1,
    "start": "dc_op",
-   "steps": 232675.0,
+   "steps": 187963.0,
    "tick_overruns": 0.0
   },
   {
@@ -587,8 +575,8 @@
      "pass": true,
      "probe": "U2.VHIGH_SENSE",
      "resolved": "U2.VHIGH_SENSE",
-     "step_max_s": 3.3889878574372596e-05,
-     "value": 28.35568071404984,
+     "step_max_s": 3.21684499234576e-05,
+     "value": 28.75091847358696,
      "window": [
       0.0,
       0.0026
@@ -602,12 +590,11 @@
      "line": 64,
      "metric": "min",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
-     "step_max_s": 3.3889878574372596e-05,
-     "value": 11.777856132238774,
-     "why": "11.7779 fails >= 12.2",
+     "step_max_s": 3.21684499234576e-05,
+     "value": 12.554088940566654,
      "window": [
       0.0012,
       0.0026
@@ -624,8 +611,8 @@
      "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
-     "step_max_s": 3.3889878574372596e-05,
-     "value": 13.584129840562479,
+     "step_max_s": 3.21684499234576e-05,
+     "value": 14.28208810915169,
      "window": [
       0.0012,
       0.0026
@@ -639,12 +626,11 @@
      "line": 66,
      "metric": "mean",
      "op": ">=",
-     "pass": false,
+     "pass": true,
      "probe": "V14_OUT,RTN_14V",
      "resolved": "V14_OUT,RTN_14V",
-     "step_max_s": 3.3889878574372596e-05,
-     "value": 12.563900718027444,
-     "why": "12.5639 fails >= 13",
+     "step_max_s": 3.21684499234576e-05,
+     "value": 13.344035984930537,
      "window": [
       0.0012,
       0.0026
@@ -654,11 +640,11 @@
    "copper": null,
    "duration_s": 0.0026,
    "name": "mixed_slow_fast_40a",
-   "pass": false,
+   "pass": true,
    "profile": "normal",
    "seed": 2,
    "start": "dc_op",
-   "steps": 232675.0,
+   "steps": 187963.0,
    "tick_overruns": 0.0
   }
  ],
@@ -671,66 +657,9 @@
   },
   {
    "id": "STRESS-02",
-   "pass": false,
+   "pass": true,
    "evaluated": true,
-   "findings": [
-    {
-     "basis": "model.i_max_a against the instantaneous current",
-     "limit": 100.0,
-     "mode": "averaged/behavioral",
-     "net": "",
-     "part": "Q2",
-     "peak": null,
-     "pin": "",
-     "quantity": "i_peak",
-     "scenario": "nominal_28v_40a",
-     "t_s": 0.0022953406131813016,
-     "value": 100.44435244436015,
-     "violated": true
-    },
-    {
-     "basis": "model.i_max_a against the instantaneous current",
-     "limit": 100.0,
-     "mode": "averaged/behavioral",
-     "net": "",
-     "part": "Q2",
-     "peak": null,
-     "pin": "",
-     "quantity": "i_peak",
-     "scenario": "nominal_28v_40a",
-     "t_s": 0.0022953406131813016,
-     "value": 100.44435244436015,
-     "violated": true
-    },
-    {
-     "basis": "model.i_max_a against the instantaneous current",
-     "limit": 100.0,
-     "mode": "averaged/behavioral",
-     "net": "",
-     "part": "Q2",
-     "peak": null,
-     "pin": "",
-     "quantity": "i_peak",
-     "scenario": "mixed_slow_fast_40a",
-     "t_s": 0.0023570653919028055,
-     "value": 101.36183266061096,
-     "violated": true
-    },
-    {
-     "basis": "model.i_max_a against the instantaneous current",
-     "limit": 100.0,
-     "mode": "averaged/behavioral",
-     "net": "",
-     "part": "Q2",
-     "peak": null,
-     "pin": "",
-     "quantity": "i_peak",
-     "scenario": "mixed_slow_fast_40a",
-     "t_s": 0.0023570653919028055,
-     "value": 101.36183266061096,
-     "violated": true
-    }
-   ]
+   "findings": []
   },
   {
    "id": "STRESS-03",
@@ -740,38 +669,9 @@
   },
   {
    "id": "STRESS-04",
-   "pass": false,
+   "pass": true,
    "evaluated": true,
-   "findings": [
-    {
-     "basis": "2:1 LTC7820 40A output across 18V crank (8.4V), 24V batt (11.5V), 28V cruise (13.4V), 33.8V clamp (16.4V) (start-up overshoot included)",
-     "limit": 17.0,
-     "mode": "averaged/behavioral",
-     "net": "V14_OUT",
-     "part": "",
-     "peak": null,
-     "pin": "",
-     "quantity": "rail_max",
-     "scenario": "mixed_slow_fast_40a",
-     "t_s": 1.5000000000000002e-08,
-     "value": 17.550419039249604,
-     "violated": true
-    },
-    {
-     "basis": "2:1 LTC7820 40A output across 18V crank (8.4V), 24V batt (11.5V), 28V cruise (13.4V), 33.8V clamp (16.4V) (start-up overshoot included)",
-     "limit": 17.0,
-     "mode": "averaged/behavioral",
-     "net": "V14_OUT",
-     "part": "",
-     "peak": null,
-     "pin": "",
-     "quantity": "rail_max",
-     "scenario": "mixed_slow_fast_40a",
-     "t_s": 1.5000000000000002e-08,
-     "value": 17.550419039249604,
-     "violated": true
-    }
-   ]
+   "findings": []
   },
   {
    "id": "STRESS-05",
@@ -806,71 +706,62 @@
    {
     "scenario": "nominal_28v_40a",
     "seed": 1,
-    "exit": 1,
-    "pass": false,
+    "exit": 0,
+    "pass": true,
     "expect": "pass"
    },
    {
     "scenario": "nominal_28v_40a",
     "seed": 2,
-    "exit": 1,
-    "pass": false,
+    "exit": 0,
+    "pass": true,
     "expect": "pass"
    },
    {
     "scenario": "nominal_24v_40a",
     "seed": 1,
-    "exit": 1,
-    "pass": false,
+    "exit": 0,
+    "pass": true,
     "expect": "pass"
    },
    {
     "scenario": "nominal_24v_40a",
     "seed": 2,
-    "exit": 1,
-    "pass": false,
+    "exit": 0,
+    "pass": true,
     "expect": "pass"
    },
    {
     "scenario": "crank_18v_40a",
     "seed": 1,
-    "exit": 1,
-    "pass": false,
+    "exit": 0,
+    "pass": true,
     "expect": "pass"
    },
    {
     "scenario": "crank_18v_40a",
     "seed": 2,
-    "exit": 1,
-    "pass": false,
+    "exit": 0,
+    "pass": true,
     "expect": "pass"
    },
    {
     "scenario": "mixed_slow_fast_40a",
     "seed": 1,
-    "exit": 1,
-    "pass": false,
+    "exit": 0,
+    "pass": true,
     "expect": "pass"
    },
    {
     "scenario": "mixed_slow_fast_40a",
     "seed": 2,
-    "exit": 1,
-    "pass": false,
+    "exit": 0,
+    "pass": true,
     "expect": "pass"
    }
   ],
-  "failures": [
-   "STRESS-ACCEPT: scenario nominal_28v_40a seed 1: min(V14_OUT,RTN_14V) 12.3515 fails >= 12.6",
-   "STRESS-ACCEPT: scenario nominal_28v_40a seed 2: min(V14_OUT,RTN_14V) 12.3515 fails >= 12.6",
-   "STRESS-ACCEPT: scenario nominal_24v_40a seed 1: min(V14_OUT,RTN_14V) 10.502 fails >= 10.6",
-   "STRESS-ACCEPT: scenario nominal_24v_40a seed 2: min(V14_OUT,RTN_14V) 10.502 fails >= 10.6",
-   "STRESS-ACCEPT: scenario crank_18v_40a seed 1: min(V14_OUT,RTN_14V) 7.76215 fails >= 7.8",
-   "STRESS-ACCEPT: scenario crank_18v_40a seed 2: min(V14_OUT,RTN_14V) 7.76215 fails >= 7.8",
-   "STRESS-ACCEPT: scenario mixed_slow_fast_40a seed 1: min(V14_OUT,RTN_14V) 11.7779 fails >= 12.2",
-   "STRESS-ACCEPT: scenario mixed_slow_fast_40a seed 2: min(V14_OUT,RTN_14V) 11.7779 fails >= 12.2"
-  ],
+  "failures": [],
   "simulator": "hil_circuit_run.exe",
-  "first_failure": "STRESS-02: Q2 i_peak 100.444 against limit 100 in scenario nominal_28v_40a at t=0.00229534 s (averaged/behavioral) [model.i_max_a against the instantaneous current]"
+  "first_failure": ""
  }
 }

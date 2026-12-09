@@ -35,6 +35,7 @@
 """
 from __future__ import annotations
 
+import math
 import os
 import shutil
 import sys
@@ -194,7 +195,7 @@ def add_shunt_2512(
     )
 
 
-def add_custom_footprints(b: bp.Board) -> tuple[str, str, str]:
+def add_custom_footprints(b: bp.Board) -> tuple[str, str, str, str, str]:
     """
     Create exact manufacturer-drawing land patterns for high-current magnetics/feedthroughs absent from KiCad 10:
       1. Vishay Dale ICMS2321ABEH700N10 low-profile 12.6 mm THT 20A/30A CM choke (Doc #34675 p. 3-4).
@@ -245,7 +246,33 @@ def add_custom_footprints(b: bp.Board) -> tuple[str, str, str]:
         descr="Murata NFM31HK 1206 3-terminal 10A feedthrough capacitor, Spec JEMCPS-02916 P21",
         courtyard=(4.8, 3.4), body=(3.2, 1.6),
     )
-    return fp_icms, fp_plt, fp_nfm
+    # ---- 4. TI LM5069MM-2 VSSOP-10 (SNVS452G p. 33 DGS0010A official land pattern: 0.30 mm pad width on 0.50 mm pitch ->
+    #      0.20 mm / 7.87 mil pad-to-pad gap, strictly >= JLCPCB 2 oz outer 0.18 mm / 7.1 mil clearance rule!)
+    vssop10_pads = [
+        {"num": str(i + 1), "kind": "smd", "shape": "roundrect", "at": (-2.10, -1.0 + i * 0.5), "size": (1.45, 0.30)}
+        for i in range(5)
+    ] + [
+        {"num": str(6 + i), "kind": "smd", "shape": "roundrect", "at": (2.10, 1.0 - i * 0.5), "size": (1.45, 0.30)}
+        for i in range(5)
+    ]
+    fp_vssop10 = b.custom_footprint(
+        "TI_VSSOP-10_3x3mm_P0.5mm", vssop10_pads,
+        descr="TI VSSOP-10 (DGS0010A) SNVS452G p. 33 land pattern (0.30 mm pad -> 0.20 mm gap for 2 oz outer!)",
+        courtyard=(6.2, 3.5), body=(3.0, 3.0),
+    )
+    # ---- 5. Male #10-32 C36000 Brass Bolted PCB Power Stud Landing Pad (Board #133/#136, >120 A, <0.15 mOhm):
+    #      Center 5.10 mm (#7 drill) PTH inside 13.0 mm exposed ENIG landing pads on BOTH F.Cu & B.Cu (clamped by
+    #      captive #10-32 x 3/4" brass hex bolt pointing UP + #10 bronze Belleville spring washer + brass jam nut),
+    #      bridged across all 6x 2 oz layers (12 oz total) by 12x 0.80/0.40 mm stitch vias on an 8.2 mm bolt circle!
+    stud10_pads = [
+        {"num": "1", "kind": "thru_hole", "shape": "circle", "at": (0.0, 0.0), "size": (13.0, 13.0), "drill": 5.10},
+    ]
+    fp_stud10 = b.custom_footprint(
+        "Brass_Stud_10-32_13mm_PTH_6L", stud10_pads,
+        descr="Male #10-32 C36000 brass power stud landing pad (5.10 mm PTH, 13.0 mm ENIG F/B.Cu, >120A, #136)",
+        courtyard=(13.1, 13.1), body=(13.0, 13.0), attr="through_hole",
+    )
+    return fp_icms, fp_plt, fp_nfm, fp_vssop10, fp_stud10
 
 
 # =====================================================================================================================
@@ -281,9 +308,15 @@ def build(out: str) -> bp.Board:
             "CHASSIS_RF": 1.2,
         },
         "layer_cost": {
+            # Keep B.Cu clean for flat heatsink thermal landing & 50A copper trunks; keep eFuse gates off In2.Cu V14_EFUSE!
+            ".+": {"B.Cu": 4.0},
+            "Q_OUT1[ABC]_G": {"In2.Cu": 10.0, "B.Cu": 10.0},
+            "LM5069_GATE": {"In2.Cu": 10.0, "B.Cu": 10.0},
             "SW1": {"F.Cu": 1.0, "In2.Cu": 1.3, "In4.Cu": 3.0, "B.Cu": 2.5},
             "SW3": {"F.Cu": 1.0, "In2.Cu": 3.0, "In4.Cu": 1.3, "B.Cu": 2.5},
         },
+        # Enforce >= 0.18 mm clearance (+ pf_route built-in 0.02 mm margin = 0.20 mm -> 0 DRC errors on JLCPCB 2 oz outer!)
+        "clearance": {".+": 0.18},
         "grid": 0.1,
         "minutes": 25,
     }
@@ -339,41 +372,41 @@ def build(out: str) -> bp.Board:
     )
 
     # Register exact manufacturer-drawing custom footprints
-    fp_icms, fp_plt, fp_nfm = add_custom_footprints(b)
+    fp_icms, fp_plt, fp_nfm, fp_vssop10, fp_stud10 = add_custom_footprints(b)
 
     # =================================================================================================================
-    #  STAGE 1: 28V Input 85A M5 Bolted Studs, 6x M3 Chassis Mounts, 10 kW Bidirectional TVS & 5-Decade Y-Cap Bank
+    #  STAGE 1: 28V Input Male #10-32 >120A Brass Studs, 6x #4-40/M3 Mounts, 10 kW TVS & 5-Decade Y-Cap Bank
     # =================================================================================================================
-    # 6x M3 plated mounting holes bonded to isolated CHASSIS_RF (4 corners + 2 center cold-plate clamp standoffs)
+    # 6x 3.2 mm plated mounting holes (free-fits US #4-40 & M3!) bonded to isolated CHASSIS_RF ring
     for href, _, _ in MOUNT_HOLES:
         b.part(
-            href, "M3 CHASSIS", "M3_MOUNT_CHASSIS_RF", "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
+            href, "#4-40 CHASSIS", "MOUNT_3P2MM_CHASSIS_RF", "MountingHole:MountingHole_3.2mm_M3_Pad_Via",
             [("1", "CHASSIS", "passive")], {"1": "CHASSIS_RF"},
             in_bom=False, height_mm=0.1,
-            note="M3 plated mounting hole tied to isolated CHASSIS_RF & bottom aluminum cold plate",
+            note="3.2 mm plated mounting hole (#4-40 / M3) tied to isolated CHASSIS_RF & enclosure RF ground",
         )
 
-    # Opposing-end Wurth REDCUBE THR M5 85A blind internal-thread terminals (74650195, 9.5 mm H, 9x 1.85 mm PTH pins!)
-    # Blind M5 thread removes the center PCB NPTH hole -> eliminates 96 KiCad hole_clearance errors & guarantees an M5 bolt
-    # can never protrude through the PCB and short into the bottom aluminum finned heatsink!
+    # Opposing-end Male #10-32 C36000 Solid Brass Power Studs (Board #133/#136: >120 A, <0.15 mOhm, ~$0.75/stud!)
+    # #10-32 x 3/4" brass hex bolt sits captive in PA612-CF15 base hex pocket pointing UP through 5.10 mm PTH + 13.0 mm
+    # exposed ENIG pads on F.Cu/B.Cu + 12x 0.80/0.40 mm vias, clamped with #10 bronze Belleville washer + brass jam nut!
     for jref, jval, jnet in [
-        ("J1", "28V_IN M5",  "V28_IN"),
-        ("J2", "28V_RTN M5", "RTN_28V"),
-        ("J3", "14V_OUT M5", "V14_OUT"),
-        ("J4", "14V_RTN M5", "RTN_14V"),
+        ("J1", "28V_IN #10-32",  "V28_IN"),
+        ("J2", "28V_RTN #10-32", "RTN_28V"),
+        ("J3", "14V_OUT #10-32", "V14_OUT"),
+        ("J4", "14V_RTN #10-32", "RTN_14V"),
     ]:
         b.part(
-            jref, jval, "74650195", "TerminalBlock_Wuerth:Wuerth_REDCUBE-THR_WP-THRBU_74650195_THR",
+            jref, jval, "BRASS_10-32x0.75_STUD", fp_stud10,
             [("1", "STUD", "passive")], {"1": jnet},
-            code="", height_mm=9.5,
-            note="Wurth 74650195 REDCUBE THR M5 blind-thread 85A 9-pin (DigiKey/Mouser THT hand-fit)",
+            code="", height_mm=12.5,
+            note="Male #10-32 x 3/4 in C36000 brass hex bolt + #10 bronze Belleville + brass jam nut (US hardware, #136)",
             abs_max_v={"1": {"min": -250.0, "max": 250.0}},
             model={
-                "kind": "connector", "i_rated_a": 85.0, "r_contact": 0.0002,
-                "src": "Wurth Elektronik 74650195 REDCUBE THR M5 datasheet: 85 A, 0.2 mOhm, 9-pin blind THR [C16]",
+                "kind": "connector", "i_rated_a": 120.0, "r_contact": 0.00015,
+                "src": "Board #133/#136 C36000 brass #10-32 stud + Belleville washer over 6L 2oz 13mm ENIG pad: >120A, 0.15 mOhm",
             },
-            thermal={"tc_max_c": 150.0, "rth_ja_k_per_w": 15.0, "margin_c": 25.0,
-                     "src": "Wurth 74650195 solid tin-plated brass 9-pin THR over 6L 2oz copper: -55..+150 C"},
+            thermal={"tc_max_c": 150.0, "rth_ja_k_per_w": 12.0, "margin_c": 25.0,
+                     "src": "C36000 solid brass #10-32 bolt + 12x stitch vias across 12 oz 6L copper: -55..+150 C"},
         )
 
     # Dual parallel 5 kW bidirectional input TVS (10 kW surge bank, compatible with -60V reverse battery polarity!)
@@ -888,7 +921,7 @@ def build(out: str) -> bp.Board:
     # TI LM5069MM-2/NOPB 40A Output Auto-Retry Hot-Swap / eFuse Controller (VSSOP-10 = MSOP-10, verified SNVS452G p. 3-4)
     #   Pinout: 1:SENSE, 2:VIN, 3:UVLO (gated by LTC7820 /FAULT!), 4:OVLO (GND), 5:GND, 6:TIMER, 7:PWR, 8:PGD, 9:OUT, 10:GATE
     b.part(
-        "U3", "LM5069MM-2", "LM5069MM-2/NOPB", "Package_SO:MSOP-10_3x3mm_P0.5mm",
+        "U3", "LM5069MM-2", "LM5069MM-2/NOPB", fp_vssop10,
         [
             ("1",  "SENSE", "input"),          ("2",  "VIN",   "power_in"),
             ("3",  "UVLO",  "input"),          ("4",  "OVLO",  "input"),
@@ -1223,41 +1256,41 @@ def build(out: str) -> bp.Board:
     b.place("C18", 46.5, 66.8, 0)        # Below L3 & above CD1
 
     # LT4363IMS-2 controller + Fig. 6 rev-pol network in quiet mid-Stage 2 bay (X=[49..61], Y=[36..64])
-    b.place("U1",  55.5, 46.5, 0)        # LT4363IMS-2 MSOP-12 (CrtYd [52.4..58.6] x [44.2..48.8])
+    b.place("U1",  57.0, 46.5, 0)        # LT4363IMS-2 MSOP-12 (CrtYd [53.9..60.1] x [44.2..48.8] -> 2.2 mm channel to R4..R8!)
     b.place("Q13", 55.5, 40.5, 0)        # MMBT5551LT1G NPN rev-pol clamp (Y=[38.5..42.5])
-    b.place("D12", 59.5, 40.5, 90)       # BAS16HT1G Vbe clamp (clear above U1 & left of C10!)
+    b.place("D12", 51.6, 40.3, 90)       # BAS16HT1G Vbe clamp right over V28_CM2 In2/In4/B.Cu trunk (0.95mm clear of Q13 & R11!)
     b.place("D13", 55.5, 56.5, 0)        # BAS16HT1G blocking diode
     b.place("R10", 55.5, 59.5, 0)        # 10k 1206 rev-pol pull-down
     b.place("R1",  55.5, 62.5, 0)        # 1M 1206 200V HV isolation
     b.place("R11", 52.0, 36.8, 0)        # 10R Q_IN1A gate stopper (clear below C4 Y_bot=35.6!)
     b.place("R12", 56.2, 36.8, 0)        # 10R Q_IN1B gate stopper (clear below C8 Y_bot=35.4!)
-    b.place("R13", 61.8, 25.0, 0)        # 10R Q_IN2A gate stopper right below Q11.G (clear right of C5/C6 59.6!)
+    b.place("R13", 61.5, 23.4, 90)       # 10R Q_IN2A gate stopper (rot=90 X=[60.65..62.35], Y=[21.85..24.95], clear of Q11!)
     b.place("R14", 71.5, 25.0, 0)        # 10R Q_IN2B gate stopper right below Q12.G!
-    b.place("R4",  50.5, 42.2, 0)        # 255k FB upper
-    b.place("R5",  50.5, 44.4, 0)        # 10k FB lower
-    b.place("R6",  50.5, 46.6, 0)        # 110k UV upper
-    b.place("R7",  50.5, 48.8, 0)        # 10k UV lower
-    b.place("R8",  50.5, 51.0, 0)        # 100k SHDN pull-up
+    b.place("R4",  50.7, 43.3, 0)        # 255k FB upper (clear of L2.3 GND via @(49.04, 42.20) & U1 52.40!)
+    b.place("R5",  50.7, 45.3, 0)        # 10k FB lower
+    b.place("R6",  50.7, 47.3, 0)        # 110k UV upper
+    b.place("R7",  50.7, 49.3, 0)        # 10k UV lower
+    b.place("R8",  50.7, 51.3, 0)        # 100k SHDN pull-up
     b.place("R9",  54.5, 51.5, 0)        # 100k FLT pull-up
     b.place("C23", 54.5, 53.8, 0)        # 220 nF SOA surge timer
 
     # ---- STAGE 3: Shielded 40A LTC7820 Core inside Laird BMI-S-207-F (44.37x44.37x9.75mm, inner [83.66..126.34] x [21.66..64.34])
     b.place("SH1", SHIELD_CX, SHIELD_CY, 0)
 
-    # LTC7820 QFN-28 controller + tight control, bootstrap & 8-FET gate-drive cluster on left interior (X=[84.5..95.0])
-    b.place("U2",      89.8, 41.5, 0)    # LTC7820IUFD QFN-28 4x5mm (CrtYd [87.05..92.55] x [38.25..44.75])
-    b.place("R18",     85.4, 38.2, 0)    # 61.9k FREQ (178.2 kHz)
-    b.place("R19",     85.4, 36.2, 0)    # 100k HYS_PRGM
-    b.place("C24", 85.4, 40.2, 0)        # 100nF TIMER
-    b.place("R20",     85.4, 42.2, 0)    # 110k RUN upper
-    b.place("R21",     85.4, 44.2, 0)    # 10k RUN lower
-    b.place("R23",     85.4, 46.4, 0)    # 10k PGOOD pull-up
-    b.place("R24",     85.4, 48.6, 0)    # 10k /FAULT pull-up to INTVCC (gates LM5069 UVLO)
-    b.place("R25",     85.4, 34.0, 0)    # 100R ISENSE- RC filter
-    b.place("C28",  85.4, 31.8, 0)       # 100nF ISENSE differential cap
-    b.place("C26",  89.5, 47.2, 0)       # 4.7 uF 25V 0805 INTVCC decoupling
-    b.place("C27",  89.5, 49.8, 0)       # 100 nF 0603 INTVCC HF bypass
-    b.place("R22",     85.4, 51.0, 0)    # 10R VCC filter resistor
+    # LTC7820 QFN-28 aligned to exact 0.10 mm grid (all 28 pins exact 5-cell 0.50 mm pitch!) + wide L/R escape channels!
+    b.place("U2",      89.85, 41.55, 0)  # LTC7820IUFD QFN-28 4x5mm (CrtYd [87.10..92.60] x [38.30..44.80], 0.96mm L / 0.72mm R!)
+    b.place("R19",     85.3,  36.2, 180) # 100k HYS_PRGM (Pad 1 SC_HYS faces U2.3 @40.80!)
+    b.place("C24",     85.3,  38.2, 180) # 100nF TIMER (Pad 1 SC_TIMER faces U2.4 @41.30!)
+    b.place("R18",     85.3,  40.2, 180) # 61.9k FREQ 178.2 kHz (Pad 1 SC_FREQ faces U2.5 @41.80!)
+    b.place("R20",     85.3,  42.2, 0)   # 110k RUN upper (Pad 2 SC_RUN faces U2.6 @42.30!)
+    b.place("R21",     85.3,  44.2, 180) # 10k RUN lower (Pad 1 SC_RUN faces U2.6 right below R20.2!)
+    b.place("R23",     85.3,  46.4, 0)   # 10k PGOOD pull-up
+    b.place("R24",     85.3,  48.6, 0)   # 10k /FAULT pull-up to INTVCC (gates LM5069 UVLO)
+    b.place("R25",     85.3,  34.0, 0)   # 100R ISENSE- RC filter
+    b.place("C28",     85.3,  31.8, 0)   # 100nF ISENSE differential cap
+    b.place("C26",     89.5,  47.2, 0)   # 4.7 uF 25V 0805 INTVCC decoupling
+    b.place("C27",     89.5,  49.8, 0)   # 100 nF 0603 INTVCC HF bypass
+    b.place("R22",     85.3,  51.0, 0)   # 10R VCC filter resistor
     b.place("C25", 87.2, 54.4, 0)        # 1 uF 100V 1206 VCC bypass
 
     # Bootstrap cascade along top-left interior (X=[85.5..93.5], Y=[23.2..30.0])
@@ -1269,25 +1302,25 @@ def build(out: str) -> bp.Board:
     b.place("C30", 89.8, 28.4, 0)
     b.place("R28",    93.6, 23.4, 0)
     b.place("D7",     93.6, 25.8, 0)
-    b.place("C31", 93.6, 28.4, 0)
+    b.place("C31", 93.6, 27.85, 0)       # -0.55mm clear above R29 ref text (0 silk_over_copper!)
     b.place("D18",    89.8, 31.8, 0)     # 1N5819WS BOOST2 negative-excursion clamp right below C30
 
-    # 8-FET individual gate resistors + 4x fast turn-off 1A Schottkys at X=94.9 (clean alley beside U2 & 0.35mm clear of VLOW_SC!)
-    b.place("R29", 94.9, 30.2, 0)
-    b.place("R30", 94.9, 32.0, 0)
-    b.place("R37", 94.9, 33.8, 0)
-    b.place("R38", 94.9, 35.6, 0)
-    b.place("D8",  94.9, 38.4, 90)       # Clean 0.65mm silk gap to R38 & R31!
-    b.place("R31", 94.9, 41.4, 0)
-    b.place("R32", 94.9, 43.2, 0)
-    b.place("R39", 94.9, 45.0, 0)
-    b.place("R40", 94.9, 46.8, 0)
-    b.place("D9",  94.9, 49.6, 90)       # Clean 0.65mm silk gap to R40 & R33!
-    b.place("R33", 94.9, 52.6, 0)
-    b.place("R34", 94.9, 54.4, 0)
-    b.place("R41", 94.9, 56.2, 0)
-    b.place("R42", 94.9, 58.0, 0)
-    b.place("D10", 94.9, 60.8, 90)
+    # 8-FET individual gate resistors + 4x fast turn-off 1A Schottkys at X=94.8 (>=0.31mm clear of all pads & ref text!)
+    b.place("R29", 94.8, 30.8, 0)
+    b.place("R30", 94.8, 32.5, 0)
+    b.place("R37", 94.8, 34.2, 0)
+    b.place("R38", 94.8, 35.9, 0)
+    b.place("D8",  94.8, 38.5, 90)       # D8.1 y1=39.85 -> 0.39mm clear above R31 ref text (40.24)!
+    b.place("R31", 94.8, 42.4, 0)
+    b.place("R32", 94.8, 44.1, 0)
+    b.place("R39", 94.8, 45.8, 0)
+    b.place("R40", 94.8, 47.5, 0)
+    b.place("D9",  94.8, 50.1, 90)       # D9.1 y1=51.45 -> 0.39mm clear above R33 ref text (51.84)!
+    b.place("R33", 94.8, 54.0, 0)
+    b.place("R34", 94.8, 55.7, 0)
+    b.place("R41", 94.8, 57.4, 0)
+    b.place("R42", 94.8, 59.1, 0)
+    b.place("D10", 94.8, 61.75, 90)      # CrtYd [60.10..63.40] -> 0.94mm inside SH1 inner wall (64.34)!
     b.place("R35", 90.5, 62.6, 0)
     b.place("R36", 86.8, 62.6, 0)
     b.place("R43", 86.8, 60.4, 0)
@@ -1327,8 +1360,9 @@ def build(out: str) -> bp.Board:
 
     # ---- STAGE 4: Aligned 50A Horizontal Bus (FL4..11 -> R48..50 -> Q14..16) -> 2x XAL1010 -> 4x PLT10HH -> 2x ICMS2321
     # 8x Parallel Exit Bulkhead Feedthroughs aligned 1:1 with R48..R50 & Q14..Q16 Y-band (leaves 3.8 mm VLOW_SC via farm!)
+    # 8x Parallel Exit Bulkhead Feedthroughs spread across Y=[12.0..45.6] (4.8mm pitch -> 31+ mm net B.Cu across SH1 fence!)
     for i in range(8):
-        b.place(f"FL{4 + i}", 134.2, 14.0 + i * 4.0, 0)  # CrtYd X=[131.8..136.6], Y=[12.3..43.7]
+        b.place(f"FL{4 + i}", 134.2, 12.0 + i * 4.8, 0)  # CrtYd X=[131.8..136.6], Y=[10.3..47.3]
 
     # Triple Parallel 3mR 2W Output eFuse Sense Shunts HORIZONTAL (rot=0 -> Pad 1 V14_SC_EXT LEFT, Pad 2 V14_EF_SNS RIGHT!)
     # Aligned 1:1 with Q14/Q15/Q16 (14.2/25.7/39.2) leaving a wide 6.6mm V14_DM corridor between Q15.S and Q16.S!
@@ -1341,15 +1375,15 @@ def build(out: str) -> bp.Board:
     b.place("Q15", 151.0, 25.7, 180)     # CrtYd [144.55..161.20] x [20.05..31.35], S @23.16, G @28.24
     b.place("Q16", 151.0, 39.2, 180)     # CrtYd [144.55..161.20] x [33.55..44.85], S @36.66, G @41.74
 
-    # TI LM5069MM-2/NOPB + local passives right below FL11 & R50; gate stoppers R53..R55 placed below U3 so they don't cut V14_EF_SNS!
-    b.place("U3",  133.2, 48.0, 0)       # MSOP-10 (CrtYd [130.1..136.3] x [46.25..49.75])
-    b.place("C33", 131.5, 52.0, 0)       # 100nF VIN bypass
-    b.place("R51", 135.0, 52.0, 0)       # 15k 100W SOA power limit
-    b.place("C34", 131.5, 54.4, 0)       # 220nF auto-retry timer
-    b.place("R52", 135.0, 54.4, 0)       # 10k PGD pull-up
+    # TI LM5069MM-2/NOPB rotated 90 deg at X=137.5 -> frees X=[129..135] down to Y=53.5 for VLOW_SC B.Cu crossing!
+    b.place("U3",  137.5, 50.8, 90)      # VSSOP-10 rot=90 (CrtYd [135.75..139.25] x [47.70..53.90], clear below FL11!)
+    b.place("R51", 138.2, 45.6, 90)      # 15k 100W SOA power limit (CrtYd [137.35..139.05] x [44.05..47.15])
+    b.place("C34", 130.6, 55.2, 0)       # 220nF auto-retry timer (Y=[54.35..56.05], clear of VLOW_SC & CD8!)
+    b.place("R52", 134.1, 55.2, 0)       # 10k PGD pull-up
+    b.place("C33", 137.5, 55.2, 0)       # 100nF VIN bypass right below U3!
     b.place("R53", 141.0, 20.0, 90)      # 10R Q14 gate stopper (rot=90 X=[140.15..141.85] -> 0 cutout of V14_SC_EXT/V14_EF_SNS!)
     b.place("R54", 141.0, 32.4, 90)      # 10R Q15 gate stopper (rot=90 X=[140.15..141.85])
-    b.place("R55", 141.0, 43.4, 0)       # 10R Q16 gate stopper cleanly below R50 & above L5
+    b.place("R55", 141.0, 43.4, 0)       # 10R Q16 gate stopper cleanly below R50 & above R56
 
     # Dual freewheeling Schottkys D14/D15 & local snubber caps CO5/CO6 perched cleanly above R48/Q14
     b.place("D14", 138.5,  5.5, 0)       # SS34 SMA #1 (CrtYd [135.0..142.0] x [3.75..7.25])
@@ -1357,26 +1391,30 @@ def build(out: str) -> bp.Board:
     b.place("CO5", 153.0,  5.5, 0)       # Local 10 uF U3 OUT snubber #1 right above Q14.S!
     b.place("CO6", 158.0,  5.5, 0)       # Local 10 uF U3 OUT snubber #2 right above Q14.S!
 
-    # Dual Parallel Output DM Inductors side-by-side at rot=270 (Pad 1 V14_EFUSE TOP @48.47, Pad 2 V14_DM BOT @55.13!)
-    b.place("L5",  143.5, 51.8, 270)     # CrtYd [137.35..149.65] x [46.3..57.3] (1.45mm clear below Q16!)
-    b.place("L6",  156.0, 51.8, 270)     # CrtYd [149.85..162.15] x [46.3..57.3]
+    # Dual Parallel Output DM Inductors VERTICAL at X=153.5 (Pad 1 V14_EFUSE LEFT @150.18, Pad 2 V14_DM RIGHT @156.82!)
+    # Gives V14_EFUSE 18.3mm B.Cu + 14.2mm In2.Cu (= 23.8mm outer equiv -> <18 C) AND V14_DM <14 C at 50 A!
+    b.place("L5",  153.5, 51.5, 0)       # CrtYd [148.0..159.0] x [45.35..57.65] (0.50mm clear below Q16!)
+    b.place("L6",  153.5, 64.2, 0)       # CrtYd [148.0..159.0] x [58.05..70.35] (0.80mm clear above CD6/CD7!)
 
     # Output Middlebrook Damper: 4x EEH-ZA1H101P (rot=90 -> 11.0x13.5mm) + 2x parallel 0.15R 2W PT2512 (= 0.075R 4W!)
-    b.place("CD5", 134.0, 77.6, 90)      # X=[128.5..139.5], Y=[70.75..84.45]
-    b.place("CD6", 145.0, 77.6, 90)      # X=[139.5..150.5], Y=[70.75..84.45]
-    b.place("CD7", 156.0, 77.6, 90)      # X=[150.5..161.5], Y=[70.75..84.45] -> 0.6mm clear of L10.4 GND vias!
-    b.place("CD8", 134.0, 63.5, 90)      # X=[128.5..139.5], Y=[56.65..70.35] -> 0.8mm clear of CO7/CO11!
-    b.place("R56", 145.0, 68.2, 0)       # 0.15R 2W #1 (CrtYd [141.17..148.83] x [66.27..70.13])
-    b.place("R57", 153.2, 68.2, 0)       # 0.15R 2W #2 (CrtYd [149.37..157.03] x [66.27..70.13])
+    b.place("CD5", 134.0, 78.0, 90)      # X=[128.5..139.5], Y=[71.15..84.85]
+    b.place("CD6", 145.0, 78.0, 90)      # X=[139.5..150.5], Y=[71.15..84.85]
+    b.place("CD7", 156.0, 78.0, 90)      # X=[150.5..161.5], Y=[71.15..84.85] -> 0.6mm clear of L10.4 GND vias!
+    b.place("CD8", 134.0, 64.2, 90)      # X=[128.5..139.5], Y=[57.35..71.05]
+    b.place("R56", 142.2, 50.5, 90)      # 0.15R 2W #1 left of CO7..CO10 (CrtYd [140.27..144.13] x [46.67..54.33])
+    b.place("R57", 142.2, 58.6, 90)      # 0.15R 2W #2 left of CO7..CO10 (CrtYd [140.27..144.13] x [54.77..62.43])
 
-    # Load-side fast di/dt ceramic reservoir (CO7..CO16 = 10x 10 uF 50V 1210 + CO17/CO18 = 2x 10 nF C0G) right below L5/L6!
-    for i, cx in enumerate((142.6, 147.2, 151.8, 156.4)):
-        b.place(f"CO{7 + i}",  cx, 59.6, 0)   # CO7..CO10 directly under L5.2/L6.2 V14_DM bus (Y_top=58.0 > 57.3)!
-        b.place(f"CO{11 + i}", cx, 63.2, 0)   # CO11..CO14 directly under L5.2/L6.2 V14_DM bus (Y_bot=64.8)!
-    b.place("CO15", 160.0, 67.4, 90)          # Right of R57, adjacent to L10.1 (X=[158.4..161.6], Y=[65.1..69.7])
-    b.place("CO16", 132.2,  6.4,  0)          # Local V14_DM bypass above FL4 (Y=[4.8..8.0])
-    b.place("CO17", 132.2, 10.0,  0)          # 10 nF 100V C0G VHF shunt below CO16 & above FL4 (Y=[8.6..11.4])
-    b.place("CO18", 160.2, 61.3, 90)          # 10 nF 100V C0G VHF shunt (X=[158.8..161.6], Y=[59.2..63.4], clear of L6 & CO15!)
+    # Load-side fast di/dt ceramic reservoir (CO7..CO16 = 10x 10 uF 50V 1210 + CO17/CO18 = 2x 10 nF C0G) right on V14_DM!
+    for i, cy in enumerate((47.3, 52.0, 56.7, 61.4)):
+        b.place(f"CO{7 + i}", 146.0, cy, 90)  # CO7..CO10 cleanly between R56/R57 (144.13) & L5/L6 (148.0)!
+    b.place("CO11", 146.0, 68.5, 90)          # X=[144.4..147.6], Y=[66.2..70.8], clear of CO13 & CD6!
+    b.place("CO12", 142.2, 65.0, 90)          # Below R57 (Y=[62.7..67.3])
+    b.place("CO13", 141.9, 69.2,  0)          # Above CD6 (X=[139.6..144.2], Y=[67.6..70.8], clear of CD8 & CO11!)
+    b.place("CO14", 132.2,  5.0,  0)          # Top-left Stage 4A above CO16
+    b.place("CO16", 132.2,  8.4,  0)          # Above FL4 (Y=[6.8..10.0], clear of FL4 Y_top=10.3!)
+    b.place("CO17", 163.6,  4.6,  0)          # 10 nF 100V C0G VHF shunt right above L7.1!
+    b.place("CO15", 164.4, 80.2,  0)          # 10 uF 50V right below L10.4 (0.60mm clear of CD7 161.5!)
+    b.place("CO18", 164.4, 83.6,  0)          # 10 nF 100V C0G VHF shunt right below CO15 (Y_bot=85.0!)
 
     # Quad Parallel Output HF NiZn CM Chokes (4x PLT10HH101150PNL = 60 A rated!)
     b.place("L7", 166.5, 16.5, 0)    # CrtYd X=[162.8..170.2], Y=[8.1..24.9]
@@ -1405,33 +1443,33 @@ def build(out: str) -> bp.Board:
     b.place("CY20", 206.5, 69.2, 0)      # 10 pF 100V C0G
 
     # =================================================================================================================
-    #  Net Classes (IPC-2221B CUR-01 @ 1.25x Design Current, 20 C rise on 2 oz ALL-6-layer heavy copper!)
+    #  Net Classes (IPC-2221B CUR-01 @ 1.25x Current + JLCPCB 2 oz >= 0.18 mm / 7.1 mil min width & spacing!)
     # =================================================================================================================
     # 20 A input rail (25.0 A @ 1.25x -> 8.36 mm on 2 oz outer; real bus carries 25A+ across 4 parallel 2oz pours!)
     b.netclass(
-        "PWR_28V", track=8.5, clearance=0.15, via=0.7, drill=0.4, current_a=20.0,
+        "PWR_28V", track=8.5, clearance=0.18, via=0.7, drill=0.4, current_a=20.0,
         layers=("F.Cu", "B.Cu"),
         nets=["V28_IN", "RTN_28V", "V28_CM1", "RTN_CM1", "V28_CM2", "VIN_B2B",
               "VIN_SNS_IN", "VIN_CLAMP", "VIN_DM", "VIN_SC_PRE", "VIN_SC"],
     )
     # 40 A output rail (50.0 A @ 1.25x -> 21.74 mm on 2 oz outer; real bus carries 65A+ across 4 parallel 2oz pours!)
     b.netclass(
-        "PWR_14V", track=22.0, clearance=0.15, via=0.7, drill=0.4, current_a=40.0,
+        "PWR_14V", track=22.0, clearance=0.18, via=0.7, drill=0.4, current_a=40.0,
         layers=("F.Cu", "B.Cu"),
         nets=["VLOW_SC", "V14_SC_EXT", "V14_EF_SNS", "V14_EFUSE", "V14_DM", "V14_CM2", "RTN_14_CM2", "V14_OUT", "RTN_14V"],
     )
     # Switch nodes SW1 & SW3 (28.3 A RMS -> 35.4 A @ 1.25x -> 13.50 mm on 2 oz outer; carried on wide buried 2oz pours!)
     b.netclass(
-        "SW_CORE", track=14.0, clearance=0.15, via=0.7, drill=0.4, current_a=28.3,
+        "SW_CORE", track=14.0, clearance=0.18, via=0.7, drill=0.4, current_a=28.3,
         layers=("F.Cu", "B.Cu"),
         nets=["SW1", "SW3"],
     )
     # Solid unbroken internal 2oz GND planes (L2 In1.Cu & L4 In3.Cu) + flat bottom cold-plate thermal landing (B.Cu)
-    b.netclass("GND_PLANE", track=0.18, clearance=0.15, via=0.6, drill=0.3, nets=["GND"])
+    b.netclass("GND_PLANE", track=0.18, clearance=0.18, via=0.6, drill=0.3, nets=["GND"])
     b.netclass("CHASSIS",   track=1.0,  clearance=0.60, via=0.7, drill=0.35, nets=["CHASSIS_RF"])
-    # Gate drive & bootstrap traces (0.18 mm escape out of 0.5 mm QFN U2 / MSOP U3 pads)
+    # Gate drive & bootstrap traces (0.18 mm / 7.1 mil min width & spacing — satisfies JLCPCB 2 oz 6.5 mil rule!)
     b.netclass(
-        "GATE_DRV", track=0.18, clearance=0.15, via=0.6, drill=0.3, current_a=0.15,
+        "GATE_DRV", track=0.18, clearance=0.18, via=0.6, drill=0.3, current_a=0.15,
         nets=["SC_G1", "SC_G2", "SC_G3", "SC_G4",
               "GATE_Q1A", "GATE_Q1B", "GATE_Q2A", "GATE_Q2B", "GATE_Q3A", "GATE_Q3B", "GATE_Q4A", "GATE_Q4B",
               "GOFF_1", "GOFF_2", "GOFF_3", "GOFF_4",
@@ -1439,9 +1477,9 @@ def build(out: str) -> bp.Board:
               "LT4363_GATE", "Q_IN1A_G", "Q_IN1B_G", "Q_IN2_GDRV", "Q_IN2A_G", "Q_IN2B_G",
               "LM5069_GATE", "Q_OUT1A_G", "Q_OUT1B_G", "Q_OUT1C_G"],
     )
-    # Fine-pitch analog sense, control & status nets
+    # Fine-pitch analog sense, control & status nets (0.18 mm / 7.1 mil min width & spacing for 2 oz outer!)
     b.netclass(
-        "SIGNAL_FINE", track=0.18, clearance=0.15, via=0.6, drill=0.3, current_a=0.15,
+        "SIGNAL_FINE", track=0.18, clearance=0.18, via=0.6, drill=0.3, current_a=0.15,
         nets=["SC_HYS", "SC_TIMER", "SC_FREQ", "SC_RUN", "SC_PGOOD", "SC_FAULT", "SC_INTVCC",
               "SC_VCC", "SC_ISNS_N", "EF_TIMER", "EF_PWR", "EF_PGD",
               "SURGE_FB", "SURGE_UV", "SURGE_SHDN", "SURGE_FLT", "SURGE_TMR", "REV_BASE", "REV_R7_BOT",
@@ -1487,9 +1525,9 @@ def build(out: str) -> bp.Board:
            priority=5, clearance=0.50, connect="solid")
 
     # 3. HIGH-CURRENT 20A INPUT SOLID MULTI-LAYER BUS POURS (every series stage >= 10.5 mm unbroken 2 oz F.Cu!)
-    b.pour("V28_IN",     ("F.Cu", "In1.Cu", "In2.Cu"), outline=[(3.6, 20.0), (26.0, 20.0), (26.0, 42.5), (3.6, 42.5)],
+    b.pour("V28_IN",     ("F.Cu", "In1.Cu", "In2.Cu"), outline=[(3.5, 20.0), (26.0, 20.0), (26.0, 42.5), (3.5, 42.5)],
            priority=2, clearance=0.35, connect="solid")
-    b.pour("RTN_28V",    ("In3.Cu", "In4.Cu", "B.Cu"), outline=[(3.6, 43.5), (26.0, 43.5), (26.0, 66.0), (3.6, 66.0)],
+    b.pour("RTN_28V",    ("In3.Cu", "In4.Cu", "B.Cu"), outline=[(3.5, 43.5), (26.0, 43.5), (26.0, 66.0), (3.5, 66.0)],
            priority=2, clearance=0.35, connect="solid")
     # V28_CM1 & RTN_CM1 interleaved F.Cu comb islands + full-height inner/bottom buses (passes 25A CUR-02 @ <12 C!)
     b.pour("V28_CM1",    ("In1.Cu", "In2.Cu"), outline=[(32.0, 20.0), (44.0, 20.0), (44.0, 50.5), (32.0, 50.5)],
@@ -1504,15 +1542,23 @@ def build(out: str) -> bp.Board:
            priority=2, clearance=0.35, connect="solid")
     b.pour("RTN_CM1",    ("F.Cu",),            outline=[(36.5, 36.2), (44.0, 36.2), (44.0, 42.6), (36.5, 42.6)],
            priority=2, clearance=0.35, connect="solid")
-    # V28_CM2: unbroken F.Cu + B.Cu + In2.Cu 3-layer bus from L2.2/L3.2 straight into Q9/Q10 Source (>15 mm outer equiv -> <9 C!)
+    # V28_CM2: unbroken 4-layer bus (F.Cu + B.Cu + In2.Cu + In4.Cu reaching right under C5..C8, U1.5, Q13.2, R8.1, D12.2!)
     b.pour("V28_CM2",    ("F.Cu",), outline=[(45.2, 5.5), (51.5, 5.5), (51.5, 35.5), (45.2, 35.5)],
            priority=1, clearance=0.25, connect="solid")
     b.pour("V28_CM2",    ("F.Cu",), outline=[(45.2, 43.6), (50.0, 43.6), (50.0, 49.6), (45.2, 49.6)],
            priority=1, clearance=0.25, connect="solid")
+    b.pour("V28_CM2",    ("F.Cu",),   outline=[(53.20, 47.34), (54.75, 47.34), (54.75, 47.62), (53.20, 47.62)],
+           priority=1, clearance=0.20, connect="solid")
+    b.pour("V28_CM2",    ("F.Cu",),   outline=[(53.30, 41.30), (54.60, 41.30), (54.60, 41.60), (53.30, 41.60)],
+           priority=1, clearance=0.20, connect="solid")
+    b.pour("V28_CM2",    ("F.Cu",),   outline=[(48.75, 47.00), (49.90, 47.00), (49.90, 47.60), (48.75, 47.60)],
+           priority=2, clearance=0.20, connect="solid")
     b.pour("V28_CM2",    ("In2.Cu",), outline=[(45.2, 5.5), (52.0, 5.5), (52.0, 49.8), (45.2, 49.8)],
            priority=1, clearance=0.25, connect="solid")
+    b.pour("V28_CM2",    ("In4.Cu",), outline=[(45.2, 20.0), (60.2, 20.0), (60.2, 54.5), (45.2, 54.5)],
+           priority=1, clearance=0.25, connect="solid")
     b.pour("V28_CM2",    ("B.Cu",),   outline=[(45.2, 12.0), (52.0, 12.0), (52.0, 49.8), (45.2, 49.8)],
-           priority=2, clearance=0.30, connect="solid")
+           priority=2, clearance=0.20, connect="solid")
     # VIN_B2B: 13 mm tall unbroken F.Cu + In2.Cu slab tying Q9/Q10 Drain directly into Q11/Q12 Drain (rot=90 TOP!)
     b.pour("VIN_B2B",    ("F.Cu", "In2.Cu"), outline=[(52.6, 4.8), (80.0, 4.8), (80.0, 16.0), (57.2, 16.0), (57.2, 19.5), (52.6, 19.5)],
            priority=1, clearance=0.25, connect="solid")
@@ -1535,23 +1581,25 @@ def build(out: str) -> bp.Board:
     b.pour("VIN_DM",     ("In4.Cu",), outline=[
         (60.8, 33.0), (79.0, 33.0), (79.0, 81.0), (45.2, 81.0), (45.2, 55.5), (60.8, 55.5),
     ], priority=1, clearance=0.25, connect="solid")
-    # VIN_SC_PRE: 11.5 mm wide unbroken F.Cu + In2.Cu slab straight from FL1.3..FL3.3 BOT down into R16.1/R17.1 TOP!
-    b.pour("VIN_SC_PRE", ("F.Cu", "In2.Cu"), outline=[(66.8, 49.2), (78.8, 49.2), (78.8, 55.0), (66.8, 55.0)],
+    # VIN_SC_PRE: 11.5 mm wide unbroken F.Cu slab straight from FL1.3..FL3.3 BOT down into R16.1/R17.1 TOP (13.1 C, 0 isolated!)
+    b.pour("VIN_SC_PRE", ("F.Cu",), outline=[(66.8, 49.2), (78.8, 49.2), (78.8, 55.0), (66.8, 55.0)],
            priority=1, clearance=0.25, connect="solid")
 
     # 4. SHIELDED 40A SWITCHING CORE HEAVY 2oz WATERFALL POURS (100% disjoint per layer; open routing bay under U2!)
-    # VIN_SC: F.Cu via-farms at R16/R17 & Q1/Q2, linked by 15.6 mm B.Cu // In2.Cu superhighway (leaves Y>=27.2 open for C30.2!)
+    # VIN_SC: 16.8 mm wide B.Cu vertical trunk (X=[63.0..79.8] -> >10.8 mm net past FL1..FL3 GND vias!) + In2.Cu backup (<10 C!)
     b.pour("VIN_SC",  ("F.Cu",), outline=[(67.8, 58.2), (78.5, 58.2), (78.5, 68.8), (67.8, 68.8)],
            priority=1, clearance=0.25, connect="solid")
     b.pour("VIN_SC",  ("F.Cu",), outline=[(96.5, 22.4), (111.2, 22.4), (111.2, 31.3), (96.5, 31.3)],
            priority=1, clearance=0.25, connect="solid")
+    b.pour("VIN_SC",  ("F.Cu",), outline=[(87.55, 39.00), (87.95, 39.00), (87.95, 39.85), (87.55, 39.85)],
+           priority=1, clearance=0.20, connect="solid")
     b.pour("VIN_SC",  ("B.Cu",), outline=[
-        (67.8, 10.2), (111.2, 10.2), (111.2, 31.3), (96.5, 31.3),
-        (96.5, 25.8), (78.5, 25.8), (78.5, 68.8), (67.8, 68.8),
-    ], priority=2, clearance=0.30, connect="solid")
+        (63.0, 10.2), (111.2, 10.2), (111.2, 31.3), (96.5, 31.3),
+        (96.5, 25.8), (79.8, 25.8), (79.8, 68.8), (63.0, 68.8),
+    ], priority=2, clearance=0.20, connect="solid")
     b.pour("VIN_SC",  ("In2.Cu",), outline=[
-        (67.8, 58.2), (80.6, 58.2), (80.6, 10.2), (111.2, 10.2), (111.2, 31.3),
-        (96.5, 31.3), (96.5, 25.8), (85.2, 25.8), (85.2, 68.8), (67.8, 68.8),
+        (67.8, 58.2), (80.2, 58.2), (80.2, 10.2), (111.2, 10.2), (111.2, 31.3),
+        (96.5, 31.3), (96.5, 25.8), (88.2, 25.8), (88.2, 68.8), (67.8, 68.8),
     ], priority=1, clearance=0.25, connect="solid")
     # SW1: F.Cu waterfall bar (Q1/Q2 S @33.00 -> Q3/Q4 D @36.30) + In2.Cu flying-cap plane + Kelvin tap to U2.25 & C31.2!
     b.pour("SW1",     ("F.Cu",),   outline=[(96.5, 32.2), (111.2, 32.2), (111.2, 38.4), (96.5, 38.4)],
@@ -1561,55 +1609,70 @@ def build(out: str) -> bp.Board:
         (111.8, 32.2), (111.8, 23.0), (126.2, 23.0), (126.2, 63.0), (111.8, 63.0),
         (111.8, 38.4), (89.2, 38.4),
     ], priority=1, clearance=0.25, connect="solid")
-    # SW3: F.Cu waterfall bar (Q5/Q6 S @49.95 -> Q7/Q8 D @53.25) + In4.Cu flying-cap plane + wide Kelvin tap to U2.16 & C29.2!
+    # SW3: F.Cu waterfall bar (Q5/Q6 S @49.95 -> Q7/Q8 D @53.25) + U2.16 direct Kelvin bridge + In4.Cu flying-cap plane!
     b.pour("SW3",     ("F.Cu",),   outline=[(96.5, 49.1), (111.2, 49.1), (111.2, 55.4), (96.5, 55.4)],
            priority=1, clearance=0.25, connect="solid")
+    b.pour("SW3",     ("F.Cu",),   outline=[(91.85, 42.66), (92.75, 42.66), (92.75, 42.94), (91.85, 42.94)],
+           priority=1, clearance=0.20, connect="solid")
     b.pour("SW3",     ("In4.Cu",), outline=[
         (85.8, 27.6), (93.8, 27.6), (93.8, 49.1), (111.8, 49.1), (111.8, 23.0),
         (126.2, 23.0), (126.2, 63.0), (111.8, 63.0), (111.8, 55.4), (91.8, 55.4),
         (91.8, 29.4), (85.8, 29.4),
     ], priority=1, clearance=0.25, connect="solid")
-    # VLOW_SC: expanded F.Cu center bar + full-perimeter B.Cu superhighway (extends UP to Y=32.2 over Q3/Q4 & up to C30.2!)
+    # VLOW_SC: expanded F.Cu bar + direct Kelvin bridges at U2.11/19/20 + 0.20mm-clearance B.Cu superhighway to Y=53.8 (<14 C!)
     b.pour("VLOW_SC", ("F.Cu",),   outline=[(96.0, 39.4), (111.8, 39.4), (111.8, 48.9), (96.0, 48.9)],
            priority=1, clearance=0.25, connect="solid")
-    b.pour("VLOW_SC", ("F.Cu", "In2.Cu", "In4.Cu"), outline=[(129.0, 12.5), (133.7, 12.5), (133.7, 45.0), (129.0, 45.0)],
-           priority=1, clearance=0.25, connect="solid")
+    b.pour("VLOW_SC", ("F.Cu",),   outline=[(91.85, 40.70), (92.80, 40.70), (92.80, 41.40), (91.85, 41.40)],
+           priority=1, clearance=0.20, connect="solid")
+    b.pour("VLOW_SC", ("F.Cu",),   outline=[(89.46, 44.05), (89.74, 44.05), (89.74, 45.15), (89.46, 45.15)],
+           priority=1, clearance=0.20, connect="solid")
+    b.pour("VLOW_SC", ("F.Cu", "In2.Cu", "In4.Cu"), outline=[(129.0, 10.2), (133.7, 10.2), (133.7, 53.6), (129.0, 53.6)],
+           priority=1, clearance=0.20, connect="solid")
     b.pour("VLOW_SC", ("B.Cu",), outline=[
-        (88.0, 27.2), (96.0, 27.2), (96.0, 32.2), (111.8, 32.2), (111.8, 10.2),
-        (133.7, 10.2), (133.7, 66.0), (96.0, 66.0), (96.0, 52.0), (88.0, 52.0),
-    ], priority=2, clearance=0.30, connect="solid")
+        (82.2, 27.2), (96.0, 27.2), (96.0, 32.2), (111.8, 32.2), (111.8, 9.8),
+        (134.8, 9.8), (134.8, 53.8), (133.7, 53.8), (133.7, 66.2), (82.2, 66.2),
+    ], priority=2, clearance=0.20, connect="solid")
 
-    # 5. HIGH-CURRENT 40A OUTPUT SOLID MULTI-LAYER BUS POURS (50 A @ 1.25x -> <= 18 C rise on every single stage!)
-    # V14_SC_EXT: 31.8 mm tall unbroken F.Cu + In2.Cu slab straight from FL4..FL11 Pad 3 (@135.92) into R48..R50 Pad 1 (@137.64)!
-    b.pour("V14_SC_EXT", ("F.Cu", "In2.Cu"), outline=[(135.2, 12.0), (139.6, 12.0), (139.6, 44.2), (135.2, 44.2)],
+    # 5. HIGH-CURRENT 40A OUTPUT SOLID MULTI-LAYER BUS POURS (50 A @ 1.25x -> <= 18 C rise on EVERY SINGLE STAGE!)
+    # V14_SC_EXT: 36.0 mm tall unbroken F.Cu + In2.Cu slab straight from FL4..FL11 Pad 3 (@135.92) into R48..R50 Pad 1 (@137.64)!
+    b.pour("V14_SC_EXT", ("F.Cu", "In2.Cu"), outline=[(135.2, 10.2), (138.8, 10.2), (138.8, 46.8), (135.2, 46.8)],
            priority=1, clearance=0.25, connect="solid")
-    # V14_EF_SNS: 36.6 mm tall unbroken 2 oz F.Cu slab straight from R48..R50 Pad 2 (@143.56) into Q14..Q16 Drain (@149.50)!
-    b.pour("V14_EF_SNS", ("F.Cu",),          outline=[(142.4, 8.4), (154.6, 8.4), (154.6, 45.0), (142.4, 45.0)],
+    # V14_EF_SNS: 36.6 mm F.Cu + local In2.Cu bridge (X=[142.4..146.6]) -> 15.5 C @ 50 A!
+    b.pour("V14_EF_SNS", ("F.Cu",),   outline=[(142.4, 8.4), (154.6, 8.4), (154.6, 45.0), (142.4, 45.0)],
            priority=1, clearance=0.25, connect="solid")
-    # V14_EFUSE: Q14..Q16 Source islands + L5.1/L6.1 bar linked by 27.3 mm wide B.Cu superhighway (X=[134.2..161.5] -> <15 C!)
-    for y0, y1 in ((9.8, 16.0), (18.2, 25.8), (32.0, 39.6)):
-        b.pour("V14_EFUSE", ("F.Cu",),       outline=[(154.8, y0), (161.3, y0), (161.3, y1), (154.8, y1)],
-               priority=1, clearance=0.25, connect="solid")
-    b.pour("V14_EFUSE",  ("F.Cu",),          outline=[(138.6, 44.9), (161.3, 44.9), (161.3, 51.4), (138.6, 51.4)],
-           priority=1, clearance=0.25, connect="solid")
-    b.pour("V14_EFUSE",  ("B.Cu",),          outline=[(134.2, 9.8), (161.5, 9.8), (161.5, 51.4), (134.2, 51.4)],
-           priority=2, clearance=0.30, connect="solid")
-    # V14_DM: B.Cu (18 mm outer) + F.Cu + dual In2.Cu/In4.Cu trunk threading cleanly ABOVE Q14.S & BETWEEN Q15.S/Q16.S!
-    b.pour("V14_DM",     ("F.Cu",),          outline=[(138.6, 52.1), (160.8, 52.1), (160.8, 69.5), (138.6, 69.5)],
-           priority=1, clearance=0.25, connect="solid")
-    b.pour("V14_DM",     ("B.Cu",),          outline=[(138.6, 52.1), (166.0, 52.1), (166.0, 70.0), (138.6, 70.0)],
-           priority=2, clearance=0.30, connect="solid")
-    for dy0, dy1 in ((6.0, 14.5), (25.4, 32.8), (43.1, 50.5)):
-        b.pour("V14_DM", ("F.Cu",),          outline=[(161.6, dy0), (165.8, dy0), (165.8, dy1), (161.6, dy1)],
-               priority=1, clearance=0.25, connect="solid")
-    b.pour("V14_DM",     ("F.Cu",),          outline=[(160.2, 60.6), (165.8, 60.6), (165.8, 68.0), (160.2, 68.0)],
+    b.pour("V14_EF_SNS", ("In2.Cu",), outline=[(142.4, 11.5), (146.6, 11.5), (146.6, 41.3), (142.4, 41.3)],
            priority=2, clearance=0.25, connect="solid")
-    b.pour("V14_DM",     ("In2.Cu", "In4.Cu"), outline=[
-        (140.2, 2.5), (165.8, 2.5), (165.8, 14.5), (161.5, 14.5), (161.5, 9.6), (154.2, 9.6),
-        (154.2, 26.0), (165.8, 26.0), (165.8, 32.6), (154.2, 32.6),
-        (154.2, 40.4), (165.8, 40.4), (165.8, 50.5), (154.2, 50.5),
-        (154.2, 52.1), (165.8, 52.1), (165.8, 68.5), (140.2, 68.5),
-    ], priority=1, clearance=0.25, connect="solid")
+    # V14_EFUSE: Q14..Q16 Source islands + L5.1/L6.1 bar linked by UNCHOPPED PARALLEL B.Cu + dual-corridor In2.Cu (<17 C @ 50 A!)
+    for y0, y1 in ((9.8, 16.0), (18.2, 25.8), (32.0, 39.6)):
+        b.pour("V14_EFUSE", ("F.Cu",), outline=[(154.8, y0), (161.3, y0), (161.3, y1), (154.8, y1)],
+               priority=1, clearance=0.25, connect="solid")
+    b.pour("V14_EFUSE",  ("F.Cu",), outline=[(147.6, 45.0), (153.2, 45.0), (153.2, 70.6), (147.6, 70.6)],
+           priority=1, clearance=0.25, connect="solid")
+    b.pour("V14_EFUSE",  ("B.Cu",), outline=[
+        (135.3, 9.8), (161.8, 9.8), (161.8, 44.8), (154.0, 44.8), (154.0, 70.6), (135.3, 70.6),
+    ], priority=2, clearance=0.20, connect="solid")
+    b.pour("V14_EFUSE",  ("In2.Cu",), outline=[
+        (139.3, 9.8), (161.5, 9.8), (161.5, 44.8), (154.0, 44.8), (154.0, 70.6), (139.3, 70.6),
+    ], priority=1, clearance=0.20, connect="solid")
+    # V14_DM: 100% UNOBSTRUCTED 4-layer superhighway right of L5.2/L6.2 (F.Cu + B.Cu + In2.Cu + 20mm In4.Cu up-trunk -> <15 C!)
+    b.pour("V14_DM",     ("F.Cu",), outline=[(154.0, 45.0), (160.8, 45.0), (160.8, 70.6), (154.0, 70.6)],
+           priority=1, clearance=0.25, connect="solid")
+    b.pour("V14_DM",     ("B.Cu",), outline=[(154.4, 45.0), (166.0, 45.0), (166.0, 70.6), (154.4, 70.6)],
+           priority=2, clearance=0.20, connect="solid")
+    for dy0, dy1 in ((6.0, 14.5), (25.4, 32.8)):
+        b.pour("V14_DM", ("F.Cu",), outline=[(161.6, dy0), (165.8, dy0), (165.8, dy1), (161.6, dy1)],
+               priority=1, clearance=0.25, connect="solid")
+    for dy0, dy1 in ((43.1, 50.5), (60.6, 68.0)):
+        b.pour("V14_DM", ("F.Cu",), outline=[(160.2, dy0), (165.8, dy0), (165.8, dy1), (160.2, dy1)],
+               priority=2, clearance=0.25, connect="solid")
+    b.pour("V14_DM",     ("In2.Cu",), outline=[(154.4, 45.0), (166.0, 45.0), (166.0, 70.6), (154.4, 70.6)],
+           priority=1, clearance=0.20, connect="solid")
+    b.pour("V14_DM",     ("In4.Cu",), outline=[
+        (134.2, 2.5), (165.8, 2.5), (165.8, 14.5), (161.5, 14.5), (161.5, 9.6), (154.2, 9.6),
+        (154.2, 25.8), (165.8, 25.8), (165.8, 32.4), (154.2, 32.4),
+        (154.2, 40.2), (165.8, 40.2), (165.8, 70.6), (154.0, 70.6),
+        (154.0, 44.6), (134.2, 44.6),
+    ], priority=1, clearance=0.20, connect="solid")
     # Post-PLT10HH (X >= 167.2): V14_CM2 F.Cu comb tied directly into L11.2/L12.2 via X=[175.0..182.5] outer trunk (<10 C @ 50 A!)
     for y0, y1 in ((8.0, 15.5), (25.5, 33.0), (43.0, 50.5), (60.5, 68.0)):
         b.pour("V14_CM2",    ("F.Cu",), outline=[(167.5, y0), (175.2, y0), (175.2, y1), (167.5, y1)],
@@ -1623,16 +1686,16 @@ def build(out: str) -> bp.Board:
            priority=2, clearance=0.35, connect="solid")
     b.pour("RTN_14_CM2", ("In3.Cu", "In4.Cu", "B.Cu"), outline=[(167.2, 17.0), (180.5, 17.0), (180.5, 76.4), (167.2, 76.4)],
            priority=2, clearance=0.35, connect="solid")
-    b.pour("V14_OUT",    ("F.Cu", "In1.Cu", "In2.Cu"), outline=[(185.5, 14.0), (208.4, 14.0), (208.4, 50.0), (185.5, 50.0)],
+    b.pour("V14_OUT",    ("F.Cu", "In1.Cu", "In2.Cu"), outline=[(185.5, 14.0), (208.5, 14.0), (208.5, 50.0), (185.5, 50.0)],
            priority=2, clearance=0.35, connect="solid")
-    b.pour("RTN_14V",    ("In3.Cu", "In4.Cu", "B.Cu"), outline=[(185.5, 36.0), (208.4, 36.0), (208.4, 72.0), (185.5, 72.0)],
+    b.pour("RTN_14V",    ("In3.Cu", "In4.Cu", "B.Cu"), outline=[(185.5, 36.0), (208.5, 36.0), (208.5, 72.0), (185.5, 72.0)],
            priority=2, clearance=0.35, connect="solid")
 
     # =================================================================================================================
     #  EMC-02 Ultra-Dense <= 2.5 mm GND Via Fence (<= lambda/20 to 5.85 GHz!) + 50A IPC-2221B High-Current Via Arrays
     # =================================================================================================================
     gnd_vias: list[tuple[float, float]] = []
-    # 1. Tight 2.4 mm pitch GND via fence right outside all 4 walls of Laird BMI-S-207-F (X=[81.1..128.4], Y=[19.1..66.9])
+    # 1. Tight <=2.5 mm pitch GND via fence right outside all 4 walls of Laird BMI-S-207-F (X=[81.1..128.4], Y=[19.1..66.9])
     x = 81.2
     while x <= 128.4 + 1e-6:
         gnd_vias.append((round(x, 2), 19.1))
@@ -1641,18 +1704,24 @@ def build(out: str) -> bp.Board:
     y = 21.5
     while y <= 64.5 + 1e-6:
         gnd_vias.append((81.1, round(y, 2)))
-        gnd_vias.append((128.4, round(y, 2)))
         y += 2.4
+    # Right-wall EMC-02 fence at 2.50 mm pitch (0.56/0.30 mm compact pad -> maximizes VLOW_SC B.Cu copper pass-through!)
+    gnd_fence_r: list[tuple[float, float]] = []
+    y = 21.6
+    while y <= 64.5 + 1e-6:
+        gnd_fence_r.append((128.4, round(y, 2)))
+        y += 2.5
+    b.stitch("GND", gnd_fence_r, via=0.56, drill=0.30)
     # 2. Internal-bay bottom GND stitching (leave Y=[10.2..18.5] top corridor clear for VIN_SC B.Cu/In2.Cu crossing!)
     x = 81.6
     while x <= 127.5 + 1e-6:
         if not (94.5 <= x <= 115.5):  # clear around C32/R45 RF bond & H6
             gnd_vias.append((round(x, 2), 74.8))
         x += 2.4
-    # 3. Thermal via array under U2 (LTC7820 QFN-28 EPAD at 89.8, 41.5)
+    # 3. Thermal via array under U2 (LTC7820 QFN-28 EPAD at 89.85, 41.55)
     for dx in (-0.65, 0.65):
         for dy in (-0.90, 0.90):
-            gnd_vias.append((round(89.8 + dx, 2), round(41.5 + dy, 2)))
+            gnd_vias.append((round(89.85 + dx, 2), round(41.55 + dy, 2)))
     # 4. C19..C22 & CO1..CO4 local GND pads + FL1..FL3 GND side pads
     for cx in (98.0, 101.6, 105.2, 108.8):
         gnd_vias.append((cx, 22.62))   # C19..C22 Pad 2 (GND)
@@ -1695,45 +1764,64 @@ def build(out: str) -> bp.Board:
         vy = round(41.36 + r * 1.06, 2)
         for k in range(15):
             vlow_hc_vias.append((round(96.72 + k * 1.06, 2), vy))
-    # End 2: 4x30 = 120 vias right outside SH1 right wall feeding FL4..FL11 Pad 1 (X=[129.35..132.59], Y=[13.1..44.4])
+    # End 2: 4x40 = 160 vias right outside SH1 right wall (X=[129.35..132.59], Y=[10.7..52.8] -> >27mm net B.Cu -> <14 C!)
     for vx in (129.35, 130.43, 131.51, 132.59):
-        for r in range(30):
-            vlow_hc_vias.append((vx, round(13.10 + r * 1.08, 2)))
+        for r in range(40):
+            vlow_hc_vias.append((vx, round(10.70 + r * 1.08, 2)))
     b.stitch("VLOW_SC", vlow_hc_vias, via=0.85, drill=0.55)
 
-    # 5C. V14_EFUSE 50A dual-end via farms (120 vias at Q14..Q16 Source + 126 vias at L5.1/L6.1 = 4.15/4.35 mm^2!)
+    # 5C. V14_EFUSE 50A dual-end via farms (120 vias at Q14..Q16 Source + 120 vias at L5.1/L6.1 LEFT = 4.15 mm^2 each!)
     efuse_hc_vias: list[tuple[float, float]] = []
-    for y_start, n_rows in ((10.20, 6), (18.80, 7), (32.50, 7)):
+    for y_start, n_rows in ((10.10, 6), (18.80, 7), (32.50, 7)):
         for c in range(6):
             vx = round(155.30 + c * 1.08, 2)
             for r in range(n_rows):
                 efuse_hc_vias.append((vx, round(y_start + r * 1.08, 2)))
-    # L5.1/L6.1 top bar (Y=[45.40..50.80], X=[139.2..160.8] -> 21 cols x 6 rows = 126 vias = 4.35 mm^2, clear of Q16.D @44.60!)
-    for c in range(21):
-        vx = round(139.20 + c * 1.08, 2)
-        for r in range(6):
-            efuse_hc_vias.append((vx, round(45.40 + r * 1.08, 2)))
+    # L5.1/L6.1 vertical left bar at X=153.5 (X=[148.10..152.42], Y=[45.55..69.93] -> 5 cols x 24 rows = 120 vias = 4.15 mm^2!)
+    for c in range(5):
+        vx = round(148.10 + c * 1.08, 2)
+        for r in range(24):
+            efuse_hc_vias.append((vx, round(45.55 + r * 1.06, 2)))
     b.stitch("V14_EFUSE", efuse_hc_vias, via=0.85, drill=0.55)
 
-    # 5D. V14_DM 50A dual-end via farms (105 vias at L5.2/L6.2 + 28 each at L7.1..L10.1 = 112 vias -> <= 16 C rise!)
+    # 5D. V14_DM 50A dual-end via farms (120 vias at L5.2/L6.2 RIGHT + 28 each at L7.1..L10.1 = 112 vias -> <14 C rise!)
     v14_dm_hc_vias: list[tuple[float, float]] = []
-    for c in range(21):
-        vx = round(139.20 + c * 1.08, 2)
-        for r in range(5):
-            v14_dm_hc_vias.append((vx, round(52.62 + r * 1.08, 2)))
-    # L7.1 (Y=[6.4..12.88] -> hits Y=[2.5..9.6] In2/In4 corridor!), L8.1 (25.8..32.28), L9.1 (43.5..49.98), L10.1 (61.0..67.48)
+    for c in range(5):
+        vx = round(155.00 + c * 1.08, 2)
+        for r in range(24):
+            v14_dm_hc_vias.append((vx, round(45.55 + r * 1.06, 2)))
+    # L7.1 (Y=[6.4..12.88] -> hits Y=[2.5..9.6] In4 corridor!), L8.1 (25.8..32.28), L9.1 (43.5..49.98), L10.1 (61.0..67.48)
     for y_start in (6.40, 25.80, 43.50, 61.00):
         for vx in (162.15, 163.23, 164.31, 165.39):
             for r in range(7):
                 v14_dm_hc_vias.append((vx, round(y_start + r * 1.08, 2)))
     b.stitch("V14_DM", v14_dm_hc_vias, via=0.85, drill=0.55)
 
-    # 5E. V14_SC_EXT extra F.Cu <-> In2.Cu stitch vias tying FL4..11 Pad 3 & R48.1..R50.1 (<12 C rise!)
-    b.stitch("V14_SC_EXT", [(136.8, round(13.5 + i * 2.0, 2)) for i in range(16)]
+    # 5F. Male #10-32 Brass Stud 12-via Bolt Circle Stitching (Board #136: 12x 0.80/0.40 mm on 8.2 mm dia per J1..J4!)
+    for snet, sx, sy in (
+        ("V28_IN",  10.0, 27.5),
+        ("RTN_28V", 10.0, 58.5),
+        ("V14_OUT", 202.0, 27.5),
+        ("RTN_14V", 202.0, 58.5),
+    ):
+        stud_ring = [
+            (round(sx + 4.10 * math.cos(math.radians(k * 30.0)), 2),
+             round(sy + 4.10 * math.sin(math.radians(k * 30.0)), 2))
+            for k in range(12)
+        ]
+        b.stitch(snet, stud_ring, via=0.80, drill=0.40)
+
+    # 5E. V14_SC_EXT & V14_EF_SNS F.Cu <-> In2.Cu stitch vias tying R48..R50 pads straight into Q14..Q16 (<14 C @ 50 A!)
+    b.stitch("V14_SC_EXT", [(136.8, round(11.5 + i * 2.1, 2)) for i in range(17)]
                          + [(138.2, round(ry + dy, 2)) for ry in (14.2, 25.7, 39.2) for dy in (-1.1, 0.0, 1.1)],
              via=0.85, drill=0.55)
+    b.stitch("V14_EF_SNS", [(143.56, round(ry + dy, 2)) for ry in (14.2, 25.7, 39.2) for dy in (-1.08, 0.0, 1.08)]
+                         + [(145.10, round(ry + dy, 2)) for ry in (14.2, 25.7, 39.2) for dy in (-1.62, -0.54, 0.54, 1.62)],
+             via=0.85, drill=0.55)
 
-    # 6. High-current 0.80 mm drill (1.15 mm pad, 1.55 mm pitch) 25A VIN_SC & V28_CM2 via farms (> 1.81 mm^2 each!)
+    # 6. High-current 0.80 mm drill (1.15 mm pad, 1.55 mm pitch) 25A VIN_SC, VIN_SNS_IN & V28_CM2 via farms!
+    b.stitch("VIN_SNS_IN", [(vx, vy) for vx in (65.0, 66.6, 75.6, 77.2) for vy in (19.6, 21.2, 22.8, 24.4)],
+             via=1.15, drill=0.80)
     vin_sc_vias: list[tuple[float, float]] = []
     # VIN_SC End 1: below R16.2/R17.2 (X=[69.0..76.75], Y=[59.4..67.15] -> 6x6 = 36 vias = 1.81 mm^2 > 1.522 mm^2!)
     for c in range(6):
@@ -1744,7 +1832,7 @@ def build(out: str) -> bp.Board:
         for r in range(4):
             vin_sc_vias.append((round(97.2 + c * 1.60, 2), round(25.5 + r * 1.65, 2)))
     b.stitch("VIN_SC", vin_sc_vias, via=1.15, drill=0.80)
-    # V28_CM2 3-layer stitch farm tying F.Cu <-> In2.Cu <-> B.Cu at L2.2, L3.2, and Q9/Q10 Source (51 vias = 2.56 mm^2!)
+    # V28_CM2 3-layer stitch farm tying F.Cu <-> In2.Cu <-> B.Cu at L2.2, L3.2, and Q9/Q10 Source (48 vias = 2.41 mm^2!)
     v28_cm2_vias: list[tuple[float, float]] = []
     for vx in (46.2, 47.75, 49.30):
         for r in range(9):
@@ -1754,8 +1842,10 @@ def build(out: str) -> bp.Board:
             v28_cm2_vias.append((vx, vy))
         for r in range(5):
             v28_cm2_vias.append((vx, round(24.5 + r * 1.55, 2)))
-        for r in range(4):
-            v28_cm2_vias.append((vx, round(44.3 + r * 1.55, 2)))
+        if vx <= 48.5:
+            # Stay >=1.15 mm clear of R4..R8 Pad 1 (@49.875, 43.3..51.3) while giving L3.2 8x 0.80 mm vias (12.5A leg)
+            for r in range(4):
+                v28_cm2_vias.append((vx, round(44.3 + r * 1.55, 2)))
     b.stitch("V28_CM2", v28_cm2_vias, via=1.15, drill=0.80)
 
     # 7. Heavy 1.10 mm drill (1.45 mm pad, 1.80 mm pitch -> 0.70 mm hole-to-hole!) CM choke bridge via arrays!
@@ -1781,13 +1871,12 @@ def build(out: str) -> bp.Board:
     for net_name, pts in [
         ("VIN_B2B",    [(round(qx + dx, 2), round(9.7 + dy, 2)) for qx in (62.7, 74.1) for dx in (-2.5, 0.0, 2.5) for dy in (-2.5, 0.0, 2.5)]
                      + [(54.25, 8.3), (54.25, 10.7), (54.25, 15.3), (54.25, 17.7)]),
-        ("VIN_SNS_IN", [(66.0, 23.84), (76.5, 23.84), (65.24, 19.60), (76.64, 19.60)]),
         ("VIN_CLAMP",  [(66.0, 29.76), (76.5, 29.76), (70.5, 35.48), (74.5, 35.48)]),
         ("VIN_DM",     [(69.5, 42.12), (71.5, 42.12), (73.5, 42.12), (75.5, 42.12)]),
         # SW1: Q1/Q2 S1&S3 + 12 Q3/Q4 Drain + C31.2 & U2.25 direct Kelvin tap!
         ("SW1",        [(round(qx + dx, 2), 33.00) for qx in (100.2, 107.6) for dx in (-1.91, 0.63)]
                      + [(round(qx + dx, 2), round(36.30 + dy, 2)) for qx in (100.2, 107.6) for dx in (-1.2, 0.0, 1.2) for dy in (-0.6, 0.6)]
-                     + [(94.38, 28.40), (89.85, 38.05)]),
+                     + [(94.38, 27.85), (90.10, 38.00)]),
         # SW3: Q5/Q6 S1&S3 + 12 Q7/Q8 Drain + C29.2 direct Kelvin tap!
         ("SW3",        [(round(qx + dx, 2), 49.95) for qx in (100.2, 107.6) for dx in (-1.91, 0.63)]
                      + [(round(qx + dx, 2), round(53.25 + dy, 2)) for qx in (100.2, 107.6) for dx in (-1.2, 0.0, 1.2) for dy in (-0.6, 0.6)]
@@ -1796,10 +1885,14 @@ def build(out: str) -> bp.Board:
         ("VLOW_SC",    [(cx, 63.38) for cx in (98.0, 101.6, 105.2, 108.8)] + [(90.58, 28.40)]),
     ]:
         b.stitch(net_name, pts, via=0.7, drill=0.4)
-    # Compact 0.6/0.3 mm vias on 32x CF1..CF32 & direct zero-gap Kelvin taps at U2.11/16/19/20!
-    b.stitch("SW1",     [(cx, round(cy + 1.48, 2)) for cx in cf_xs for cy in cf_ys], via=0.6, drill=0.3)
-    b.stitch("SW3",     [(cx, round(cy - 1.48, 2)) for cx in cf_xs for cy in cf_ys] + [(92.55, 42.75)], via=0.6, drill=0.3)
-    b.stitch("VLOW_SC", [(92.55, 41.00), (89.55, 44.75)], via=0.6, drill=0.3)
+    # Compact 0.6/0.3 mm vias on 32x CF1..CF32 & direct pre-reserved Kelvin fanout vias at U1.2/5, Q13.2, U2 & U3.9!
+    b.stitch("SW1",       [(cx, round(cy + 1.48, 2)) for cx in cf_xs for cy in cf_ys], via=0.6, drill=0.3)
+    b.stitch("SW3",       [(cx, round(cy - 1.48, 2)) for cx in cf_xs for cy in cf_ys] + [(92.60, 42.80)], via=0.6, drill=0.3)
+    b.stitch("VLOW_SC",   [(92.55, 41.05), (89.60, 44.95)], via=0.6, drill=0.3)
+    b.stitch("VIN_SC",    [(87.70, 39.00)], via=0.6, drill=0.3)
+    b.stitch("VIN_CLAMP", [(53.40, 45.52)], via=0.6, drill=0.3)
+    b.stitch("V28_CM2",   [(53.40, 47.48), (53.40, 41.45), (48.90, 47.30)], via=0.6, drill=0.3)
+    b.stitch("V14_EFUSE", [(137.00, 47.40)], via=0.6, drill=0.3)
 
     return b
 
