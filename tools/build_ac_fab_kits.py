@@ -161,9 +161,12 @@ LCSC_CPL_RULES: dict[str, CplRule] = {
     "C2662173": CplRule(270, (0.0, 0.0),     "FILTER-SMD_4P-L12.9-W6.6-BL (-BL -> +270)"),
 
     # --- ICs & Optocouplers (-TL = 0 deg, -BL = +270 deg) ---
-    "C1850276": CplRule(0,   (0.0, 0.0),     "VQFN-24_L4.0-W4.0-P0.50-TL-EP2.7 (-TL)"),
-    "C674126":  CplRule(0,   (0.0, 0.0),     "LQFN-24_L4.0-W4.0-P0.50-TL-EP (-TL)"),
-    "C2952419": CplRule(0,   (0.0, 0.0),     "TQFN-24_L4.0-W4.0-P0.50-TL-EP2.8 (-TL)"),
+    "C1850276":  CplRule(0,   (0.0, 0.0),     "VQFN-24_L4.0-W4.0-P0.50-TL-EP2.7 (-TL)"),
+    "C52940996": CplRule(0,   (0.0, 0.0),     "TQFN-24_L4.0-W4.0-P0.50-TL-EP (-TL TOKMAS TPS26630RGER)"),
+    "C674126":   CplRule(0,   (0.0, 0.0),     "LQFN-24_L4.0-W4.0-P0.50-TL-EP (-TL)"),
+    "C2864505":  CplRule(0,   (0.0, 0.0),     "VQFN-HR-14_L4.0-W3.5-P0.50-TL_TI_RJR-1 (-TL LM61460AANRJRR, 100% overlap)"),
+    "C2876600":  CplRule(0,   (0.0, 0.0),     "VQFN-HR-14_L4.0-W3.5-P0.50-TL_TI_RJR (-TL LM61460AFSQRJRRQ1 opt)"),
+    "C2952419":  CplRule(0,   (0.0, 0.0),     "TQFN-24_L4.0-W4.0-P0.50-TL-EP2.8 (-TL)"),
     "C690243":  CplRule(270, (0.0, 0.0),     "QFN-28_L5.0-W4.0-P0.50-BL-EP (-BL -> +270)"),
     "C2155761": CplRule(270, (0.0, 0.0),     "VQFN-24_L4.0-W4.0-P0.50-BL-EP (-BL -> +270)"),
     "C672544":  CplRule(270, (0.0, 0.0),     "MSOP-12_L4.0-W3.0-P0.65-LS5.0-BL (-BL -> +270)"),
