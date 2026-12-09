@@ -58,13 +58,21 @@ OUT_DATA_DIR = PROJECT_ROOT / "docs" / "data" / "emi_sim"
 WORK_DIR = PROJECT_ROOT / ".tmp" / "sim_radio_filter"
 
 
+def _get_ft_cfg(nm: Dict[str, Any]) -> Dict[str, Any]:
+    """Return center 3-terminal bulkhead feedthrough dict across Rev A/B (`nfm31hk_*`) and Rev B.3 (`yff31_*`)."""
+    for k in ("yff31_center_bulkhead_per_device", "nfm31hk_center_bulkhead_per_device"):
+        if k in nm and isinstance(nm[k], dict):
+            return nm[k]
+    raise KeyError("Neither yff31_center_bulkhead_per_device nor nfm31hk_center_bulkhead_per_device found in BOM")
+
+
 def load_synced_radio_filter_bom() -> Dict[str, Any]:
     """
-    Load `BOM_RADIO_FILTER.json` and overlay live Rev B.1 component parameters
-    (`C101..C105` retuned `10 nF // 1.5 nF // 33 pF // 15 pF // 8.2 pF` Y-shunts
-    and `NFM31KC153R2A3L` `15 nF` feedthroughs) directly from the routed KiCad
-    netlist (`aircraft_radio_filter_netlist.json`) so S21 and crosstalk models
-    always track the exact on-board Rev B.1 passives 1:1.
+    Load `BOM_RADIO_FILTER.json` and overlay live routed-netlist component
+    parameters (`C101..C105` Y-shunts, `L101`/`L301` CM chokes, `L103`/`L303`
+    DM inductors, and `FL101` 3-terminal bulkhead feedthroughs) directly from
+    `pcb/aircraft_radio_filter/aircraft_radio_filter_netlist.json` so S21,
+    Middlebrook, and crosstalk models always track on-board silicon/magnetics 1:1.
     """
     if not BOM_RF_PATH.is_file():
         raise FileNotFoundError(f"BOM_RADIO_FILTER.json not found: {BOM_RF_PATH}")
@@ -72,7 +80,9 @@ def load_synced_radio_filter_bom() -> Dict[str, Any]:
     if ROUTED_NETLIST_PATH.is_file():
         nl = json.loads(ROUTED_NETLIST_PATH.read_text(encoding="utf-8"))
         parts_by_ref = {str(p.get("ref", "")): p for p in nl.get("parts", [])}
-        # Extract the exact 5-decade CH1 input Y-shunt bank (`C101..C105`) from routed Rev B.
+        nm = bom["nihil_native_model_params"]
+
+        # 1) Sync exact 5-decade CH1 input Y-shunt bank (`C101..C105`).
         live_y: List[Dict[str, float]] = []
         for ref in ("C101", "C102", "C103", "C104", "C105"):
             part = parts_by_ref.get(ref)
@@ -84,14 +94,48 @@ def load_synced_radio_filter_bom() -> Dict[str, Any]:
                     "esl_H": float(m.get("esl", 0.8e-9)),
                 })
         if len(live_y) == 5:
-            bom["nihil_native_model_params"]["five_decade_y_shunt_per_line"] = live_y
+            nm["five_decade_y_shunt_per_line"] = live_y
             bom["rev_synced_from_netlist"] = str(nl.get("rev", "B"))
-        # Sync 3-terminal center feedthrough capacitance/DCR if upgraded to NFM31KC153 (15 nF, 1.5 mOhm).
+
+        # 2) Sync live CM chokes for COM (CH1/2 = L101) and NAV/GPS/ADS-B (CH3..6 = L301).
+        for ref, cfg_key in (("L101", "cm_choke_CH1_CH2"), ("L301", "cm_choke_CH3_to_CH6")):
+            part = parts_by_ref.get(ref)
+            if part and isinstance(part.get("model"), dict) and part["model"].get("kind") == "cm_choke":
+                m = part["model"]
+                cfg = nm[cfg_key]
+                cfg["mpn"] = str(part.get("mpn", cfg["mpn"]))
+                for src_k in ("l_cm", "k", "dcr", "r_core", "c_w", "c_inter", "i_rated"):
+                    if src_k in m:
+                        cfg[src_k] = float(m[src_k])
+
+        # 3) Sync live DM inductors for COM (CH1/2 = L103) and NAV/GPS/ADS-B (CH3..6 = L303).
+        for ref, cfg_key in (("L103", "dm_stage_CH1_CH2"), ("L303", "dm_stage_CH3_to_CH6")):
+            part = parts_by_ref.get(ref)
+            if part and isinstance(part.get("model"), dict) and part["model"].get("kind") == "L":
+                m = part["model"]
+                cfg = nm[cfg_key]
+                cfg["mpn"] = str(part.get("mpn", cfg.get("mpn", "")))
+                if "l" in m:
+                    cfg["l_H"] = float(m["l"])
+                if "dcr" in m:
+                    cfg["dcr_Ohm"] = float(m["dcr"])
+
+        # 4) Sync 3-terminal center bulkhead feedthrough (TDK YFF31AH2A104 or NFM31KC153).
         fl101 = parts_by_ref.get("FL101")
-        if fl101 and "NFM31KC153" in str(fl101.get("mpn", "")):
-            ft = bom["nihil_native_model_params"]["nfm31hk_center_bulkhead_per_device"]
-            ft["c_F"] = 15.0e-9
-            ft["dcr_Ohm"] = float(fl101.get("model", {}).get("r_contact", 0.0015))
+        if fl101:
+            mpn_fl = str(fl101.get("mpn", ""))
+            ft = _get_ft_cfg(nm)
+            ft["mpn"] = mpn_fl or ft.get("mpn", "YFF31AH2A104MT0Y0N")
+            if "104" in mpn_fl:
+                ft["c_F"] = 100.0e-9
+            elif "153" in mpn_fl:
+                ft["c_F"] = 15.0e-9
+            elif "223" in mpn_fl:
+                ft["c_F"] = 22.0e-9
+            elif "103" in mpn_fl:
+                ft["c_F"] = 10.0e-9
+            if isinstance(fl101.get("model"), dict) and "r_contact" in fl101["model"]:
+                ft["dcr_Ohm"] = float(fl101["model"]["r_contact"])
     return bom
 
 
@@ -127,20 +171,20 @@ def _append_channel_firewall(
     center 3-terminal feedthroughs to `chassis_net` (zero DC tie to channel GND!).
     """
     nm = bom["nihil_native_model_params"]
+    ft_cfg = _get_ft_cfg(nm)
     if tier == "com_10a":
         cm_cfg = nm["cm_choke_CH1_CH2"]
         dm_cfg = nm["dm_stage_CH1_CH2"]
-        n_ft = int(nm["nfm31hk_center_bulkhead_per_device"]["parallel_per_line_CH1_CH2"])
+        n_ft = int(ft_cfg["parallel_per_line_CH1_CH2"])
         l_dm_srf_hz = 42.0e6
     elif tier == "nav_8a":
         cm_cfg = nm["cm_choke_CH3_to_CH6"]
         dm_cfg = nm["dm_stage_CH3_to_CH6"]
-        n_ft = int(nm["nfm31hk_center_bulkhead_per_device"]["parallel_per_line_CH3_to_CH6"])
+        n_ft = int(ft_cfg["parallel_per_line_CH3_to_CH6"])
         l_dm_srf_hz = 35.0e6
     else:
         raise ValueError(f"Unsupported radio filter tier '{tier}'.")
 
-    ft_cfg = nm["nfm31hk_center_bulkhead_per_device"]
     y_bank = nm["five_decade_y_shunt_per_line"]
 
     # Intermediate lane nets strictly isolated from every other channel.
@@ -533,7 +577,7 @@ def run_transponder_crosstalk_proof(bom: Dict[str, Any]) -> Dict[str, Any]:
     return {"protected": prot, "naive": naive}
 
 
-def plot_radio_filter_summary(s21: Dict[str, Any], xtalk: Dict[str, Any]) -> None:
+def plot_radio_filter_summary(bom: Dict[str, Any], s21: Dict[str, Any], xtalk: Dict[str, Any]) -> None:
     """Export sleek 3-panel Apple-HIG publication PNG for Board #4 (`aircraft_radio_filter`)."""
     apply_apple_plot_style()
     fig = plt.figure(figsize=(13.6, 8.8))
@@ -542,22 +586,34 @@ def plot_radio_filter_summary(s21: Dict[str, Any], xtalk: Dict[str, Any]) -> Non
     ax_mb = fig.add_subplot(gs[1, 0])
     ax_xt = fig.add_subplot(gs[1, 1])
 
+    nm = bom["nihil_native_model_params"]
+    cm_com_lbl = nm["cm_choke_CH1_CH2"]["mpn"].split("-2PL")[0]
+    cm_nav_lbl = nm["cm_choke_CH3_to_CH6"]["mpn"].split("-2PL")[0]
+    ft_lbl = _get_ft_cfg(nm).get("mpn", "YFF31AH")[:7]
+    dm_com_lbl = nm["dm_stage_CH1_CH2"].get("mpn", "1.0 uH")
+    dm_nav_lbl = nm["dm_stage_CH3_to_CH6"].get("mpn", "2.2 uH")
+    rev_lbl = bom.get("rev_synced_from_netlist", "B.3")
+    y_lbl = "/".join(
+        f"{y['c_F']*1e9:g}n" if y["c_F"] >= 1e-9 else f"{y['c_F']*1e12:g}p"
+        for y in nm["five_decade_y_shunt_per_line"]
+    )
+
     f_mhz = s21["freqs_hz"] / 1e6
     # ---- Top Full-Width Panel: 50-ohm CM & DM Insertion Loss (10 MHz - 6.0 GHz, ALL 10 Modern Bands!) ----
     shade_aviation_bands(ax_s21, 10.0, 6200.0, y_label_frac=0.975)
     ax_s21.plot(f_mhz, s21["nav_cm_comp_db"], color=APPLE_PALETTE["blue"], lw=2.3,
-                label="CH3–6 (GPS/VLOC/ADS-B, 2× PLT10HH401 + NFM31) CM S21 (3 nH Composite Strap)")
+                label=f"CH3–6 (GPS/VLOC/ADS-B, 2× {cm_nav_lbl} + {ft_lbl}) CM S21 (3 nH Composite Strap)")
     ax_s21.plot(f_mhz, s21["com_cm_comp_db"], color=APPLE_PALETTE["indigo"], lw=2.0, ls="--",
-                label="CH1–2 (10 A COM1/COM2, 2× PLT10HH101 + 2× NFM31) CM S21 (3 nH Composite Strap)")
+                label=f"CH1–2 (10 A COM1/COM2, 2× {cm_com_lbl} + 2× {ft_lbl}) CM S21 (3 nH Composite Strap)")
     ax_s21.plot(f_mhz, s21["nav_dm_db"], color=APPLE_PALETTE["green"], lw=1.8, ls="-.",
-                label="CH3–6 Differential-Mode (DM) S21 (XAL7070 2.2 µH + 5-Decade)")
+                label=f"CH3–6 Differential-Mode (DM) S21 ({dm_nav_lbl} 2.2 µH + 5-Decade)")
     ax_s21.plot(f_mhz, s21["com_dm_db"], color=APPLE_PALETTE["orange"], lw=1.6, ls=":",
-                label="CH1–2 Differential-Mode (DM) S21 (XAL1010 1.0 µH)")
+                label=f"CH1–2 Differential-Mode (DM) S21 ({dm_com_lbl} 1.0 µH)")
     ax_s21.axhline(40.0, color=APPLE_PALETTE["red"], lw=1.4, ls="--", alpha=0.85, label="40 dB RF Firewall Target Floor")
     ax_s21.set_xscale("log")
     ax_s21.set_xlim(10.0, 6200.0)
     ax_s21.set_ylim(0.0, 195.0)
-    ax_s21.set_title("Board #4 Rev B.1 (aircraft_radio_filter, 10n/1.5n/33p/15p/8.2p): 50 Ω CM & DM RF Attenuation (10 MHz – 6.0 GHz, Native Nihil)", fontsize=10.6)
+    ax_s21.set_title(f"Board #4 Rev {rev_lbl} (aircraft_radio_filter, {y_lbl} + {cm_com_lbl}/{cm_nav_lbl}): 50 Ω CM & DM |S21| (Native Nihil)", fontsize=10.2)
     ax_s21.set_xlabel("Frequency (MHz)")
     ax_s21.set_ylabel("Insertion Loss |S21| Attenuation (dB)")
     ax_s21.grid(True, which="both", alpha=0.5)
@@ -598,7 +654,7 @@ def plot_radio_filter_summary(s21: Dict[str, Any], xtalk: Dict[str, Any]) -> Non
     ax_xt.grid(True, which="both", alpha=0.5)
     ax_xt.legend(loc="lower left", fontsize=7.6, framealpha=0.93)
 
-    fig.suptitle("Universal 14 V / 28 V 6-Channel Avionics RF Firewall (aircraft_radio_filter Rev B.1) — Native Nihil Proof",
+    fig.suptitle(f"Universal 14 V / 28 V 6-Channel Avionics RF Firewall (aircraft_radio_filter Rev {rev_lbl}) — Native Nihil Proof",
                  fontsize=13.2, fontweight="bold", y=0.985)
     OUT_DATA_DIR.mkdir(parents=True, exist_ok=True)
     fig.savefig(OUT_DATA_DIR / "11_radio_filter_s21_and_isolation.png")
@@ -613,7 +669,7 @@ def main() -> None:
     s21 = run_s21_and_middlebrook(bom)
     xtalk = run_transponder_crosstalk_proof(bom)
     print("[3/3] Exporting publication PNG, CSV spectrum, and JSON compliance digest...")
-    plot_radio_filter_summary(s21, xtalk)
+    plot_radio_filter_summary(bom, s21, xtalk)
 
     # Write machine-readable S21 spectrum CSV.
     f_hz = s21["freqs_hz"]
@@ -637,6 +693,11 @@ def main() -> None:
         "engine": "Native Nihil Circuit Engine (hil_circuit_run + C++17 cm_choke module)",
         "bom_source": f"BOM_RADIO_FILTER.json ({bom['document_id']}) + live routed netlist Rev {bom.get('rev_synced_from_netlist', 'B.1')}",
         "live_y_shunt_bank_per_line": bom["nihil_native_model_params"]["five_decade_y_shunt_per_line"],
+        "live_cm_chokes": {
+            "com_10a": bom["nihil_native_model_params"]["cm_choke_CH1_CH2"],
+            "nav_8a": bom["nihil_native_model_params"]["cm_choke_CH3_to_CH6"],
+        },
+        "live_feedthrough": _get_ft_cfg(bom["nihil_native_model_params"]),
         "model_assumptions": {
             "composite_airframe_strap_nh": 3.0,
             "flush_aluminum_strap_nh": 0.5,

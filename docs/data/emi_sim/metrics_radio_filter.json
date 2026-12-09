@@ -1,7 +1,7 @@
 {
   "schema": "emf-volt-radio-filter-digest/1.0",
   "engine": "Native Nihil Circuit Engine (hil_circuit_run + C++17 cm_choke module)",
-  "bom_source": "BOM_RADIO_FILTER.json (EMF-ARCH-BOM-RF-001) + live routed netlist Rev B",
+  "bom_source": "BOM_RADIO_FILTER.json (EMF-ARCH-BOM-RF-001) + live routed netlist Rev B.3",
   "live_y_shunt_bank_per_line": [
     {
       "c_F": 1e-08,
@@ -24,11 +24,68 @@
       "esl_H": 6e-10
     },
     {
-      "c_F": 8.2e-12,
-      "esr_Ohm": 0.07,
+      "c_F": 1e-11,
+      "esr_Ohm": 0.065,
       "esl_H": 5.5e-10
     }
   ],
+  "live_cm_chokes": {
+    "com_10a": {
+      "kind": "cm_choke",
+      "mpn": "ACM12V-351-2PL-TL00",
+      "lcsc": "C24009256",
+      "pins": {
+        "in1": "1",
+        "out1": "4",
+        "in2": "2",
+        "out2": "3"
+      },
+      "dot_pins": [
+        "1",
+        "2"
+      ],
+      "l_cm": 2.7e-06,
+      "k": 0.985,
+      "dcr": 0.0029,
+      "r_core": 1200.0,
+      "c_w": 2.5e-12,
+      "c_inter": 1.5e-12,
+      "i_rated": 10.0,
+      "tc_max_c": 125.0
+    },
+    "nav_8a": {
+      "kind": "cm_choke",
+      "mpn": "ACM12V-701-2PL-TL00",
+      "lcsc": "C136497",
+      "pins": {
+        "in1": "1",
+        "out1": "4",
+        "in2": "2",
+        "out2": "3"
+      },
+      "dot_pins": [
+        "1",
+        "2"
+      ],
+      "l_cm": 7.6e-06,
+      "k": 0.985,
+      "dcr": 0.006,
+      "r_core": 2400.0,
+      "c_w": 2.5e-12,
+      "c_inter": 1.5e-12,
+      "i_rated": 8.0,
+      "tc_max_c": 125.0
+    }
+  },
+  "live_feedthrough": {
+    "c_F": 1e-07,
+    "dcr_Ohm": 0.0015,
+    "esr_Ohm": 0.015,
+    "esl_H": 3e-10,
+    "parallel_per_line_CH1_CH2": 2,
+    "parallel_per_line_CH3_to_CH6": 1,
+    "mpn": "YFF31AH2A104MT0Y0N"
+  },
   "model_assumptions": {
     "composite_airframe_strap_nh": 3.0,
     "flush_aluminum_strap_nh": 0.5,
@@ -40,90 +97,90 @@
       "short_label": "VHF NAV",
       "f_start_mhz": 108.0,
       "f_stop_mhz": 117.95,
-      "min_il_db": 130.19,
+      "min_il_db": 130.24,
       "min_il_freq_mhz": 108.04,
-      "median_il_db": 139.64
+      "median_il_db": 139.69
     },
     {
       "band": "VHF COM (Air-Band)",
       "short_label": "VHF COM",
       "f_start_mhz": 118.0,
       "f_stop_mhz": 137.0,
-      "min_il_db": 149.76,
+      "min_il_db": 149.81,
       "min_il_freq_mhz": 118.12,
-      "median_il_db": 169.02
+      "median_il_db": 169.07
     },
     {
       "band": "ILS Glideslope",
       "short_label": "GS",
       "f_start_mhz": 328.6,
       "f_stop_mhz": 335.4,
-      "min_il_db": 112.77,
+      "min_il_db": 112.91,
       "min_il_freq_mhz": 334.84,
-      "median_il_db": 113.07
+      "median_il_db": 113.2
     },
     {
       "band": "ADS-B UAT (978 MHz)",
       "short_label": "ADS-B 978",
       "f_start_mhz": 975.0,
       "f_stop_mhz": 981.0,
-      "min_il_db": 111.66,
+      "min_il_db": 116.42,
       "min_il_freq_mhz": 976.88,
-      "median_il_db": 111.97
+      "median_il_db": 116.76
     },
     {
       "band": "ADS-B 1090ES / XPDR",
       "short_label": "ADS-B 1090",
       "f_start_mhz": 1085.0,
       "f_stop_mhz": 1095.0,
-      "min_il_db": 161.22,
+      "min_il_db": 169.76,
       "min_il_freq_mhz": 1092.93,
-      "median_il_db": 165.3
+      "median_il_db": 173.79
     },
     {
       "band": "GPS / GNSS L5 (1176 MHz)",
       "short_label": "GPS L5",
       "f_start_mhz": 1164.0,
       "f_stop_mhz": 1189.0,
-      "min_il_db": 121.94,
+      "min_il_db": 121.58,
       "min_il_freq_mhz": 1188.07,
-      "median_il_db": 123.79
+      "median_il_db": 125.04
     },
     {
       "band": "GPS / GNSS L2 (1228 MHz)",
       "short_label": "GPS L2",
       "f_start_mhz": 1215.0,
       "f_stop_mhz": 1240.0,
-      "min_il_db": 115.38,
+      "min_il_db": 109.4,
       "min_il_freq_mhz": 1236.92,
-      "median_il_db": 116.81
+      "median_il_db": 111.85
     },
     {
       "band": "GPS / GNSS L1 (1575 MHz)",
       "short_label": "GPS L1",
       "f_start_mhz": 1559.0,
       "f_stop_mhz": 1610.0,
-      "min_il_db": 98.91,
+      "min_il_db": 95.64,
       "min_il_freq_mhz": 1561.68,
-      "median_il_db": 103.47
+      "median_il_db": 99.97
     },
     {
       "band": "Bluetooth / Wi-Fi 2.4 GHz",
       "short_label": "BT/WiFi 2.4G",
       "f_start_mhz": 2400.0,
       "f_stop_mhz": 2483.5,
-      "min_il_db": 100.29,
+      "min_il_db": 85.37,
       "min_il_freq_mhz": 2482.23,
-      "median_il_db": 106.75
+      "median_il_db": 87.36
     },
     {
       "band": "Wi-Fi 5 GHz",
       "short_label": "WiFi 5G",
       "f_start_mhz": 5150.0,
       "f_stop_mhz": 5850.0,
-      "min_il_db": 10.54,
-      "min_il_freq_mhz": 5291.65,
-      "median_il_db": 17.89
+      "min_il_db": 18.14,
+      "min_il_freq_mhz": 5156.34,
+      "median_il_db": 23.22
     }
   ],
   "s21_band_audit_nav_8a_cm_composite": [
@@ -132,90 +189,90 @@
       "short_label": "VHF NAV",
       "f_start_mhz": 108.0,
       "f_stop_mhz": 117.95,
-      "min_il_db": 130.26,
+      "min_il_db": 130.33,
       "min_il_freq_mhz": 108.04,
-      "median_il_db": 139.71
+      "median_il_db": 139.78
     },
     {
       "band": "VHF COM (Air-Band)",
       "short_label": "VHF COM",
       "f_start_mhz": 118.0,
       "f_stop_mhz": 137.0,
-      "min_il_db": 149.85,
+      "min_il_db": 149.91,
       "min_il_freq_mhz": 118.12,
-      "median_il_db": 169.13
+      "median_il_db": 169.19
     },
     {
       "band": "ILS Glideslope",
       "short_label": "GS",
       "f_start_mhz": 328.6,
       "f_stop_mhz": 335.4,
-      "min_il_db": 113.74,
+      "min_il_db": 113.75,
       "min_il_freq_mhz": 334.84,
-      "median_il_db": 114.02
+      "median_il_db": 114.03
     },
     {
       "band": "ADS-B UAT (978 MHz)",
       "short_label": "ADS-B 978",
       "f_start_mhz": 975.0,
       "f_stop_mhz": 981.0,
-      "min_il_db": 109.89,
+      "min_il_db": 110.1,
       "min_il_freq_mhz": 976.88,
-      "median_il_db": 110.09
+      "median_il_db": 110.29
     },
     {
       "band": "ADS-B 1090ES / XPDR",
       "short_label": "ADS-B 1090",
       "f_start_mhz": 1085.0,
       "f_stop_mhz": 1095.0,
-      "min_il_db": 150.94,
+      "min_il_db": 150.85,
       "min_il_freq_mhz": 1092.93,
-      "median_il_db": 155.25
+      "median_il_db": 155.17
     },
     {
       "band": "GPS / GNSS L5 (1176 MHz)",
       "short_label": "GPS L5",
       "f_start_mhz": 1164.0,
       "f_stop_mhz": 1189.0,
-      "min_il_db": 104.52,
+      "min_il_db": 104.1,
       "min_il_freq_mhz": 1188.07,
-      "median_il_db": 107.26
+      "median_il_db": 106.89
     },
     {
       "band": "GPS / GNSS L2 (1228 MHz)",
       "short_label": "GPS L2",
       "f_start_mhz": 1215.0,
       "f_stop_mhz": 1240.0,
-      "min_il_db": 94.92,
+      "min_il_db": 94.2,
       "min_il_freq_mhz": 1236.92,
-      "median_il_db": 96.86
+      "median_il_db": 96.22
     },
     {
       "band": "GPS / GNSS L1 (1575 MHz)",
       "short_label": "GPS L1",
       "f_start_mhz": 1559.0,
       "f_stop_mhz": 1610.0,
-      "min_il_db": 85.3,
+      "min_il_db": 86.7,
       "min_il_freq_mhz": 1561.68,
-      "median_il_db": 90.3
+      "median_il_db": 91.39
     },
     {
       "band": "Bluetooth / Wi-Fi 2.4 GHz",
       "short_label": "BT/WiFi 2.4G",
       "f_start_mhz": 2400.0,
       "f_stop_mhz": 2483.5,
-      "min_il_db": 89.45,
+      "min_il_db": 77.55,
       "min_il_freq_mhz": 2482.23,
-      "median_il_db": 96.05
+      "median_il_db": 79.69
     },
     {
       "band": "Wi-Fi 5 GHz",
       "short_label": "WiFi 5G",
       "f_start_mhz": 5150.0,
       "f_stop_mhz": 5850.0,
-      "min_il_db": 29.15,
+      "min_il_db": 28.94,
       "min_il_freq_mhz": 5835.68,
-      "median_il_db": 30.82
+      "median_il_db": 30.59
     }
   ],
   "s21_band_audit_com_10a_dm": [
@@ -224,9 +281,9 @@
       "short_label": "VHF NAV",
       "f_start_mhz": 108.0,
       "f_stop_mhz": 117.95,
-      "min_il_db": 117.79,
+      "min_il_db": 117.8,
       "min_il_freq_mhz": 108.04,
-      "median_il_db": 127.36
+      "median_il_db": 127.37
     },
     {
       "band": "VHF COM (Air-Band)",
@@ -235,79 +292,79 @@
       "f_stop_mhz": 137.0,
       "min_il_db": 137.57,
       "min_il_freq_mhz": 118.12,
-      "median_il_db": 156.91
+      "median_il_db": 156.9
     },
     {
       "band": "ILS Glideslope",
       "short_label": "GS",
       "f_start_mhz": 328.6,
       "f_stop_mhz": 335.4,
-      "min_il_db": 100.11,
+      "min_il_db": 100.02,
       "min_il_freq_mhz": 334.84,
-      "median_il_db": 100.42
+      "median_il_db": 100.33
     },
     {
       "band": "ADS-B UAT (978 MHz)",
       "short_label": "ADS-B 978",
       "f_start_mhz": 975.0,
       "f_stop_mhz": 981.0,
-      "min_il_db": 90.89,
+      "min_il_db": 91.05,
       "min_il_freq_mhz": 976.88,
-      "median_il_db": 91.16
+      "median_il_db": 91.31
     },
     {
       "band": "ADS-B 1090ES / XPDR",
       "short_label": "ADS-B 1090",
       "f_start_mhz": 1085.0,
       "f_stop_mhz": 1095.0,
-      "min_il_db": 136.4,
+      "min_il_db": 136.05,
       "min_il_freq_mhz": 1092.93,
-      "median_il_db": 140.61
+      "median_il_db": 140.28
     },
     {
       "band": "GPS / GNSS L5 (1176 MHz)",
       "short_label": "GPS L5",
       "f_start_mhz": 1164.0,
       "f_stop_mhz": 1189.0,
-      "min_il_db": 92.38,
+      "min_il_db": 91.47,
       "min_il_freq_mhz": 1188.07,
-      "median_il_db": 94.87
+      "median_il_db": 94.04
     },
     {
       "band": "GPS / GNSS L2 (1228 MHz)",
       "short_label": "GPS L2",
       "f_start_mhz": 1215.0,
       "f_stop_mhz": 1240.0,
-      "min_il_db": 83.71,
+      "min_il_db": 82.36,
       "min_il_freq_mhz": 1236.92,
-      "median_il_db": 85.47
+      "median_il_db": 84.23
     },
     {
       "band": "GPS / GNSS L1 (1575 MHz)",
       "short_label": "GPS L1",
       "f_start_mhz": 1559.0,
       "f_stop_mhz": 1610.0,
-      "min_il_db": 75.7,
+      "min_il_db": 75.16,
       "min_il_freq_mhz": 1561.68,
-      "median_il_db": 80.23
+      "median_il_db": 79.19
     },
     {
       "band": "Bluetooth / Wi-Fi 2.4 GHz",
       "short_label": "BT/WiFi 2.4G",
       "f_start_mhz": 2400.0,
       "f_stop_mhz": 2483.5,
-      "min_il_db": 88.48,
+      "min_il_db": 73.11,
       "min_il_freq_mhz": 2482.23,
-      "median_il_db": 94.57
+      "median_il_db": 74.72
     },
     {
       "band": "Wi-Fi 5 GHz",
       "short_label": "WiFi 5G",
       "f_start_mhz": 5150.0,
       "f_stop_mhz": 5850.0,
-      "min_il_db": 2.53,
-      "min_il_freq_mhz": 5835.68,
-      "median_il_db": 10.54
+      "min_il_db": 0.73,
+      "min_il_freq_mhz": 5752.3,
+      "median_il_db": 3.42
     }
   ],
   "s21_band_audit_nav_8a_dm": [
@@ -316,16 +373,16 @@
       "short_label": "VHF NAV",
       "f_start_mhz": 108.0,
       "f_stop_mhz": 117.95,
-      "min_il_db": 118.04,
+      "min_il_db": 118.09,
       "min_il_freq_mhz": 108.04,
-      "median_il_db": 127.51
+      "median_il_db": 127.54
     },
     {
       "band": "VHF COM (Air-Band)",
       "short_label": "VHF COM",
       "f_start_mhz": 118.0,
       "f_stop_mhz": 137.0,
-      "min_il_db": 137.66,
+      "min_il_db": 137.67,
       "min_il_freq_mhz": 118.12,
       "median_il_db": 156.93
     },
@@ -334,100 +391,100 @@
       "short_label": "GS",
       "f_start_mhz": 328.6,
       "f_stop_mhz": 335.4,
-      "min_il_db": 99.99,
+      "min_il_db": 99.89,
       "min_il_freq_mhz": 334.84,
-      "median_il_db": 100.3
+      "median_il_db": 100.2
     },
     {
       "band": "ADS-B UAT (978 MHz)",
       "short_label": "ADS-B 978",
       "f_start_mhz": 975.0,
       "f_stop_mhz": 981.0,
-      "min_il_db": 90.56,
+      "min_il_db": 90.82,
       "min_il_freq_mhz": 976.88,
-      "median_il_db": 90.82
+      "median_il_db": 91.08
     },
     {
       "band": "ADS-B 1090ES / XPDR",
       "short_label": "ADS-B 1090",
       "f_start_mhz": 1085.0,
       "f_stop_mhz": 1095.0,
-      "min_il_db": 135.78,
+      "min_il_db": 135.7,
       "min_il_freq_mhz": 1092.93,
-      "median_il_db": 140.0
+      "median_il_db": 139.93
     },
     {
       "band": "GPS / GNSS L5 (1176 MHz)",
       "short_label": "GPS L5",
       "f_start_mhz": 1164.0,
       "f_stop_mhz": 1189.0,
-      "min_il_db": 91.5,
+      "min_il_db": 91.04,
       "min_il_freq_mhz": 1188.07,
-      "median_il_db": 94.02
+      "median_il_db": 93.62
     },
     {
       "band": "GPS / GNSS L2 (1228 MHz)",
       "short_label": "GPS L2",
       "f_start_mhz": 1215.0,
       "f_stop_mhz": 1240.0,
-      "min_il_db": 82.68,
+      "min_il_db": 81.91,
       "min_il_freq_mhz": 1236.92,
-      "median_il_db": 84.47
+      "median_il_db": 83.79
     },
     {
       "band": "GPS / GNSS L1 (1575 MHz)",
       "short_label": "GPS L1",
       "f_start_mhz": 1559.0,
       "f_stop_mhz": 1610.0,
-      "min_il_db": 75.06,
+      "min_il_db": 76.33,
       "min_il_freq_mhz": 1561.68,
-      "median_il_db": 79.78
+      "median_il_db": 80.75
     },
     {
       "band": "Bluetooth / Wi-Fi 2.4 GHz",
       "short_label": "BT/WiFi 2.4G",
       "f_start_mhz": 2400.0,
       "f_stop_mhz": 2483.5,
-      "min_il_db": 80.38,
+      "min_il_db": 68.27,
       "min_il_freq_mhz": 2482.23,
-      "median_il_db": 86.35
+      "median_il_db": 69.75
     },
     {
       "band": "Wi-Fi 5 GHz",
       "short_label": "WiFi 5G",
       "f_start_mhz": 5150.0,
       "f_stop_mhz": 5850.0,
-      "min_il_db": 0.76,
-      "min_il_freq_mhz": 5352.93,
-      "median_il_db": 2.22
+      "min_il_db": 0.68,
+      "min_il_freq_mhz": 5337.54,
+      "median_il_db": 2.11
     }
   ],
   "middlebrook_11v": {
     "com_10a": {
-      "z_pk_ohm": 0.2543,
+      "z_pk_ohm": 0.2548,
       "f_pk_hz": 50000.0,
       "r_neg_11v_rated_ohm": 1.1,
-      "margin_11v_rated_db": 12.72,
-      "margin_11v_garmin_db": 17.66
+      "margin_11v_rated_db": 12.7,
+      "margin_11v_garmin_db": 17.65
     },
     "nav_8a": {
-      "z_pk_ohm": 0.5192,
-      "f_pk_hz": 39716.4,
+      "z_pk_ohm": 0.5231,
+      "f_pk_hz": 38589.6,
       "r_neg_11v_rated_ohm": 1.375,
-      "margin_11v_rated_db": 8.46,
-      "margin_11v_garmin_db": 17.58
+      "margin_11v_rated_db": 8.39,
+      "margin_11v_garmin_db": 17.51
     }
   },
   "transponder_crosstalk_ch5_to_ch3": {
     "ch5_pulse_a_pp": 10.0,
-    "protected_ch3_dm_mv_pp": 61.286,
+    "protected_ch3_dm_mv_pp": 60.285,
     "naive_ch3_dm_mv_pp": 816.496,
-    "ch3_dm_suppression_db": 22.49,
-    "protected_ch3_dm_vhf_dbuv": -58.49,
+    "ch3_dm_suppression_db": 22.63,
+    "protected_ch3_dm_vhf_dbuv": -57.95,
     "naive_ch3_dm_vhf_dbuv": 48.64,
-    "ch3_dm_vhf_suppression_db": 107.13,
-    "protected_ch3_gnd_vhf_dbuv": -62.25,
+    "ch3_dm_vhf_suppression_db": 106.6,
+    "protected_ch3_gnd_vhf_dbuv": -64.05,
     "naive_ch3_gnd_vhf_dbuv": 42.62,
-    "ch3_gnd_vhf_suppression_db": 104.87
+    "ch3_gnd_vhf_suppression_db": 106.67
   }
 }
