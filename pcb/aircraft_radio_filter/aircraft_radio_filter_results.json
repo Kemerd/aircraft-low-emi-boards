@@ -1380,7 +1380,7 @@
    "seconds": 1.0,
    "report": "aircraft_radio_filter_circuit_report.json",
    "netlist": "aircraft_radio_filter_netlist.json",
-   "netlist_sha256": "218a0f1e5940a3dd3c69a109866d847823b0b53d9bf91be044c5e79d1a9c3950"
+   "netlist_sha256": "30886eb3ae7eccf267ffcb87d85a19568fddc51b58019e3a4c6e855a9552d9e4"
   },
   "schematic": {
    "symbols": 243,
@@ -1658,7 +1658,7 @@
    "seconds": 2.1,
    "report": "aircraft_radio_filter_circuit_post_route_report.json",
    "netlist": "aircraft_radio_filter_netlist.json",
-   "netlist_sha256": "8c425e2a814f2f8eb5226bd2968036364a7dfabf4e9450dd5d685e52fc38e9eb",
+   "netlist_sha256": "6530eacd7e6353355f187dce8d43da7c880986037215d31959a8c4352400da9c",
    "copper": {
     "pads": 630,
     "tracks": 204,
@@ -1666,7 +1666,7 @@
     "zones": 70,
     "zone_polygons": 70,
     "nets": 61,
-    "netlist_sha256": "8c425e2a814f2f8eb5226bd2968036364a7dfabf4e9450dd5d685e52fc38e9eb"
+    "netlist_sha256": "6530eacd7e6353355f187dce8d43da7c880986037215d31959a8c4352400da9c"
    }
   },
   "labels": {
@@ -1693,7 +1693,7 @@
    "unverified": 0,
    "warnings": [],
    "pass": true,
-   "date": "2026-12-08T18:42:44-08:00",
+   "date": "2026-12-08T19:57:38-08:00",
    "lines": [
     {
      "refs": "D1,D2,D3,D4,D5,D6",
@@ -1840,13 +1840,7 @@
      "assembly_stock_at": "JLCPCB"
     },
     {
-     "refs": "L101,L102,L201,L202",
-     "mpn": "PLT10HH101150PNL",
-     "code": "",
-     "status": "not_purchased_here"
-    },
-    {
-     "refs": "L301,L302,L401,L402,L501,L502,L601,L602",
+     "refs": "L101,L102,L201,L202,L301,L302,L401,L402,L501,L502,L601,L602",
      "mpn": "PLT10HH401100PNL",
      "code": "C907935",
      "status": "verified",
@@ -1895,55 +1889,55 @@
    "stiffener_file": ""
   },
   "fab_content_sha256": {
-   "BOM_aircraft_radio_filter.csv": "53681d5b58ca290e56407923989401321ae773ea149f743867449ce74756c80a",
+   "BOM_aircraft_radio_filter.csv": "b3b28e6523bcd876073f5602a7bc0c1607d33284d2c4b32f6d95530303d062c8",
    "CPL_aircraft_radio_filter.csv": "da1279c6566676db67a3679b3cf14cb0ee76e6426c97cfcb942726918ef5b4c7",
    "FAB_ORDER_NOTE.txt": "c7837f3280c4f8bb9141b0aac1836460d57a1bdc16613f1f9280e99e0d63ee8d",
-   "aircraft_radio_filter-B_Cu.gbl": "f10b233b0386a564bc51b4d2d688f274575255e1024a36d354b1e300cd87e2fe",
-   "aircraft_radio_filter-B_Mask.gbs": "3e59b3f91f30fb4ddbb484114ad83f87c8111aa813b04307a3e6b4a569beb1c3",
-   "aircraft_radio_filter-B_Paste.gbp": "37fa46fe2e1c9797d7290e011e5df9eebc3da125c867b2d03f73b77455de8a38",
-   "aircraft_radio_filter-B_Silkscreen.gbo": "0d38969a0b36e723ad43385e9ab9e7fc5513ba6b1d51512a80f4fea25f9e9fdc",
+   "aircraft_radio_filter-B_Cu.gbl": "c5a3a71f0b54e73476a1524f61bf33dbfbaf78b3d0f2870d318f3f4423d71e68",
+   "aircraft_radio_filter-B_Mask.gbs": "7bfe1f18bf5a5eaa8e42ce5c27ea6aceecea9f429a456d815206a27f5aaf56d7",
+   "aircraft_radio_filter-B_Paste.gbp": "bafff50aaf387fea6b9814f47ba5b22ed7bc6c7fb0e97059444bcfba9d1b7bf6",
+   "aircraft_radio_filter-B_Silkscreen.gbo": "d7e0ea2fa1b842b2f26817f3591538872567dd92e14bd2c59651507518251cbb",
    "aircraft_radio_filter-Edge_Cuts.gm1": "58f51816768ab1b63bf9960b14b6b4b9f1c436e1c722727e763e1ca2b11f4d52",
-   "aircraft_radio_filter-F_Cu.gtl": "40c55e0a8476bdf21c58710f279c5ea0808649fe45490fbecc3fcde7e7700335",
-   "aircraft_radio_filter-F_Mask.gts": "4fa9a3601bf7d38cf1e9536bd499aced0403ad04f64637e54651ad8d60743d42",
-   "aircraft_radio_filter-F_Paste.gtp": "bb9f433fc17d9ca4f0c0a7890d26ee64bbcad9762b563cc88e00e29f8ab2373b",
-   "aircraft_radio_filter-F_Silkscreen.gto": "1027538bccd6c64e1c415b761247baf729fd81c8ec1012858631e01761639bca",
-   "aircraft_radio_filter-In1_Cu.g1": "3dbae7821add2717ebb5c934af3962e24787aebdaa0748ea2dc6c97c2d4b8464",
-   "aircraft_radio_filter-In2_Cu.g2": "fe705e5ca452c8245961109fd02fa2519a4d3f47b99e0f0d0f1afdbb0ccf391b",
+   "aircraft_radio_filter-F_Cu.gtl": "005bf05ce6763f5bdebf922763c63c93681dca04b2c9a75adf12821bf12569a9",
+   "aircraft_radio_filter-F_Mask.gts": "0decac024a62e99391caf69e4431257f1a05fa0793b87fb85e8fd0432286658a",
+   "aircraft_radio_filter-F_Paste.gtp": "4fc04fd5fa9243622bae1f5d692827c5da5bfb3e7a30442cd0af592dda9a1590",
+   "aircraft_radio_filter-F_Silkscreen.gto": "06d27065d238ddc6c1e86502387df61eb55ef990e53c235e43aa93791b338366",
+   "aircraft_radio_filter-In1_Cu.g1": "cf5732dc5610bcad934527050c29fc158ebd2fe3d69da99f7dd87d45ccde9f6a",
+   "aircraft_radio_filter-In2_Cu.g2": "f249ee0bf916cdfcf54329d03df27590cf376a99f334cb809fdd1611b9904784",
    "aircraft_radio_filter-job.gbrjob": "3262c497594a287fac65ce987e24ceeb9f93567f10899c63e52ccf61802484b2",
    "aircraft_radio_filter.drl": "f30845b612307c7bcf06cd673141f6405a98d29c4475f6263201c35e13905b4b",
-   "aircraft_radio_filter_pos.csv": "4bd6b5c8644ba0bcbf35741f0e7b18f112af2b1aa236a7647de7d2b127a2b9ef"
+   "aircraft_radio_filter_pos.csv": "6ac1b3bcce513e4d5e7444c2d4a71e8345c5652b91b8c2eb5b0847259142496e"
   },
   "fab": {
    "files": {
-    "BOM_aircraft_radio_filter.csv": "53681d5b58ca290e56407923989401321ae773ea149f743867449ce74756c80a",
+    "BOM_aircraft_radio_filter.csv": "b3b28e6523bcd876073f5602a7bc0c1607d33284d2c4b32f6d95530303d062c8",
     "CPL_aircraft_radio_filter.csv": "da1279c6566676db67a3679b3cf14cb0ee76e6426c97cfcb942726918ef5b4c7",
     "FAB_ORDER_NOTE.txt": "c7837f3280c4f8bb9141b0aac1836460d57a1bdc16613f1f9280e99e0d63ee8d",
-    "aircraft_radio_filter-B_Cu.gbl": "8fd48f4ed3c77f9bde991194b2eab9cbe0cd47002eea2f4e38bf65b4c9a9571a",
-    "aircraft_radio_filter-B_Mask.gbs": "fbf8e586a53929fb762fe3e80418c5f1ae9abaae5a127d882f604443792a31ad",
-    "aircraft_radio_filter-B_Paste.gbp": "635f61a26479c110f14cdc2a3f01e54bf32acb99befbf7681f696e099e7eed48",
-    "aircraft_radio_filter-B_Silkscreen.gbo": "f89f81f50891a7afd7ec9e6fa48db96a918c4f520cb1d4ece564714315e3027c",
-    "aircraft_radio_filter-Edge_Cuts.gm1": "6e10fbfb5c2a4443c16e33edb61726109b2a93f250d6838423c114ee229a2063",
-    "aircraft_radio_filter-F_Cu.gtl": "573b9562d3efeaf788489ff73b2a488c007e3a609cb56caf5491839c1bf33ab2",
-    "aircraft_radio_filter-F_Mask.gts": "6637880e319bd9bf6f152def37898680d69f74e4153ed1fc12c3bb7154decf5b",
-    "aircraft_radio_filter-F_Paste.gtp": "f15945fb657e7ab4ca727f198af489a7638791c884c6cf4b35b0c33caf1e258d",
-    "aircraft_radio_filter-F_Silkscreen.gto": "1cec5bd0ab1a96bc4d2c9d78670082561aee43c64c648908dc5917f2dfb5c963",
-    "aircraft_radio_filter-In1_Cu.g1": "e1b5d0e83e43c585d009b533601e42843581d13d32294e0b2613442e9155e4d3",
-    "aircraft_radio_filter-In2_Cu.g2": "f0446fc058f633f66d6eaceb3cc840b11ac484af691713ed5616e7598e94baa5",
-    "aircraft_radio_filter-job.gbrjob": "658a2bd8aea4bfdc0a98588497ee0dda785c44d27f25b6bcb10f92cf63e2163e",
-    "aircraft_radio_filter.drl": "afedd6519c22ce53aee7d3e085661f4484e36da50abcc2bc970414f83879faaa",
-    "aircraft_radio_filter_gerbers.zip": "23f64cd8de0bedf0a24807eab5caafff30e7fc0c38ef27b01ddaf95749d2a1a6",
-    "aircraft_radio_filter_pos.csv": "4bd6b5c8644ba0bcbf35741f0e7b18f112af2b1aa236a7647de7d2b127a2b9ef"
+    "aircraft_radio_filter-B_Cu.gbl": "4051b4ac83d5bc9639e8d8ed9b67a0e77e226ab91bb4682c45fdcc1b8660ac05",
+    "aircraft_radio_filter-B_Mask.gbs": "6652536712fd212a0b28e00e0105b77af20d2e3be741df024c9132eb53725f45",
+    "aircraft_radio_filter-B_Paste.gbp": "fd3c9352331f46b1329ac9afd032b14353e362e9ed4da5ea3aa99d1c434acec5",
+    "aircraft_radio_filter-B_Silkscreen.gbo": "526e4799a7515ad4ef0543245fbd1b63967da9a3e18e7eccb56ebcae29760bb5",
+    "aircraft_radio_filter-Edge_Cuts.gm1": "61729775c58fb58a562bbb3643d77d9ef49c5113eec012cbf71231cca305ca66",
+    "aircraft_radio_filter-F_Cu.gtl": "e047e85986ed7b8a4a8268c42b4d0419d7951a095f4aa00759c34629216c22c3",
+    "aircraft_radio_filter-F_Mask.gts": "bf17eb25d38c6d7d4c40c718947ef849eb1114b3a2b73268507cb70e352d33d0",
+    "aircraft_radio_filter-F_Paste.gtp": "d399ff91f387ca859614e6e0c1de9542de39d5c6a6edf5b4df56ddafa103ca0e",
+    "aircraft_radio_filter-F_Silkscreen.gto": "34bc8f87960c95360f4ff636225f332c446844bee2e1d18dacbec381e53b5f09",
+    "aircraft_radio_filter-In1_Cu.g1": "c9780d8f4cc6b3bd887862e20fc3b1c7f2f79184e7c6e21b1dd120a024f4be75",
+    "aircraft_radio_filter-In2_Cu.g2": "51790595ae55b1d88cf216a1b569bd4315e5020101d1183ce8e7e0ba5e52c52b",
+    "aircraft_radio_filter-job.gbrjob": "e1a039477a4cf0423b0c4bc4d61631209bedc6524652bcee7780c2212c1c8ba1",
+    "aircraft_radio_filter.drl": "631fcb2bd9b2fd5fc795b197c5e24ba1b2ce3919dbce11291188894f878c3e9e",
+    "aircraft_radio_filter_gerbers.zip": "f067459331837ec1ce99665f9a8e5409a7440145eef56f62e8cc9f63849f5758",
+    "aircraft_radio_filter_pos.csv": "6ac1b3bcce513e4d5e7444c2d4a71e8345c5652b91b8c2eb5b0847259142496e"
    },
    "count": 18
   },
   "step": {
    "file": "aircraft_radio_filter.step",
-   "sha256": "2e6c0a4883f02e5cade7f885069a62dac0585737f81980f3afad25bd80cae12b",
-   "bytes": 782974
+   "sha256": "ddea1a8f1a60a062010fc5a403cdd4554c532761765f50beea052f4452a01b4d",
+   "bytes": 782892
   }
  },
- "seconds": 133.7,
+ "seconds": 132.8,
  "verdict": "green",
  "kicad": "10.0.6",
- "generated": "2026-12-08T18:43:04-08:00"
+ "generated": "2026-12-08T19:57:58-08:00"
 }

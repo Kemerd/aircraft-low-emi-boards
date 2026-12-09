@@ -336,46 +336,27 @@ def build(out: str) -> bp.Board:
         )
 
     def add_plt10(ref: str, tier: str, in_p: str, out_p: str, in_n: str, out_n: str) -> None:
-        """Declare one full-spec Murata PLT10HH NiZn CM choke (#138/#142: 15 A on CH1/2, 10 A high-Z on CH3..6; 1-2 & 4-3)."""
-        if tier == "com_10a":
-            # PLT10HH101150PNL (15 A, 2.3 mOhm, 100R @ 10MHz / 380R @ 100MHz); LCSC C668492 stock=0 -> hand-fit Mouser/DigiKey.
-            b.part(
-                ref, "100R 15A CM", "PLT10HH101150PNL", fp_plt,
-                [("1", "IN1", "passive"), ("2", "OUT1", "passive"), ("3", "OUT2", "passive"), ("4", "IN2", "passive")],
-                {"1": in_p, "2": out_p, "4": in_n, "3": out_n},
-                code="", height_mm=9.4, series=True,
-                note="Murata PLT10HH101150PNL (15 A, 2.3 mOhm; LCSC C668492 stock=0 -> order Mouser/DigiKey hand-fit)",
-                abs_max_v={p: {"min": -100.0, "max": 100.0} for p in ("1", "2", "3", "4")},
-                model={
-                    "kind": "cm_choke", "l_cm": 2.0e-6, "k": 0.980, "dcr": 0.0023, "r_core": 800.0,
-                    "c_w": 2.2e-12, "c_inter": 1.5e-12, "i_rated": 15.0, "tc_max_c": 125.0,
-                    "pins": {"in1": "1", "out1": "2", "in2": "4", "out2": "3"},
-                    "src": "Murata PLT10HH101150PNL Spec JEFL243B-9101G-01: 2 uH min, 100R@10MHz, 15A, 2.3 mOhm, 100V [C8]",
-                },
-                thermal={
-                    "tj_max_c": 125.0, "rth_ja_k_per_w": 30.0, "margin_c": 20.0,
-                    "src": "Murata PLT10HH101150PNL: -55..+125 C operating (13.7 A @ 70 C)",
-                },
-            )
-        else:
-            # PLT10HH401100PNL (10 A, 4.1 mOhm, 400R @ 10MHz / 950R @ 100MHz); live in-stock LCSC C907935!
-            b.part(
-                ref, "400R 10A CM", "PLT10HH401100PNL", fp_plt,
-                [("1", "IN1", "passive"), ("2", "OUT1", "passive"), ("3", "OUT2", "passive"), ("4", "IN2", "passive")],
-                {"1": in_p, "2": out_p, "4": in_n, "3": out_n},
-                code="C907935", height_mm=9.4, series=True,
-                abs_max_v={p: {"min": -100.0, "max": 100.0} for p in ("1", "2", "3", "4")},
-                model={
-                    "kind": "cm_choke", "l_cm": 6.0e-6, "k": 0.985, "dcr": 0.0041, "r_core": 2000.0,
-                    "c_w": 2.5e-12, "c_inter": 1.5e-12, "i_rated": 10.0, "tc_max_c": 125.0,
-                    "pins": {"in1": "1", "out1": "2", "in2": "4", "out2": "3"},
-                    "src": "Murata PLT10HH401100PNL Spec JEFL243B-9101G-01 (LCSC C907935): 6 uH, 400R@10MHz, 10A, 4.1 mOhm [C8]",
-                },
-                thermal={
-                    "tj_max_c": 125.0, "rth_ja_k_per_w": 32.0, "margin_c": 20.0,
-                    "src": "Murata PLT10HH401100PNL: -55..+125 C operating (8.5 A @ 70 C)",
-                },
-            )
+        """Declare one unified Murata PLT10HH401100PNL NiZn CM choke (LCSC C907935) across all 6 channels (#278)."""
+        # Unified PLT10HH401100PNL (10 A, 3.3 mOhm typ / 4.1 mOhm max, 400R @ 10 MHz / 950R @ 100 MHz, 6 uH, 100 V)
+        # across CH1..CH6 (L101..L602) on exact same Murata_PLT10HH_CMChoke 12.9x6.6 mm footprint (0 copper/CPL change!).
+        del tier  # All 6 channels share unified C907935 SKU for 100% JLCPCB LCSC turnkey BOM & +8..12 dB CH1/2 VHF CM Z.
+        b.part(
+            ref, "400R 10A CM", "PLT10HH401100PNL", fp_plt,
+            [("1", "IN1", "passive"), ("2", "OUT1", "passive"), ("3", "OUT2", "passive"), ("4", "IN2", "passive")],
+            {"1": in_p, "2": out_p, "4": in_n, "3": out_n},
+            code="C907935", height_mm=9.4, series=True,
+            abs_max_v={p: {"min": -100.0, "max": 100.0} for p in ("1", "2", "3", "4")},
+            model={
+                "kind": "cm_choke", "l_cm": 6.0e-6, "k": 0.985, "dcr": 0.0041, "r_core": 2000.0,
+                "c_w": 2.5e-12, "c_inter": 1.5e-12, "i_rated": 10.0, "tc_max_c": 125.0,
+                "pins": {"in1": "1", "out1": "2", "in2": "4", "out2": "3"},
+                "src": "Murata PLT10HH401100PNL Spec JEFL243B-9101G-01 (LCSC C907935): 6 uH, 400R@10MHz, 10A, 3.3 mOhm typ / 4.1 mOhm max [C8]",
+            },
+            thermal={
+                "tj_max_c": 125.0, "rth_ja_k_per_w": 32.0, "margin_c": 20.0,
+                "src": "Murata PLT10HH401100PNL: -55..+125 C operating (8.5 A @ 70 C cont / 10 A TX burst)",
+            },
+        )
 
     # =================================================================================================================
     #  CHASSIS_RF Mounting Hardware (6x Plated #6-32 Holes H1..H6 + Dedicated #6-32 RF Ground-Strap Stud J100)
