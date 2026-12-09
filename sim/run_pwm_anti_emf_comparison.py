@@ -389,6 +389,7 @@ def main() -> None:
         record_t0_s=args.t0,
         record_t1_s=args.t1,
         duration_s=args.dur,
+        pdn_ports=["74,-35", "40,-35", "110,-35"],
         use_gpu=not args.cpu,
         base_scenario_path=UPGRADED_SCENARIO,
         f_rep_hz=args.f_rep,
