@@ -153,8 +153,10 @@ LCSC_CPL_RULES: dict[str, CplRule] = {
     "C2905948": CplRule(270, None,           "HDR-TH_2P-P2.00-V-M (horizontal Pin1-to-Pin1 + pad bbox center)"),
 
     # --- Common-Mode Chokes (-TL = 0 deg, -BL = +270 deg) ---
-    "C76582":   CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L7.0-W6.0-TL_ACM70V (-TL horizontal)"),
-    "C87510":   CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L9.0-W7.0-TL (-TL horizontal)"),
+    "C76582":    CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L7.0-W6.0-TL_ACM70V (-TL horizontal)"),
+    "C87510":    CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L9.0-W7.0-TL (-TL horizontal)"),
+    "C24009256": CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L12.0-W11.0-TL (-TL horizontal TDK ACM12V-351, 100% overlap)"),
+    "C136497":   CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L12.0-W11.0-TL (-TL horizontal TDK ACM12V-701, 100% overlap)"),
     "C448605":  CplRule(270, (0.0, 0.0),     "FILTER-SMD_4P-L2.0-W1.2-BL (-BL vertical -> +270)"),
     "C907935":  CplRule(270, (0.0, 0.0),     "FILTER-SMD_4P-L13.4-W6.6-BL_PLT10HH (-BL -> +270)"),
     "C668492":  CplRule(270, (0.0, 0.0),     "FILTER-SMD_4P-L12.9-W6.6-BL (-BL -> +270)"),
@@ -169,26 +171,43 @@ LCSC_CPL_RULES: dict[str, CplRule] = {
     "C2952419":  CplRule(0,   (0.0, 0.0),     "TQFN-24_L4.0-W4.0-P0.50-TL-EP2.8 (-TL)"),
     "C690243":  CplRule(270, (0.0, 0.0),     "QFN-28_L5.0-W4.0-P0.50-BL-EP (-BL -> +270)"),
     "C2155761": CplRule(270, (0.0, 0.0),     "VQFN-24_L4.0-W4.0-P0.50-BL-EP (-BL -> +270)"),
-    "C672544":  CplRule(270, (0.0, 0.0),     "MSOP-12_L4.0-W3.0-P0.65-LS5.0-BL (-BL -> +270)"),
-    "C462667":  CplRule(270, (0.0, 0.0),     "LT4363IMS-2 MSOP-12 (-BL convention -> +270)"),
-    "C111822":  CplRule(270, (0.0, 0.0),     "VSSOP-10_L3.0-W3.0-P0.50-LS4.9-BL (-BL -> +270)"),
-    "C22112":   CplRule(270, (0.0, 0.0),     "SMD-8_L9.8-W6.6-P2.54-LS10.3-BL (-BL -> +270)"),
+    "C672544":   CplRule(270, (0.0, 0.0),     "MSOP-12_L4.0-W3.0-P0.65-LS5.0-BL (-BL -> +270)"),
+    "C462667":   CplRule(270, (0.0, 0.0),     "LT4363IMS-2 MSOP-12 (-BL convention -> +270)"),
+    "C118131":   CplRule(270, (0.0, 0.0),     "MSOP-12_L4.0-W3.0-P0.65-LS5.0-BL (-BL LT4363IMS-2#TRPBF -> +270)"),
+    "C111822":   CplRule(270, (0.0, 0.0),     "VSSOP-10_L3.0-W3.0-P0.50-LS4.9-BL (-BL -> +270)"),
+    "C2653582":  CplRule(270, (0.0, 0.0),     "VSSOP-10_L3.0-W3.0-P0.50-LS4.9-BL (-BL TI LM5069MMX-2 -> +270)"),
+    "C52940995": CplRule(270, (0.0, 0.0),     "MSOP-10_L3.0-W3.0-P0.50-LS5.0-BL (-BL Tokmas LM5069MMX-2 -> +270)"),
+    "C22112":    CplRule(270, (0.0, 0.0),     "SMD-8_L9.8-W6.6-P2.54-LS10.3-BL (-BL -> +270)"),
 
     # --- Power MOSFETs & Small-Signal Transistors (-BL = +270 deg, -BR = +180 deg) ---
     # All TDSON-8-1 & PowerPAK_SO-8L footprints have symmetric copper pad bbox center (0, 0) — 600%-zoom verified!
     # TO-263-2 (C536484) auto-shifts to its exact copper soldered-pad bbox center (-1.875, 0) mm (0.12 mm tab/lead fit).
-    "C534334":  CplRule(270, (0.0, 0.0),     "PG-TDSON-8_L5.9-W5.1-P1.27-LS6.1-BL (-BL, bbox-centered)"),
-    "C2802513": CplRule(270, (0.0, 0.0),     "TDSON-8_L5.9-W5.2-P1.27-BL (-BL, bbox-centered)"),
-    "C604586":  CplRule(270, (0.0, 0.0),     "DFN-5_L4.9-W5.9-P1.27-LS6.2-BL (-BL, bbox-centered)"),
-    "C3289501": CplRule(270, (0.0, 0.0),     "POWER-SO8_L4.9-W4.4-P1.27-LS6.2-BL (-BL, bbox-centered)"),
+    "C534334":   CplRule(270, (0.0, 0.0),     "PG-TDSON-8_L5.9-W5.1-P1.27-LS6.1-BL (-BL, bbox-centered)"),
+    "C5453915":  CplRule(270, (0.0, 0.0),     "TDSON-8_L5.9-W5.2-P1.27-BL-1 (-BL FH3210GS 100V, bbox-centered)"),
+    "C2802513":  CplRule(270, (0.0, 0.0),     "TDSON-8_L5.9-W5.2-P1.27-BL (-BL, bbox-centered)"),
+    "C467174":   CplRule(270, (0.0, 0.0),     "DFN-8_L5.9-W5.1-P1.27-LS6.1-BL-1 (-BL CRMICRO CRSM034N06L2, bbox-centered)"),
+    "C2827231":  CplRule(270, (0.0, 0.0),     "DFN-8_L5.9-W5.2-P1.27-LS6.2-BL (-BL HUAYI HYG025N06LS1C2, bbox-centered)"),
+    "C604586":   CplRule(270, (0.0, 0.0),     "DFN-5_L4.9-W5.9-P1.27-LS6.2-BL (-BL, bbox-centered)"),
+    "C41406789": CplRule(270, (0.0, 0.0),     "PDFN-8_L5.8-W4.9-P1.27-LS6.1-BL-A (-BL HL S100P06F P-Ch, bbox-centered)"),
+    "C3289501":  CplRule(270, (0.0, 0.0),     "POWER-SO8_L4.9-W4.4-P1.27-LS6.2-BL (-BL, bbox-centered)"),
     "C536484":  CplRule(180, None,           "PG-TO263-3_L10.3-W9.4-P2.54-BR (-BR + copper pad bbox center -1.875 mm)"),
     "C8545":    CplRule(180, (0.0, 0.0),     "SOT-23-3_...-BR (-BR -> +180)"),
     "C41095":   CplRule(180, (0.0, 0.0),     "SOT-23-3_...-BR (-BR -> +180)"),
     "C40752":   CplRule(180, (0.0, 0.0),     "SOT-23-3_...-BR (-BR -> +180)"),
 
-    # --- Polarized Electrolytics, Diodes, LEDs & Inductors (all verified 0 deg native delta) ---
-    "C128469":  CplRule(0,   (0.0, 0.0),     "CAP-SMD_BD10.0-L10.3-W10.3-FD (-FD + on left)"),
-    "C109086":  CplRule(0,   (0.0, 0.0),     "CAP-SMD_BD10.0-L10.3-W10.3-FD (-FD + on left)"),
+    # --- Polarized Electrolytics, Diodes, LEDs, Feedthroughs & Inductors ---
+    "C128469":   CplRule(0,   (0.0, 0.0),     "CAP-SMD_BD10.0-L10.3-W10.3-FD (-FD + on left)"),
+    "C109086":   CplRule(0,   (0.0, 0.0),     "CAP-SMD_BD10.0-L10.3-W10.3-FD (-FD + on left)"),
+    "C3031615":  CplRule(0,   (0.0, 0.0),     "CAP-SMD_BD8.0-L8.3-W8.3-FD (Lelon HBW330M1JTR-0810 -FD + on left)"),
+    "C2902973":  CplRule(0,   (0.0, 0.0),     "CAP-SMD_BD10.0-L10.3-W10.3-LS11.0-FD (Lelon HBW101M1HTR-1010 -FD + on left)"),
+    "C433069":   CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L3.2-W1.6-L_YFF31HC (TDK YFF31AH2A104 100V 10A)"),
+    "C2650930":  CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L3.2-W1.6-L_YFF31HC (TDK YFF31HC2A103 100V 10A)"),
+    "C448577":   CplRule(0,   (0.0, 0.0),     "FILTER-SMD_4P-L3.2-W1.6-L_YFF31HC (TDK YFF31HC1H153 50V 10A)"),
+    "C112941":   CplRule(0,   (0.0, 0.0),     "SMC_L6.9-W5.9-LS7.9-BI (Brightking 5.0SMDJ33CA bidirectional)"),
+    "C522688":   CplRule(0,   (0.0, 0.0),     "SMC_L6.9-W5.9-LS7.9-BI (Brightking 5.0SMDJ30CA bidirectional)"),
+    "C154686":   CplRule(0,   (0.0, 0.0),     "R2512 (RALEC 3 mR 25 ppm shunt)"),
+    "C323799":   CplRule(0,   (0.0, 0.0),     "RES-SMD_L6.4-W3.2 (RALEC 6 mR 25 ppm shunt)"),
+    "C6751041":  CplRule(0,   (0.0, 0.0),     "L1206 (Chilisin BBUP00321611121Y00 6A bead)"),
     "C12624":   CplRule(0,   (0.0, 0.0),     "LED0603-RD (-RD K on left)"),
     "C2286":    CplRule(0,   (0.0, 0.0),     "LED-SMD_L1.6-W0.8-R-RD (-RD K on left)"),
     "C8678":    CplRule(0,   (0.0, 0.0),     "SMA_...-RD (-RD K on left)"),
@@ -207,12 +226,21 @@ LCSC_CPL_RULES: dict[str, CplRule] = {
     "C90392":   CplRule(0,   (0.0, 0.0),     "SOD-323_...-RD (-RD K on left; B.Cu auto-flips +180)"),
     "C60580":   CplRule(0,   (0.0, 0.0),     "SOD-323_...-RD (-RD K on left)"),
     "C260895":  CplRule(0,   (0.0, 0.0),     "SOD-323_...-RD (-RD K on left)"),
-    "C3151182": CplRule(0,   (0.0, 0.0),     "IND-SMD_L4.0-W4.0-A (XAL4020)"),
-    "C920280":  CplRule(0,   (0.0, 0.0),     "IND-SMD_L5.5-W5.3 (XAL5030)"),
-    "C7421717": CplRule(0,   (0.0, 0.0),     "IND-SMD_L6.6-W6.4 (XAL6060)"),
-    "C3911470": CplRule(0,   (0.0, 0.0),     "IND-SMD_L7.5-W7.2 (XAL7070)"),
-    "C3911753": CplRule(0,   (0.0, 0.0),     "IND-SMD_L7.5-W7.2 (XAL7070)"),
-    "C3911537": CplRule(0,   (0.0, 0.0),     "IND-SMD_L11.3-W10.0 (XAL1010)"),
+    "C3151182":  CplRule(0,   (0.0, 0.0),     "IND-SMD_L4.0-W4.0-A (XAL4020)"),
+    "C54777963": CplRule(0,   (0.0, 0.0),     "IND-SMD_L4.1-W4.1 (cjiang FEXU0420S2R2MBS)"),
+    "C920280":   CplRule(0,   (0.0, 0.0),     "IND-SMD_L5.5-W5.3 (XAL5030)"),
+    "C2046809":  CplRule(0,   (0.0, 0.0),     "IND-SMD_L5.5-W5.3 (Bourns SRP5030CA-2R2M AEC-Q200)"),
+    "C7421717":  CplRule(0,   (0.0, 0.0),     "IND-SMD_L6.6-W6.4 (XAL6060)"),
+    "C54140028": CplRule(0,   (0.0, 0.0),     "IND-SMD_L6.2-W6.0 (cjiang FEXU0630S4R7MGS)"),
+    "C49232924": CplRule(0,   (0.0, 0.0),     "IND-SMD_L6.2-W6.0 (cjiang FEXU0640S4R7MGS)"),
+    "C18199447": CplRule(90,  (0.0, 0.0),     "IND-SMD_L6.6-W6.4_FEXL0630A (YSPIT0660A vertical -> +90)"),
+    "C3911470":  CplRule(0,   (0.0, 0.0),     "IND-SMD_L7.5-W7.2 (XAL7070)"),
+    "C54140014": CplRule(0,   (0.0, 0.0),     "IND-SMD_L7.2-W7.0 (cjiang FEXU0750S2R2MGS)"),
+    "C3911753":  CplRule(0,   (0.0, 0.0),     "IND-SMD_L7.5-W7.2 (XAL7070)"),
+    "C19188698": CplRule(0,   (0.0, 0.0),     "IND-SMD_L7.8-W7.6 (YJYCOIN YSPIT0770A-6R8M)"),
+    "C3911537":  CplRule(0,   (0.0, 0.0),     "IND-SMD_L11.3-W10.0 (XAL1010)"),
+    "C49232951": CplRule(0,   (0.0, 0.0),     "IND-SMD_L10.2-W10.0 (cjiang FEXU1050S1R0MBS)"),
+    "C55109417": CplRule(0,   (0.0, 0.0),     "IND-SMD_L11.9-W11.0 (YJYCOIN YSPIT1010A-1R0M)"),
     "C238175":  CplRule(0,   (0.0, 0.0),     "TH_L7.9-W7.9-P6.90 (Keystone 8191)"),
     "C315962":  CplRule(0,   (0.0, 0.0),     "FUSE-TH_L24.1-W3.0-P10.20 (RKEF500)"),
 }
@@ -745,9 +773,9 @@ def build_single_kit(spec: BoardKitSpec, dry_run: bool = False) -> dict[str, obj
     }
 
 
-def audit_source_kicad_silk_and_fab() -> list[tuple[str, list[str]]]:
+def audit_source_kicad_silk_and_fab(specs: tuple[BoardKitSpec, ...] = KIT_SPECS) -> list[tuple[str, list[str]]]:
     """
-    Scan every source `.kicad_pcb` for any `gr_text` / `fp_text` silkscreen or fab-layer markings
+    Scan every selected source `.kicad_pcb` for any `gr_text` / `fp_text` silkscreen or fab-layer markings
     containing flagged keywords (including `com1|com2|gps` on physical silkscreen).
     """
     silk_re = re.compile(
@@ -755,7 +783,7 @@ def audit_source_kicad_silk_and_fab() -> list[tuple[str, list[str]]]:
         re.IGNORECASE,
     )
     findings: list[tuple[str, list[str]]] = []
-    for spec in KIT_SPECS:
+    for spec in specs:
         pcb_file = PCB_ROOT / spec.src_board / "kicad" / f"{spec.src_board}.kicad_pcb"
         if not pcb_file.is_file():
             findings.append((spec.src_board, ["MISSING_KICAD_PCB"]))
@@ -769,38 +797,58 @@ def audit_source_kicad_silk_and_fab() -> list[tuple[str, list[str]]]:
     return findings
 
 
-def write_fab_readme(results: list[dict[str, object]]) -> None:
-    """Write a neutral, clean `fab_jlcpcb/README.md` indexing all 5 turnkey JLCPCB upload kits."""
-    lines = [
-        "# JLCPCB Turnkey Upload Kits (`ac_*`)",
-        "",
-        "Ready-to-upload, sanitized, **first-click JLCPCB-aligned** manufacturing packages for all 5 boards. Every archive preserves 100% exact copper, mask, silkscreen, and drill geometry from `pcb/*/fab/` with neutral `ac_*` naming, while every `CPL_ac_*.csv` is pre-aligned to JLCPCB's native EasyEDA package origins and Top/Bottom rotation conventions (no manual rotation edits required in JLCPCB's SMT viewer).",
-        "",
-        "| Kit | Description | Gerber ZIP | BOM | JLCPCB-Aligned CPL | Order Note |",
-        "|---|---|---|---|---|---|",
-    ]
-    for r in results:
-        k = str(r["dst_kit"])
-        n_act = len(r["active_adjustments"])  # type: ignore[arg-type]
-        lines.append(
-            f"| **`{k}`** | {r['summary_label']} | [`{k}_gerbers.zip`]({k}/{k}_gerbers.zip) (`{r['members']}` files) "
-            f"| [`BOM_{k}.csv`]({k}/BOM_{k}.csv) (`{r['bom_rows']}` rows) "
-            f"| [`CPL_{k}.csv`]({k}/CPL_{k}.csv) (`{r['cpl_rows']}` parts, `{n_act}` active/pol aligned) "
-            f"| [`FAB_ORDER_NOTE_AC.txt`]({k}/FAB_ORDER_NOTE_AC.txt) |"
-        )
-    lines.extend([
-        "",
-        "Regenerate and verify all 5 kits cleanly from source `pcb/*/fab/` outputs with:",
-        "",
-        "```bash",
-        "python tools/build_ac_fab_kits.py --strict-silk",
-        "```",
-        "",
-    ])
-    readme_text = "\n".join(lines)
+def _format_readme_row(r: dict[str, object]) -> str:
+    """Format one markdown table row for `fab_jlcpcb/README.md`."""
+    k = str(r["dst_kit"])
+    n_act = len(r["active_adjustments"])  # type: ignore[arg-type]
+    return (
+        f"| **`{k}`** | {r['summary_label']} | [`{k}_gerbers.zip`]({k}/{k}_gerbers.zip) (`{r['members']}` files) "
+        f"| [`BOM_{k}.csv`]({k}/BOM_{k}.csv) (`{r['bom_rows']}` rows) "
+        f"| [`CPL_{k}.csv`]({k}/CPL_{k}.csv) (`{r['cpl_rows']}` parts, `{n_act}` active/pol aligned) "
+        f"| [`FAB_ORDER_NOTE_AC.txt`]({k}/FAB_ORDER_NOTE_AC.txt) |"
+    )
+
+
+def write_fab_readme(results: list[dict[str, object]], partial: bool = False) -> None:
+    """Write or patch neutral `fab_jlcpcb/README.md` indexing all 5 turnkey JLCPCB upload kits."""
+    readme_path = OUT_ROOT / "README.md"
+    if partial and readme_path.is_file():
+        by_kit = {str(r["dst_kit"]): _format_readme_row(r) for r in results}
+        out_lines: list[str] = []
+        for line in readme_path.read_text(encoding="utf-8").splitlines():
+            replaced = False
+            for k, new_row in by_kit.items():
+                if line.startswith(f"| **`{k}`** |"):
+                    out_lines.append(new_row)
+                    replaced = True
+                    break
+            if not replaced:
+                out_lines.append(line)
+        readme_text = "\n".join(out_lines) + "\n"
+    else:
+        lines = [
+            "# JLCPCB Turnkey Upload Kits (`ac_*`)",
+            "",
+            "Ready-to-upload, sanitized, **first-click JLCPCB-aligned** manufacturing packages for all 5 boards. Every archive preserves 100% exact copper, mask, silkscreen, and drill geometry from `pcb/*/fab/` with neutral `ac_*` naming, while every `CPL_ac_*.csv` is pre-aligned to JLCPCB's native EasyEDA package origins and Top/Bottom rotation conventions (no manual rotation edits required in JLCPCB's SMT viewer).",
+            "",
+            "| Kit | Description | Gerber ZIP | BOM | JLCPCB-Aligned CPL | Order Note |",
+            "|---|---|---|---|---|---|",
+        ]
+        for r in results:
+            lines.append(_format_readme_row(r))
+        lines.extend([
+            "",
+            "Regenerate and verify all 5 kits cleanly from source `pcb/*/fab/` outputs with:",
+            "",
+            "```bash",
+            "python tools/build_ac_fab_kits.py --strict-silk",
+            "```",
+            "",
+        ])
+        readme_text = "\n".join(lines)
     if FORBIDDEN_RE.search(readme_text) or FORBIDDEN_HEX_RE.search(readme_text):
         raise AssertionError("Forbidden keyword or hex leak into fab_jlcpcb/README.md")
-    (OUT_ROOT / "README.md").write_text(readme_text, encoding="utf-8", newline="\n")
+    readme_path.write_text(readme_text, encoding="utf-8", newline="\n")
 
 
 def print_cpl_alignment_report(results: list[dict[str, object]]) -> None:
@@ -824,11 +872,23 @@ def print_cpl_alignment_report(results: list[dict[str, object]]) -> None:
 def main() -> None:
     dry_run = "--dry-run" in sys.argv
     strict_silk = "--strict-silk" in sys.argv
+    only_set: set[str] | None = None
+    if "--only" in sys.argv:
+        idx = sys.argv.index("--only")
+        if idx + 1 >= len(sys.argv):
+            raise SystemExit("--only requires comma-separated kit or board names")
+        only_set = {x.strip() for x in sys.argv[idx + 1].split(",") if x.strip()}
+
+    selected_specs = tuple(
+        s for s in KIT_SPECS if only_set is None or s.dst_kit in only_set or s.src_board in only_set
+    )
+    if not selected_specs:
+        raise SystemExit(f"No matching kits for --only={only_set}")
 
     if not dry_run:
         OUT_ROOT.mkdir(parents=True, exist_ok=True)
     results: list[dict[str, object]] = []
-    for spec in KIT_SPECS:
+    for spec in selected_specs:
         info = build_single_kit(spec, dry_run=dry_run)
         results.append(info)
         n_act = len(info["active_adjustments"])  # type: ignore[arg-type]
@@ -838,13 +898,13 @@ def main() -> None:
             f"| zip_sha={info['zip_sha16']} | 0 leaks"
         )
     if not dry_run:
-        write_fab_readme(results)
+        write_fab_readme(results, partial=(only_set is not None))
 
     print_cpl_alignment_report(results)
 
     print("\n--- Source KiCad SilkS / Fab Layer Keyword Audit ---")
     silk_dirty = 0
-    for board, hits in audit_source_kicad_silk_and_fab():
+    for board, hits in audit_source_kicad_silk_and_fab(selected_specs):
         if hits:
             silk_dirty += 1
             print(f"[WARN] {board:22s}: {len(hits)} hit(s) -> {hits[:3]}")
