@@ -1,9 +1,9 @@
 # Aircraft Ultra-Low-EMI USB-C Charger Enclosure — Hangar Build, Assembly & Installation Guide
 
-This is the step-by-step builder's guide for printing, assembling, wiring, and installing the **thumb-drive `PA612-CF15` + US SAE Phillips-only** housing for the `aircraft_usb_charger` Rev B (`58.0 × 26.0 mm`) QC 3.0 / USB-PD 3.0 aircraft charger.
+This is the step-by-step builder's guide for printing, assembling, wiring, and installing the **thumb-drive `PA612-CF15` + US SAE Phillips-only** housing for the `aircraft_usb_charger` Rev B.2 (`58.0 × 26.0 mm`) QC 3.0 / USB-PD 3.0 aircraft charger.
 
 - **Zero CNC machining, zero brass heat-set inserts, zero Allen/hex keys!**
-- **Total flight-ready weight:** **`~39.4 g` (`1.39 oz`) sliced** (`~14.9 g` `PA612-CF15` at `4–5` walls + `25–35%` Gyroid infill; **`41.3 g` / `1.46 oz`** 100%-solid CAD upper bound including populated 4-layer PCBA + `14.9 g` US SAE stainless hardware).
+- **Total flight-ready weight:** **`~38.9 g` (`1.37 oz`) sliced** (`~14.9 g` `PA612-CF15` at `4–5` walls + `25–35%` Gyroid infill; **`40.84 g` / `1.44 oz`** 100%-solid CAD upper bound including populated 4-layer Rev B.2 PCBA + `14.93 g` US SAE stainless hardware).
 - **Mechanical & thermal engineering spec:** [`MATERIAL_AND_MECHANICAL_SPEC.md`](MATERIAL_AND_MECHANICAL_SPEC.md)
 - **Exported STLs / STEPs:** [`cad/aircraft_usb_charger_enclosure/out/stl/`](../../cad/aircraft_usb_charger_enclosure/out/stl/) (`base_tray.stl`, `vented_lid.stl`)
 
@@ -41,9 +41,9 @@ Both STLs verify **`0.00 mm²` unsupported overhang** and print in `< 45 minutes
 
 | STL File | Build-Plate Orientation | Solid CAD Mass (100%) | Realistic Sliced Mass (`4–5` walls + `25–35%` Gyroid) | Notes |
 |---|---|---:|---:|---|
-| `base_tray.stl` | **`+Z` up** (flat bottom on bed) | `10.22 g` | **`~8.3 g`** | Wall-fused `#2-56` corner bosses & `#6-32` pilasters print 100% solid via `4–5` walls; thick side ears/floor use `25–35%` Gyroid. |
+| `base_tray.stl` | **`+Z` up** (flat bottom on bed) | `10.23 g` | **`~8.3 g`** | Wall-fused `#2-56` corner bosses & `#6-32` pilasters print 100% solid via `4–5` walls; thick side ears/floor use `25–35%` Gyroid. |
 | `vented_lid.stl` | **`-Z` up** (inverted — flat roof on bed) | `6.57 g` | **`~6.5 g`** | `1.8 mm` vented lid prints ~100% solid under `4–5` walls; zero supports (`40°` diamond louvers & `J3`/`J4` bays). |
-| **Combined** | **2 STLs (support-free)** | **`16.79 g`** (`$1.18`) | **`~14.8–15.1 g`** (**`~$1.04`**) | Prints in `< 40 min` combined! |
+| **Combined** | **2 STLs (support-free)** | **`16.80 g`** (`$1.18`) | **`~14.8–15.1 g`** (**`~$1.04`**) | Prints in `< 40 min` combined! |
 
 ### Optional Post-Print Annealing & Bench Prep
 1. **Optional `100 °C` post-print anneal (`16 hours`, recommended for hot avionics bays):** Unlocks the full **`175 °C` (`0.45 MPa`)** HDT for hot sunlit wing bays and overhead glareshields (as-printed HDT already exceeds `114 °C` @ `1.8 MPa`).
@@ -70,7 +70,7 @@ Per-unit enclosure & hardware COGS for small-to-medium production batches (exclu
 
 ## 4. Step-by-Step Bench Assembly (Verified Nihil 15-Step Order)
 
-1. **Prep the `aircraft_usb_charger` Rev B PCBA:**
+1. **Prep the `aircraft_usb_charger` Rev B.2 PCBA:**
    - Ensure **`SH1` (`Laird BMI-S-202-F`/`-C`)** RF shield frame & snap-on lid are soldered and **`J1` `18 AWG` Tefzel red (`+14V_IN`, Pin 1 `+Y`) and black (`GND_IN`, Pin 2 `-Y`) twisted-pair flying leads** are cleanly soldered, cleaned of flux, and insulated with a short sleeve of heat-shrink right up to the board edge.
    - *(Optional):* Populate `J3` (`PHD-2*4A` panel QC/PD breakout) and/or `J4` (remote ON/OFF header) ONLY if your install uses an external panel USB-C jack or cockpit ON/OFF toggle (`USE J2 OR J3` — never both simultaneously!).
 2. **Seat & Fasten the PCBA inside `base_tray` (Steps 1–2):**

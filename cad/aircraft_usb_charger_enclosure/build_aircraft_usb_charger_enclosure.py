@@ -3,16 +3,17 @@
 """
 =======================================================================================================================
  build_aircraft_usb_charger_enclosure.py - Parametric CadQuery Enclosure for Experimental Aircraft Ultra-Low-EMI
-                                           QC 3.0 / USB-PD 3.0 Companion Charger (`aircraft_usb_charger`, Rev B)
+                                           QC 3.0 / USB-PD 3.0 Companion Charger (`aircraft_usb_charger`, Rev B.2)
 
  Architecture (Fleet Standard: Polymaker PA612-CF15 + US SAE Fasteners, Zero CNC, Zero Heat-Set Inserts):
-   1. Target PCB (`pcb_interface.json`, locked to usb-designer #115 & verifier #120):
+   1. Target PCB (`pcb_interface.json`, locked to usb-designer #289 / 4f570a9 Rev B.2):
         - 58.0 x 26.0 x 1.6 mm 4-layer [2,1,1,2] oz ENIG double-sided SMT PCB (1,508 mm2 thumb-drive form factor).
         - 4x corner NPTH mounting holes (2.2 mm dia) at (+/-26.6, +/-10.6 mm) — isolated input/output EMI moats.
         - J1: Direct-soldered 18 AWG Tefzel flying-lead pads at (-26.0, +/-2.7 mm) exiting -X through an integrated
               MIL-STD cable-lacing / zip-tie strain-relief lip.
-        - J2: Flush Amphenol 124019772112A IPX8 5A USB-C receptacle at (+29.0, 0.0 mm) with a zero-support 13.4 x 7.8 mm
-              split-shell plug-overmold relief bay so rugged braided aviation USB-C cables seat 100% flush.
+        - J2: Proud-mounted Korean Hroparts TYPE-C-31-M-12 (LCSC C165948) 5A USB-C receptacle (front lip X = +29.45 mm,
+              +0.45 mm proud of PCB edge & 0.35 mm inside +29.80 mm cavity wall) in a zero-support 13.4 x 7.8 mm
+              split-shell plug-overmold relief bay so rugged braided aviation USB-C cables click-latch 100% flush.
         - J3 / J4: Optional vertical 2.00 mm headers (`PHD-2*4A` 6.6 mm unmated / 11.4 mm mated; `PZ200` ON/OFF) cleared
               both internally (`Z_LID_INNER = 15.2 mm` -> 1.2 mm above 6.6 mm body) and via dedicated top plug-access bays.
         - SH1: Laird BMI-S-202-F/C 16.5 x 16.5 x 3.6 mm steel RF shield can; D3 (/FLT red) & D4 (PG green) roof ports.
@@ -508,7 +509,7 @@ def build_pcb_and_components(spec: dict, p: dict) -> dict[str, tuple[cq.Workplan
         pcb = pcb.cut(cylinder_z(float(mh["x_mm"]), float(mh["y_mm"]), z_bot - 0.2, z_top + 0.2, float(mh["drill_d_mm"])))
     parts["usb_charger_pcba"] = (
         pcb, "FR4", COLORS["pcb"],
-        {"kind": "pcba", "spec": "aircraft_usb_charger Rev B 4-layer [2,1,1,2] oz ENIG FR-4 PCB (58.0 x 26.0 x 1.6 mm)"},
+        {"kind": "pcba", "spec": "aircraft_usb_charger Rev B.2 4-layer [2,1,1,2] oz ENIG FR-4 PCB (58.0 x 26.0 x 1.6 mm)"},
     )
 
     z_comp = p["z_pcb_top"] + 0.02
@@ -523,7 +524,7 @@ def build_pcb_and_components(spec: dict, p: dict) -> dict[str, tuple[cq.Workplan
         {"kind": "shield", "spec": sh["mpn"]},
     )
 
-    # 3. Korean Hroparts TYPE-C-31-M-12 (LCSC C165948) 5 A USB-C receptacle (front face X = +28.45 mm, 8.94 x 7.35 x 3.26 mm)
+    # 3. Korean Hroparts TYPE-C-31-M-12 (LCSC C165948) 5 A USB-C receptacle (front face X = +29.45 mm, +0.45 mm proud, 8.94 x 7.35 x 3.26 mm)
     j2 = spec["usbc_receptacle_j2"]
     j2_x1 = float(j2["front_edge_x_mm"])
     j2_x0 = j2_x1 - float(j2["shell_depth_x_mm"])
@@ -688,16 +689,19 @@ def run_engineering_checks(solids_map: dict[str, cq.Workplane], spec: dict, p: d
         problems.append(f"interference: {c}")
     plugins["interference"] = {"pass": len(clashes) == 0, "pairs_checked": pairs_checked, "clashes": clashes}
 
-    # 2. Internal PCB, B.Cu, SH1, J3 (PHD-2*4A 6.6 mm), and USB-C plug-overmold clearances
+    # 2. Internal PCB, B.Cu, SH1, J3 (PHD-2*4A 6.6 mm), and proud J2 USB-C inner-cavity clearances
+    j2_front_x = float(spec["usbc_receptacle_j2"]["front_edge_x_mm"])
+    j2_cav_clr = round(p["cav_w"] / 2.0 - j2_front_x, 2)
     bot_clr = round((p["z_pcb_bot"] - p["z_floor"]) - float(spec["component_envelope"]["max_bot_comp_z_mm"]), 2)
     sh_clr = round(p["z_lid_inner"] - (p["z_pcb_top"] + float(spec["shield_can"]["z_height_mm"])), 2)
     j3_unmated_clr = round(p["z_lid_inner"] - (p["z_pcb_top"] + 6.6), 2)
-    clr_ok = (p["pcb_clr"] >= 0.7) and (bot_clr >= 1.0) and (sh_clr >= 2.0) and (j3_unmated_clr >= 1.0)
+    clr_ok = (p["pcb_clr"] >= 0.7) and (j2_cav_clr >= 0.25) and (bot_clr >= 1.0) and (sh_clr >= 2.0) and (j3_unmated_clr >= 1.0)
     if not clr_ok:
-        problems.append(f"pcb_clearance: edge={p['pcb_clr']} bot={bot_clr} sh={sh_clr} j3={j3_unmated_clr}")
+        problems.append(f"pcb_clearance: edge={p['pcb_clr']} j2_cav={j2_cav_clr} bot={bot_clr} sh={sh_clr} j3={j3_unmated_clr}")
     plugins["pcb_clearance"] = {
         "pass": clr_ok,
         "pcb_edge_clr_mm": p["pcb_clr"],
+        "j2_front_to_cavity_wall_clr_mm": j2_cav_clr,
         "bot_comp_clr_mm": bot_clr,
         "shield_top_clr_mm": sh_clr,
         "j3_unmated_6p6_clr_mm": j3_unmated_clr,
@@ -708,8 +712,8 @@ def run_engineering_checks(solids_map: dict[str, cq.Workplane], spec: dict, p: d
     tool_hits: list[str] = []
     base_val, lid_val = vals["base_tray"], vals["vented_lid"]
 
-    # 3a. USB-C rugged plug overmold (12.6 x 7.0 mm) inserting straight along -X right up to PCB edge / J2 (X = +29.0 mm!)
-    plug_sweep = box_at(29.05, p["tray_w"] / 2.0 + 18.0, -6.3, 6.3, 5.6, 12.6).val()
+    # 3a. USB-C rugged plug overmold (12.6 x 7.0 mm) inserting straight along -X right up to J2's proud metal lip (X = +29.45 mm!)
+    plug_sweep = box_at(j2_front_x + 0.05, p["tray_w"] / 2.0 + 18.0, -6.3, 6.3, 5.6, 12.6).val()
     for sh_name, sh_val in (("base_tray", base_val), ("vented_lid", lid_val)):
         if float(plug_sweep.intersect(sh_val).Volume()) > 0.05:
             tool_hits.append(f"USB-C 12.6x7.0 mm plug overmold hits {sh_name}")
@@ -746,7 +750,7 @@ def run_engineering_checks(solids_map: dict[str, cq.Workplane], spec: dict, p: d
     plugins["tool_access"] = {
         "pass": len(tool_hits) == 0,
         "tools_verified": [
-            "USB-C 12.6 x 7.0 mm rugged cable overmold seats flush to J2 (X = +29.0 mm) with lid installed",
+            f"USB-C 12.6 x 7.0 mm rugged cable overmold seats flush to proud J2 lip (X = +{j2_front_x:.2f} mm) with lid installed",
             "J3 PHD-2*4A (11.4 mm mated) & J4 remote ON/OFF vertical plugs clear top access bays cleanly",
             "Phillips #2 on all 6x #6-32x5/8 pan screws (4 lid + 2 ears), Phillips #1 on #2-56 PCB, 5/16 in nut driver (0 Allen keys!)",
         ],
